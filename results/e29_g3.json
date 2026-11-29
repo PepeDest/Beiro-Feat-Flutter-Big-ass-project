@@ -1,0 +1,34 @@
+{
+ "verdicts": {
+  "G3a_tau8": "fails in 1 systems",
+  "G3a_tau16": "fails in 8 systems",
+  "G3a_tau32": "fails in 28 systems",
+  "G3a_tau64": "fails in 45 systems"
+ },
+ "taus": {
+  "8": {
+   "n": 285,
+   "n_fail": 1,
+   "median_gap": 2.0172907827515183,
+   "n_point_fail": 26
+  },
+  "16": {
+   "n": 286,
+   "n_fail": 8,
+   "median_gap": 2.6014053338717837,
+   "n_point_fail": 58
+  },
+  "32": {
+   "n": 287,
+   "n_fail": 28,
+   "median_gap": 3.6531970068128534,
+   "n_point_fail": 89
+  },
+  "64": {
+   "n": 287,
+   "n_fail": 45,
+   "median_gap": 5.353673986271861,
+   "n_point_fail": 102
+  }
+ }
+}

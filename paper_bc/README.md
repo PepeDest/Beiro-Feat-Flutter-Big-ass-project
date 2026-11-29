@@ -22,6 +22,12 @@ The figure of the C2 units needs `results/e26_units.csv` (the class and the life
 - `Massey90` is a conference paper with no DOI. We did not check it against a catalogue.
 - `Beiro26` is the first paper (`paper/`). It has no arXiv number yet. Put the number in `refs.bib` when it exists.
 
+## Change after draft 2 (2026-11-29, step G4 of docs/G.md)
+- A new section "Correction: the bounds after the first step". TE ≤ DT at each sensor and S_TE ≤ D_T* are false in
+  general after the first step (niche G, G1 to G3). The abstract, the results of B3, the limits and the open problems
+  now say this. `abstract_arxiv.txt` and `paper_bc_overleaf.zip` are new too.
+- Not compiled on this PC. A script checked the braces, the environments and the labels.
+
 ## Review of draft 1 (as a referee), and what changed
 1. The homeostat had no equations, so a reader could not check the proof of Proposition 6. Draft 2 adds them
    (Eq. of Sec. 5), from `src/vlife/agency.py`.
