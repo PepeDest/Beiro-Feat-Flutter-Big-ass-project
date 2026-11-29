@@ -120,3 +120,57 @@ D2d: low confidence, because we must choose the x axis. D3a: F_free below 0.1. D
 that the agent acts as a heat bath at η = 1). D3c: "pass".
 
 **Where it runs.** On the Xeon machines (`cluster/`). Each task is one (set, η) for D1 and one (topology, K, η) for D2.
+
+## D1 to D3. Results (run 2026-11-28 on two machines with 8 cores, analysis 2026-11-29)
+
+Run: `cluster/run_cluster.py`, parts 1/2 and 2/2, 22 hours on each machine, 0 errors. Outputs in `cluster_out/`
+(not in git, about 36 MB). The two zips have the SHA-256 values c0ccf7d8…fbb5 (part 1) and 23fca2ff…f5bc (part 2).
+Analysis: `python experiments/e27_d_rochester.py cluster_out`, `results/e27_d_rochester.md` and `.json`, 5 min.
+
+### D1. The foraging agent
+| Rule | Value | Verdict | Expectation |
+|---|---|---|---|
+| D1a | η̂_c = 0.0713 [0.0712, 0.0716] at R = 4, v = 20. Eq. (4): 0.0804. The peak of the smoothed dV/dη: 0.0915 | disagrees | agrees. Not met |
+| D1b | R = 2: 0.0615 [0.0345, 0.1455] against 0.1667. R = 8: 0.0399 [0.0387, 0.0407] against 0.0399 | disagrees (R = 2 and R = 4 miss) | agrees. Not met |
+| D1c | η̂_c at v = 5, 10, 15, 20, 25, 30: 0.090, 0.092, 0.079, 0.071, 0.069, 0.066. No CI contains 0.0804 (the CI at v = 5 starts at 0.0816) | disagrees | agrees. Not met |
+| D1d | V(η = 1) / Eq. (11) at the six speeds: 1.09, 1.09, 1.08, 1.05, 1.02, 0.95. Only v = 25 is within 5 % | disagrees | agrees. Not met |
+| D1e | the smallest margin is −0.018. The ratio V_η / V_actual falls below the bound from η ≈ 0.028 to the end of the range (0.080). At η = 0.080, V has fallen by 6 %, and the bound allows 4 % | fails | holds. Not met |
+
+### D2. The Kuramoto agent
+| Rule | Value | Verdict | Expectation |
+|---|---|---|---|
+| D2a | K_c = 1.564 (paper 1.595), K_c^A = 2.366. Shift 0.802, against 0.393 ± 0.1 | disagrees | agrees (low confidence). Not met |
+| D2b | mean E on K in [2.5, 4] at η = 0: 0.091 | disagrees (rule: [0.15, 0.25]) | agrees. Not met |
+| D2c | mean E at η = 1: 0.0062 [0.0060, 0.0064] | yes | yes. Met |
+| D2d | the two-segment fit wins by BIC in all three graphs (fully connected, Poisson, scale-free) | disagrees | low confidence. Not met |
+
+The values "nan" for the Poisson and scale-free graphs in `results/e27_d_rochester.md` are not errors. D2a and D2b
+are rules for the fully connected graph only, so the code does not compute K_c or E_sync for the other graphs.
+
+### D3. Controls with zero information
+| Rule | Value | Verdict | Expectation |
+|---|---|---|---|
+| D3a | F_free of the blind forager at v = 5, 10, 15, 20, 25, 30 (R = 4): 0.30, 0.18, 0.083, 0.030, 0.019, 0.014. R = 2: 0.15. R = 8: 0.016. The deaf forager gives values 0.003 to 0.014 higher | descriptive | below 0.1. Met for v ≥ 15, not met for v = 5 and 10 |
+| D3b | F_free of the blind Kuramoto agent (uniform ρ): fully connected 0.040 [0.035, 0.046], Poisson 0.148 [0.115, 0.180], scale-free 0.148 [0.124, 0.171]. The exponential ρ give 0.025 to 0.147 | descriptive | above 0.3. Not met |
+| D3c | the still agent gives \|E\| < 3 SE at all couplings, in all three graphs | pass | pass. Met |
+
+### What D shows
+1. **We do not reproduce the published numbers to the precision of our rules.** The rules used very narrow CIs
+   (10⁵ runs in the main set), so a small difference fails them. The size of the differences:
+   - Foraging: the threshold is 11 % below Eq. (4) at R = 4, and it falls with the speed. V(η = 1) is within 10 % of
+     Eq. (11). The threshold at R = 8 agrees. At R = 2 the CI is wide.
+   - Kuramoto: the shift of the critical coupling is twice the paper value, and the efficacy is about half.
+2. **The viability falls before the threshold.** In the foraging agent V falls slowly from η = 0, and the fall is
+   faster than the bound of Eq. (9) allows near η_c (D1e). So the transition is not sharp in our runs, and a
+   two-segment fit puts the break below Eq. (4).
+3. **Almost all the viability needs information when the agent is fast.** The blind forager keeps only 1 to 3 % of the
+   gain at v ≥ 20. At v = 5 it keeps 30 %. The Kuramoto agent at η = 1 keeps 4 % of its effect (fully connected) and
+   15 % (graphs). So our runs do not support the reading that most of the effect at η = 1 is a heat bath.
+4. **The control check passes.** The still agent gives E = 0, as it must.
+
+**Possible causes of the differences (not tested).** Our open choices in D0: the walls reflect, the fuel has a cap
+S = 1, the Kuramoto model uses RK4 and our jump rule, and the scale-free graph uses our degree law. The paper does not
+give these choices, so we cannot separate their effects without the code of the authors.
+
+**For the contact (Sowinski, Frank, Ghoshal).** Ask for the open choices of D0 before any claim that the published
+numbers are wrong. The controls (D3) do not depend much on these choices, and they are the main new result.

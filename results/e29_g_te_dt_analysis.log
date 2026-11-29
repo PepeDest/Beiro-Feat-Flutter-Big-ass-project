@@ -1,0 +1,14 @@
+# E29 G3: does S_TE ≤ D_T* hold at long τ? (niche G)
+
+Rules: docs/G.md, G3.
+
+| τ | Systems with a feasible point | S_TE > D_T* + 1e-4 | Median D_T* − S_TE | Systems with TE > DT at some point | Verdict |
+|---|---|---|---|---|---|
+| 8 | 285 | 1 | 2.0173 | 26 | fails in 1 systems |
+| 16 | 286 | 8 | 2.6014 | 58 | fails in 8 systems |
+| 32 | 287 | 28 | 3.6532 | 89 | fails in 28 systems |
+| 64 | 287 | 45 | 5.3537 | 102 | fails in 45 systems |
+
+real	0m16.362s
+user	0m0.000s
+sys	0m0.031s

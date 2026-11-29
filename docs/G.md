@@ -141,3 +141,39 @@ covariance of B3. Example: SF seed 92013, dx = dy = 1, s = 0.605. DT − TE is +
    reports "in all tests". This stays true for its tests, but the general claim is false. G3 tests the claim that the
    paper uses (S_TE ≤ D_T*), which is about the best sensors and not about each sensor. A correction goes into the paper
    after G3 (step G4).
+
+## G3. Results (run 2026-11-28 on two machines with 8 cores, analysis 2026-11-29)
+
+Run: the same cluster run as D (`cluster_out/g3`, 1200 tasks, 0 errors). Analysis:
+`python experiments/e29_g_te_dt.py cluster_out`, `results/e29_g3.md` and `.json`.
+
+| τ | Systems with a feasible grid point | S_TE > D_T* + 10⁻⁴ | Excess S_TE − D_T* in the failures: median (largest) | Median D_T* − S_TE (all) | Systems with TE > DT at some grid point | Verdict (G3a) |
+|---|---|---|---|---|---|---|
+| 8 | 285 | 1 | 0.006 (0.006) | 2.02 | 26 | fails in 1 system |
+| 16 | 286 | 8 | 0.32 (3.46) | 2.60 | 58 | fails in 8 systems |
+| 32 | 287 | 28 | 1.15 (11.0) | 3.65 | 89 | fails in 28 systems |
+| 64 | 287 | 45 | 3.07 (26.2) | 5.35 | 102 | fails in 45 systems |
+
+All values in nats. **Expectation:** "fails" at τ = 64 (met) and "holds" at τ = 8 (not met: one system fails, by
+0.006 nats). **G3b:** the median gap D_T* − S_TE grows with τ, from 2.0 to 5.4 nats.
+
+**Description (post-hoc).** The systems that fail have a slow environment: the median τ_y (as in G2b, in steps) is about
+1600 in the failures at τ ≥ 16, against 135 in all systems. In the failures, S_TE is 0.37 to 0.49 of TE_act (median).
+
+### What G3 shows
+1. **The bound S_TE ≤ D_T* is false at long τ.** It fails in 16 % of the systems of family S at τ = 64, and the
+   excess can be large (26 nats). So the claim of the paper of B and C, "S_DI ≤ S_TE ≤ D_T*", holds for its tests
+   (τ = 4) but not in general. The first inequality (S_DI ≤ S_TE) is a theorem and stays.
+2. **In most systems the bound holds with a wide margin.** The median gap grows with τ. The failures are a minority,
+   and they need a slow environment.
+
+## G4. The correction of the paper of B and C (2026-11-29)
+
+The text of `paper_bc/main.tex` now says:
+- In the abstract and in the results of B3: TE ≤ DT holds at all 1508 tested sensors at τ = 4, but it is false in
+  general after the first step (G1, G2). S_TE ≤ D_T* holds in the tests of the paper, and it fails at long τ in
+  systems with a slow environment (G3).
+- In the limits and the open problems: the counterexamples, and the open question of the cases where the bound holds.
+- A short note "Correction" with the numbers of G1 to G3.
+
+We have no proof of the cases where the bound holds. This part of G4 stays open.

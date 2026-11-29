@@ -47,3 +47,40 @@ the message to the readers is: the verdict of CLD on a passive system depends on
 must fix it.
 
 **Where it runs.** On the Xeon machines (`cluster/`). One task is one unit.
+
+## F1. Results (run 2026-11-28 on two machines with 8 cores, analysis 2026-11-29)
+
+Run: the same cluster run as D (`cluster_out/f`, 840 tasks, 0 errors). Analysis:
+`python experiments/e28_f_cld_map.py cluster_out`, `results/e28_f_cld_map.md` and `.json`.
+
+| Rule | Value | Verdict | Expectation |
+|---|---|---|---|
+| F1a | the C2 choice (JS, 40, 20 000, χ₃ on [0, τ*], subtract): AUC 0.711 [0.671, 0.750] | agrees | agrees. Met |
+| F1b | of 240 choices: 4 pass, 169 mislabel rocks, 67 show no difference | 4 / 169 / 67 | the own lag and [0, V] pass. Not met |
+| F1c | median range of the AUC when one choice changes: time 0.175, functional 0.067, histogram 0.019, walkers 0.011, bias 0.007 | descriptive | the time matters most. Met |
+| Gate | 4 choices pass | partly | partly. Met |
+
+**The 4 choices that pass.** All four use χ₁ at τ*, 80 × 80 cells, 20 000 walkers and no bias correction ("raw"),
+with the functionals KL(p ‖ q), KL(q ‖ p), total variation and JS. AUC 0.403 to 0.427.
+
+**Post-hoc check (not a rule): the 4 passes come from the bias of the histogram.** The same 4 choices with the bias
+correction give AUC 0.64 to 0.66, and they all mislabel rocks. For example, JS gives 0.427 [0.377, 0.485] raw and
+0.644 [0.591, 0.706] with the correction. With 20 000 walkers in 6400 cells, the empty-cell bias is large at τ*,
+where CLD itself is small. So these passes measure the estimator, not CLD.
+
+**Count by time choice.**
+| Time | Pass | No difference | Mislabel rocks |
+|---|---|---|---|
+| χ₃ on [0, τ*] | 0 | 0 | 60 |
+| χ₁ at τ* | 4 | 13 | 43 |
+| χ₃ on [0, V] | 0 | 6 | 54 |
+| χ at the own lag V/2 | 0 | 48 | 12 |
+
+### What F shows
+1. **The C2 result does not come from our choice.** No choice with the bias correction passes. The choice that C2
+   used gives the C2 value again.
+2. **The time of the measure matters most.** At the own lag V/2, most choices show no difference (48 of 60). C2 saw
+   AUC 0.341 at the own lag without strata. Inside strata of the same life, this preference for oscillators goes away.
+3. **A pass needs the bias.** The only 4 passes use a biased estimator. A reader who picks the time τ*, a fine grid
+   and few walkers, and who does not correct the bias, can find a "pass". The CLD papers must fix the time and the
+   estimator.

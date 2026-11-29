@@ -49,9 +49,11 @@ has a closed form. It is the information of the agent about the one direction of
 more coordinates, noisy garblings beat deterministic coarse-grainings in 40 of 48 test systems, and the minimum needs a
 search over one matrix. Non-Gaussian partitions beat the Gaussian value in 2 of 27 scalar systems, so the Gaussian
 value is an upper bound. For the observed form, we prove that one time step never changes the viability and that the
-directed information is at most the transfer entropy. Numerically, the transfer entropy of the agent is at most the sensor
-information in the measure of Tanaka et al.\ at all 1508 tested sensors. So the observed semantic information is at
-most the smallest such sensor information, and about six times smaller in the median. Then we apply the formulas and Causal Leverage Density (CLD) to two negative controls: a homeostat whose
+directed information is at most the transfer entropy. In our tests ($\tau=4$), the transfer entropy of the agent is at
+most the sensor information in the measure of Tanaka et al.\ at all 1508 tested sensors, and the observed semantic
+information is about six times smaller than the smallest such sensor information in the median. Both bounds are false
+in general: with a slow environment and a long horizon, the first fails in about a third of random systems and the
+second in about a sixth. Then we apply the formulas and Causal Leverage Density (CLD) to two negative controls: a homeostat whose
 actuator does not read its sensor, and passive bistable units. No score gives zero. For every organism without feedback, the value of
 information of Kolchinsky and Wolpert is negative (we prove this), and the stored semantic information is the full
 mutual information. CLD rates passive units above driven oscillators of the same life (stratified AUC 0.711 [0.676,
@@ -269,7 +271,7 @@ $\mathrm{DT}=\sum_tI(Y_{0..t};Z_t\mid Z_{0..t-1})$, and we let $\DT$ be the smal
 problem: the decoder is fixed, the cost is an entropy, the horizon is finite, and the sensor does not change in time.
 At the first step, given $X_0$, the chain $Y_0\to Z_0\to X_1$ gives
 $I(Y_0;X_1\mid X_0)\le I(Y_0;Z_0)$. We have no proof for later steps. So we tested the conjecture
-$\SDI\le\STE\le\DT$.
+$\SDI\le\STE\le\DT$. Section~\ref{sec:correction} shows that the second inequality is false in general.
 
 \paragraph{Tests.} Two groups of random systems, $F=0.85A/\rho(A)$ with Gaussian $A$, at $\tau=4$: D1 with $d_x=1$,
 $d_y=2$ (40 systems) and D2 with $d_x=2$, $d_y=2$ (30 systems). One system of D1 was skipped ($|\Delta
@@ -294,7 +296,8 @@ H4: $\DT$ attained and equal to $\STE$ & fails in all 69 ($\DT$ not attained in 
 \end{table}
 
 \paragraph{Results.} The link to control is a bound, not an equality: $\SDI\le\STE\le\DT$. The first inequality is
-Proposition~\ref{prop:F2}. The second holds at every tested sensor, and it is proved only for the first step. Where
+Proposition~\ref{prop:F2}. The second holds at every tested sensor at $\tau=4$, and it is proved only for the first
+step. It is false in general (Section~\ref{sec:correction}). Where
 $\DT$ is attained, the median of $\STE/\DT$ is 0.15 in D1 and 0.17 in D2 (largest 0.47). So the sensor must carry about
 six times more information than the agent uses. The median efficiency $\STE/\mathrm{TE}_{\mathrm{act}}$ is 0.56 in D1
 and 0.68 in D2. The median of $\SDI/\STE$ is 0.84 in D1 and 0.75 in D2 (smallest 0.47), so the choice between DI and TE
@@ -542,14 +545,34 @@ the correlations of a state. We propose these two systems, with code, as negativ
 information or agency.
 
 \paragraph{Limits.} The viability $-H(X_\tau)$ follows Ref.~\cite{KolchinskyWolpert18}, and it is not an exit time. Our
-Gaussian values are upper bounds over all interventions. The bound $\STE\le\DT$ is proved only for the first step. We
+Gaussian values are upper bounds over all interventions. The bound $\STE\le\DT$ is proved only for the first step,
+and it is false at long horizons (Section~\ref{sec:correction}). We
 fix one choice for CLD where the papers leave it open (the scrambled bit, $\Oscr$, the times and the JS functional).
 Another choice can give another result. The random systems come from one construction each, with one value of $\tau$
 in each rule.
 
-\paragraph{Open problems.} A proof or a counterexample for $\mathrm{TE}\le\mathrm{DT}$ after the first step. A closed
+\paragraph{Open problems.} The class of systems in which $\mathrm{TE}\le\mathrm{DT}$ and $\STE\le\DT$ hold after the
+first step. Both fail in general (Section~\ref{sec:correction}). A closed
 form, or a tight bound, for $d_x\ge2$. The gap to Tanaka et al.\ with a Kalman filter as decoder. And a score of use
 that passes both controls without a second simulation.
+
+\section{Correction: the bounds after the first step}\label{sec:correction}
+After draft 2 we tested the second inequality of $\SDI\le\STE\le\DT$ beyond the systems of Table~\ref{tab:b3}. The rules
+were fixed before the runs (the step document of niche G).
+\begin{itemize}
+\item \emph{$\mathrm{TE}\le\mathrm{DT}$ at each sensor is false after the first step.} An independent Monte Carlo check
+confirms a counterexample at $\tau=64$: the gap $\mathrm{DT}-\mathrm{TE}$ is $-1.371$ [$-1.379$, $-1.364$] nats. In
+20\,000 random systems with $\tau$ up to 64, the bound fails at some sensor in 1.3\,\% of the systems built as in
+Table~\ref{tab:b3}, and in about one third of the systems with a slow environment. Feedback from the agent to the
+environment gives most of the early failures ($\tau\le4$).
+\item \emph{$\STE\le\DT$ is false at long horizons.} In 300 systems with a slow environment ($d_x=1$, $d_y=2$), a grid
+search over the sensors with $V=\Vact$ finds $\STE>\DT$ in 1, 8, 28 and 45 systems at $\tau=8$, 16, 32 and 64 (of 285
+to 287 systems with a feasible sensor). At $\tau=64$ the median excess is 3.1 nats, and the largest is 26 nats.
+\item \emph{What stays.} $\SDI\le\STE$ is a theorem (Proposition~\ref{prop:F2}). The bound at the first step holds. At
+$\tau=4$, in the families of Table~\ref{tab:b3}, both numerical bounds hold, as reported. The median gap $\DT-\STE$ over
+all systems grows with $\tau$ (2.0 nats at $\tau=8$, 5.4 nats at $\tau=64$), so in most systems the sensor still
+carries much more information than the agent uses.
+\end{itemize}
 
 \section*{Data and code availability}
 The code, the step documents with the rules, the reports and the logs are public at
