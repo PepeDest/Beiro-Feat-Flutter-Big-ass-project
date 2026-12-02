@@ -127,3 +127,6 @@ Keys match the `[Key]` tags used in the source code and in `PROVENANCE.md`.
 - **HartichBaratoSeifert16** — D. Hartich, A. C. Barato, U. Seifert, "Sensory capacity: an information theoretical measure of the performance of a sensor", *Physical Review E* 93, 022116 (2016). DOI: 10.1103/PhysRevE.93.022116. Checked on Crossref.
 - **MatsumotoSagawa18** — T. Matsumoto, T. Sagawa, "Role of sufficient statistics in stochastic thermodynamics and its implication to sensory adaptation", *Physical Review E* 97, 042103 (2018). DOI: 10.1103/PhysRevE.97.042103. Checked on Crossref.
 - **MatsumotoSasaDechant25** — K. Matsumoto, S.-i. Sasa, A. Dechant, "Learning rate matrix and information-thermodynamic trade-off relation", arXiv:2504.09981 (2025). Checked on the arXiv page (v3, 24 Jul 2025).
+
+## Added for niche J (2026-12-01)
+- **BrittainJonesOuldridge17** — R. A. Brittain, N. S. Jones, T. E. Ouldridge, "What we learn from the learning rate", *J. Stat. Mech.* 063502 (2017). DOI: 10.1088/1742-5468/aa71d4. Checked on Crossref.
