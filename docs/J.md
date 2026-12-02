@@ -113,3 +113,70 @@ rate below the scrambled value, but we have no proof. U_A and U_Z can be negativ
 causal. J1f: the bound is loose in family H (q_X is large there, as in H2). J1g to J1i: no firm expectation.
 
 **Where it runs.** This PC, `experiments/e33_j1_used_flow.py`.
+
+## J1. Results (run 2026-12-02, 5.1 hours on this PC)
+
+Output: `results/e33_j1_used_flow.{json,md}`.
+
+### Checks of the code
+
+| Rule | Value | Verdict |
+|---|---|---|
+| J1a | H = 1 against Σ M_ii: 1.4e-10. Class C against the Markov form: 7.2e-6 | pass |
+| J1b | Smallest l in class C: 0.00127 | pass |
+| J1c | Smallest margin q_X − l(0) − U: 0.209 | pass |
+| J1d | U changes with the number of knots (largest relative change 14.2). In class Z, a random feasible point is below the SLSQP optimum in 7 of 40 systems | **fail** |
+
+**What we found when we looked for the error of J1d.** The formulas are correct (J1a, J1b and J1c pass). The fault is in
+the optimization of classes A and Z:
+1. The problem is not convex. SLSQP with 8 starts stops in local minima. In class Z, 200 random feasible points find a
+   lower value in 7 of the 40 test systems. In class A, U with 128 knots is higher than U with 64 knots in 3 systems,
+   which is not possible at the true minimum if the optimizer finds it.
+2. The knots limit the filter. U_A falls by 5 to 30 % from 32 to 128 knots, and it does not settle. So the values on
+   64 knots are only upper bounds of U_A and U_Z, and we do not know how far they are from the true minimum.
+
+So we do not report U_A and U_Z as results. J1d does not apply to class C. Class C has 2 parameters and a full grid,
+and J1a and J1b check it directly. We report class C below.
+
+### Class C (causal)
+
+**The causal optimum is the actual system.** In 400 of 400 helpful systems of family H and in 976 of 988 helpful
+systems of family R, the only point of class C that keeps the viability is H = 1. So U_C = l(1) − l(0) in these
+systems. A causal low-pass filter or a weaker gain always lowers the viability. In the other 12 systems of R, a delay
+(θ from 0.009 to 70) keeps the viability and gives U_C below l(1) − l(0).
+
+| Rule | Family H | Family R |
+|---|---|---|
+| J1e: U_C ≥ 0 | **no**, U_C < 0 in 6 of 400 | **no**, U_C < 0 in 42 of 988 |
+| J1f: U_C / q_X, median [10 %, 90 %] | 0.0023 [5e-5, 0.026] | 0.0074 [7e-5, 0.10] |
+| J1f: U_C / (l(1) − l(0)) | 1.0 [1.0, 1.0] | 1.0 [1.0, 1.0] |
+| J1g: Spearman ρ(U_C, S_Z) | +0.91 | +0.80 |
+| J1g: U_C > 0 and S_Z = 0 | 0 | 0 |
+| J1g: S_Z > 0 and U_C ≤ 0 | 6 | 42 |
+
+**J1e.** In 48 helpful systems, the learning rate with the scrambled channel is higher than the learning rate of the
+actual system (l(0) > l(1)). Lemma 1 gives l(0) ≥ 0, but not l(1) ≥ l(0). In these systems, the sensor helps the
+viability (S_Z from 0.0001 to 0.33), but U_C is negative. So U_C misses some used information. This agrees with
+BrittainJonesOuldridge17: the learning rate is not a monotone measure of the quality of a sensor.
+
+**J1f.** The bound of Theorem 1 is very loose. In family H, the median of U_C is 0.23 % of the heat of the agent. In
+family R it is 0.74 %.
+
+**J1h (the H3 point).** q_X = 0.00100, S_Z = 0.499, U_C = 0.000997, l(0) = 1.0e-9. S_Z is 500 times the heat, and U_C
+is below the heat, as Theorem 1 says.
+
+**J1i (family H, 395 organisms).** ρ(U_C, VoI) = +0.54. ρ(S_Z, VoI) = +0.57 (as in H2e). U_C does not rank the
+organisms better than S_Z.
+
+### Against the expectations
+- J1a to J1c "pass", as expected. J1d "fail", against the expectation.
+- J1e "no", against the expectation. The causal used flow is negative in 3.5 % of the helpful systems (48 of 1388).
+- J1f: the bound is loose in both families, not only in H.
+
+### What J1 shows
+1. In the causal class, the used flow is almost always the plain difference l(1) − l(0). The minimum over causal
+   interventions adds nothing in 1376 of 1388 helpful systems.
+2. U_C has a proved thermodynamic price, and it stays below the heat at the H3 point, where S_Z is 500 times the heat.
+3. U_C is not a better measure than S_Z. It ranks the organisms by value of information a little worse, and it is
+   negative in 48 systems where the sensor helps.
+4. The classes A and Z need a global optimizer before they give results. This is open.
