@@ -77,6 +77,16 @@ U has one by construction. J1 asks how tight the bound is, and what U says about
   point, then Nelder–Mead on (p, log θ) with the constraint as a penalty.
 - The heat q_X, the learning rate l_X and S_Z come from `results/e31_h_energy.json`.
 
+**Changes after the smoke test (2026-12-02, before the full run).** A smoke test of the code on 6 systems showed two
+faults of the code. We fixed them before the full run. The rules do not change.
+1. The grid of H stops at ω = 10⁵. The integral of S_h (H − 1) beyond it is about 10⁻⁶ of κ, and it moved l(H) by
+   up to 1.6e-5 relative against the exact Markov form (J1a asks for 10⁻⁵). The grid now has 28 000 points on
+   [10⁻⁶, 10⁹], with the same density per decade. The difference falls to about 10⁻⁷.
+2. SLSQP can end a little outside the constraint. Then the code rejected the point, and in some systems no start was
+   left (U = ∞). Now the code projects each end point into the box and mixes it with the most feasible knot vector, so
+   that the affine constraint holds exactly. H = 1 is always a candidate.
+The smoke output is not kept.
+
 ## J1. Rules (fixed 2026-12-01, before the runs)
 
 Checks of the code. If a check fails, we stop and look for the error before any result.
