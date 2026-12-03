@@ -180,3 +180,43 @@ organisms better than S_Z.
 3. U_C is not a better measure than S_Z. It ranks the organisms by value of information a little worse, and it is
    negative in 48 systems where the sensor helps.
 4. The classes A and Z need a global optimizer before they give results. This is open.
+
+## J1-r. Classes A and Z again (rules written 2026-12-03, after the J1 results, before the new run)
+
+This step is post-hoc: we chose the new method after J1d failed. The definition of U and the classes do not change.
+
+**The new method.** `experiments/e33b_j1_fw.py`.
+- No knots. H has a free value at each of the 28 000 frequencies of the grid. So the only limit on H is the grid.
+- l(H) depends on H only through a few linear functionals (Σ_X, c and κ: at most 35 numbers). The feasible set (the
+  class with V(H) ≥ V(1)) is convex.
+- A fully corrective Frank–Wolfe method finds a point where no feasible direction lowers l to first order. The linear
+  step has an exact solution at each frequency (|H| = 1 or H in {0, 1}), with a bisection on the multiplier of the
+  viability constraint.
+- Starts for each class: H = 1, H = 1 with the most feasible point, H = 0 if it is feasible, and 16 random extreme
+  points. We keep the lowest value.
+
+- The viability constraint is exact: R_TT(H) ≤ 0 with the sum on the grid, with no tolerance. A tolerance of 10⁻¹²
+  (as in class C) frees the frequencies where the constraint weight is almost zero, and this changes U by much more
+  than the tolerance.
+
+**Development (not results).** We tried the code on 3 test systems of J1d (H 0, H 4 and R 22) and on the 6 smoke
+systems. The values of these tries are not kept. The tries showed two faults, which we fixed:
+1. The linear step had an error in the search for the multiplier. We replaced the search with a bisection.
+2. In system R 2, class Z, the old value is below the new value. In this system, every frequency weight of the
+   constraint is negative. So in class Z, only H = 1 is feasible. The old repair put its points on the boundary
+   of the constraint, and round-off made them look feasible. In exact arithmetic on our grid, all 204 old points of
+   this system are not feasible. Rule J1d-r (1) below now takes this into account.
+
+**Rules.**
+
+| Rule | Question | Verdict |
+|---|---|---|
+| J1d-r | Is the new optimum reliable? | "pass" if all hold. (1) In all 2400 systems and both classes, U is not above the old U on 64 knots (+10⁻⁹). In the 40 test systems of J1d, U is also not above the old values on 32 and 128 knots and the old best random point. If U is above an old value, we make the old points again (same code, same seeds) and keep only those that are feasible in exact arithmetic. (1) fails if one of these points gives a value below U − 10⁻⁹. (2) The Frank–Wolfe gap at the answer is ≤ 10⁻⁶ relative. (3) In the 40 test systems, a grid with half the density per decade changes U by less than 10⁻³ relative (or 10⁻⁶ absolute). (4) In the 40 test systems, 1000 new random feasible points never give a value below U. (5) The answers are feasible: V(H) ≥ V(1), \|H\| ≤ 1, and 0 ≤ H in class Z |
+| J1c-r | Does Theorem 1 hold for A and Z? | "pass" if U ≤ q_X − l(0) + 10⁻⁹ for both classes in all systems |
+| J1e-r to J1i-r | As J1e to J1i, for U_A and U_Z | Descriptive, as in J1. We also count the systems where only H = 1 is feasible in class Z |
+
+If J1d-r fails, we report U_A and U_Z only as upper bounds, and we stop the work on these classes.
+
+**Expectations.** J1d-r and J1c-r "pass". U_A < 0 in almost all helpful systems (a non-causal filter can lower the
+learning rate below the scrambled value). U_Z is lower than the old values, because the knots could not make a sharp
+step in frequency.
