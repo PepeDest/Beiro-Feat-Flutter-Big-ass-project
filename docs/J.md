@@ -335,3 +335,52 @@ expect l(1) − l(0) > 0 in most organisms without feedback, because the sensor 
 
 **Where it runs.** This PC, `experiments/e34_j2_semcontrols.py`, with 2 workers. A smoke test on 6 systems checks the
 code first, and its output is not kept.
+
+## J2. Results (run 2026-12-05, 3.5 minutes on this PC, 2 workers)
+
+`results/e34_j2_semcontrols.{json,md}`.
+
+**Development (not results).** The first try of the tests showed one fault: the readers have 1 to 3 target
+coordinates, and the code asked for one target coordinate before it looked at the channel. Now the code looks at the
+channel first. The rule does not change: a zero channel gives U_C = 0, and a channel that is not zero needs one target
+coordinate. The smoke output is not kept.
+
+| Rule | Value | Verdict |
+|---|---|---|
+| J2a | U_C of the package minus U_C of J1: 0 in all 400 intact organisms. l(1) against Σ M_ii: 1.2e-12 relative | pass |
+| J2b | Smallest l seen: 0.021 | pass |
+| J2c | Smallest margin q_X − l(0) − U_C: 6.2 | pass |
+| J2d | `homeostat_zero`: U_C = 0 exactly in 400 of 400 organisms without feedback | pass |
+| J2e | `homeostat_order`: fraction 0.985 [0.972, 0.995] on the 395 organisms of C1. 0.985 [0.972, 0.995] on 400 | pass |
+| J2f | `reader_zero`: U_C = 0 in 200 of 200 readers (the channel is zero in all 200, a pass by construction) | pass |
+| J2g | `pytest semcontrols/tests`: 18 tests pass | pass |
+
+**J2h (without feedback).** U_C = 0 in all 400 organisms, and the minimum is at p = 0 (H = 0) in all 400. But the plain
+difference l(1) − l(0) is above 0 in all 400: median 0.117, range [0.0013, 3.9]. So the sensor of these organisms
+holds information about h, and the agent learns about h. The minimum over the filters that keep the viability
+removes all of this information, because the organism does not use it. No causal filter lowers the learning rate
+below l(0) in these organisms.
+
+**J2i (the table of the README).**
+
+| Score | `homeostat_zero` | `homeostat_order` | `reader_zero` | `rocks_order` |
+|---|---|---|---|---|
+| ΔV_KW | fail (negative, F6) | pass (0.787) | pass | — |
+| CLD χ₁ | fail | pass (0.600) | fail | fail (AUC 0.711, χ₃) |
+| flux ratio | — | — | — | pass (AUC 0) |
+| U_C (J1) | pass (0 exactly) | pass (0.985) | pass (by construction) | — (no environment) |
+
+### Against the expectations
+- J2a to J2g "pass", as expected. J2d "pass", as expected, but we had no proof before the run.
+- J2h: l(1) − l(0) > 0 in all organisms without feedback, as expected.
+
+### What J2 shows
+1. U_C is the first score in our table that passes the three tests of the linear controls. ΔV_KW is negative without
+   feedback, and CLD sees the correlation that a reader builds.
+2. The minimum over the filters that keep the viability is the important part. Without feedback, the learning rate
+   l(1) − l(0) is above 0 in all 400 organisms, and U_C is exactly 0.
+3. Limits. `reader_zero` passes by construction. U_C needs a linear Gaussian system with one autonomous environment
+   coordinate, so it does not apply to the units and the rock test. U_C ≤ 0 without feedback holds by the definition.
+   The result is U_C = 0, not U_C < 0, and we have no proof of it for other systems.
+4. With J1 (U_C ≤ the heat of the agent, Theorem 1), U_C is a score of used information that has a thermodynamic
+   price and passes the linear controls.

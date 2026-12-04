@@ -67,7 +67,9 @@ For the units, give `unit_score=` (a function of a `Unit`) or `unit_values=` (a 
 
 `scores.kw_value` (ΔV of Kolchinsky and Wolpert 2018, Eq. (6)), `scores.kw_stored` (their stored semantic
 information, for one environment coordinate), `scores.cld_linear` and `scores.cld_unit` (Causal Leverage Density of
-Bartlett 2024 and Sowinski et al. 2025), and `scores.flux_ratio`.
+Bartlett 2024 and Sowinski et al. 2025), `scores.flux_ratio`, and `scores.used_flow` (the used flow U_C of
+`variational_life` docs/J.md: the smallest extra learning rate, above the scrambled channel, over the causal filters
+of the channel that keep the viability. It is at most the heat of the agent).
 
 ## Example
 
@@ -80,9 +82,11 @@ on 4 cores), and it runs CLD on one rock and one oscillator.
 | ΔV of Kolchinsky and Wolpert | fail (negative, F6) | pass | pass | — |
 | CLD χ₁ | fail | fail (small sizes in the example) | fail | fail (AUC 0.711) |
 | flux ratio | — | — | — | pass (AUC 0) |
+| used flow U_C | pass (0 exactly) | pass (0.985, 395 organisms) | pass (by construction) | — (no environment) |
 
 With the full sizes (`homeostat_ids` = the 395 organisms of the source study), the order fraction of CLD is 0.600
-[0.552, 0.646], a "pass", and the one of ΔV is 0.787 [0.747, 0.823].
+[0.552, 0.646], a "pass", and the one of ΔV is 0.787 [0.747, 0.823]. The row of U_C uses the full sizes (`variational_life`
+docs/J.md, J2). U_C takes about 1 s for each system.
 
 ## Source
 
