@@ -220,3 +220,68 @@ If J1d-r fails, we report U_A and U_Z only as upper bounds, and we stop the work
 **Expectations.** J1d-r and J1c-r "pass". U_A < 0 in almost all helpful systems (a non-causal filter can lower the
 learning rate below the scrambled value). U_Z is lower than the old values, because the knots could not make a sharp
 step in frequency.
+
+## J1-r. Results (run 2026-12-03 23:05 to 2026-12-04 19:36, 20.5 hours on this PC)
+
+`results/e33b_j1_fw.{json,md}`. For about 9 hours, the run had only 2 of the 4 cores.
+
+### Checks
+
+| Rule | Value | Verdict |
+|---|---|---|
+| J1d-r (1) | U is above an old value in 412 (system, class) pairs: 410 in class Z and 2 in class A, all in family R. In 411 of these pairs, no old point is feasible in exact arithmetic. In system R 1038, class A, all 204 old points are feasible, and the old point on 128 knots gives U = −2.047. The new U is −1.910 | **fail** |
+| J1d-r (2) | Largest relative Frank–Wolfe gap: 1.2e-9 | pass |
+| J1d-r (3) | Largest change with the half grid: 4.4e-6 | pass |
+| J1d-r (4) | The 1000 random points are never below U (40 systems, both classes) | pass |
+| J1d-r (5) | \|H\| ≤ 1 and 0 ≤ H hold. But 126 answers (108 in class A, 18 in class Z) have R_TT from 1.6e-17 to 1.5e-15, above 0 | **fail** |
+| J1c-r | Smallest margin q_X − l(0) − U: 0.213 | pass |
+
+So J1d-r fails. As the rule says, we report U_A and U_Z only as upper bounds, and we stop the work on these classes.
+
+**What we found when we looked for the cause (post-hoc, after the verdict).**
+1. Part (1), system R 1038, class A. Frank–Wolfe from the old point on 128 knots goes to U = −2.059. This value is
+   below the old value and below the new value. In this system, only 2 of the 19 starts reach the new value. The
+   problem in class A is not convex, and the 19 starts can miss the global minimum. The starts agree less often in
+   class A: half of the starts or fewer reach the best value in 49 of 400 helpful systems of H and in 76 of 988 of R.
+   In class Z, this occurs in 5 and 4 systems.
+2. Part (5). The mix of feasible atoms adds round-off to R_TT. We solved the 126 (system, class) pairs again with the
+   same seeds and moved each answer into the feasible set with the repair of the code (`FW.fix`).
+   `experiments/e33c_j1_fix_check.py`, `results/e33c_j1_fix_check.json`, 73 minutes. The new solves give the same U.
+   After the repair, R_TT ≤ 0 exactly, \|H\| ≤ 1, and 0 ≤ H in class Z. U changes by at most 2.0e-13 (relative
+   2.8e-12), and no sign of U changes. So all values of U_A and U_Z come from points that are feasible in exact
+   arithmetic, to 2e-13. The first summary of this check tested 0 ≤ Re H also in class A, which is wrong. We made the
+   summary again from the stored rows with the correct test.
+
+**A negative upper bound is a proof.** U is a minimum over the class. So a feasible point with a negative value
+shows that U < 0, even if the optimizer misses the true minimum.
+
+### Classes A and Z (upper bounds, helpful systems)
+
+| Value | Family H, A | Family H, Z | Family R, A | Family R, Z |
+|---|---|---|---|---|
+| U < 0 | 400 of 400 | 85 of 400 | 986 of 988 | 293 of 988 |
+| U / q_X, median [10 %, 90 %] | −0.0030 [−0.028, −0.0001] | 0.0003 [−0.0001, 0.0024] | −0.015 [−0.15, −0.0004] | 0.0008 [−0.0011, 0.077] |
+| U / (l(1) − l(0)) | −1.18 [−3.08, −0.70] | 0.18 [−0.11, 0.61] | −1.54 [−4.55, −0.76] | 0.43 [−0.20, 1.0] |
+| U − old U (64 knots) | −0.011 [−0.059, −0.002] | −0.012 [−0.035, −0.003] | −0.006 [−0.039, −0.0006] | −0.003 [−0.039, +0.002] |
+| Spearman ρ(U, S_Z) | −0.91 | +0.38 | −0.80 | +0.67 |
+| Only H = 1 is feasible in class Z | | 0 | | 420 of 988 |
+
+**J1h-r (the H3 point).** q_X = 0.00100, U_A = −0.00103, U_Z = 0.00099999700.
+
+**J1i-r (family H, 395 organisms).** ρ(U_A, VoI) = −0.41. ρ(U_Z, VoI) = +0.66. For comparison, ρ(S_Z, VoI) = +0.57
+and ρ(U_C, VoI) = +0.54. U_Z is only an upper bound, and we did not expect this result. So we do not claim that U_Z
+ranks the organisms better than S_Z.
+
+### Against the expectations
+- J1d-r "fail", against the expectation. J1c-r "pass", as expected.
+- U_A < 0 in almost all helpful systems (1386 of 1388), as expected.
+- U_Z is lower than the old values in most systems, as expected. It is higher only where the old points are not
+  feasible in exact arithmetic.
+
+### What J1-r shows
+1. Class A is too large to give a useful measure. A non-causal filter with |H| ≤ 1 almost always keeps the viability and
+   pushes the learning rate below the scrambled value. U_A < 0 in 1386 of 1388 helpful systems.
+2. In class Z, U_Z < 0 in 378 of 1388 helpful systems. In 420 helpful systems of family R, only H = 1 is feasible in
+   class Z.
+3. The optimizer for class A needs more starts or a global method. We stop here, as the rule says. Class C stays the
+   result of J1.
