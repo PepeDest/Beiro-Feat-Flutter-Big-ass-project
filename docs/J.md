@@ -285,3 +285,53 @@ ranks the organisms better than S_Z.
    class Z.
 3. The optimizer for class A needs more starts or a global method. We stop here, as the rule says. Class C stays the
    result of J1.
+
+## J2. U on the controls of semcontrols (rules written 2026-12-05, before the code and the runs)
+
+**Scope.** J2 uses only class C. The rule of J1-r stops the work on classes A and Z. J2 asks if U_C passes the
+negative controls of `semcontrols` (docs/I.md), and it adds U_C to the package.
+
+**The score.** `semcontrols.scores.used_flow(system)`: U_C of J1 for a `LinearSystem`. It is a new copy of the J1
+code (`Spec` and `class_C` of `experiments/e33_j1_used_flow.py`), with no imports from this project. Same grid (28 000
+log-spaced frequencies on [10⁻⁶, 10⁹]), same (p, θ) grid, same Nelder–Mead step, same tolerance.
+- The environment h is the one coordinate in `env`. The channel is the input of h into the agent coordinates that are
+  not in `target`. The push is the input of h into the `target` coordinates. The intervention changes the channel
+  only, as in J1. The viability is V = −Var(target), with one target coordinate.
+- If the channel is zero, the intervention does not change the law of the process. Then l(H) = l(0) for every H, and
+  U_C = 0 exactly. The code returns 0 in this case.
+- Otherwise the code needs h to be autonomous (no input from the agent into h). Else it raises an error.
+
+**The controls.**
+- Homeostat, intact and without feedback (`controls.homeostat`). The intact homeostats are the systems of family H of
+  J1 (the same draws). Without feedback, the actuator reads nothing. Then V does not depend on H, every H is feasible,
+  and U_C ≤ 0 because H = 0 is in class C.
+- Reader (`controls.reader`). The environment reads the agent, and h has no input into the agent. So the channel is
+  zero, and U_C = 0 by construction. `reader_zero` passes by construction. We say this before the run.
+- Units (`controls.units`). The units are nonlinear and have no environment. U needs an environment channel and a
+  linear Gaussian law. So `rocks_order` does not apply to U.
+
+**Rules.** Checks of the code first. If a check fails, we stop and look for the error before any result.
+
+| Rule | Question | Verdict |
+|---|---|---|
+| J2a | Does the package give the J1 value? | "pass" if both hold. (1) On the 400 intact homeostats, U_C of the package equals U_C of `results/e33_j1_used_flow.json` to 10⁻⁹ (1 + \|U_C\|). (2) In the 800 homeostats (both versions), l(1) equals Σ_{i∈X} M_ii to 10⁻⁶ relative |
+| J2b | Does Lemma 1 hold? | "pass" if l ≥ −10⁻⁹ at every class C point that the code evaluates, in the 800 homeostats |
+| J2c | Does Theorem 1 hold? | "pass" if U_C ≤ q_X − l(0) + 10⁻⁹ in the 800 homeostats (q_X as in docs/H.md, H1) |
+| J2d | `homeostat_zero`: is U_C = 0 without feedback? | The verdict of `check` with tol = 10⁻⁹, on the 400 organisms |
+| J2e | `homeostat_order`: is U_C(intact) > U_C(no feedback)? | The verdict of `check` on the 395 organisms of C1, as in niche I. We also give the fraction on the 400 organisms |
+| J2f | `reader_zero` | The verdict of `check` on the 200 readers (a pass by construction) |
+| J2g | Do the tests of the package pass? | "pass" if `pytest semcontrols/tests` passes, with new tests for `used_flow` |
+
+Descriptive, without a verdict:
+- J2h. Without feedback: the number of organisms with U_C < −10⁻⁹, the median and range of U_C / l(0), and the (p, θ) of
+  the minimum. Also the number of organisms with l(1) − l(0) > 10⁻⁹. This difference ignores the viability, and it
+  shows what the minimum over the feasible filters removes.
+- J2i. The row of U_C in the table of scores of the README, next to ΔV_KW and CLD.
+
+**Expectations.** J2a, J2b, J2c, J2f and J2g "pass". J2d "pass", but we have no proof: U_C ≤ 0 holds without feedback,
+and U_C = 0 needs that no causal filter lowers the learning rate below l(0). J1e shows that l(0) > l(1) can occur
+in intact systems, so a fail is possible. J2e "pass": J1 gives U_C > 0 in 394 of 400 intact organisms. In J2h we
+expect l(1) − l(0) > 0 in most organisms without feedback, because the sensor still holds information about h.
+
+**Where it runs.** This PC, `experiments/e34_j2_semcontrols.py`, with 2 workers. A smoke test on 6 systems checks the
+code first, and its output is not kept.
