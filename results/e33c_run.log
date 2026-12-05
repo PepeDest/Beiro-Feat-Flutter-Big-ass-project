@@ -1,0 +1,9 @@
+{
+ "n": 126,
+ "max_diff_rerun": 0.0,
+ "max_abs_change": 2.0394796962364126e-13,
+ "max_rel_change": 2.8382752242912496e-12,
+ "max_rtt_fixed": 0.0,
+ "box_ok": false,
+ "time_s": 4388.2742285728455
+}
