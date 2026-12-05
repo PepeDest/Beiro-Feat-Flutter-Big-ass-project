@@ -387,7 +387,9 @@ below l(0) in these organisms.
 
 ## J3 and J4. One cluster run (rules written 2026-12-05, before the cluster run)
 
-**Why one run.** The two external machines (2 × 8 cores) are free for one week. J3 and J4 go in one zip and one run.
+**Why one run.** The two external machines (2 × 8 cores) are free for two weeks. J3, J4 and J4c go in one zip and one
+run. (The first version of these rules said one week. On 2026-12-05, before the run, the time became two weeks. Then we
+made j3s larger and added J4c.)
 J3 and J4 use only class C, as J2. The roadmap asks that J1 and J2 pass before J3 and J4. J1 passes for class C, J1-r
 stops classes A and Z, and J2 passes. So J3 and J4 start, for class C only.
 
@@ -396,6 +398,10 @@ stops classes A and Z, and J2 passes. So J3 and J4 start, for class C only.
 were l(1) against tr(M_XX), Lemma 1, the steady states, and the variance of the simulation against the LNA in 9
 networks. The first simulation code was too slow, and we wrote it again. A smoke run of the cluster code (6 tasks) and
 of the two analyses ran from start to end. We did not keep or read any result values of these tries.
+
+For J4c we wrote `experiments/e37_j4c_chem.py` in the same way. We ran one smoke lineage (10 generations) and 7
+timing lineages. The smoke run printed the records of one lineage. We used them only to check that the code runs. The
+first timing showed the problem of the speed limit (J4c, below). We did not run the J4c analysis on these lineages.
 
 ### Theorem 1 with block noise (ours)
 
@@ -422,14 +428,16 @@ q_X is the heat rate of the linear (LNA) description. It is not the entropy prod
   keep the network if the steady state is positive and stable. The linear noise approximation (LNA) gives
   dz = −B z dt + √(2D) dW with z = (h, x). U_C, l(0), l(1) come from `semcontrols.scores.used_flow`.
 - "Path": a chain of internal reactions links X_1 to X_n. Without a path, the sensor cannot act on the target.
-- Survival (job j3s, the networks 0 to 59 999). We solve the chemical Langevin equation by Euler–Maruyama, with
+- Survival (job j3s, the networks 0 to 499 999). We solve the chemical Langevin equation by Euler–Maruyama, with
   dt = 0.05 / (the largest rate of B). Each run has K = 64 trajectories and lasts 20 τ_E. The start is the LNA law at
   the steady state. Each network gets two runs with the same random numbers. In the intact run, all reactions see E.
   In the scrambled run, the sensor reaction sees an independent copy E′, and the push still sees E. The survival is the
   mean time until |ln(x_n / x_n*)| > 2 sd (the LNA sd), capped at the end of the run.
   VoI_sim = ln(survival intact / survival scrambled). We skip and count the networks that need more than 10⁵ steps.
 
-**Sizes.** 1 000 000 networks (j3n) and 60 000 simulated networks (j3s).
+**Sizes.** 1 000 000 networks (j3n) and 500 000 simulated networks (j3s). The first version of these rules had
+60 000 simulated networks. We changed the size on 2026-12-05, before the cluster run, because the machines are free
+for two weeks. More simulations make J3h and the small groups of J3e stronger.
 
 **Rules.** Checks first. If a check fails, we stop and look for the error before any result.
 
@@ -473,19 +481,64 @@ network does not use (J2h). No firm expectation against I(X; h).
 
 **Expectations.** J4a "pass". J4d: ρ(λ, U_C) < 0, because heat costs fitness. No firm expectation for J4b and J4c.
 
+### J4c. Chemical networks that evolve (the nonlinear version of J4, added 2026-12-05, before the cluster run)
+
+**Why.** The J4 agent is linear and small. U_C is exact only for linear systems, so J4 uses a linear agent. J4c asks the
+same questions for the J3 chemical networks. These networks are nonlinear: the steady state moves nonlinearly with the
+genome, and the simulation at the end has no linear approximation. The fitness and U_C still come from the LNA around
+the steady state.
+
+**Model** (`experiments/e37_j4c_chem.py`, lineage j from the seed [3800, j]).
+- Lineage j takes the first J3 network k ≥ 10 000 000 + 50 j that has a path, at least one internal reaction, and a
+  start genome with a finite F (see below). These networks are not in the J3 list.
+- The genes are ln k⁺ and ln k⁻ of all reactions except the push. The push belongs to the environment.
+- The start genome is the drawn network, with the sensor reaction slower by the factor e⁵ in both directions. So at the
+  start the sensor reads the environment only weakly, as in J4.
+- Fitness F = −ln(Var(x_n) / x_n*²) − λ q_X, with λ ~ logU(10⁻³, 1). q_X is the heat rate of the LNA agent
+  (Theorem 1 with block noise, above).
+- F = −∞ if a gene is outside [ln 10⁻⁴, ln 10⁴], if there is no stable steady state, or if a species has fewer than
+  10 molecules (Ω x_i < 10). F = −∞ also if τ_E times the largest rate of B is above 2500 (the speed limit). The
+  steady state of a child starts from the steady state of its parent.
+- The selection is as in J4: 64 genomes, the best 16 are the parents, the best one stays, Gaussian mutations with
+  sd 0.1 on each gene, 500 generations, a record every 10 generations.
+- At the end, the best genome and the start genome go into the 6 new environments of J4. There is no speed limit in
+  the new environments.
+- At the end, we also simulate the start network and the final network with the chemical Langevin equation of J3. The
+  band is the same for the two networks: 2 sd of ln x_n of the start network (LNA). The cap is 10⁶ steps. With the
+  speed limit, each allowed genome needs at most 10⁶ steps (20 τ_E × 2500 / 0.05).
+
+**Why the speed limit.** In the first timing, evolution made the reactions much faster. One final network needed
+about 2 × 10⁹ simulation steps. Without a limit, the simulation of the final networks is not possible. A real cell
+also has a top speed for its reactions.
+
+**Sizes.** 10 000 lineages.
+
+| Rule | Question | Verdict |
+|---|---|---|
+| J4c-a | Checks | As J4a, at every record. If J4c-a fails, we stop and look for the error |
+| J4c-b | Does U_C rise before F? | As J4b |
+| J4c-c | Does U_C predict the fitness in new environments? | As J4c |
+| J4c-d | The price of the heat | Descriptive: as J4d, and also U_C / σ_chem |
+| J4c-e | Does the simulation agree with the LNA fitness? | Lineages where both simulations run. The survival gain is ln(survival of the final network / survival of the start network), intact runs. "agree" if the 95 % bootstrap CI of ρ(gain of F, survival gain) lies above 0. Else "no agreement" |
+| J4c-f | Does U_C predict the value of the sensor in the simulation? | The same lineages. "yes" if the 95 % bootstrap CI of ρ(final U_C, VoI_sim of the final network) lies above 0. Else "no". We also give the ρ of I(X; h) and of l(1) − l(0) |
+
+We also give the number of lineages without a start network, and the number of simulations that we skip (too stiff).
+
+**Expectations.** J4c-a "pass". J4c-e "agree". J4c-d: ρ(λ, U_C) < 0. No firm expectation for J4c-b, J4c-c and J4c-f.
+
 ### Sizes and time (fixed 2026-12-05 from the timing on this PC)
 
 | Job | Tasks | Time on one core of this PC | Total |
 |---|---|---|---|
 | j3n | 2000 tasks of 500 networks | 1.05 s per network | about 290 core-hours |
-| j3s | 15 000 tasks of 4 networks | about 6 s per network | about 100 core-hours |
+| j3s | 25 000 tasks of 20 networks | about 6 s per network | about 830 core-hours |
 | j4 | 2000 tasks of 10 lineages | about 27 s per lineage | about 150 core-hours |
+| j4c | 2000 tasks of 5 lineages | about 200 s per lineage (130 to 270 s in 4 lineages) | about 550 core-hours |
 
-The total is about 540 core-hours. The task costs in the code add a margin (about 600 core-hours), so the runner shows
-about 38 hours on each machine at the start, if a core is as fast as a core of this PC.
-The week has about 2700 core-hours, so the run uses less than one quarter of it. There is time for slower cores, and for a
-second run if a machine stops.
+The total is about 1800 core-hours. The task costs in the code add a margin (about 2100 core-hours), so the runner
+shows about 135 hours (5.6 days) on each machine at the start, if a core is as fast as a core of this PC. The two weeks
+have about 5400 core-hours. There is time for slower cores, and for a second run if a machine stops.
 
-**Where it runs.** `cluster/run_cluster.py` (default jobs j3n, j3s, j4, output `cluster_out_j/`), machine 1 with
-`--part 1/2` and machine 2 with `--part 2/2`. Analysis on this PC: `python experiments/e35_j3_crn.py cluster_out_j` and
-`python experiments/e36_j4_evolve.py cluster_out_j`.
+**Where it runs.** `cluster/run_cluster.py` (default jobs j3n, j3s, j4, j4c, output `cluster_out_j/`), machine 1 with
+`--part 1/2` and machine 2 with `--part 2/2`. Analysis on this PC: `python experiments/e35_j3_crn.py cluster_out_j`,
+`python experiments/e36_j4_evolve.py cluster_out_j` and `python experiments/e37_j4c_chem.py cluster_out_j`.

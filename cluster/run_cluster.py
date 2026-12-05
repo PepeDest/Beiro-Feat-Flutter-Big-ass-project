@@ -1,7 +1,7 @@
-"""Runner for the long jobs of niches D, F, G (docs/ROADMAP_DI.md) and J (docs/J.md, J3 and J4). Uses all cores.
+"""Runner for the long jobs of niches D, F, G (docs/ROADMAP_DI.md) and J (docs/J.md, J3, J4 and J4c). Uses all cores.
 
     python cluster/run_cluster.py --smoke              # a short test (a few minutes)
-    python cluster/run_cluster.py                      # the jobs of niche J: j3n j3s j4, in cluster_out_j/
+    python cluster/run_cluster.py                      # the jobs of niche J: j3n j3s j4 j4c, in cluster_out_j/
     python cluster/run_cluster.py --part 1/2           # half of the tasks (machine 1 of 2)
     python cluster/run_cluster.py --jobs j4            # only some jobs
     python cluster/run_cluster.py --pack               # make the zip of the results
@@ -22,7 +22,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "experiments")); sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "semcontrols" / "src"))
 JOBS = {"d1": "e27_d_rochester", "d2": "e27_d_rochester", "f": "e28_f_cld_map", "g3": "e29_g_te_dt",
-        "j3n": "e35_j3_crn", "j3s": "e35_j3_crn", "j4": "e36_j4_evolve"}
+        "j3n": "e35_j3_crn", "j3s": "e35_j3_crn", "j4": "e36_j4_evolve", "j4c": "e37_j4c_chem"}
 
 
 def module(job):
@@ -52,7 +52,7 @@ def in_part(name, part):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--jobs", default="j3n,j3s,j4")
+    ap.add_argument("--jobs", default="j3n,j3s,j4,j4c")
     ap.add_argument("--part", default="1/1")
     ap.add_argument("--workers", type=int, default=os.cpu_count())
     ap.add_argument("--smoke", action="store_true")

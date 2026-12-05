@@ -28,3 +28,7 @@ J3 and J4 start only if J1 and J2 pass. J3 and J4 get their own rules after J2.
 J1 passes for class C, J1-r stops classes A and Z, and J2 passes. So J3 and J4 start, for class C only. The two
 external machines are free for one week, so J3 and J4 go in one cluster run. The rules, the sizes and the time are in
 `docs/J.md` (J3 and J4). The run needs about 600 core-hours, about 38 hours on 2 machines with 8 cores each.
+
+Second update 2026-12-05 (before the run). The machines are free for two weeks. j3s simulates 500 000 networks, and
+J4c adds chemical networks that evolve (the nonlinear version of J4). The run needs about 2100 core-hours, about 5.6
+days on the 2 machines.

@@ -46,5 +46,5 @@ in the two zips. Only the 4 files of the machines have new names (`_part1`, `_pa
 
 ## The next cluster runs
 
-The cluster run of niche J (J3 and J4) writes to a new folder (`cluster_out_j/`), so it does not mix
+The cluster run of niche J (J3, J4 and J4c) writes to a new folder (`cluster_out_j/`), so it does not mix
 with `cluster_out/` of niches D, F and G.

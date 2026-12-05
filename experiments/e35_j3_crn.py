@@ -32,10 +32,10 @@ from semcontrols.usedflow import used_flow  # noqa: E402
 
 SEED_N, SEED_S = 3500, 3600
 N_BATCH = 500                      # networks in one j3n task
-S_BATCH = 4                        # networks in one j3s task
+S_BATCH = 20                       # networks in one j3s task
 K_TRAJ, T_MULT, DT_FRAC, BAND, STEP_CAP = 64, 20.0, 0.05, 2.0, 100_000
 N_NET = 1_000_000                  # j3n: networks (docs/J.md, J3 sizes)
-N_SIM = 60_000                     # j3s: networks with a simulation
+N_SIM = 500_000                    # j3s: networks with a simulation
 CHECK_SD_OMEGA = 1000.0
 
 
@@ -305,24 +305,29 @@ def simulate_network(k, smoke=False):
     """Intact and scrambled runs with the same random numbers (common random numbers). The survival measure is the
     restricted mean time in the band |ln(x_T / x_T*)| <= BAND sd, up to T_MULT tau_E. Networks that need more than
     STEP_CAP steps are skipped (and counted)."""
-    global _KERNEL
-    if _KERNEL is None:
-        _KERNEL = _sim_kernel()
     net = draw(k)
     x = steady(net)
     if x is None:
         return dict(k=k, ok=False, reason="no steady state")
     s, _, _ = lna(net, x)
+    return dict(k=k, **simulate_net(net, x, s, np.random.default_rng([SEED_S, k]), smoke=smoke))
+
+
+def simulate_net(net, x, s, rng, smoke=False, band_ln=None, cap=STEP_CAP):
+    """The two runs of simulate_network for a given network, steady state x and LNA system s. band_ln is the half
+    width of the band in ln units (None: BAND times the LNA sd of ln x_T of this network). J4c uses it too."""
+    global _KERNEL
+    if _KERNEL is None:
+        _KERNEL = _sim_kernel()
     T = s.target[0]
     sd_ln = float(np.sqrt(s.S[T, T]) / x[-1])
     lam = float(np.max(np.abs(np.linalg.eigvals(s.B))))
     dt = DT_FRAC / lam
     t_max = (2.0 if smoke else T_MULT) * net["tau_E"]
     nsteps = int(np.ceil(t_max / dt))
-    if nsteps > STEP_CAP:
-        return dict(k=k, ok=False, reason="too stiff", steps=nsteps)
+    if nsteps > cap:
+        return dict(ok=False, reason="too stiff", steps=nsteps)
     K = 8 if smoke else K_TRAJ
-    rng = np.random.default_rng([SEED_S, k])
     X = list(s.agent)
     x0 = x[None, :] + rng.multivariate_normal(np.zeros(len(X)), s.S[np.ix_(X, X)], size=K)
     x0 = np.maximum(x0, 1e-9)
@@ -330,12 +335,12 @@ def simulate_network(k, smoke=False):
     seed = int(rng.integers(1, 2 ** 31 - 1))
     args = (x0, _idx(net["R"]), _idx(net["P"]), net["nu"].astype(np.float64), net["eF"].astype(np.int64),
             net["eB"].astype(np.int64), net["kf"], net["kb"], is_sensor, net["Omega"], net["tau_E"], net["eps"], dt,
-            nsteps, net["n"] - 1, float(x[-1]), BAND * sd_ln, seed)
+            nsteps, net["n"] - 1, float(x[-1]), BAND * sd_ln if band_ln is None else band_ln, seed)
     t0 = time.time()
     ti, m1, m2 = _KERNEL(*args, False)
     ts, _, _ = _KERNEL(*args, True)
     d = np.log(ti) - np.log(ts)
-    return dict(k=k, ok=True, rmst_intact=float(ti.mean()), rmst_scr=float(ts.mean()), t_max=t_max,
+    return dict(ok=True, rmst_intact=float(ti.mean()), rmst_scr=float(ts.mean()), t_max=t_max,
                 voi_sim=float(np.log(ti.mean() / ts.mean())), se_voi=float(np.std(d) / np.sqrt(K)),
                 frac_exit_intact=float(np.mean(ti < nsteps * dt)), var_ln_sim=float(m2 - m1 ** 2),
                 var_ln_lna=sd_ln ** 2, Omega=net["Omega"], steps=nsteps, K=K, seconds=time.time() - t0)
