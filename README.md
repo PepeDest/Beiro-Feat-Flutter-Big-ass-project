@@ -49,6 +49,7 @@ log of the reruns.
 | `experiments/` | One script per experiment (`e0` … `e14`, plus `s1_*`, `s1b_*`, `s2b_*`, `c1_*` and `c5_*`). Each script writes to `results/` |
 | `results/` | Reports (`*_report.md`, `*.json`), figures, logs and simulation data (`*.pkl`). The suffix `_v2` marks results made with the corrected exit check |
 | `results_shipped/` | The results that came with the original zip, kept to compare against |
+| `DATA.md`, `data_checksums.sha256` | The list of all data sets, with the large files that are not in git and their checksums |
 | `docs/` | Theory, rules and results of each step, provenance of every formula, references, the code review and the reruns |
 | `tests/` | 75 tests (`pytest`). The OpenCL tests also run on a CPU with `pip install "pyopencl[pocl]"` |
 | `legacy/` | The original script that started the project |
