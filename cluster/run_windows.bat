@@ -17,6 +17,6 @@ pause
 exit /b 0
 :error
 echo.
-echo ERROR. Send back the file cluster_out\progress.log (or a photo of this window).
+echo ERROR. Send back the file cluster_out_j\progress.log (or a photo of this window).
 pause
 exit /b 1

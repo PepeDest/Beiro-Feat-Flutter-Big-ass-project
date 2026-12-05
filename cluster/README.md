@@ -28,3 +28,25 @@ depend on the number of machines or workers. They can depend on the versions of 
 
 **Build the zip.** `python cluster/make_bundle.py` writes `cluster_bundle_<date>.zip` with the code, the data file
 `cluster/data/f_units.json` and `SHA256SUMS.txt`.
+
+# Long jobs of niche J (J3 and J4)
+
+Since 2026-12-05 the default jobs of `run_cluster.py` are the jobs of niche J, with the output in `cluster_out_j/`.
+The jobs of niches D, F and G are done. To run them again, give `--jobs d1,d2,f,g3 --out cluster_out`.
+
+| Job | Tasks | Core-hours on the test PC | Output of one task |
+|---|---|---|---|
+| j3n | 2000 (500 networks each) | about 290 | for each network: the steady state, U_C, l(0), l(1), q_X, σ_X, σ_chem, I(X; h) |
+| j3s | 15 000 (4 networks each) | about 100 | for each network: the survival, intact and scrambled, and the variance check |
+| j4 | 2000 (10 lineages each) | about 150 | for each lineage: 51 records of the best genome, and the fitness in 6 new environments |
+
+The rules are in `docs/J.md` (J3 and J4). They were committed before the run. The seeds come from the network or
+lineage number, so the results do not depend on the number of machines or workers. `--pack` writes
+`results_cluster_out_j_<host>.zip`.
+
+**Analysis (on the home PC).** Unzip all result files into `cluster_out_j/`, then:
+
+```
+python experiments/e35_j3_crn.py cluster_out_j
+python experiments/e36_j4_evolve.py cluster_out_j
+```
