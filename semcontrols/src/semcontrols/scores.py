@@ -9,10 +9,13 @@ variational_life, written again here without imports from that project.
   with and without the scrambling, divided by I(agent; env) in bits. JS by Monte Carlo.
 - cld_unit: CLD of the bit sign(x) of an S2 unit, by the mirror method of docs/C.md, C2.
 - flux_ratio: log(V_on / V_off) of an S2 unit (docs/S2.md).
+- used_flow: the used flow U_C of docs/J.md (J1, class C), in `usedflow.py`. The smallest extra learning rate,
+  above the scrambled channel, over the causal filters of the channel that keep the viability.
 """
 import numpy as np
 from .linear import logdet, mutual_information, propagator
 from .units import initial, run, step
+from .usedflow import used_flow  # noqa: F401
 
 LN2 = np.log(2.0)
 

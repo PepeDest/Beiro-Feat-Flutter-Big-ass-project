@@ -84,3 +84,35 @@ def test_cld_unit_runs():
 def test_cld_linear_positive_on_homeostat():
     omega, chi, se = scores.cld_linear(controls.homeostat(0, "nofeedback"), n=20_000)
     assert omega > 0 and chi[0] > 3 * se[0]
+
+
+# ---- used_flow (variational_life docs/J.md, J1 and J2)
+
+def test_used_flow_matches_j1():
+    # U_C of organism 0 in variational_life results/e33_j1_used_flow.json (family H, i = 0)
+    assert scores.used_flow(controls.homeostat(0)) == pytest.approx(0.15212699345949893, rel=1e-9)
+
+
+def test_used_flow_l1_is_learning_rate():
+    # At H = 1, l is the learning rate of the agent: the sum of M_ii over the agent, M = B - D S^-1
+    for i in range(3):
+        for v in ("intact", "nofeedback"):
+            s = controls.homeostat(i, v)
+            M = s.B - s.D @ np.linalg.inv(s.S)
+            r = scores.used_flow(s, details=True)
+            assert r["l1"] == pytest.approx(float(np.diag(M)[s.agent].sum()), rel=1e-6)
+            assert r["l_min_seen"] >= -1e-9                    # Lemma 1 of docs/J.md
+
+
+def test_used_flow_reader_gives_zero():
+    # The environment has no input into the agent, so the filter changes nothing
+    for s in controls.readers(20):
+        assert scores.used_flow(s) == 0.0
+
+
+def test_used_flow_needs_autonomous_environment():
+    s = controls.homeostat(0)
+    B = s.B.copy(); B[0, 2] = 0.1                             # the memory now acts on h
+    bad = type(s)(name="bad", B=B, D=s.D, agent=s.agent, env=s.env, target=s.target, uses_information=True)
+    with pytest.raises(ValueError):
+        scores.used_flow(bad)

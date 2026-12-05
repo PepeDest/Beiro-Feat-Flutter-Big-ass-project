@@ -1,0 +1,386 @@
+# Niche J: the used flow U, a measure of used information with a thermodynamic price
+
+This file starts on 2026-12-01. The plan is in `ROADMAP_J.md`. Each step writes its rules before its runs, and the
+results come after.
+
+## J0. Literature check (2026-12-01)
+
+| Source | What it gives us |
+|---|---|
+| KolchinskyWolpert18 | Semantic information by interventions that keep the viability. The thermodynamic multiplier compares the value of information with the syntactic information, not with a heat |
+| BaratoHartichSeifert14, HorowitzEsposito14 | The learning rate l_X. In the steady state, the heat rate of X is at least l_X |
+| HartichBaratoSeifert14 | l_X ≤ Ṫ (the transfer entropy rate) |
+| BrittainJonesOuldridge17 (J. Stat. Mech. 063502) | The learning rate is not a good measure of the quality of a sensor by itself. It can be large for a poor sensor and small for a good one |
+| MatsumotoSasaDechant25 | A bound tighter than the second law. Its linear form is our Cauchy–Schwarz form of H1 |
+| Our niche H | The observed semantic information of a channel (S_Z, S_A) can exceed the heat of the agent by 500 times (H3). It is a part of the transfer entropy, which the second law does not price |
+
+**Search for prior work (2026-12-01).** We know of no paper that defines a semantic information as a learning rate
+under interventions, or that proves a thermodynamic bound for a semantic information. This is a search result, not a
+proof.
+
+## J1. Definitions (ours, written 2026-12-01, before the runs)
+
+**Systems.** As in docs/H.md (H1): z = (h, x), dz = −B z dt + √(2D) dW, D diagonal, B_hx = 0 (the agent does not act
+on h), Var(h) = 1. The sensor s gets the input b_s h. The other agent coordinates get the push b_p h (b_p,s = 0). The
+families H (400 organisms of S3) and R (2000 random agents) of H1, the same draws.
+
+**Intervention on the channel (as in niches E and H).** The sensor gets ĥ = H ∗ h + ξ instead of h. H(ω) is a filter
+with |H| ≤ 1, and ξ is a Gaussian noise independent of h, with spectrum (1 − |H|²) S_h. So ĥ has the law of h. The push
+does not change. H = 1 is the actual system. H = 0 is the full scrambling of the channel.
+
+**Classes of interventions.**
+- Class A: H complex, |H| ≤ 1 (it can shift the signal in time, and it is not causal).
+- Class Z: H real, 0 ≤ H ≤ 1 (no shift in time, but not causal unless H is constant).
+- Class C (new, causal): H(ω) = p / (1 + iωθ), with p in [0, 1] and θ ≥ 0. ĥ uses only the past of h.
+
+**The learning rate under an intervention.** l(H) = d/dτ I(X_{t+τ}; h_t) at τ = 0⁺ in the stationary intervened
+process. Closed form (ours): with G(ω) = (iω + B_xx)⁻¹, u = G b_s, w = G b_p,
+- Σ_X(H) = Σ_X(1) + (1/π) ∫₀^∞ S_h Re[(H − 1) u w* + conj(H − 1) w u*] dω. The terms in |H|² cancel, so Σ_X is
+  linear in H. Σ_X(1) is the exact stationary covariance.
+- c(H) = Cov(x_t, h_t) = c(1) + (1/π) ∫₀^∞ S_h Re[(H − 1) u] dω.
+- κ(H) = Cov(ĥ_t, h_t) = 1 + (1/π) ∫₀^∞ S_h Re(H − 1) dω.
+- c' = d/dτ Cov(x_{t+τ}, h_t) at 0⁺ = −B_xx c + b_s κ + b_p.
+- A = Σ_X − c cᵀ, and l(H) = cᵀ A⁻¹ c'.
+At H = 1 this must equal l_X = Σ_{i∈X} M_ii of docs/H.md.
+
+**Viability.** V(H) = −Var(x_T), as in H. V is linear in H.
+
+**The used flow.** For each class K:
+
+  U_K = min over H in K with V(H) ≥ V(1) of [ l(H) − l(0) ].
+
+U_K is the smallest extra learning rate, above the learning rate with the channel scrambled, that keeps the
+viability. If the sensor does not help (V(0) ≥ V(1)), then H = 0 is feasible and U_K ≤ 0.
+
+**Lemma 1 (ours).** If H is causal (class C, and H = 0 and H = 1 in particular), then l(H) ≥ 0.
+Proof. h is an autonomous Markov process, and its new noise is independent of everything at time t. With a causal H,
+X_t depends only on the past of h and on noises independent of h. So X_t → h_t → h_{t+τ} is a Markov chain, and
+I(X_t; h_{t+τ}) ≤ I(X_t; h_t). In the steady state, I(X_{t+τ}; h_{t+τ}) = I(X_t; h_t). The cross-covariance of x and h
+is differentiable in each time argument at 0⁺. So, to first order in τ, the total change (zero) is the change from the
+motion of X plus the change from the motion of h. The second is ≤ 0. So the first, τ l(H), is ≥ 0. ∎
+A non-causal H (classes A and Z) can give l(H) < 0, because X_t can then carry information about the future of h.
+
+**Theorem 1 (ours).** For every class K that contains H = 1: U_K ≤ l(1) − l(0) ≤ q_X − l(0) ≤ q_X, with q_X the heat
+rate of the agent in the actual system.
+Proof. H = 1 is feasible, so U_K ≤ l(1) − l(0). The second law of the subsystem (docs/H.md, H1) gives l(1) ≤ q_X.
+Lemma 1 gives l(0) ≥ 0. ∎
+
+The theorem is simple, but it is the point. The observed semantic information S_Z of niche H has no such bound (H3).
+U has one by construction. J1 asks how tight the bound is, and what U says about the systems.
+
+## J1. Computation (fixed 2026-12-01)
+- Classes A and Z: H on K = 64 knots, log-spaced on [10⁻⁴, 10⁴], linear interpolation in log ω, constant outside.
+  All the quantities are linear in the knot values, so the objective l(H) − l(0) is a smooth function of 64 (Z) or 128
+  (A) numbers. SLSQP with the exact gradient, 8 starts (H = 1, H = 0 where feasible, 6 random), at most 500
+  iterations each. Grid: 20 000 log-spaced frequencies on [10⁻⁶, 10⁵], as in H.
+- Class C: a grid of 51 values of p on [0, 1] and 61 values of θ on [10⁻³, 10³] (log), plus θ = 0. The best feasible
+  point, then Nelder–Mead on (p, log θ) with the constraint as a penalty.
+- The heat q_X, the learning rate l_X and S_Z come from `results/e31_h_energy.json`.
+
+**Changes after the smoke test (2026-12-02, before the full run).** A smoke test of the code on 6 systems showed two
+faults of the code. We fixed them before the full run. The rules do not change.
+1. The grid of H stops at ω = 10⁵. The integral of S_h (H − 1) beyond it is about 10⁻⁶ of κ, and it moved l(H) by
+   up to 1.6e-5 relative against the exact Markov form (J1a asks for 10⁻⁵). The grid now has 28 000 points on
+   [10⁻⁶, 10⁹], with the same density per decade. The difference falls to about 10⁻⁷.
+2. SLSQP can end a little outside the constraint. Then the code rejected the point, and in some systems no start was
+   left (U = ∞). Now the code projects each end point into the box and mixes it with the most feasible knot vector, so
+   that the affine constraint holds exactly. H = 1 is always a candidate.
+The smoke output is not kept.
+
+## J1. Rules (fixed 2026-12-01, before the runs)
+
+Checks of the code. If a check fails, we stop and look for the error before any result.
+
+| Rule | Question | Verdict |
+|---|---|---|
+| J1a | Is the closed form of l(H) right? | "pass" if both hold. (1) At H = 1, l equals Σ_{i∈X} M_ii to 10⁻⁶ relative in all 2400 systems. (2) In class C, l equals the value from an exact Markov form of the intervention, to 10⁻⁵ relative. The Markov form adds linear states for the filter and the noise, and takes l from d/dτ of the lagged covariance. We test 3 random (p, θ) in each of the first 50 systems of each family |
+| J1b | Does Lemma 1 hold in the code? | "pass" if l(H) ≥ −10⁻⁹ at every class C point that we evaluate, in all systems |
+| J1c | Does Theorem 1 hold in the code? | "pass" if U_K ≤ q_X − l(0) + 10⁻⁹ for each class in all systems |
+| J1d | Is the optimum of classes A and Z stable? | On the first 20 systems of each family where the sensor helps: 32 and 128 knots change U by less than 10⁻³ relative (or 10⁻⁶ absolute), and 200 random feasible knot vectors never give a value below the optimum |
+
+Questions (verdict for each family separately).
+
+| Rule | Question | Verdict |
+|---|---|---|
+| J1e | Is U ≥ 0 in the causal class? | "yes" if U_C ≥ −10⁻⁹ in all systems where the sensor helps, else "no", with the count |
+| J1f | Is the bound of Theorem 1 tight? | Descriptive: median and 10–90 % of U_K / q_X and of U_K / (l(1) − l(0)) for each class |
+| J1g | Does U see something that S_Z does not? | Descriptive: Spearman ρ(U_C, S_Z), and the fraction of systems with U_C > 0 but S_Z = 0, or the reverse |
+| J1h | The H3 counterexample | U_K and q_X at the best point of H3a (`results/e31b_h3_search.json`). By Theorem 1, U_K ≤ q_X there |
+| J1i | Family H only: does U rank the S3 organisms by the simulated VoI? | Descriptive: Spearman ρ(U_C, VoI) on the 395 organisms, against ρ(S_Z, VoI) = +0.57 of H2e |
+
+**Expectations.** J1a to J1d "pass". J1e "yes": causal garblings that keep the viability should not lower the learning
+rate below the scrambled value, but we have no proof. U_A and U_Z can be negative, because those classes are not
+causal. J1f: the bound is loose in family H (q_X is large there, as in H2). J1g to J1i: no firm expectation.
+
+**Where it runs.** This PC, `experiments/e33_j1_used_flow.py`.
+
+## J1. Results (run 2026-12-02, 5.1 hours on this PC)
+
+Output: `results/e33_j1_used_flow.{json,md}`.
+
+### Checks of the code
+
+| Rule | Value | Verdict |
+|---|---|---|
+| J1a | H = 1 against Σ M_ii: 1.4e-10. Class C against the Markov form: 7.2e-6 | pass |
+| J1b | Smallest l in class C: 0.00127 | pass |
+| J1c | Smallest margin q_X − l(0) − U: 0.209 | pass |
+| J1d | U changes with the number of knots (largest relative change 14.2). In class Z, a random feasible point is below the SLSQP optimum in 7 of 40 systems | **fail** |
+
+**What we found when we looked for the error of J1d.** The formulas are correct (J1a, J1b and J1c pass). The fault is in
+the optimization of classes A and Z:
+1. The problem is not convex. SLSQP with 8 starts stops in local minima. In class Z, 200 random feasible points find a
+   lower value in 7 of the 40 test systems. In class A, U with 128 knots is higher than U with 64 knots in 3 systems,
+   which is not possible at the true minimum if the optimizer finds it.
+2. The knots limit the filter. U_A falls by 5 to 30 % from 32 to 128 knots, and it does not settle. So the values on
+   64 knots are only upper bounds of U_A and U_Z, and we do not know how far they are from the true minimum.
+
+So we do not report U_A and U_Z as results. J1d does not apply to class C. Class C has 2 parameters and a full grid,
+and J1a and J1b check it directly. We report class C below.
+
+### Class C (causal)
+
+**The causal optimum is the actual system.** In 400 of 400 helpful systems of family H and in 976 of 988 helpful
+systems of family R, the only point of class C that keeps the viability is H = 1. So U_C = l(1) − l(0) in these
+systems. A causal low-pass filter or a weaker gain always lowers the viability. In the other 12 systems of R, a delay
+(θ from 0.009 to 70) keeps the viability and gives U_C below l(1) − l(0).
+
+| Rule | Family H | Family R |
+|---|---|---|
+| J1e: U_C ≥ 0 | **no**, U_C < 0 in 6 of 400 | **no**, U_C < 0 in 42 of 988 |
+| J1f: U_C / q_X, median [10 %, 90 %] | 0.0023 [5e-5, 0.026] | 0.0074 [7e-5, 0.10] |
+| J1f: U_C / (l(1) − l(0)) | 1.0 [1.0, 1.0] | 1.0 [1.0, 1.0] |
+| J1g: Spearman ρ(U_C, S_Z) | +0.91 | +0.80 |
+| J1g: U_C > 0 and S_Z = 0 | 0 | 0 |
+| J1g: S_Z > 0 and U_C ≤ 0 | 6 | 42 |
+
+**J1e.** In 48 helpful systems, the learning rate with the scrambled channel is higher than the learning rate of the
+actual system (l(0) > l(1)). Lemma 1 gives l(0) ≥ 0, but not l(1) ≥ l(0). In these systems, the sensor helps the
+viability (S_Z from 0.0001 to 0.33), but U_C is negative. So U_C misses some used information. This agrees with
+BrittainJonesOuldridge17: the learning rate is not a monotone measure of the quality of a sensor.
+
+**J1f.** The bound of Theorem 1 is very loose. In family H, the median of U_C is 0.23 % of the heat of the agent. In
+family R it is 0.74 %.
+
+**J1h (the H3 point).** q_X = 0.00100, S_Z = 0.499, U_C = 0.000997, l(0) = 1.0e-9. S_Z is 500 times the heat, and U_C
+is below the heat, as Theorem 1 says.
+
+**J1i (family H, 395 organisms).** ρ(U_C, VoI) = +0.54. ρ(S_Z, VoI) = +0.57 (as in H2e). U_C does not rank the
+organisms better than S_Z.
+
+### Against the expectations
+- J1a to J1c "pass", as expected. J1d "fail", against the expectation.
+- J1e "no", against the expectation. The causal used flow is negative in 3.5 % of the helpful systems (48 of 1388).
+- J1f: the bound is loose in both families, not only in H.
+
+### What J1 shows
+1. In the causal class, the used flow is almost always the plain difference l(1) − l(0). The minimum over causal
+   interventions adds nothing in 1376 of 1388 helpful systems.
+2. U_C has a proved thermodynamic price, and it stays below the heat at the H3 point, where S_Z is 500 times the heat.
+3. U_C is not a better measure than S_Z. It ranks the organisms by value of information a little worse, and it is
+   negative in 48 systems where the sensor helps.
+4. The classes A and Z need a global optimizer before they give results. This is open.
+
+## J1-r. Classes A and Z again (rules written 2026-12-03, after the J1 results, before the new run)
+
+This step is post-hoc: we chose the new method after J1d failed. The definition of U and the classes do not change.
+
+**The new method.** `experiments/e33b_j1_fw.py`.
+- No knots. H has a free value at each of the 28 000 frequencies of the grid. So the only limit on H is the grid.
+- l(H) depends on H only through a few linear functionals (Σ_X, c and κ: at most 35 numbers). The feasible set (the
+  class with V(H) ≥ V(1)) is convex.
+- A fully corrective Frank–Wolfe method finds a point where no feasible direction lowers l to first order. The linear
+  step has an exact solution at each frequency (|H| = 1 or H in {0, 1}), with a bisection on the multiplier of the
+  viability constraint.
+- Starts for each class: H = 1, H = 1 with the most feasible point, H = 0 if it is feasible, and 16 random extreme
+  points. We keep the lowest value.
+
+- The viability constraint is exact: R_TT(H) ≤ 0 with the sum on the grid, with no tolerance. A tolerance of 10⁻¹²
+  (as in class C) frees the frequencies where the constraint weight is almost zero, and this changes U by much more
+  than the tolerance.
+
+**Development (not results).** We tried the code on 3 test systems of J1d (H 0, H 4 and R 22) and on the 6 smoke
+systems. The values of these tries are not kept. The tries showed two faults, which we fixed:
+1. The linear step had an error in the search for the multiplier. We replaced the search with a bisection.
+2. In system R 2, class Z, the old value is below the new value. In this system, every frequency weight of the
+   constraint is negative. So in class Z, only H = 1 is feasible. The old repair put its points on the boundary
+   of the constraint, and round-off made them look feasible. In exact arithmetic on our grid, all 204 old points of
+   this system are not feasible. Rule J1d-r (1) below now takes this into account.
+
+**Rules.**
+
+| Rule | Question | Verdict |
+|---|---|---|
+| J1d-r | Is the new optimum reliable? | "pass" if all hold. (1) In all 2400 systems and both classes, U is not above the old U on 64 knots (+10⁻⁹). In the 40 test systems of J1d, U is also not above the old values on 32 and 128 knots and the old best random point. If U is above an old value, we make the old points again (same code, same seeds) and keep only those that are feasible in exact arithmetic. (1) fails if one of these points gives a value below U − 10⁻⁹. (2) The Frank–Wolfe gap at the answer is ≤ 10⁻⁶ relative. (3) In the 40 test systems, a grid with half the density per decade changes U by less than 10⁻³ relative (or 10⁻⁶ absolute). (4) In the 40 test systems, 1000 new random feasible points never give a value below U. (5) The answers are feasible: V(H) ≥ V(1), \|H\| ≤ 1, and 0 ≤ H in class Z |
+| J1c-r | Does Theorem 1 hold for A and Z? | "pass" if U ≤ q_X − l(0) + 10⁻⁹ for both classes in all systems |
+| J1e-r to J1i-r | As J1e to J1i, for U_A and U_Z | Descriptive, as in J1. We also count the systems where only H = 1 is feasible in class Z |
+
+If J1d-r fails, we report U_A and U_Z only as upper bounds, and we stop the work on these classes.
+
+**Expectations.** J1d-r and J1c-r "pass". U_A < 0 in almost all helpful systems (a non-causal filter can lower the
+learning rate below the scrambled value). U_Z is lower than the old values, because the knots could not make a sharp
+step in frequency.
+
+## J1-r. Results (run 2026-12-03 23:05 to 2026-12-04 19:36, 20.5 hours on this PC)
+
+`results/e33b_j1_fw.{json,md}`. For about 9 hours, the run had only 2 of the 4 cores.
+
+### Checks
+
+| Rule | Value | Verdict |
+|---|---|---|
+| J1d-r (1) | U is above an old value in 412 (system, class) pairs: 410 in class Z and 2 in class A, all in family R. In 411 of these pairs, no old point is feasible in exact arithmetic. In system R 1038, class A, all 204 old points are feasible, and the old point on 128 knots gives U = −2.047. The new U is −1.910 | **fail** |
+| J1d-r (2) | Largest relative Frank–Wolfe gap: 1.2e-9 | pass |
+| J1d-r (3) | Largest change with the half grid: 4.4e-6 | pass |
+| J1d-r (4) | The 1000 random points are never below U (40 systems, both classes) | pass |
+| J1d-r (5) | \|H\| ≤ 1 and 0 ≤ H hold. But 126 answers (108 in class A, 18 in class Z) have R_TT from 1.6e-17 to 1.5e-15, above 0 | **fail** |
+| J1c-r | Smallest margin q_X − l(0) − U: 0.213 | pass |
+
+So J1d-r fails. As the rule says, we report U_A and U_Z only as upper bounds, and we stop the work on these classes.
+
+**What we found when we looked for the cause (post-hoc, after the verdict).**
+1. Part (1), system R 1038, class A. Frank–Wolfe from the old point on 128 knots goes to U = −2.059. This value is
+   below the old value and below the new value. In this system, only 2 of the 19 starts reach the new value. The
+   problem in class A is not convex, and the 19 starts can miss the global minimum. The starts agree less often in
+   class A: half of the starts or fewer reach the best value in 49 of 400 helpful systems of H and in 76 of 988 of R.
+   In class Z, this occurs in 5 and 4 systems.
+2. Part (5). The mix of feasible atoms adds round-off to R_TT. We solved the 126 (system, class) pairs again with the
+   same seeds and moved each answer into the feasible set with the repair of the code (`FW.fix`).
+   `experiments/e33c_j1_fix_check.py`, `results/e33c_j1_fix_check.json`, 73 minutes. The new solves give the same U.
+   After the repair, R_TT ≤ 0 exactly, \|H\| ≤ 1, and 0 ≤ H in class Z. U changes by at most 2.0e-13 (relative
+   2.8e-12), and no sign of U changes. So all values of U_A and U_Z come from points that are feasible in exact
+   arithmetic, to 2e-13. The first summary of this check tested 0 ≤ Re H also in class A, which is wrong. We made the
+   summary again from the stored rows with the correct test.
+
+**A negative upper bound is a proof.** U is a minimum over the class. So a feasible point with a negative value
+shows that U < 0, even if the optimizer misses the true minimum.
+
+### Classes A and Z (upper bounds, helpful systems)
+
+| Value | Family H, A | Family H, Z | Family R, A | Family R, Z |
+|---|---|---|---|---|
+| U < 0 | 400 of 400 | 85 of 400 | 986 of 988 | 293 of 988 |
+| U / q_X, median [10 %, 90 %] | −0.0030 [−0.028, −0.0001] | 0.0003 [−0.0001, 0.0024] | −0.015 [−0.15, −0.0004] | 0.0008 [−0.0011, 0.077] |
+| U / (l(1) − l(0)) | −1.18 [−3.08, −0.70] | 0.18 [−0.11, 0.61] | −1.54 [−4.55, −0.76] | 0.43 [−0.20, 1.0] |
+| U − old U (64 knots) | −0.011 [−0.059, −0.002] | −0.012 [−0.035, −0.003] | −0.006 [−0.039, −0.0006] | −0.003 [−0.039, +0.002] |
+| Spearman ρ(U, S_Z) | −0.91 | +0.38 | −0.80 | +0.67 |
+| Only H = 1 is feasible in class Z | | 0 | | 420 of 988 |
+
+**J1h-r (the H3 point).** q_X = 0.00100, U_A = −0.00103, U_Z = 0.00099999700.
+
+**J1i-r (family H, 395 organisms).** ρ(U_A, VoI) = −0.41. ρ(U_Z, VoI) = +0.66. For comparison, ρ(S_Z, VoI) = +0.57
+and ρ(U_C, VoI) = +0.54. U_Z is only an upper bound, and we did not expect this result. So we do not claim that U_Z
+ranks the organisms better than S_Z.
+
+### Against the expectations
+- J1d-r "fail", against the expectation. J1c-r "pass", as expected.
+- U_A < 0 in almost all helpful systems (1386 of 1388), as expected.
+- U_Z is lower than the old values in most systems, as expected. It is higher only where the old points are not
+  feasible in exact arithmetic.
+
+### What J1-r shows
+1. Class A is too large to give a useful measure. A non-causal filter with |H| ≤ 1 almost always keeps the viability and
+   pushes the learning rate below the scrambled value. U_A < 0 in 1386 of 1388 helpful systems.
+2. In class Z, U_Z < 0 in 378 of 1388 helpful systems. In 420 helpful systems of family R, only H = 1 is feasible in
+   class Z.
+3. The optimizer for class A needs more starts or a global method. We stop here, as the rule says. Class C stays the
+   result of J1.
+
+## J2. U on the controls of semcontrols (rules written 2026-12-05, before the code and the runs)
+
+**Scope.** J2 uses only class C. The rule of J1-r stops the work on classes A and Z. J2 asks if U_C passes the
+negative controls of `semcontrols` (docs/I.md), and it adds U_C to the package.
+
+**The score.** `semcontrols.scores.used_flow(system)`: U_C of J1 for a `LinearSystem`. It is a new copy of the J1
+code (`Spec` and `class_C` of `experiments/e33_j1_used_flow.py`), with no imports from this project. Same grid (28 000
+log-spaced frequencies on [10⁻⁶, 10⁹]), same (p, θ) grid, same Nelder–Mead step, same tolerance.
+- The environment h is the one coordinate in `env`. The channel is the input of h into the agent coordinates that are
+  not in `target`. The push is the input of h into the `target` coordinates. The intervention changes the channel
+  only, as in J1. The viability is V = −Var(target), with one target coordinate.
+- If the channel is zero, the intervention does not change the law of the process. Then l(H) = l(0) for every H, and
+  U_C = 0 exactly. The code returns 0 in this case.
+- Otherwise the code needs h to be autonomous (no input from the agent into h). Else it raises an error.
+
+**The controls.**
+- Homeostat, intact and without feedback (`controls.homeostat`). The intact homeostats are the systems of family H of
+  J1 (the same draws). Without feedback, the actuator reads nothing. Then V does not depend on H, every H is feasible,
+  and U_C ≤ 0 because H = 0 is in class C.
+- Reader (`controls.reader`). The environment reads the agent, and h has no input into the agent. So the channel is
+  zero, and U_C = 0 by construction. `reader_zero` passes by construction. We say this before the run.
+- Units (`controls.units`). The units are nonlinear and have no environment. U needs an environment channel and a
+  linear Gaussian law. So `rocks_order` does not apply to U.
+
+**Rules.** Checks of the code first. If a check fails, we stop and look for the error before any result.
+
+| Rule | Question | Verdict |
+|---|---|---|
+| J2a | Does the package give the J1 value? | "pass" if both hold. (1) On the 400 intact homeostats, U_C of the package equals U_C of `results/e33_j1_used_flow.json` to 10⁻⁹ (1 + \|U_C\|). (2) In the 800 homeostats (both versions), l(1) equals Σ_{i∈X} M_ii to 10⁻⁶ relative |
+| J2b | Does Lemma 1 hold? | "pass" if l ≥ −10⁻⁹ at every class C point that the code evaluates, in the 800 homeostats |
+| J2c | Does Theorem 1 hold? | "pass" if U_C ≤ q_X − l(0) + 10⁻⁹ in the 800 homeostats (q_X as in docs/H.md, H1) |
+| J2d | `homeostat_zero`: is U_C = 0 without feedback? | The verdict of `check` with tol = 10⁻⁹, on the 400 organisms |
+| J2e | `homeostat_order`: is U_C(intact) > U_C(no feedback)? | The verdict of `check` on the 395 organisms of C1, as in niche I. We also give the fraction on the 400 organisms |
+| J2f | `reader_zero` | The verdict of `check` on the 200 readers (a pass by construction) |
+| J2g | Do the tests of the package pass? | "pass" if `pytest semcontrols/tests` passes, with new tests for `used_flow` |
+
+Descriptive, without a verdict:
+- J2h. Without feedback: the number of organisms with U_C < −10⁻⁹, the median and range of U_C / l(0), and the (p, θ) of
+  the minimum. Also the number of organisms with l(1) − l(0) > 10⁻⁹. This difference ignores the viability, and it
+  shows what the minimum over the feasible filters removes.
+- J2i. The row of U_C in the table of scores of the README, next to ΔV_KW and CLD.
+
+**Expectations.** J2a, J2b, J2c, J2f and J2g "pass". J2d "pass", but we have no proof: U_C ≤ 0 holds without feedback,
+and U_C = 0 needs that no causal filter lowers the learning rate below l(0). J1e shows that l(0) > l(1) can occur
+in intact systems, so a fail is possible. J2e "pass": J1 gives U_C > 0 in 394 of 400 intact organisms. In J2h we
+expect l(1) − l(0) > 0 in most organisms without feedback, because the sensor still holds information about h.
+
+**Where it runs.** This PC, `experiments/e34_j2_semcontrols.py`, with 2 workers. A smoke test on 6 systems checks the
+code first, and its output is not kept.
+
+## J2. Results (run 2026-12-05, 3.5 minutes on this PC, 2 workers)
+
+`results/e34_j2_semcontrols.{json,md}`.
+
+**Development (not results).** The first try of the tests showed one fault: the readers have 1 to 3 target
+coordinates, and the code asked for one target coordinate before it looked at the channel. Now the code looks at the
+channel first. The rule does not change: a zero channel gives U_C = 0, and a channel that is not zero needs one target
+coordinate. The smoke output is not kept.
+
+| Rule | Value | Verdict |
+|---|---|---|
+| J2a | U_C of the package minus U_C of J1: 0 in all 400 intact organisms. l(1) against Σ M_ii: 1.2e-12 relative | pass |
+| J2b | Smallest l seen: 0.021 | pass |
+| J2c | Smallest margin q_X − l(0) − U_C: 6.2 | pass |
+| J2d | `homeostat_zero`: U_C = 0 exactly in 400 of 400 organisms without feedback | pass |
+| J2e | `homeostat_order`: fraction 0.985 [0.972, 0.995] on the 395 organisms of C1. 0.985 [0.972, 0.995] on 400 | pass |
+| J2f | `reader_zero`: U_C = 0 in 200 of 200 readers (the channel is zero in all 200, a pass by construction) | pass |
+| J2g | `pytest semcontrols/tests`: 18 tests pass | pass |
+
+**J2h (without feedback).** U_C = 0 in all 400 organisms, and the minimum is at p = 0 (H = 0) in all 400. But the plain
+difference l(1) − l(0) is above 0 in all 400: median 0.117, range [0.0013, 3.9]. So the sensor of these organisms
+holds information about h, and the agent learns about h. The minimum over the filters that keep the viability
+removes all of this information, because the organism does not use it. No causal filter lowers the learning rate
+below l(0) in these organisms.
+
+**J2i (the table of the README).**
+
+| Score | `homeostat_zero` | `homeostat_order` | `reader_zero` | `rocks_order` |
+|---|---|---|---|---|
+| ΔV_KW | fail (negative, F6) | pass (0.787) | pass | — |
+| CLD χ₁ | fail | pass (0.600) | fail | fail (AUC 0.711, χ₃) |
+| flux ratio | — | — | — | pass (AUC 0) |
+| U_C (J1) | pass (0 exactly) | pass (0.985) | pass (by construction) | — (no environment) |
+
+### Against the expectations
+- J2a to J2g "pass", as expected. J2d "pass", as expected, but we had no proof before the run.
+- J2h: l(1) − l(0) > 0 in all organisms without feedback, as expected.
+
+### What J2 shows
+1. U_C is the first score in our table that passes the three tests of the linear controls. ΔV_KW is negative without
+   feedback, and CLD sees the correlation that a reader builds.
+2. The minimum over the filters that keep the viability is the important part. Without feedback, the learning rate
+   l(1) − l(0) is above 0 in all 400 organisms, and U_C is exactly 0.
+3. Limits. `reader_zero` passes by construction. U_C needs a linear Gaussian system with one autonomous environment
+   coordinate, so it does not apply to the units and the rock test. U_C ≤ 0 without feedback holds by the definition.
+   The result is U_C = 0, not U_C < 0, and we have no proof of it for other systems.
+4. With J1 (U_C ≤ the heat of the agent, Theorem 1), U_C is a score of used information that has a thermodynamic
+   price and passes the linear controls.
