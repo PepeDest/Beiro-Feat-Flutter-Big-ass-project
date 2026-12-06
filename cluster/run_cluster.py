@@ -3,6 +3,7 @@
     python cluster/run_cluster.py --smoke              # a short test (a few minutes)
     python cluster/run_cluster.py                      # the jobs of niche J: j3n j3s j4 j4c, in cluster_out_j/
     python cluster/run_cluster.py --part 1/2           # half of the tasks (machine 1 of 2)
+    python cluster/run_cluster.py --part 3-5/20        # the slices 3, 4 and 5 of 20 (a machine with more cores)
     python cluster/run_cluster.py --jobs j4            # only some jobs
     python cluster/run_cluster.py --pack               # make the zip of the results
     python cluster/run_cluster.py --jobs d1,d2,f,g3 --out cluster_out    # the jobs of niches D, F, G (done)
@@ -45,9 +46,23 @@ def _work(args):
         return task["name"], time.time() - t0, traceback.format_exc()
 
 
+def parse_part(s):
+    """"k/n" is slice k of n equal slices. "a-b/n" is the slices a to b, and "1,4-6/n" is a list of slices. A machine
+    with more cores takes more slices."""
+    left, n = s.split("/")
+    ks = set()
+    for piece in left.split(","):
+        a, _, b = piece.partition("-")
+        ks.update(range(int(a), int(b or a) + 1))
+    n = int(n)
+    if not ks or min(ks) < 1 or max(ks) > n:
+        raise SystemExit(f"bad --part {s}: the slices must be between 1 and {n}")
+    return ks, n
+
+
 def in_part(name, part):
-    k, n = part
-    return int(hashlib.sha1(name.encode()).hexdigest(), 16) % n == k - 1
+    ks, n = part
+    return int(hashlib.sha1(name.encode()).hexdigest(), 16) % n + 1 in ks
 
 
 def main():
@@ -62,7 +77,7 @@ def main():
     out = pathlib.Path(a.out + ("_smoke" if a.smoke else ""))
     if a.pack:
         return pack(out)
-    part = tuple(int(x) for x in a.part.split("/"))
+    part = parse_part(a.part)
     jobs = [j for j in a.jobs.split(",") if j]
     todo, n_all = [], 0
     for job in dict.fromkeys(jobs):
