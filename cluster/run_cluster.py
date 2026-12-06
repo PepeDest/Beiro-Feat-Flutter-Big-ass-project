@@ -4,6 +4,7 @@
     python cluster/run_cluster.py                      # the jobs of niche J: j3n j3s j4 j4c, in cluster_out_j/
     python cluster/run_cluster.py --part 1/2           # half of the tasks (machine 1 of 2)
     python cluster/run_cluster.py --part 3-5/20        # the slices 3, 4 and 5 of 20 (a machine with more cores)
+    qsub -v PART=1/4 cluster/pbs_job.sh                # on a PBS cluster: one job for each node
     python cluster/run_cluster.py --jobs j4            # only some jobs
     python cluster/run_cluster.py --pack               # make the zip of the results
     python cluster/run_cluster.py --jobs d1,d2,f,g3 --out cluster_out    # the jobs of niches D, F, G (done)
@@ -99,7 +100,8 @@ def main():
     say(f"tasks in this part: {n_all}, already done: {n_all - len(todo)}, to do: {len(todo)}. "
         f"Rough estimate: {total_cost / 3600 / max(a.workers, 1):.1f} hours on {a.workers} workers "
         f"(the estimate assumes a core as fast as the test PC)")
-    (out / "machine.json").write_text(json.dumps(dict(host=socket.gethostname(), platform=platform.platform(),
+    tag = a.part.replace("/", "of").replace(",", "_")     # one file for each part: the parts share the folder on a cluster
+    (out / f"machine_{tag}.json").write_text(json.dumps(dict(host=socket.gethostname(), platform=platform.platform(),
                                                       cpus=os.cpu_count(), workers=a.workers, part=a.part,
                                                       jobs=jobs, smoke=a.smoke)))
     t0, done_cost, n_ok, n_err = time.time(), 0.0, 0, 0

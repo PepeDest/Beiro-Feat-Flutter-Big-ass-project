@@ -45,6 +45,11 @@ The rules are in `docs/J.md` (J3, J4 and J4c). They were committed before the ru
 lineage number, so the results do not depend on the number of machines or workers. `--pack` writes
 `results_cluster_out_j_<host>.zip`.
 
+**On a PBS cluster.** `bash cluster/run_linux.sh --setup` on the login node makes `.venv` and runs the smoke test with 2
+workers. Then `qsub -v PART=k/4 cluster/pbs_job.sh` for k = 1 to 4 sends one job for each node (72 cores). The 4 jobs
+write to the same `cluster_out_j/` on the shared disk. Each task is in one slice only, so no two jobs write the same file.
+Each part writes its own `machine_<part>.json`. At the end, `--pack` on the login node makes one zip with all results.
+
 **Analysis (on the home PC).** Unzip all result files into `cluster_out_j/`, then:
 
 ```

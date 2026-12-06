@@ -32,3 +32,6 @@ external machines are free for one week, so J3 and J4 go in one cluster run. The
 Second update 2026-12-05 (before the run). The machines are free for two weeks. j3s simulates 500 000 networks, and
 J4c adds chemical networks that evolve (the nonlinear version of J4). The run needs about 2100 core-hours, about 5.6
 days on the 2 machines.
+
+Third update 2026-12-06 (before the run). Four nodes of a PBS cluster, with 72 cores each, are free. The run goes on
+them, about 7.5 hours for each node. The tasks and the rules do not change.

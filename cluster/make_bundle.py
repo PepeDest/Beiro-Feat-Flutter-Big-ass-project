@@ -6,8 +6,8 @@ import hashlib, pathlib, time, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 _rel = lambda p: str(p.relative_to(ROOT)).replace("\\", "/")
-FILES = (["cluster/run_cluster.py", "cluster/requirements.txt", "cluster/run_linux.sh", "cluster/run_windows.bat",
-          "cluster/LEGGIMI.md", "cluster/README.md", "cluster/data/f_units.json",
+FILES = (["cluster/run_cluster.py", "cluster/requirements.txt", "cluster/run_linux.sh", "cluster/pbs_job.sh",
+          "cluster/run_windows.bat", "cluster/LEGGIMI.md", "cluster/README.md", "cluster/data/f_units.json",
           "experiments/e27_d_rochester.py", "experiments/e28_f_cld_map.py", "experiments/e29_g_te_dt.py",
           "experiments/e35_j3_crn.py", "experiments/e36_j4_evolve.py", "experiments/e37_j4c_chem.py",
           "experiments/common.py",
