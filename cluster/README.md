@@ -46,7 +46,7 @@ lineage number, so the results do not depend on the number of machines or worker
 `results_cluster_out_j_<host>.zip`.
 
 **On a PBS cluster.** `bash cluster/run_linux.sh --setup` on the login node makes `.venv` and runs the smoke test with 2
-workers. Then `qsub -v PART=k/4 cluster/pbs_job.sh` for k = 1 to 4 sends one job for each node (72 cores). The 4 jobs
+workers. Then `qsub -v PART=k/8 cluster/pbs_job.sh` for k = 1 to 8 sends 8 jobs, each on one node (72 cores). The 8 jobs
 write to the same `cluster_out_j/` on the shared disk. Each task is in one slice only, so no two jobs write the same file.
 Each part writes its own `machine_<part>.json`. At the end, `--pack` on the login node makes one zip with all results.
 

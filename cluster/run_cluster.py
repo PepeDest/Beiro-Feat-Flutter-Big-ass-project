@@ -4,7 +4,7 @@
     python cluster/run_cluster.py                      # the jobs of niche J: j3n j3s j4 j4c, in cluster_out_j/
     python cluster/run_cluster.py --part 1/2           # half of the tasks (machine 1 of 2)
     python cluster/run_cluster.py --part 3-5/20        # the slices 3, 4 and 5 of 20 (a machine with more cores)
-    qsub -v PART=1/4 cluster/pbs_job.sh                # on a PBS cluster: one job for each node
+    qsub -v PART=1/8 cluster/pbs_job.sh                # on a PBS cluster: one job for each slice
     python cluster/run_cluster.py --jobs j4            # only some jobs
     python cluster/run_cluster.py --pack               # make the zip of the results
     python cluster/run_cluster.py --jobs d1,d2,f,g3 --out cluster_out    # the jobs of niches D, F, G (done)

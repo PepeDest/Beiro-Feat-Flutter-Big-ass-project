@@ -1,6 +1,6 @@
 # Calcoli lunghi della nicchia J (J3, J4 e J4c): cosa fare sul cluster PBS
 
-Lo zip contiene tutto il codice. Il calcolo usa 4 nodi da 72 core, con un lavoro PBS per ogni nodo. Ogni compito
+Lo zip contiene tutto il codice. Il calcolo usa 8 lavori PBS. Ogni lavoro usa 1 nodo intero da 72 core. Ogni compito
 finito viene salvato subito. Se un lavoro si ferma, fai ripartire lo stesso comando: il programma salta i compiti già
 fatti.
 
@@ -12,7 +12,7 @@ fatti.
 - La connessione a internet sul nodo di login, solo per il passo 3 (scarica numpy, scipy e numba).
 - Circa 5 GB di spazio libero su un disco che vedono tutti i nodi (di solito la cartella home).
 
-## Cosa fare (cluster PBS, 4 nodi da 72 core)
+## Cosa fare (cluster PBS, 8 lavori da 72 core)
 
 Tutti i comandi vanno scritti sul nodo di login, nella stessa cartella.
 
@@ -20,14 +20,19 @@ Tutti i comandi vanno scritti sul nodo di login, nella stessa cartella.
 2. Entra nella cartella che contiene `cluster`, `experiments` e `semcontrols`.
 3. Prepara Python e fai il test breve (pochi minuti, usa solo 2 core):
    `bash cluster/run_linux.sh --setup`
-4. Manda i 4 lavori, uno per nodo:
+4. Manda gli 8 lavori:
    ```
-   qsub -v PART=1/4 cluster/pbs_job.sh
-   qsub -v PART=2/4 cluster/pbs_job.sh
-   qsub -v PART=3/4 cluster/pbs_job.sh
-   qsub -v PART=4/4 cluster/pbs_job.sh
+   qsub -v PART=1/8 cluster/pbs_job.sh
+   qsub -v PART=2/8 cluster/pbs_job.sh
+   qsub -v PART=3/8 cluster/pbs_job.sh
+   qsub -v PART=4/8 cluster/pbs_job.sh
+   qsub -v PART=5/8 cluster/pbs_job.sh
+   qsub -v PART=6/8 cluster/pbs_job.sh
+   qsub -v PART=7/8 cluster/pbs_job.sh
+   qsub -v PART=8/8 cluster/pbs_job.sh
    ```
-5. Quando i 4 lavori sono finiti (il comando `qstat -u $USER` non li mostra più), crea lo zip dei risultati:
+   Se ci sono meno di 8 nodi liberi, PBS fa partire gli altri lavori quando un nodo si libera.
+5. Quando gli 8 lavori sono finiti (il comando `qstat -u $USER` non li mostra più), crea lo zip dei risultati:
    `.venv/bin/python cluster/run_cluster.py --pack`
 
 Per vedere a che punto è, scrivi: `tail cluster_out_j/progress.log`
@@ -55,8 +60,9 @@ Il lavoro totale è circa 1800 ore di un core del PC di casa (circa 2100 con il 
 | j4: 20 000 linee evolutive (agenti lineari) | 2000 | circa 150 |
 | j4c: 10 000 linee evolutive (reti chimiche) | 2000 | circa 550 |
 
-Ogni nodo fa un quarto dei compiti, circa 530 ore di un core. Con 72 core sono circa 7-8 ore, se un core del nodo è
-veloce come un core del PC di casa. Se i core sono più lenti, può servire fino a circa 12 ore.
+Ogni lavoro fa un ottavo dei compiti, circa 265 ore di un core. Con 72 core sono circa 4 ore, se un core del nodo è
+veloce come un core del PC di casa. Se i core sono più lenti, può servire fino a circa 6 ore. Con 8 nodi liberi
+insieme, tutto il calcolo dura circa 4 ore. Con 4 nodi liberi, circa 8 ore.
 
 ## Cosa mi devi rimandare
 Solo il file `results_cluster_out_j_NOMEMACCHINA.zip` del passo 5. Lo metti nella cartella
@@ -65,7 +71,7 @@ Solo il file `results_cluster_out_j_NOMEMACCHINA.zip` del passo 5. Lo metti nell
 Come deve essere il risultato:
 - Dentro lo zip c'è la cartella `cluster_out_j` con le sottocartelle `j3n`, `j3s`, `j4` e `j4c`.
 - In tutto: 2000 file in `j3n`, 25 000 in `j3s`, 2000 in `j4` e 2000 in `j4c`.
-- Nel file `progress.log` ci sono 4 righe `finished: ... tasks done, 0 errors`, una per ogni nodo.
+- Nel file `progress.log` ci sono 8 righe `finished: ... tasks done, 0 errors`, una per ogni lavoro.
 
 ## Se qualcosa va storto
 - **Un lavoro si ferma:** manda di nuovo la sua riga `qsub`. Riparte da dove era.

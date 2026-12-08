@@ -540,11 +540,11 @@ shows about 135 hours (5.6 days) on each machine at the start, if a core is as f
 have about 5400 core-hours. There is time for slower cores, and for a second run if a machine stops.
 
 **Change of machines (2026-12-06, before the run).** Four nodes of a PBS cluster, with 72 cores each, became free. The
-run goes on these 4 nodes in place of the 2 machines. One PBS job takes one node and one slice: `--part 1/4` to
-`--part 4/4`. Each slice has about 530 core-hours by the task costs, so a node needs about 7.5 hours. Nothing else
+run goes on these nodes in place of the 2 machines. One PBS job takes one node and one slice: `--part 1/8` to
+`--part 8/8`. Each slice has about 265 core-hours by the task costs, so a job needs about 4 hours. Nothing else
 changes: the tasks, the seeds and the rules are the same. The seeds come from the network or lineage number, so the
 results do not depend on the machines.
 
 **Where it runs.** `cluster/run_cluster.py` (default jobs j3n, j3s, j4, j4c, output `cluster_out_j/`), started by
-`cluster/pbs_job.sh` on 4 nodes with `--part 1/4` to `--part 4/4`. Analysis on this PC: `python experiments/e35_j3_crn.py cluster_out_j`,
+`cluster/pbs_job.sh` in 8 jobs with `--part 1/8` to `--part 8/8`. Analysis on this PC: `python experiments/e35_j3_crn.py cluster_out_j`,
 `python experiments/e36_j4_evolve.py cluster_out_j` and `python experiments/e37_j4c_chem.py cluster_out_j`.

@@ -34,4 +34,4 @@ J4c adds chemical networks that evolve (the nonlinear version of J4). The run ne
 days on the 2 machines.
 
 Third update 2026-12-06 (before the run). Four nodes of a PBS cluster, with 72 cores each, are free. The run goes on
-them, about 7.5 hours for each node. The tasks and the rules do not change.
+them in 8 jobs, about 4 hours for each job. The tasks and the rules do not change.
