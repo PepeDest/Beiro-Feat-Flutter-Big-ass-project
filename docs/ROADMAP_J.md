@@ -23,3 +23,20 @@ J3 and J4 start only if J1 and J2 pass. J3 and J4 get their own rules after J2.
 - The learning rate has known problems as a measure of sensing (BrittainJonesOuldridge17). J1 uses a difference of
   learning rates under an intervention, and J2 tests it on the controls.
 - The hours of J3 and J4 are estimates. With 16 cores, J3 needs about 3 days.
+
+## Update 2026-12-05
+J1 passes for class C, J1-r stops classes A and Z, and J2 passes. So J3 and J4 start, for class C only. The two
+external machines are free for one week, so J3 and J4 go in one cluster run. The rules, the sizes and the time are in
+`docs/J.md` (J3 and J4). The run needs about 600 core-hours, about 38 hours on 2 machines with 8 cores each.
+
+Second update 2026-12-05 (before the run). The machines are free for two weeks. j3s simulates 500 000 networks, and
+J4c adds chemical networks that evolve (the nonlinear version of J4). The run needs about 2100 core-hours, about 5.6
+days on the 2 machines.
+
+Third update 2026-12-06 (before the run). Four nodes of a PBS cluster, with 72 cores each, are free. The run goes on
+them in 8 jobs, about 4 hours for each job. The tasks and the rules do not change.
+
+Results 2026-12-09. The cluster run is done. U_C predicts the survival value of the sensor in random chemical
+networks (J3h, rho = 0.70), much better than l(1) - l(0) and I(X; h). In evolution (J4, J4c), U_C does not predict the
+fitness in new environments. Three checks fail as written (J3a, J3d, J4c-a). The checks after the data show the cause:
+a weak check value and 26 NaN values, not an error in U_C. The details are in `docs/J.md`.

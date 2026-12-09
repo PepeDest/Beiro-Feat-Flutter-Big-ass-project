@@ -1,13 +1,16 @@
-"""Runner for the long jobs of niches D, F and G (docs/ROADMAP_DI.md). Uses all cores of the machine.
+"""Runner for the long jobs of niches D, F, G (docs/ROADMAP_DI.md) and J (docs/J.md, J3, J4 and J4c). Uses all cores.
 
     python cluster/run_cluster.py --smoke              # a short test (a few minutes)
-    python cluster/run_cluster.py                      # all jobs: d1 d2 f g3
+    python cluster/run_cluster.py                      # the jobs of niche J: j3n j3s j4 j4c, in cluster_out_j/
     python cluster/run_cluster.py --part 1/2           # half of the tasks (machine 1 of 2)
-    python cluster/run_cluster.py --jobs d1,g3         # only some jobs
+    python cluster/run_cluster.py --part 3-5/20        # the slices 3, 4 and 5 of 20 (a machine with more cores)
+    qsub -v PART=1/8 cluster/pbs_job.sh                # on a PBS cluster: one job for each slice
+    python cluster/run_cluster.py --jobs j4            # only some jobs
     python cluster/run_cluster.py --pack               # make the zip of the results
+    python cluster/run_cluster.py --jobs d1,d2,f,g3 --out cluster_out    # the jobs of niches D, F, G (done)
 
-Each finished task is saved at once in cluster_out/<job>/<task>.json. If the run stops, start the same command again:
-the runner skips the finished tasks. The progress is in cluster_out/progress.log.
+Each finished task is saved at once in <out>/<job>/<task>.json. If the run stops, start the same command again:
+the runner skips the finished tasks. The progress is in <out>/progress.log.
 """
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_NUM_THREADS"):
@@ -19,7 +22,9 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "experiments")); sys.path.insert(0, str(ROOT / "src"))
-JOBS = {"d1": "e27_d_rochester", "d2": "e27_d_rochester", "f": "e28_f_cld_map", "g3": "e29_g_te_dt"}
+sys.path.insert(0, str(ROOT / "semcontrols" / "src"))
+JOBS = {"d1": "e27_d_rochester", "d2": "e27_d_rochester", "f": "e28_f_cld_map", "g3": "e29_g_te_dt",
+        "j3n": "e35_j3_crn", "j3s": "e35_j3_crn", "j4": "e36_j4_evolve", "j4c": "e37_j4c_chem"}
 
 
 def module(job):
@@ -42,30 +47,43 @@ def _work(args):
         return task["name"], time.time() - t0, traceback.format_exc()
 
 
+def parse_part(s):
+    """"k/n" is slice k of n equal slices. "a-b/n" is the slices a to b, and "1,4-6/n" is a list of slices. A machine
+    with more cores takes more slices."""
+    left, n = s.split("/")
+    ks = set()
+    for piece in left.split(","):
+        a, _, b = piece.partition("-")
+        ks.update(range(int(a), int(b or a) + 1))
+    n = int(n)
+    if not ks or min(ks) < 1 or max(ks) > n:
+        raise SystemExit(f"bad --part {s}: the slices must be between 1 and {n}")
+    return ks, n
+
+
 def in_part(name, part):
-    k, n = part
-    return int(hashlib.sha1(name.encode()).hexdigest(), 16) % n == k - 1
+    ks, n = part
+    return int(hashlib.sha1(name.encode()).hexdigest(), 16) % n + 1 in ks
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--jobs", default="d1,d2,f,g3")
+    ap.add_argument("--jobs", default="j3n,j3s,j4,j4c")
     ap.add_argument("--part", default="1/1")
     ap.add_argument("--workers", type=int, default=os.cpu_count())
     ap.add_argument("--smoke", action="store_true")
-    ap.add_argument("--out", default=str(ROOT / "cluster_out"))
+    ap.add_argument("--out", default=str(ROOT / "cluster_out_j"))
     ap.add_argument("--pack", action="store_true")
     a = ap.parse_args()
     out = pathlib.Path(a.out + ("_smoke" if a.smoke else ""))
     if a.pack:
         return pack(out)
-    part = tuple(int(x) for x in a.part.split("/"))
+    part = parse_part(a.part)
     jobs = [j for j in a.jobs.split(",") if j]
     todo, n_all = [], 0
     for job in dict.fromkeys(jobs):
         (out / job).mkdir(parents=True, exist_ok=True)
-        for t in module(job).tasks(smoke=a.smoke) if job not in ("d1", "d2") else \
-                [t for t in module(job).tasks(smoke=a.smoke) if t["job"] == job]:
+        for t in [t for t in module(job).tasks(smoke=a.smoke) if t["job"] == job]:
             if not in_part(t["name"], part):
                 continue
             n_all += 1
@@ -82,7 +100,8 @@ def main():
     say(f"tasks in this part: {n_all}, already done: {n_all - len(todo)}, to do: {len(todo)}. "
         f"Rough estimate: {total_cost / 3600 / max(a.workers, 1):.1f} hours on {a.workers} workers "
         f"(the estimate assumes a core as fast as the test PC)")
-    (out / "machine.json").write_text(json.dumps(dict(host=socket.gethostname(), platform=platform.platform(),
+    tag = a.part.replace("/", "of").replace(",", "_")     # one file for each part: the parts share the folder on a cluster
+    (out / f"machine_{tag}.json").write_text(json.dumps(dict(host=socket.gethostname(), platform=platform.platform(),
                                                       cpus=os.cpu_count(), workers=a.workers, part=a.part,
                                                       jobs=jobs, smoke=a.smoke)))
     t0, done_cost, n_ok, n_err = time.time(), 0.0, 0, 0

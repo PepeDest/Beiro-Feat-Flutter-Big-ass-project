@@ -8,7 +8,7 @@ before you delete or move this folder.
 
 ## Check the large files
 
-`data_checksums.sha256` holds the SHA-256 of 29 large files. To check them, run this command in Git Bash, in this folder:
+`data_checksums.sha256` holds the SHA-256 of 30 large files. To check them, run this command in Git Bash, in this folder:
 
 ```
 sha256sum -c data_checksums.sha256
@@ -23,6 +23,9 @@ Each line must end with `OK`.
 | `results_cluster_out_macchina1.zip` | 17.9 MB | The output of cluster machine 1 (part 1/2): 5085 files | Niches D, F, G3 |
 | `results_cluster_out_macchina2.zip` | 17.9 MB | The output of cluster machine 2 (part 2/2): 5093 files | Niches D, F, G3 |
 | `cluster_out/` | 120 MB | The two zips above, unzipped: `d1/`, `d2/`, `f/`, `g3/`. Each machine had a `machine.json` and a `progress.log`. Here they are `machine_part1.json`, `progress_part1.log` and so on | `experiments/e27_d_rochester.py`, `e28_f_cld_map.py`, `e29_g_te_dt.py` |
+| `results_cluster.zip` | 344 MB | The output of the niche J run on 8 PBS jobs of 72 cores (2026-12-09): 31 009 files | Niche J (J3, J4, J4c) |
+| `cluster_out_j/` | 1.3 GB | The zip above, unzipped: `j3n/` (2000), `j3s/` (25 000), `j4/` (2000), `j4c/` (2000), 8 files `machine_<k>of8.json` and `progress.log` | `experiments/e35_j3_crn.py`, `e36_j4_evolve.py`, `e37_j4c_chem.py` |
+| `cluster_bundle_20261205.zip`, `cluster_bundle_20261208.zip` | 0.2 MB each | The code for the niche J run. The 2026-12-08 zip is the one that ran | `cluster/LEGGIMI.md` |
 | `cluster_out_smoke/` | 1.8 MB | The smoke test of the cluster code on this PC. Not results | — |
 | `cluster_bundle_20261127.zip` | 0.1 MB | The code and data that we sent to the cluster machines (`cluster/make_bundle.py`) | `cluster/LEGGIMI.md` |
 | `results/e3_dataset*.pkl` | 12 files, 10 to 42 MB each | The simulated trajectories of E3 and its variants | `experiments/e3_*`, `docs/RERUN.md` |
@@ -41,10 +44,12 @@ in the two zips. Only the 4 files of the machines have new names (`_part1`, `_pa
 | D, F, G | `docs/D.md`, `docs/F.md`, `docs/G.md` | `results/e27_*`, `e28_*`, `e29_*` (from `cluster_out/`) |
 | H | `docs/H.md` | `results/e31_*` |
 | I | `docs/I.md` | `results/e32_*` |
-| J | `docs/J.md`, `docs/ROADMAP_J.md` | `results/e33_*`, `e33b_*`, `e33c_*`, `e34_*` |
+| J | `docs/J.md`, `docs/ROADMAP_J.md` | `results/e33_*`, `e33b_*`, `e33c_*`, `e34_*`, and `e35_*` to `e38_*` (from `cluster_out_j/`) |
 | Paper | `paper/`, `paper_bc/` | `paper_bc/figures/` |
 
-## The next cluster runs
+## The cluster run of niche J (2026-12-09)
 
-The cluster runs of niche J (J3, J4) write to new folders (`cluster_out_j3/`, `cluster_out_j4/`), so they do not mix
-with `cluster_out/` of niches D, F and G.
+The run of J3, J4 and J4c wrote to its own folder (`cluster_out_j/`), so it does not mix with `cluster_out/` of niches
+D, F and G. Eight PBS jobs shared one output folder on the cluster disk. The runner writes a task file only when the
+task has no error, and all 31 000 task files are present. The 8 jobs wrote to one `progress.log` at the same time, so
+the log lost lines (it has 11 031 zero bytes). Use the task files, not the log, as the record of the run.

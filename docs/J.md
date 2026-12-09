@@ -384,3 +384,286 @@ below l(0) in these organisms.
    The result is U_C = 0, not U_C < 0, and we have no proof of it for other systems.
 4. With J1 (U_C ≤ the heat of the agent, Theorem 1), U_C is a score of used information that has a thermodynamic
    price and passes the linear controls.
+
+## J3 and J4. One cluster run (rules written 2026-12-05, before the cluster run)
+
+**Why one run.** The two external machines (2 × 8 cores) are free for two weeks. J3, J4 and J4c go in one zip and one
+run. (The first version of these rules said one week. On 2026-12-05, before the run, the time became two weeks. Then we
+made j3s larger and added J4c.)
+J3 and J4 use only class C, as J2. The roadmap asks that J1 and J2 pass before J3 and J4. J1 passes for class C, J1-r
+stops classes A and Z, and J2 passes. So J3 and J4 start, for class C only.
+
+**What we did before these rules (development, not results).** We wrote `experiments/e35_j3_crn.py` and
+`experiments/e36_j4_evolve.py`. We ran them on a few systems only for the speed and for the code checks. The checks
+were l(1) against tr(M_XX), Lemma 1, the steady states, and the variance of the simulation against the LNA in 9
+networks. The first simulation code was too slow, and we wrote it again. A smoke run of the cluster code (6 tasks) and
+of the two analyses ran from start to end. We did not keep or read any result values of these tries.
+
+For J4c we wrote `experiments/e37_j4c_chem.py` in the same way. We ran one smoke lineage (10 generations) and 7
+timing lineages. The smoke run printed the records of one lineage. We used them only to check that the code runs. The
+first timing showed the problem of the speed limit (J4c, below). We did not run the J4c analysis on these lineages.
+
+### Theorem 1 with block noise (ours)
+
+In J3 one reaction can change two species, so the noise matrix D of the agent is not diagonal. The environment keeps its
+own noise (D_hx = 0). Let M = B − D S⁻¹, l_X = tr(M_XX), q_X = tr(D_XX⁻¹ (B S Mᵀ)_XX) and σ_X = tr(D_XX⁻¹ (M S Mᵀ)_XX).
+Then M S Mᵀ = B S Mᵀ − D Mᵀ, so σ_X = q_X − l_X. σ_X ≥ 0, because it is the trace of a positive definite matrix
+times a positive semidefinite one. So l_X ≤ q_X, and Theorem 1 holds with this q_X. With a diagonal D, these are the
+formulas of docs/H.md. That l_X is the learning rate d/dτ I(X_{t+τ}; h_t) is a check of the code (J3a), as in J1a.
+
+q_X is the heat rate of the linear (LNA) description. It is not the entropy production of the chemistry, σ_chem =
+Ω Σ_ρ (J⁺_ρ − J⁻_ρ) ln(J⁺_ρ / J⁻_ρ). We give both.
+
+### J3. Random chemical reaction networks
+
+**Model** (`experiments/e35_j3_crn.py`, network k from the seed [3500, k]).
+- The environment h is an Ornstein–Uhlenbeck process with Var(h) = 1 and time τ_E ~ logU(1, 20). The environment
+  concentration is E = exp(ε h − ε²/2), ε ~ U(0.2, 1). E is a chemostat: no reaction changes it.
+- n ~ U{2, …, 6} internal species. X_1 is the sensor (E ⇌ X_1). X_n is the target. The environment acts on X_n
+  directly: supply (E ⇌ X_n) or toxin (X_n + E ⇌ W + E), each with probability 1/2. Each species exchanges with a
+  bath (0 ⇌ X_i).
+- m ~ U{0, …, 3n} random reversible internal reactions. There are 3 types, each with probability 1/3: X_i ⇌ X_j,
+  X_i + X_j ⇌ X_k, and X_i + X_j ⇌ X_i + X_k (catalysis). The rate constants are log-uniform (ranges in the code).
+- Mass action with system size Ω ~ logU(10², 10⁴). The steady state at E = 1 comes from the ODE and a root search. We
+  keep the network if the steady state is positive and stable. The linear noise approximation (LNA) gives
+  dz = −B z dt + √(2D) dW with z = (h, x). U_C, l(0), l(1) come from `semcontrols.scores.used_flow`.
+- "Path": a chain of internal reactions links X_1 to X_n. Without a path, the sensor cannot act on the target.
+- Survival (job j3s, the networks 0 to 499 999). We solve the chemical Langevin equation by Euler–Maruyama, with
+  dt = 0.05 / (the largest rate of B). Each run has K = 64 trajectories and lasts 20 τ_E. The start is the LNA law at
+  the steady state. Each network gets two runs with the same random numbers. In the intact run, all reactions see E.
+  In the scrambled run, the sensor reaction sees an independent copy E′, and the push still sees E. The survival is the
+  mean time until |ln(x_n / x_n*)| > 2 sd (the LNA sd), capped at the end of the run.
+  VoI_sim = ln(survival intact / survival scrambled). We skip and count the networks that need more than 10⁵ steps.
+
+**Sizes.** 1 000 000 networks (j3n) and 500 000 simulated networks (j3s). The first version of these rules had
+60 000 simulated networks. We changed the size on 2026-12-05, before the cluster run, because the machines are free
+for two weeks. More simulations make J3h and the small groups of J3e stronger.
+
+**Rules.** Checks first. If a check fails, we stop and look for the error before any result.
+
+| Rule | Question | Verdict |
+|---|---|---|
+| J3a | Is l the learning rate, and does Theorem 1 with block noise hold? | "pass" if l(1) of the closed form equals tr(M_XX) to 10⁻⁶ relative, and σ_X ≥ −10⁻⁹, in all networks with a steady state |
+| J3b | Lemma 1 | "pass" if l ≥ −10⁻⁹ at every class C point that the code evaluates |
+| J3c | Theorem 1 | "pass" if U_C ≤ q_X − l(0) + 10⁻⁹ in all networks |
+| J3d | Does the simulation agree with the LNA? | "pass" if the median of Var(ln x_n) in the simulation over the LNA value is in [0.9, 1.1], over the simulated networks with Ω ≥ 1000 |
+| J3e | Control: no path from the sensor to the target | "pass" if \|U_C\| ≤ 10⁻⁹ in all networks without a path, and VoI_sim = 0 (≤ 10⁻¹²) in all simulated ones. The second part follows from the common random numbers: without a path, the target sees the same numbers in both runs |
+| J3f | When does chemistry start to use information? | The fraction of networks with U_C > 10⁻⁹, for each m and each n. Let ρ be the Spearman ρ between m and (U_C > 10⁻⁹). Verdict "rises with m" if the 95 % bootstrap CI of ρ lies above 0. "falls with m" if it lies below 0. Else "no trend" |
+| J3g | The price | Descriptive: median [10 %, 90 %] of U_C / q_X and of U_C / σ_chem, for U_C > 10⁻⁹ |
+| J3h | Does U_C predict the survival gain? | On the simulated networks with a path. "yes" if the 95 % bootstrap CI of ρ(U_C, VoI_sim) lies above 0. We compare U_C with l(1) − l(0) and with I(X; h). "U_C better" if the CI of the difference of the two ρ lies above 0. "U_C worse" if it lies below 0. Else "no difference". 2000 resamples |
+
+We also give the counts of networks with VoI_sim > 2 se and U_C ≤ 10⁻⁹, and the reverse.
+
+**Expectations.** J3a to J3e "pass". J3f "rises with m": more reactions make more paths. J3g: U_C is a very small part
+of σ_chem. J3h "yes", and "U_C better" than l(1) − l(0). The reason: l(1) − l(0) also counts the information that the
+network does not use (J2h). No firm expectation against I(X; h).
+
+### J4. Agents that evolve
+
+**Model** (`experiments/e36_j4_evolve.py`, lineage j from the seed [3700, j]).
+- z = (h, s, m, T). The environment h (OU, Var 1, τ_E ~ logU(1, 20)) pushes the target T (B_Th = −1). The sensor s
+  follows h with its own noise (σ_s ~ logU(0.1, 1)). The genome has 6 numbers: log k_s, log k_m, log k_T, and the
+  couplings s → m, m → T, s → T. The start has no couplings, so T does not read the sensor and U_C = 0.
+- Fitness F = −ln Var(T) − λ q_X, with λ ~ logU(10⁻³, 1), the price of the heat. A population of 64, truncation
+  selection (the best 16 are the parents, the best one stays), Gaussian mutations (sd 0.1), 500 generations.
+- Every 10 generations, we record the best genome: F, U_C, l(0), l(1), I(X; h), q_X.
+- At the end, we put the best genome and the start genome into 6 new environments. Four change τ_E (× 0.25, 0.5, 2,
+  4), and two change the push (× 0.5, 2).
+
+**Sizes.** 20 000 lineages.
+
+| Rule | Question | Verdict |
+|---|---|---|
+| J4a | Checks | "pass" if, at every record, l(1) equals tr(M_XX) to 10⁻⁶ relative, l ≥ −10⁻⁹ (Lemma 1), and U_C ≤ q_X − l(0) + 10⁻⁹ (Theorem 1). If J4a fails, we stop and look for the error |
+| J4b | Does U_C rise before F? | Lineages where F rises by more than 0.1 and U_C by more than 10⁻³. g50 is the first record where a value makes half of its total change. Δ = g50(U_C) − g50(F). "U before F" if the 95 % bootstrap CI of the median Δ lies below 0. "U after F" if it lies above 0. Else "same time" |
+| J4c | Does U_C predict the fitness in new environments? | y = the mean over the 6 new environments of F(final genome) − F(start genome). Control: the gain of F in the training environment. "yes" if the 95 % bootstrap CI of the partial Spearman ρ(U_C, y | gain) lies above 0. We also give the partial ρ of l(1) − l(0) and of I(X; h) |
+| J4d | The price of the heat | Descriptive: ρ(λ, final U_C), the fraction of lineages with final U_C > 10⁻⁹, and U_C / q_X |
+
+**Expectations.** J4a "pass". J4d: ρ(λ, U_C) < 0, because heat costs fitness. No firm expectation for J4b and J4c.
+
+### J4c. Chemical networks that evolve (the nonlinear version of J4, added 2026-12-05, before the cluster run)
+
+**Why.** The J4 agent is linear and small. U_C is exact only for linear systems, so J4 uses a linear agent. J4c asks the
+same questions for the J3 chemical networks. These networks are nonlinear: the steady state moves nonlinearly with the
+genome, and the simulation at the end has no linear approximation. The fitness and U_C still come from the LNA around
+the steady state.
+
+**Model** (`experiments/e37_j4c_chem.py`, lineage j from the seed [3800, j]).
+- Lineage j takes the first J3 network k ≥ 10 000 000 + 50 j that has a path, at least one internal reaction, and a
+  start genome with a finite F (see below). These networks are not in the J3 list.
+- The genes are ln k⁺ and ln k⁻ of all reactions except the push. The push belongs to the environment.
+- The start genome is the drawn network, with the sensor reaction slower by the factor e⁵ in both directions. So at the
+  start the sensor reads the environment only weakly, as in J4.
+- Fitness F = −ln(Var(x_n) / x_n*²) − λ q_X, with λ ~ logU(10⁻³, 1). q_X is the heat rate of the LNA agent
+  (Theorem 1 with block noise, above).
+- F = −∞ if a gene is outside [ln 10⁻⁴, ln 10⁴], if there is no stable steady state, or if a species has fewer than
+  10 molecules (Ω x_i < 10). F = −∞ also if τ_E times the largest rate of B is above 2500 (the speed limit). The
+  steady state of a child starts from the steady state of its parent.
+- The selection is as in J4: 64 genomes, the best 16 are the parents, the best one stays, Gaussian mutations with
+  sd 0.1 on each gene, 500 generations, a record every 10 generations.
+- At the end, the best genome and the start genome go into the 6 new environments of J4. There is no speed limit in
+  the new environments.
+- At the end, we also simulate the start network and the final network with the chemical Langevin equation of J3. The
+  band is the same for the two networks: 2 sd of ln x_n of the start network (LNA). The cap is 10⁶ steps. With the
+  speed limit, each allowed genome needs at most 10⁶ steps (20 τ_E × 2500 / 0.05).
+
+**Why the speed limit.** In the first timing, evolution made the reactions much faster. One final network needed
+about 2 × 10⁹ simulation steps. Without a limit, the simulation of the final networks is not possible. A real cell
+also has a top speed for its reactions.
+
+**Sizes.** 10 000 lineages.
+
+| Rule | Question | Verdict |
+|---|---|---|
+| J4c-a | Checks | As J4a, at every record. If J4c-a fails, we stop and look for the error |
+| J4c-b | Does U_C rise before F? | As J4b |
+| J4c-c | Does U_C predict the fitness in new environments? | As J4c |
+| J4c-d | The price of the heat | Descriptive: as J4d, and also U_C / σ_chem |
+| J4c-e | Does the simulation agree with the LNA fitness? | Lineages where both simulations run. The survival gain is ln(survival of the final network / survival of the start network), intact runs. "agree" if the 95 % bootstrap CI of ρ(gain of F, survival gain) lies above 0. Else "no agreement" |
+| J4c-f | Does U_C predict the value of the sensor in the simulation? | The same lineages. "yes" if the 95 % bootstrap CI of ρ(final U_C, VoI_sim of the final network) lies above 0. Else "no". We also give the ρ of I(X; h) and of l(1) − l(0) |
+
+We also give the number of lineages without a start network, and the number of simulations that we skip (too stiff).
+
+**Expectations.** J4c-a "pass". J4c-e "agree". J4c-d: ρ(λ, U_C) < 0. No firm expectation for J4c-b, J4c-c and J4c-f.
+
+### Sizes and time (fixed 2026-12-05 from the timing on this PC)
+
+| Job | Tasks | Time on one core of this PC | Total |
+|---|---|---|---|
+| j3n | 2000 tasks of 500 networks | 1.05 s per network | about 290 core-hours |
+| j3s | 25 000 tasks of 20 networks | about 6 s per network | about 830 core-hours |
+| j4 | 2000 tasks of 10 lineages | about 27 s per lineage | about 150 core-hours |
+| j4c | 2000 tasks of 5 lineages | about 200 s per lineage (130 to 270 s in 4 lineages) | about 550 core-hours |
+
+The total is about 1800 core-hours. The task costs in the code add a margin (about 2100 core-hours), so the runner
+shows about 135 hours (5.6 days) on each machine at the start, if a core is as fast as a core of this PC. The two weeks
+have about 5400 core-hours. There is time for slower cores, and for a second run if a machine stops.
+
+**Change of machines (2026-12-06, before the run).** Four nodes of a PBS cluster, with 72 cores each, became free. The
+run goes on these nodes in place of the 2 machines. One PBS job takes one node and one slice: `--part 1/8` to
+`--part 8/8`. Each slice has about 265 core-hours by the task costs, so a job needs about 4 hours. Nothing else
+changes: the tasks, the seeds and the rules are the same. The seeds come from the network or lineage number, so the
+results do not depend on the machines.
+
+**Where it runs.** `cluster/run_cluster.py` (default jobs j3n, j3s, j4, j4c, output `cluster_out_j/`), started by
+`cluster/pbs_job.sh` in 8 jobs with `--part 1/8` to `--part 8/8`. Analysis on this PC: `python experiments/e35_j3_crn.py cluster_out_j`,
+`python experiments/e36_j4_evolve.py cluster_out_j` and `python experiments/e37_j4c_chem.py cluster_out_j`.
+
+## J3, J4 and J4c. Results (cluster run 2026-12-09, analysis on this PC)
+
+**The run.** 8 PBS jobs, each on one node of 72 cores, about 4 hours each. All 31 000 tasks are present, and the runner
+writes a task file only for a task without an error. The cluster had Python 3.9.25, and this PC has Python 3.14. The 8
+jobs wrote to one `progress.log` at the same time, so the log lost lines (`DATA.md`). Output:
+`results/e35_j3_crn.{json,md}`, `results/e36_j4_evolve.{json,md}` and `results/e37_j4c_chem.{json,md}`.
+
+**Checks after the data (not pre-registered).** Three checks failed or gave no value: J3a, J3d and J4c-a. The rules say:
+stop and look for the error. `experiments/e38_j_posthoc.py` does this, and writes `results/e38_j_posthoc.{json,md}`.
+All values in this section that come from E38 are checks after the data. The verdicts in the tables are the verdicts
+of the pre-registered rules. We do not change them.
+
+### The checks J3a and J4c-a: the check value is wrong, not l(1)
+
+The check compares l(1) of `used_flow` with l_M = tr(M_XX), where M = B − D inv(S) in floating point.
+
+| | J3a (999 998 networks) | J4c-a (510 000 records) |
+|---|---|---|
+| Relative difference above 10⁻⁶ | 270 networks | 41 173 records, in 1833 of 10 000 lineages |
+| Largest relative difference | 2.6 | 8 × 10²⁸⁷ (l_M = 0 exactly) |
+| σ_X ≥ 0, Lemma 1, Theorem 1 | pass | pass |
+
+E38 computes tr(M_XX) and q_X again with exact fractions, for the 8 worst networks of J3a and the 8 worst final
+networks of J4c-a (the final genome is in the output). In all 16, l(1) of the code equals the exact tr(M_XX) to
+3 × 10⁻⁷ or better. The check value l_M is the wrong one. S is badly conditioned in these networks (condition number
+7 × 10⁵ to 8 × 10¹³), and l_M is a small difference of two large numbers. In one J3 network, l_M was 976 on the cluster and 1287
+on this PC, against the exact value 12.2. q_X agrees with the exact value to 10⁻⁶ or better in 15 of the 16 networks.
+In the worst J3 network (condition number 8 × 10¹³), q_X is 15 % too large.
+
+So the code of l(1) is correct, and the check had a weak reference value. The verdicts stay "fail", because the rule
+said 10⁻⁶ relative. A better check is an exact or scaled tr(M_XX), or an absolute tolerance relative to tr|B_XX|.
+
+### The check J3d: NaN in 26 simulations
+
+The median of Var(ln x_n) (simulation over LNA) is NaN, so the verdict is "fail". In 26 of 201 198 simulations with
+Ω ≥ 1000, a trajectory reached x_n ≤ 0, and ln x_n is NaN. Without these 26 (E38), the median is 0.94, with
+10 % and 90 % quantiles 0.79 and 1.04. 0.94 is in [0.9, 1.1]. Also, 97 311 of the 500 000 networks (19 %) were too
+stiff for the simulation and were skipped, as the rules said.
+
+### J3. Results
+
+| Rule | Value | Verdict |
+|---|---|---|
+| J3a | See above. σ_X ≥ 1.5 × 10⁻⁵ in all networks | fail (the check value, see above) |
+| J3b | Smallest l: 2.5 × 10⁻¹³ | pass |
+| J3c | Smallest margin q_X − l(0) − U_C: 1.9 × 10⁻⁵ | pass |
+| J3d | Median NaN. Without the 26 NaN (E38): 0.94 | fail (NaN, see above) |
+| J3e | 151 118 networks without a path: largest \|U_C\| 7.2 × 10⁻¹². 74 320 simulated: VoI_sim = 0 exactly | pass |
+| J3f | ρ(m, U_C > 10⁻⁹) = 0.186 [0.184, 0.187] | rises with m |
+| J3g | U_C / q_X: median 0.034 [0.0013, 0.25]. U_C / σ_chem: median 5.0 × 10⁻⁵ [1.8 × 10⁻⁶, 6.9 × 10⁻⁴]. 381 778 networks | descriptive |
+| J3h | ρ(U_C, VoI_sim) = 0.70 [0.700, 0.704], 328 368 networks | yes |
+| J3h, against l(1) − l(0) | ρ = 0.080. Difference 0.62 [0.620, 0.626] | U_C better |
+| J3h, against I(X; h) | ρ = 0.043. Difference 0.66 [0.656, 0.663] | U_C better |
+
+J3f in detail: the fraction of networks with U_C > 10⁻⁹ is 0 for m = 0, 0.26 for m = 1, 0.37 for m = 2 and 0.42 for
+m = 3. From m = 4 to m = 18 it stays between 0.43 and 0.46. It does not depend on n (0.38 for each n from 2 to 6). The
+fraction of helpful networks follows the same curve, at 0.43 in all.
+
+J3h counts: 12 007 networks have VoI_sim > 2 se and U_C ≤ 10⁻⁹. 41 690 networks have U_C > 10⁻⁹ and VoI_sim ≤ 2 se.
+
+### J4. Results
+
+| Rule | Value | Verdict |
+|---|---|---|
+| J4a | 1 020 000 records. Largest relative difference of l: 4.4 × 10⁻¹¹. Smallest l: 0.0025. Smallest margin: 0.0027 | pass |
+| J4b | 11 897 lineages where F and U_C rise. Median Δ = 0 [−10, 0] generations. U_C first in 49 %, same record in 26 % | same time |
+| J4c | Partial ρ(U_C, y \| gain) = −0.43 [−0.445, −0.417], 20 000 lineages. l(1) − l(0): −0.45. I(X; h): −0.43 | no |
+| J4d | ρ(λ, final U_C) = −0.77 [−0.778, −0.768]. Final U_C > 10⁻⁹ in 90 %. U_C / q_X: median 0.11 [0.003, 0.76] | descriptive |
+
+The J4c verdict is "no", and the partial ρ is negative, with its CI below 0. With the same gain in the training
+environment, a lineage with a larger final U_C does worse in the new environments. The two other scores show the same.
+
+### J4c. Results
+
+| Rule | Value | Verdict |
+|---|---|---|
+| J4c-a | See above | fail (the check value, see above) |
+| J4c-b | 4418 lineages where F and U_C rise. Median Δ = −20 [−20, −20] generations. U_C first in 65 %, same record in 10 % | U before F |
+| J4c-c | Partial ρ(U_C, y \| gain) = −0.18 [−0.217, −0.141], 9889 lineages. l(1) − l(0): −0.16. I(X; h): −0.14 | no |
+| J4c-d | ρ(λ, final U_C) = −0.020 [−0.039, 0.0001]. Final U_C > 10⁻⁹ in 12 %. U_C / q_X: median 0.15 [3.4 × 10⁻⁷, 0.59]. U_C / σ_chem: median 2.1 × 10⁻⁹ [1.6 × 10⁻¹⁵, 2.4 × 10⁻⁷] | descriptive |
+| J4c-e | ρ(gain of F, survival gain) = −0.46 [−0.470, −0.440], 10 000 lineages. The survival gain is above 0 in 99.99 % | no agreement |
+| J4c-f | ρ(final U_C, VoI_sim) = 0.29 [0.27, 0.31]. I(X; h): 0.28. l(1) − l(0): 0.29 | yes |
+
+All 10 000 lineages found a start network. No simulation was too stiff.
+
+**The band of the simulation (E38, after the data).** In 99.7 % of the final networks, no trajectory leaves the band,
+so the survival of the final network is the full run. In the start networks, the median fraction of trajectories that
+leave the band is 0.98. So the survival gain depends almost only on the start network, and VoI_sim of the final
+network is 0 in 95 % of the lineages. J4c-e and J4c-f cannot separate the final networks. The "yes" of J4c-f comes
+from the 5 % of lineages with VoI_sim ≠ 0. The design used a band of 2 sd of the start network. Evolution lowered the
+variance far below that.
+
+**The speed limit (E38, after the data).** 80 % of the final networks need at least 90 % of the step cap (10⁶ steps),
+and 47 % need at least 99 %. So the speed limit binds in most lineages. Without it, evolution makes the reactions
+faster. The J4c results hold for evolution with this limit.
+
+### Against the expectations
+- J3a, J3d and J4c-a: expected "pass". They fail as written. In J3a and J4c-a the cause is the check value (exact
+  arithmetic, E38). In J3d the cause is 26 NaN values, and the median without them is in the range.
+- J3b, J3c, J3e, J4a: "pass", as expected.
+- J3f "rises with m", as expected. The rise stops at about m = 4.
+- J3g: U_C is a very small part of σ_chem (median 5 × 10⁻⁵), as expected.
+- J3h "yes" and "U_C better" than l(1) − l(0), as expected. Also "U_C better" than I(X; h), with no firm expectation.
+- J4d: ρ(λ, U_C) < 0, as expected. J4c-d: expected ρ < 0. The CI includes 0, so this expectation fails.
+- J4c-e: expected "agree". The verdict is "no agreement", and the band problem above makes the test weak.
+
+### What J3, J4 and J4c show
+1. In random chemical networks, U_C predicts the survival value of the sensor (ρ = 0.70 over 328 368 networks). The
+   learning rate l(1) − l(0) and the mutual information I(X; h) almost do not predict it (ρ = 0.08 and 0.04). This is
+   the main result: U_C separates the information that the network uses from the information that it only holds.
+2. The use of information starts with the first internal reaction. About 44 % of the networks with 4 or more reactions
+   use information. U_C costs a small part of the heat: about 3 % of q_X and 0.005 % of σ_chem (medians).
+3. In evolution, U_C does not predict the fitness in new environments. With the same training gain, the partial ρ is
+   below 0, in the linear agents (J4) and in the chemical networks (J4c). The other scores show the same.
+4. In the linear agents, U_C rises with F (same time). In the chemical networks, U_C rises 20 generations before F in
+   the lineages where both rise, but U_C rises in only 44 % of the lineages, and the final U_C is above 0 in only 12 %.
+5. Limits. The check of l(1) in floats fails in badly conditioned networks, and q_X can be wrong there (15 % in the
+   worst of 16 networks). The J4c simulation test is weak (the band), and the speed limit binds in most J4c lineages.
