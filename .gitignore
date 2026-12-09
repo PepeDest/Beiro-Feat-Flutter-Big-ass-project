@@ -15,7 +15,7 @@ paper/main.pdf
 
 # cluster runs (niches D, F, G)
 cluster_out*/
-results_cluster_out_*.zip
+results_cluster*.zip
 cluster_bundle_*.zip
 
 # Build outputs of pip install ./semcontrols

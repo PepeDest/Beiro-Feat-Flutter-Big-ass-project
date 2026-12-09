@@ -35,3 +35,8 @@ days on the 2 machines.
 
 Third update 2026-12-06 (before the run). Four nodes of a PBS cluster, with 72 cores each, are free. The run goes on
 them in 8 jobs, about 4 hours for each job. The tasks and the rules do not change.
+
+Results 2026-12-09. The cluster run is done. U_C predicts the survival value of the sensor in random chemical
+networks (J3h, rho = 0.70), much better than l(1) - l(0) and I(X; h). In evolution (J4, J4c), U_C does not predict the
+fitness in new environments. Three checks fail as written (J3a, J3d, J4c-a). The checks after the data show the cause:
+a weak check value and 26 NaN values, not an error in U_C. The details are in `docs/J.md`.
