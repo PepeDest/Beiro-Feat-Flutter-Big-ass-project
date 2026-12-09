@@ -12,11 +12,11 @@
 
 \newcommand{\Ffree}{F_{\mathrm{free}}}
 
-% DRAFT 1, 2026-12-09. Every number comes from docs/D.md, docs/F.md, docs/C.md and the files in results/.
-% Status: not compiled on this PC (no TeX). Compile on Overleaf with pdfLaTeX.
+% DRAFT 2, 2026-12-09. Split from paper_df after a referee report. Every number comes from docs/D.md and the files
+% results/e27_*. Status: not compiled on this PC (no TeX). Compile on Overleaf with pdfLaTeX.
 
 \title{How much viability needs no information?\\
-Zero-information controls in two agent models, and the free choices of Causal Leverage Density}
+Zero-information controls for two agent models of semantic information}
 \author{Alexander Beiro\\ \small Independent researcher}
 \date{}
 
@@ -26,18 +26,18 @@ Zero-information controls in two agent models, and the free choices of Causal Le
 \begin{abstract}
 Semantic information measures the part of the information about the environment that keeps a system viable. Two agent
 models of the Rochester group compute it by adding noise to the sensor of an agent: a forager that collects resources,
-and an agent that lowers the synchronization of a Kuramoto network. We rebuild both models from the papers, which give
+and an agent that lowers the synchronization of a Kuramoto network. A viability gain at full sensor noise is a gain
+that needs no information, and a semantic analysis must subtract it. We rebuild both models from the papers, which give
 no code, and add controls with zero information: an agent that turns or kicks at random, and an agent that reads but
-does not act. With $10^4$ to $10^5$ runs for each noise level and rules fixed before the runs, three results stand.
-(i) When the forager is fast, almost all of its viability needs information: a blind forager keeps only 1.4 to 3\,\%
-of the gain at speeds 20 to 30, but 30\,\% at speed 5. (ii) The blind Kuramoto agent keeps 4\,\% of the effect in the
-fully connected graph and 15\,\% in sparse graphs, so the effect at full noise is small, not a large heat-bath effect.
-(iii) The still agent gives zero effect, as it must. We do not reproduce several published numbers to the precision of
-our rules (for example, the forager threshold is 11\,\% below the geometric prediction, and the shift of the critical
-coupling is twice the published value). We list the open choices that we had to make. In a second part, we map 240
-free choices of Causal Leverage Density (CLD) on a negative control: passive bistable units against driven oscillators
-of the same life. The time of the measure matters most. No choice with a bias correction rates the oscillators higher.
-The only 4 choices that do are biased estimators. CLD needs a fixed time and estimator.
+does not act. We define $\Ffree$, the fraction of the viability gain that a blind agent keeps. With $10^4$ to $10^5$
+runs for each noise level and rules fixed before the runs: (i) when the forager is fast, almost all of its viability
+needs information ($\Ffree$ = 0.014 to 0.030 at speeds 20 to 30), but a slow forager keeps 30\,\% of its gain without
+information; (ii) the blind Kuramoto agent keeps 4\,\% of the effect in the fully connected graph and 15\,\% in sparse
+graphs, so the effect at full noise is small; (iii) the still agent gives zero, as it must. Our rebuild does not match
+several published numbers to the precision of our rules: the forager threshold is 11\,\% below the geometric
+prediction, and the shift of the critical coupling is twice the published value. We list every detail that the papers
+do not state and our choice for it. $\Ffree$ compares two agents in the same rebuilt model, so it depends less on these
+choices than the published numbers do.
 \end{abstract}
 
 \section{Introduction}
@@ -55,22 +55,30 @@ subtract this part. So we ask: \emph{how much of the viability of these agents n
 controls of zero information (Sec.~\ref{sec:controls}). To run the controls, we rebuilt both models, and we report how
 well our rebuild agrees with the published numbers (Sec.~\ref{sec:replication}).
 
-A second family of measures, Causal Leverage Density (CLD) \cite{Bartlett24,SowinskiEtAl25}, does not use the
-viability. It compares the future laws of a system with and without a scrambled bit. It leaves several choices open:
-the functional, the time of the measure, and the estimator. In a companion paper, one choice of CLD rated passive
-bistable units above driven oscillators of the same life \cite{Beiro26b}. Here we map 240 choices on the same units
-(Sec.~\ref{sec:cld}).
-
-All rules were fixed and committed before the runs. We report every verdict as written.
+All rules were fixed and committed before the runs. We report every verdict as written. A companion note maps the free
+choices of a different measure, Causal Leverage Density, on a negative control \cite{Beiro26f}.
 
 \section{The two models}\label{sec:models}
 
-\textbf{Forager} \cite{Sowinski23}. An agent with a fuel store $s$ moves at speed $v$ in a box of side $L=100$ with
-1000 resources at the start, a decay rate $\gamma=0.1$ and an influx that keeps about 1000 resources. Each time step
-($\Delta t=0.02$) costs fuel; a harvest within radius $r=1$ gives $\epsilon=0.1$. When a resource is within the sensing
-radius $R$, the agent turns towards it; the intervention rotates this heading by an angle uniform on $[-\pi\eta,\pi\eta]$.
-The viability $V$ is the mean life. The paper predicts a threshold at $\eta_c=\arcsin(r/R)/\pi$ (its Eq.~(4)), a value
-at $\eta=1$ of $(s_0/\mu)/(1-v/v^\star)$ (its Eq.~(11)), and a lower bound on $V$ below the threshold (its Eq.~(9)).
+\textbf{Forager} \cite{Sowinski23}. Units: time $S/\mu$, length $r$. An agent with a fuel store $s$ (start $s_0=0.5$)
+moves at speed $v$ in a box of side $L=100$. At the start, 1000 resources lie at uniform places. In each time step
+($\Delta t=0.02$), each resource decays with probability $1-e^{-\gamma\Delta t}$ ($\gamma=0.1$), and a Poisson number of
+new resources (mean 2) appears at uniform places, so the number stays near 1000. The agent has a state $(s,\tau,\hat
+n,x)$, with a heading $\hat n$ and a flag $\tau$ that \emph{locks} a target. One step (Appendix~B and Fig.~1 of
+Ref.~\cite{Sowinski23}):
+\begin{enumerate}
+\item The run ends if $s\le0$. Let $y_1$ be the nearest resource.
+\item If $|y_1|\le r$: harvest ($s\to\min(s+\epsilon,S)$ with $\epsilon=0.1$ and $S=1$), set $\tau=0$, and do not move.
+\item Else, if $\tau=1$ (a target is locked): pay fuel ($s\to s-\mu\Delta t$) and move straight, $x\to x+v\hat n\Delta t$.
+\item Else, if $|y_1|\le R$ (a detection): set $\tau=1$, set $\hat n$ to the direction of $y_1$ rotated by the sensor
+noise, pay fuel and move.
+\item Else: pay fuel and move straight. Reflect at the walls.
+\end{enumerate}
+The intervention rotates the heading at a detection by an angle uniform on $[-\pi\eta,\pi\eta]$. Because of the lock,
+the noise acts once for each target, not at each step. A locked agent with a wrong heading moves straight until it
+meets a resource by chance or the walls turn it. The viability $V$ is the mean life. The paper predicts a threshold at
+$\eta_c=\arcsin(r/R)/\pi$ (its Eq.~(4)), a value at $\eta=1$ of $(s_0/\mu)/(1-v/v^\star)$ (its Eq.~(11)), and a lower
+bound on $V$ below the threshold (its Eq.~(9)).
 
 \textbf{Kuramoto agent} \cite{SowinskiFrankGhoshal24}. Oscillators $\dot\theta_i=\omega_i+\sigma\sum_jA_{ij}\sin(\theta_j-
 \theta_i)$ on a fully connected graph ($N=1024$, $\sigma=K/N$), a Poisson graph or a scale-free graph ($N\approx1000$,
@@ -80,9 +88,9 @@ an interval of width $2\pi\eta$ around the true mean phase. The efficacy is $E=1
 the order parameter.
 
 \textbf{Open choices.} Neither paper gives code. Table~\ref{tab:choices} (Appendix) lists the details that the papers
-do not state, and our choice for each. Two of them matter: the forager needs a cap on the fuel store (without it, fast
-agents mostly live past $10^4$ time units, while the paper shows finite lives), and the Kuramoto model needs an
-integration scheme and a rule for the timing of the jumps.
+do not state, and our choice for each. Two of them matter most: the forager needs a cap on the fuel store (without it,
+most runs at $v=25$ and 30 reach the limit of $10^4$ time units, while the paper shows finite lives), and the Kuramoto
+model needs an integration scheme and a rule for the timing of the jumps.
 
 \section{Controls with zero information}\label{sec:controls}
 
@@ -100,7 +108,7 @@ confidence intervals \cite{Efron79} use 1000 resamples of runs (forager) or grap
 \begin{itemize}
 \item \textbf{The fast forager needs information for almost all of its viability.} $\Ffree$ of the blind forager falls
 from 0.30 at $v=5$ to 0.030 at $v=20$ and 0.014 at $v=30$ ($R=4$). At $v=20$ it is 0.15 for $R=2$ and 0.016 for $R=8$.
-The deaf forager gives values 0.003 to 0.014 higher than the blind one. Before the run we expected $\Ffree<0.1$; this
+The deaf forager gives values 0.003 to 0.014 higher than the blind one. Before the run we expected $\Ffree<0.1$. This
 holds for $v\ge15$, not for $v=5$ and 10. A slow forager in this model gets a large part of its life from the food it
 meets by chance.
 \item \textbf{The blind Kuramoto agent keeps a small part of the effect.} $\Ffree=0.040$ [0.035, 0.046] in the fully
@@ -166,7 +174,7 @@ D2d & A threshold only in the fully connected graph & a two-segment fit wins in 
 \end{table}
 
 \textbf{Size of the differences.} The forager threshold is 11\,\% below Eq.~(4) at $R=4$, and it falls with the speed
-(0.090 at $v=5$, 0.066 at $v=30$); at $R=8$ it agrees. $V(\eta=1)$ is within 10\,\% of Eq.~(11) at all speeds. In the
+(0.090 at $v=5$, 0.066 at $v=30$). At $R=8$ it agrees. $V(\eta=1)$ is within 10\,\% of Eq.~(11) at all speeds. In the
 Kuramoto model, the shift of the critical coupling is about twice the published value and the efficacy about half.
 
 \textbf{The transition is not sharp.} The life of the forager falls slowly from $\eta=0$ (Fig.~\ref{fig:d}a), and near
@@ -174,81 +182,30 @@ $\eta_c$ it falls faster than Eq.~(9) allows (at $\eta=0.080$, $V$ has fallen by
 two-segment fit therefore puts the break below Eq.~(4). The peak of the smoothed derivative, a second descriptive
 estimator, gives 0.0915.
 
-\textbf{Possible causes (not tested).} The open choices of Table~\ref{tab:choices}: the wall rule, the fuel cap, the
-integration scheme, the jump rule and the degree law of the scale-free graph. We cannot separate their effects without
-the code of the authors, and we do not claim that the published numbers are wrong. The controls of
-Sec.~\ref{sec:controls} depend much less on these choices, because each compares two agents in the same rebuilt model.
-
-\section{The free choices of Causal Leverage Density}\label{sec:cld}
-
-\textbf{Measure.} CLD starts from a known state, scrambles a part of it, and compares the future laws:
-$\chi = D(p\,\|\,\hat p)/\Omega_\mathrm{scr}$ \cite{Bartlett24,SowinskiEtAl25}. The papers use the Jensen--Shannon
-divergence and note that other functionals need a test. They leave open the time of the measure: the value at one time
-($\chi_1$), or a time average ($\chi_3$).
-
-\textbf{Control.} 840 underdamped units with state $(x,v)$ from a companion study \cite{Beiro26a}, in 7 draws: passive
-``rocks'' in a double well at equilibrium, and oscillators kept on a limit cycle by an energy-pumping friction
-\cite{SchweitzerEbelingTilch98,Romanczuk12}. The life $V$ of a unit is its mean exit time from its typical states. A
-flux cut (drive off) does not change the life of a rock, and it shortens the life of the oscillators (about 23 times
-in the median), with no overlap between the two classes \cite{Beiro26a}. We scramble the bit $b=\mathrm{sign}(x)$
-($\Omega_\mathrm{scr}=1$ bit); the mirror symmetry $(x,v)\to(-x,-v)$ of all units makes the scrambled law exact. Neither
-class uses information about an environment. But a measure of meaning should not rate a passive memory above a
-structure that a drive keeps alive. The score of a choice is the stratified AUC $P(\text{rock}>\text{oscillator})$ in
-tertiles of $\log V$, averaged over the 7 draws, with 10\,000 bootstrap resamples of draws. A choice ``passes'' if the
-interval is below 0.5.
-
-\textbf{Choices.} $5\times3\times2\times4\times2=240$: five functionals (Jensen--Shannon, both Kullback--Leibler
-directions, squared Hellinger, total variation), three histograms ($20^2$, $40^2$, $80^2$ cells), two group sizes
-(20\,000 or 80\,000 walkers), four times ($\chi_3$ on $[0,\tau^*]$, $\chi_1$ at $\tau^*$, $\chi_3$ on $[0,V]$, and
-$\chi$ at the own lag $V/2$; $\tau^*$ is the median rock life of the draw), and two estimators (with or without the
-subtraction of the histogram bias, measured on a group whose bit is already scrambled).
-
-\textbf{Results} (Fig.~\ref{fig:f}).
-\begin{itemize}
-\item The choice of the companion study gives its value again: AUC 0.711 [0.671, 0.750] (\textbf{agrees}).
-\item Of 240 choices, 4 pass, 169 rate the rocks higher, and 67 show no difference. Before the run we expected the own
-lag and $[0,V]$ to pass; they do not.
-\item The time matters most: the median range of the AUC when only one choice changes is 0.175 for the time, 0.067 for
-the functional, 0.019 for the histogram, 0.011 for the walkers and 0.007 for the bias. At the own lag $V/2$, 48 of 60
-choices show no difference.
-\item \textbf{The 4 passes come from the bias of the estimator} (a check after the data). All four use $\chi_1$ at
-$\tau^*$, $80^2$ cells, 20\,000 walkers and no bias correction (AUC 0.403 to 0.427). With the correction, the same four
-give 0.64 to 0.66 and rate the rocks higher. With 20\,000 walkers in 6400 cells the empty-cell bias is large at
-$\tau^*$, where CLD itself is small.
-\end{itemize}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/fig_f.pdf}
-\caption{The stratified AUC of 240 choices of CLD on 840 rocks and oscillators, grouped by the time of the measure. An
-AUC above 0.5 rates the passive rocks above the driven oscillators of the same life. Circles: the 4 choices whose
-interval is below 0.5. All four use no bias correction.}
-\label{fig:f}
-\end{figure}
-
-So the failure of CLD on this control does not come from one choice: no corrected estimator passes. A reader who picks
-one time, a fine grid, few walkers and no correction can find a ``pass'', but it measures the estimator. A flux cut,
-which compares the life with and without the drive, separates the two classes without overlap \cite{Beiro26a}.
+\textbf{Possible causes (not tested).} (1) The open choices of Table~\ref{tab:choices}: the wall rule, the fuel cap,
+the integration scheme, the jump rule and the degree law of the scale-free graph. (2) The discrete step of the forager:
+at $v=30$ one step moves $v\Delta t=0.6$, which is 60\,\% of the harvest radius $r$. A geometric threshold assumes a
+continuous path, so a coarse step can give a threshold that depends on the speed, as in rule D1c. Our rebuild has the
+target lock of Ref.~\cite{Sowinski23} (Sec.~\ref{sec:models}), so the noise is not drawn again at each step. We did not
+run a sweep over these choices. We cannot separate their effects without the code of the authors, and we do not claim
+that the published numbers are wrong.
 
 \section{Discussion}
 
 \textbf{For semantic information in agent models.} A noise sweep on the sensor gives a viability curve, but not all of
 the viability needs information. In the fast forager almost all of it does, which supports the semantic reading of the
-model; in the slow forager, 30\,\% of the gain survives without information. We suggest reporting $\Ffree$ with every
-viability curve. The controls are cheap: one extra agent per setting.
+model. In the slow forager, 30\,\% of the gain survives without information. We suggest reporting $\Ffree$ with every
+viability curve. The controls are cheap: one extra agent per setting. $\Ffree$ compares two agents in the same rebuilt
+model, so an open choice that moves both agents moves $\Ffree$ less than it moves a published number.
 
 \textbf{For the published numbers.} Our rebuild differs from several published values, by 10\,\% (forager threshold)
 to a factor 2 (Kuramoto shift). We do not know whether the differences come from our open choices or from the original
-code. Code from the authors would settle this.
+code. Code or the missing details from the authors would settle this.
 
-\textbf{For CLD.} The verdict of CLD on a passive system depends most on the time of the measure, and a pass needs an
-uncorrected estimator. A definition of CLD needs a fixed time and a bias-corrected estimator, and a test on a control
-with known answer, such as the units used here.
-
-\textbf{Limits.} One rebuild of each model, with our open choices. The controls test the absence of information, not the
-mechanism by which information helps. The CLD map uses one control and one scrambled bit. Our related work on a
-measure of used information with a thermodynamic price is in Ref.~\cite{Beiro26c}, and an essay on information in
-living systems is in Ref.~\cite{Bartlett25}.
+\textbf{Limits.} One rebuild of each model, with our open choices, and no sweep over these choices. The controls test
+the absence of information, not the mechanism by which information helps. Our related work on a measure of used
+information with a thermodynamic price is in Ref.~\cite{Beiro26c}, and an essay on information in living systems is in
+Ref.~\cite{Bartlett25}.
 
 \appendix
 \section{Open choices of our rebuild}\label{app:choices}
@@ -266,6 +223,7 @@ Move at a detection (no $v$ in the formula) & $x+v\hat n\Delta t$ \\
 Initial heading & uniform \\
 Fuel cap & $s\mapsto\min(s+\epsilon,S)$, $S=1$ (the ``maximum stored energy'' of Table II). Without it, most runs at $v=25$ and 30 reach the limit of $10^4$ time units \\
 Fuel cost on a harvest step & none \\
+Target lock & as in Fig.~1 of Ref.~\cite{Sowinski23}: the flag $\tau$ is set at a detection and cleared at a harvest. The sensor noise is drawn once per detection \\
 Maximum time & $10^4$; no run reached it \\
 \midrule
 \multicolumn{2}{@{}l}{\emph{Kuramoto agent} \cite{SowinskiFrankGhoshal24}} \\
@@ -282,15 +240,15 @@ Synchronized range & $K\in[2.5,4]$ (fully connected) \\
 \end{table}
 
 \section*{Pre-registration and deviations}
-The rules (D1--D3, F1) are in \texttt{docs/D.md} and \texttt{docs/F.md}, committed before the runs. One test before any
-run (40 runs per speed at $\eta=0$) showed that most fast foragers without a fuel cap reach the time limit; we added the cap and wrote
-the reason before the run. The analysis of the 4 CLD passes with the bias correction is a check after the data.
+The rules (D1--D3) are in \texttt{docs/D.md}, committed before the runs. One test before any run (40 runs per speed at
+$\eta=0$) showed that most fast foragers without a fuel cap reach the time limit. We added the cap and wrote the reason
+before the run.
 
 \section*{Code and data}
-\url{https://github.com/PepeDest/Beiro-Feat-Flutter-Big-ass-project}: \texttt{experiments/e27\_d\_rochester.py} (both
-models and the controls), \texttt{experiments/e28\_f\_cld\_map.py} (CLD), the rules in \texttt{docs/D.md} and
-\texttt{docs/F.md}, and the result files \texttt{results/e27\_*} and \texttt{results/e28\_*}. The runs took 22 hours on
-each of two 8-core machines.
+Repository: \url{https://github.com/PepeDest/Beiro-Feat-Flutter-Big-ass-project}. Files:
+\texttt{experiments/e27\_d\_rochester.py} (both models and the controls), the rules in \texttt{docs/D.md}, and the
+result files \texttt{results/e27\_*}. The runs took 22 hours on each of two 8-core machines. A permanent archive with a
+DOI will follow before journal submission.
 
 \section*{Use of generative AI}
 The code, the analyses and a first draft of this text were produced with substantial help from Claude (Anthropic), a

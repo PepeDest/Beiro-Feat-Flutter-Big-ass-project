@@ -1,6 +1,6 @@
-# Paper D+F: arXiv source
+# Paper F: arXiv source
 
-How much viability needs no information? Zero-information controls in two agent models, and the free choices of Causal Leverage Density. Source of the results: `docs/D.md`, `docs/F.md`, `results/e27_*` and `results/e28_*`.
+The free choices of Causal Leverage Density: 240 estimators on a negative control. Source of the results: `docs/C.md`, `docs/F.md`, `results/e26_*` and `results/e28_*`. This paper and paper D were one paper (`paper_df`) until a referee report on 2026-12-09 asked to split them.
 
 | File | What |
 |---|---|
@@ -12,7 +12,7 @@ How much viability needs no information? Zero-information controls in two agent 
 
 ## Build the PDF
 
-On Overleaf: upload `paper_df_overleaf.zip`, then compile with pdfLaTeX. With a TeX distribution, from this folder:
+On Overleaf: upload `paper_f_overleaf.zip`, then compile with pdfLaTeX. With a TeX distribution, from this folder:
 
 ```bash
 pdflatex main
@@ -23,15 +23,15 @@ pdflatex main
 
 ## Upload to arXiv
 
-1. Make a `.zip` of `main.tex`, `refs.bib` and `figures/`. Do not include `.aux`, `.log` or `.pdf` files. `paper_df_overleaf.zip` is
+1. Make a `.zip` of `main.tex`, `refs.bib` and `figures/`. Do not include `.aux`, `.log` or `.pdf` files. `paper_f_overleaf.zip` is
    this zip.
 2. Title: copy it from `main.tex`. Do not write it in capital letters.
 3. Authors: `Alexander Beiro`.
 4. Abstract: paste `abstract_arxiv.txt`. Do not write the word "Abstract".
-5. Categories: `physics.bio-ph` as primary, with `nlin.AO` and `q-bio.PE` as cross-lists.
-6. Comments field: "N pages, 2 figures. Pre-registered. Code and data at the URL in the paper". Replace N with the page count of the Overleaf PDF.
+5. Categories: `physics.bio-ph` as primary, with `nlin.AO` and `q-bio.QM` as cross-lists.
+6. Comments field: "N pages, 1 figure. Pre-registered. Code and data at the URL in the paper". Replace N with the page count of the Overleaf PDF.
 7. A first submission to a category needs an endorsement from an arXiv author in that area.
-8. The companion papers are cited as `Beiro26a`, `Beiro26b` and `Beiro26c` in `refs.bib`. When they have arXiv numbers,
+8. The companion papers are cited as `Beiro26a`, `Beiro26b`, `Beiro26c` and `Beiro26d` in `refs.bib`. When they have arXiv numbers,
    add `eprint={...}` and `archivePrefix={arXiv}` to each entry.
 
 The code and data link in the paper must point to a public repository.

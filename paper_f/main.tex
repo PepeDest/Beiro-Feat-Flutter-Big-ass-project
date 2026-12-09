@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+% DRAFT 2, 2026-12-09. Split from paper_df after a referee report. Every number comes from docs/C.md, docs/F.md and
+% the files results/e26_* and results/e28_*. Status: not compiled on this PC (no TeX). Compile on Overleaf.
+
+\title{The free choices of Causal Leverage Density:\\ 240 estimators on a negative control}
+\author{Alexander Beiro\\ \small Independent researcher}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Causal Leverage Density (CLD) scores how much a scrambled bit of a system changes the law of its future. It has been
+proposed as a measure of the information that a living system uses. Its definition leaves the functional, the time of
+the measure and the estimator open. We map 240 of these choices on a negative control with a known answer: 840 noisy
+underdamped units, half of them passive bistable ``rocks'' at equilibrium, and half of them oscillators that an active
+friction keeps on a limit cycle. We compare the two classes inside bins of equal lifetime. A flux cut (the drive switched off) separates
+the two classes without overlap. We ask whether CLD rates the driven oscillators above the passive rocks of the same
+life. The time of the measure matters most (median range of the AUC 0.175 when only the time changes). Of 240 choices,
+169 rate the passive rocks higher, 67 show no difference, and 4 rate the oscillators higher. All 4 use an estimator
+without bias correction, and with the correction the same 4 rate the rocks higher (AUC 0.64 to 0.66). So no
+bias-corrected choice of CLD passes this control. We also note that CLD is positive for both classes, although neither
+uses information about an environment. A definition of CLD needs a fixed time, a bias-corrected estimator and a test on
+controls with a known answer. The rules were fixed before the runs.
+\end{abstract}
+
+\section{Introduction}
+
+A measure of the information that a living system uses should see the difference between a structure that a drive
+keeps alive and a structure that only remembers its start. Causal Leverage Density (CLD) \cite{Bartlett24,SowinskiEtAl25}
+starts from a known state, scrambles a part of it, and compares the future laws with and without the scrambling. It
+does not need a viability function, which makes it easy to apply. But it leaves several choices open: the functional
+that compares the laws, the time of the measure, and the estimator.
+
+In a companion paper, one choice of CLD rated passive bistable units above driven oscillators of the same life
+\cite{Beiro26b}. A reader can ask whether another choice gives the right order. Here we map 240 choices on the same
+units, with rules fixed before the runs.
+
+\textbf{What the control tests.} Neither a rock nor an oscillator senses an environment. So the control does not ask
+whether CLD measures \emph{semantic} information: a semantic measure should give zero to both classes. It asks a
+narrower question. If CLD is a sign of organization that a drive keeps (a dissipative structure, or a biosignature),
+then it should rate the driven oscillators above the passive rocks of the same life. We read the result in both ways in
+Sec.~\ref{sec:discussion}.
+
+\section{The control}\label{sec:control}
+
+\textbf{Units.} Each unit has a position $x$ and a velocity $v$, with
+\begin{equation}
+dx = v\,dt,\qquad dv = \big(-U'(x) - \gamma(v)\,v\big)\,dt + \sqrt{2\gamma_0 T}\,dW,
+\end{equation}
+$\gamma_0=1$ and $T=0.1$. We integrate with the Euler--Maruyama method (first the velocity, then the position with the
+new velocity), $dt=0.01$.
+\begin{itemize}
+\item \textbf{Rock:} a double well $U(x)=h\,(x^2-1)^2$ with constant friction $\gamma=\gamma_0$. The barrier $h/T$ is
+log-uniform on $[1.5,4]$. A rock is at equilibrium: it has no drive.
+\item \textbf{Oscillator:} a harmonic well $U(x)=\omega_0^2x^2/2$, with $\omega_0$ log-uniform on $[0.5,2]$, and the
+active Rayleigh friction of the energy-depot model \cite{SchweitzerEbelingTilch98,Romanczuk12},
+$\gamma(v)=\gamma_0-\alpha+\beta v^2$, with $\alpha$ uniform on $[1.5,3]$ and $\beta=(\alpha-\gamma_0)/v_0^2$, $v_0$
+uniform on $[1,1.5]$. The friction is negative at low speed, so the drive pumps energy in and keeps a limit cycle. With
+the drive off (the flux cut), $\gamma=\gamma_0$ and the unit relaxes to equilibrium.
+\end{itemize}
+Each of 7 draws (seeds 2026 to 2032) has 60 rocks and 60 oscillators, so there are 840 units.
+
+\textbf{Typical states and life.} The start states are 2000 samples after a burn-in of 200 time units with the drive on
+(rocks start near $x=\pm1$, oscillators on their cycle). A rock dies when it reaches the core of the other well
+($s\,x<-0.5$, with $s$ the sign of $x$ at the start, and only starts with $|x|>0.5$ count). An oscillator dies when its
+energy $E=v^2/2+\omega_0^2x^2/2$ falls below $0.25\,E_\mathrm{cyc}$, with $E_\mathrm{cyc}$ the median energy after the
+burn-in. The life $V$ of a unit is the total time alive divided by the number of deaths. A flux cut does not change the
+life of a rock, and it shortens the life of an oscillator by a factor of about 23 in the median, with no overlap between
+the two classes \cite{Beiro26a}.
+
+\textbf{Scrambled bit.} We scramble $b=\mathrm{sign}(x)$: each walker goes to $(-x,-v)$ with probability $1/2$
+($\Omega_\mathrm{scr}=1$ bit). All units are symmetric under $(x,v)\to(-x,-v)$, so the scrambled law is exact and the
+dynamics do not change.
+
+\textbf{Score.} The stratified AUC $P(\text{rock}>\text{oscillator})$ in tertiles of $\log V$ (bins with at least 5
+units of each class, at least 2 bins), averaged over the 7 draws, with 10\,000 bootstrap resamples of draws. A choice
+``passes'' if the 95\,\% interval is below 0.5, which means that it rates the oscillators higher.
+
+\section{The choices}\label{sec:choices}
+
+CLD is $\chi = D(p\,\|\,\hat p)/\Omega_\mathrm{scr}$, with $p$ the future law from the known state and $\hat p$ the law
+from the scrambled state \cite{Bartlett24,SowinskiEtAl25}. The papers use the Jensen--Shannon divergence and note that
+other functionals need a test. They leave open the time of the measure: the value at one time ($\chi_1$) or a time
+average ($\chi_3$). We map $5\times3\times2\times4\times2=240$ choices:
+\begin{itemize}
+\item five functionals: Jensen--Shannon, both Kullback--Leibler directions, squared Hellinger, total variation;
+\item three histograms of $(x,v)$: $20^2$, $40^2$ or $80^2$ cells;
+\item two group sizes: 20\,000 or 80\,000 walkers;
+\item four times: $\chi_3$ on $[0,\tau^*]$, $\chi_1$ at $\tau^*$, $\chi_3$ on $[0,V]$, and $\chi_1$ at the own lag
+$V/2$ of each unit ($\tau^*$ is the median rock life of the draw);
+\item two estimators: with or without the subtraction of the histogram bias, which we measure on a second group whose
+bit is already scrambled.
+\end{itemize}
+
+\section{Results}\label{sec:results}
+
+\begin{itemize}
+\item The choice of the companion study gives its value again: AUC 0.711 [0.671, 0.750] (\textbf{agrees}).
+\item Of 240 choices, 4 pass, 169 rate the rocks higher, and 67 show no difference (Fig.~\ref{fig:f}). Before the run we
+expected the own lag and $[0,V]$ to pass. They do not.
+\item The time matters most: the median range of the AUC when only one choice changes is 0.175 for the time, 0.067 for
+the functional, 0.019 for the histogram, 0.011 for the walkers and 0.007 for the bias. At the own lag $V/2$, 48 of 60
+choices show no difference.
+\item \textbf{The 4 passes come from the bias of the estimator} (a check after the data). All four use $\chi_1$ at
+$\tau^*$, $80^2$ cells, 20\,000 walkers and no bias correction (AUC 0.403 to 0.427). With the correction, the same four
+give 0.64 to 0.66 and rate the rocks higher.
+\end{itemize}
+
+\textbf{Why the bias helps the oscillators (a reading, not tested).} With 20\,000 walkers in 6400 cells, there are
+about 3 walkers per cell. The plug-in divergence between two finite samples is then positive even when the two laws
+are equal, and the bias grows with the number of cells that the law fills. At $\tau^*$ an oscillator has lost much of
+its phase, so its law fills a ring of cells around the cycle. A rock fills two small regions near the bottoms of its
+wells. So the bias adds more to the oscillators, and at $\tau^*$ the true CLD is small (median $\chi_1(\tau^*)$: 0.0019
+to 0.0028 bits for rocks, 0.0003 to 0.0014 bits for oscillators), so the bias can change the order.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig_f.pdf}
+\caption{The stratified AUC of 240 choices of CLD on 840 rocks and oscillators, grouped by the time of the measure. An
+AUC above 0.5 rates the passive rocks above the driven oscillators of the same life. Circles: the 4 choices whose
+interval is below 0.5. All four use no bias correction.}
+\label{fig:f}
+\end{figure}
+
+\section{Discussion}\label{sec:discussion}
+
+\textbf{As a sign of driven organization.} The failure of CLD on this control does not come from one choice: no
+bias-corrected choice passes. A reader who picks one time, a fine grid, few walkers and no correction can find a
+``pass'', but it measures the estimator. CLD sees how long the bit $\mathrm{sign}(x)$ stays in memory, and a rock keeps
+its well for a time of the order of its life. A flux cut, which compares the life with and without the drive,
+separates the two classes without overlap \cite{Beiro26a}.
+
+\textbf{As a semantic measure.} Neither class uses information about an environment, so a semantic measure should give
+zero to both. CLD is positive for both: the median $\chi_3$ on $[0,\tau^*]$ is 0.051 to 0.054 bits for rocks and 0.027 to
+0.042 bits for oscillators, in every draw. CLD measures the persistence of a bit, not its use.
+
+\textbf{What a definition needs.} A fixed time, a bias-corrected estimator, and a test on controls with a known answer,
+such as the units here. Our tests of other semantic measures on controls of this kind are in
+Refs.~\cite{Beiro26b,Beiro26c}, and controls for agent models are in Ref.~\cite{Beiro26d}.
+
+\textbf{Limits.} One family of units and one scrambled bit. The control is in two dimensions, where a histogram is
+still possible. The bias mechanism above is a reading, and we did not test it.
+
+\section*{Pre-registration and deviations}
+The rules (F1) are in \texttt{docs/F.md}, and the rules of the control (C2) are in \texttt{docs/C.md}, both committed
+before the runs. The analysis of the 4 passes with the bias correction is a check after the data.
+
+\section*{Code and data}
+Repository: \url{https://github.com/PepeDest/Beiro-Feat-Flutter-Big-ass-project}. Files:
+\texttt{src/vlife/nonlinear.py} (the units), \texttt{experiments/e26\_c2\_rocks.py} (the control and the life),
+\texttt{experiments/e28\_f\_cld\_map.py} (the map), and the result files \texttt{results/e26\_*} and
+\texttt{results/e28\_*}. A permanent archive with a DOI will follow before journal submission.
+
+\section*{Use of generative AI}
+The code, the analyses and a first draft of this text were produced with substantial help from Claude (Anthropic), a
+generative AI model, under the direction of the author. The author takes full responsibility for all contents of this
+paper.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

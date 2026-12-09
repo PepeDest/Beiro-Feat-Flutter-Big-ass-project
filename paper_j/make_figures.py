@@ -60,10 +60,14 @@ def fig_j3():
     a.legend(frameon=False, loc="lower right", fontsize=8)
     a.set_title("(a) when chemistry uses information", fontsize=9, loc="left")
     h = r["J3h"]
-    bars(b, [r"$U_C$", r"$l(1)-l(0)$", r"$I(X;h)$"], [h["U"]["rho"], h["vs_dl"]["rho_b"], h["vs_I"]["rho_b"]],
-         [h["U"]["ci"], None, None], [BLUE, ORANGE, AQUA])
+    # post-hoc (experiments/e38b_j_referee.py): the yes/no gate "the sensor helps"
+    g = json.loads((ROOT / "results" / "e38b_j_referee.json").read_text())["ablation"]
+    MUTED = "#8a8a8a"
+    bars(b, [r"$U_C$", r"$l(1)-l(0)$", r"$I(X;h)$", "helps?\n(post hoc)"],
+         [h["U"]["rho"], h["vs_dl"]["rho_b"], h["vs_I"]["rho_b"], g["rho_gate"][0]],
+         [h["U"]["ci"], None, None, g["rho_gate"][1:]], [BLUE, ORANGE, AQUA, MUTED])
     b.set_ylabel(r"Spearman $\rho$ with VoI$_{\rm sim}$")
-    b.set_ylim(0, 0.85)
+    b.set_ylim(0, 0.95)
     b.set_title(f"(b) {h['n']:,} simulated networks".replace(",", " "), fontsize=9, loc="left")
     fig.tight_layout()
     for ext in ("pdf", "png"):

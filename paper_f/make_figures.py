@@ -1,9 +1,8 @@
-"""Figures of the paper "Zero-information controls in two agent models, and the free choices of CLD" (paper_df/).
+"""Figure of the paper "The free choices of Causal Leverage Density" (paper_f/).
 
-    python paper_df/make_figures.py          (from the repository root)
+    python paper_f/make_figures.py          (from the repository root)
 
-Reads results/e27_d_rochester.json and results/e28_f_cld_map.json. Writes paper_df/figures/fig_d.{pdf,png} and
-paper_df/figures/fig_f.{pdf,png}. Colors: the validated categorical palette of the dataviz skill.
+Reads results/e28_f_cld_map.json. Writes paper_f/figures/fig_f.{pdf,png}. Colors: the validated categorical palette of the dataviz skill.
 """
 import json
 import pathlib
@@ -14,7 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-OUT = ROOT / "paper_df" / "figures"
+OUT = ROOT / "paper_f" / "figures"
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
 TEXT, GRID, MUTED = "#191919", "#d9d9d9", "#666666"
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": MUTED, "axes.labelcolor": TEXT, "xtick.color": TEXT,
@@ -109,6 +108,5 @@ def fig_f():
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    fig_d()
     fig_f()
     print("wrote", sorted(p.name for p in OUT.iterdir()))

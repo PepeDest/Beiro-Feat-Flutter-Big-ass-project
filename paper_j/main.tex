@@ -38,15 +38,17 @@ systems, the second law of a subsystem prices the learning rate, and the observe
 transfer entropy, which is larger. A search finds linear agents whose observed semantic information is 500 times their
 heat rate. So the observed semantic information has no price of its own. We define a new measure, the used flow
 $U_C$: the smallest learning rate, above the learning rate with the sensor channel scrambled, that a causal filter on
-the channel allows while the viability stays the same. We prove that $U_C$ is at most the heat rate of the agent. In
-2400 linear systems, $U_C$ is almost always the plain difference of two learning rates, and the bound is loose
-(median $U_C$ is 0.2--0.7\,\% of the heat). On negative controls, $U_C$ is exactly zero without feedback, where the
-learning-rate difference is positive. In one million random mass-action chemical reaction networks in a fluctuating
-environment, the use of information starts with the first internal reaction and reaches about 44\,\% of the
-networks. In 328\,368 simulated networks, $U_C$ predicts the survival gain from the sensor (Spearman $\rho = 0.70$),
-and the learning-rate difference ($\rho = 0.08$) and the mutual information ($\rho = 0.04$) almost do not. In 30\,000
-lineages of evolving agents, linear and chemical, $U_C$ does not predict the fitness in new environments. All rules
-were fixed before the runs. Three code checks failed as written, and we report them with their cause.
+the channel allows while the viability stays the same. We prove that $U_C$ is at most the heat rate of the agent. For a
+scalar Markov environment, the learning rate under a causal filter is a function of the static mutual information, so
+$U_C$ is a difference of static informations at the best viability-keeping filter. On negative controls, $U_C$ is
+exactly zero without feedback, where the learning-rate difference is positive. In 2400 linear systems and in one million
+random chemical reaction networks, the bound is loose (median $U_C$: 0.2--3\,\% of the heat). In chemistry, the use of
+information starts with the first internal reaction and reaches about 44\,\% of the networks. In
+328\,368 simulated networks, $U_C$ ranks the survival gain from the sensor with Spearman $\rho = 0.70$, against 0.08 for
+the learning-rate difference. But checks after the data show that this comes from the viability gate: a yes/no score
+``the sensor helps'' gives 0.82, and among helpful networks $U_C$ adds only 0.013 to the learning-rate difference. In
+20\,000 lineages of evolving agents, $U_C$ does not predict the fitness in new environments. All rules were fixed before
+the runs, and we mark every check made after the data.
 \end{abstract}
 
 \section{Introduction}
@@ -67,9 +69,10 @@ systems, and a search finds systems where it is 500 times the heat rate of the w
 \item \textbf{A new measure with a price.} We build a semantic measure on the learning rate: the used flow $U_C$
 (Sec.~\ref{sec:uc}). It is the smallest extra learning rate that a causal intervention on the channel allows while the
 viability stays the same. A short proof gives $U_C \le q_X$, the heat rate of the agent (Theorem~\ref{thm:price}).
-\item \textbf{Large tests.} $U_C$ passes the negative controls of a companion package (Sec.~\ref{sec:linear}). In
-one million random chemical reaction networks, it predicts the survival value of the sensor, where the learning rate
-and the mutual information do not (Sec.~\ref{sec:crn}). In evolving agents, it does not predict the fitness in new
+\item \textbf{Large tests.} $U_C$ passes the negative controls of a companion package (Sec.~\ref{sec:linear}), where
+the learning rate and the mutual information fail. In one million random chemical reaction networks, we measure when
+chemistry uses information and what it costs. $U_C$ ranks the survival value of the sensor well, but mostly because it
+knows whether the sensor helps (Sec.~\ref{sec:crn}). In evolving agents, it does not predict the fitness in new
 environments (Sec.~\ref{sec:evo}).
 \end{enumerate}
 All rules of each step were written and committed before its runs. We report every verdict as written, including the
@@ -113,8 +116,11 @@ semantic information $\SZ$ is the smallest information rate through the channel 
 $V(H)\ge V(1)$. In linear systems this is a convex problem with a closed-form optimum at each frequency
 \cite{Beiro26b}.
 
-We computed $\SZ$, $l_X$ and $q_X$ in two families of systems: 400 homeostats with a hidden environment state
-\cite{Beiro26a} (family H) and 2000 random linear agents (family R). Each closed form was checked by a second method
+We computed $\SZ$, $l_X$ and $q_X$ in two families of systems. Family H has 400 homeostats \cite{Beiro26a}: an
+environment $h$ (Ornstein--Uhlenbeck, time $T_h$) pushes a target $v$, and a chain sensor $\to$ memory $\to$ actuator
+reads $h$ and pushes $v$ back with gain $L$, so that the actuator cancels a part of the push. The seven rates and
+gains are log-uniform or uniform on fixed ranges (\texttt{vlife.agency.draw\_organism}). Family R has 2000 random
+linear agents. Each closed form was checked by a second method
 (the learning rate to $1.4\times10^{-10}$, the information rate of the channel to $6\times10^{-5}$ on the grid). The
 rules were fixed before the runs.
 \begin{itemize}
@@ -127,7 +133,9 @@ $[10^{-3},10^{3}]$) broke it from every start. The best system has a slow enviro
 fast sensor. There, $\SZ$ equals the full transfer entropy rate, 0.4995 nats per unit time, while
 $q_X=l_X=0.001$. So $\SZ/q_X = 500$, at the edge of the search box. The gain in viability at this point is only
 $2\times10^{-9}$ of the variance, but the definition asks for $V(H)\ge V(1)$ exactly, so even this small gain needs the
-whole channel.
+whole channel. The ratio 500 therefore depends on the exact constraint: with a tolerance (for example, keep 99\,\% of
+the gain), a much weaker channel would do. We did not test the tolerance. The negative result needs only one thing:
+the definition as written has no general bound by the heat.
 
 \textbf{The mechanism.} A slow environment and a precise sensor make the transfer entropy large. But the dynamics of
 the agent make little new correlation with $h$, so the learning rate is small. The second law prices the learning
@@ -178,6 +186,24 @@ Lemma~\ref{lem:pos}, because $H=0$ is causal.
 
 The proof is short, but it is the point: $U_C$ has a price by construction, and $\SZ$ has none. The theorem does not
 give $U_K\ge0$, and Sec.~\ref{sec:linear} shows that $U_C<0$ occurs.
+
+\begin{proposition}[the learning rate is a function of the static information]\label{prop:static}
+If $H$ is causal and $h$ is a scalar Ornstein--Uhlenbeck process, then
+$l(H)=B_{hh}\big(e^{2I_H(X;h)}-1\big)$, with $I_H(X;h)$ the stationary mutual information between $X_t$ and $h_t$
+(in nats).
+\end{proposition}
+\begin{proof}
+With a causal $H$, $X_t$ depends on the past of $h$ and on noises independent of $h$, and $h$ is Markov, so
+$\mathrm{Cov}(X_t,h_{t+\tau})=e^{-B_{hh}\tau}c$ for $\tau\ge0$. Then $I(X_t;h_{t+\tau})=-\frac12\ln(1-e^{-2B_{hh}\tau}a/S_{hh})$
+with $a=c^\top\Sigma_X^{-1}c$, and its derivative at $\tau=0^+$ is $-B_{hh}a/(S_{hh}-a)$. In the steady state the sum of
+the two one-sided derivatives is zero (proof of Lemma~\ref{lem:pos}), so $l(H)=B_{hh}a/(S_{hh}-a)$. With
+$I_H(X;h)=-\frac12\ln(1-a/S_{hh})$, this is $B_{hh}(e^{2I_H}-1)$.
+\end{proof}
+An anonymous referee pointed out this identity. Lemma~\ref{lem:pos} follows from it at once ($a\ge0$). It also says what
+$U_C$ measures in this setting: $U_C=B_{hh}\big(e^{2I_{H^*}(X;h)}-e^{2I_0(X;h)}\big)$, a difference of static mutual
+informations at the best feasible filter $H^*$ and with the channel scrambled. The dynamics of the agent enter only
+through the choice of the filters that keep the viability. With an environment that is not scalar or not Markov, the
+learning rate and the static information differ. We did not test $U_C$ there.
 
 \section{Tests in linear systems}\label{sec:linear}
 
@@ -246,9 +272,11 @@ $\Omega\sim\log U(10^2,10^4)$.
 The steady state at $E=1$ comes from an ODE run and a root search. The linear noise approximation
 \cite{vanKampen07,ElfEhrenberg03} around it gives a system of the form (\ref{eq:ou}) with $z=(h,x)$. Its noise
 $D_{XX}=\frac{1}{2\Omega}\nu^\top\mathrm{diag}(a^++a^-)\nu$ is not diagonal, because one reaction changes two species.
-Proposition~\ref{prop:second} with block noise covers this case. Here $q_X$ is the heat rate of the linear
-description. It is not the entropy production of the chemistry,
-$\sigma_\mathrm{chem}=\Omega\sum_\rho(J^+_\rho-J^-_\rho)\ln(J^+_\rho/J^-_\rho)$. We report both.
+Proposition~\ref{prop:second} with block noise covers this case. Here $q_X$ is the medium entropy production rate of the
+linear description (the LNA), which we call its heat rate. It is not the entropy production of the chemistry,
+$\sigma_\mathrm{chem}=\Omega\sum_\rho(J^+_\rho-J^-_\rho)\ln(J^+_\rho/J^-_\rho)$. Theorem~\ref{thm:price} bounds $U_C$
+by the LNA value $q_X$. It does not bound $U_C$ by $\sigma_\mathrm{chem}$: we only observe $U_C\le\sigma_\mathrm{chem}$
+(Sec.~\ref{sec:crnres}). We report both.
 
 \textbf{Survival.} For 500\,000 networks we solved the chemical Langevin equation \cite{Gillespie00} by
 Euler--Maruyama, with $K=64$ trajectories over $20\,\tau_E$, from the stationary LNA law. Each network gets two runs
@@ -294,7 +322,7 @@ these 26, the median ratio is 0.94 (10--90\,\%: 0.79--1.04), inside the pre-regi
 of the 500\,000 networks (19\,\%) were too stiff to simulate and were skipped.
 \end{itemize}
 
-\subsection{Results}
+\subsection{Results}\label{sec:crnres}
 
 \textbf{When chemistry uses information.} 38\,\% of all networks have $U_C>10^{-9}$. The fraction is 0 without internal
 reactions (by construction: then no path links the sensor to the target), 0.26 with one reaction, 0.42 with three, and
@@ -306,27 +334,50 @@ $m$'', as expected).
 0.0013--0.25) and the median of $U_C/\sigma_\mathrm{chem}$ is $5.0\times10^{-5}$ ($1.8\times10^{-6}$ to
 $6.9\times10^{-4}$). Used information is a very small part of the dissipation of a chemical network.
 
-\textbf{$U_C$ predicts the survival value of the sensor.} On the 328\,368 simulated networks with a path,
+\textbf{The pre-registered comparison.} On the 328\,368 simulated networks with a path,
 $\rho(U_C,\VoI)=0.70$ [0.700, 0.704] (Fig.~\ref{fig:j3}b). The learning-rate difference $l(1)-l(0)$ gives $\rho=0.080$
 and the mutual information $I(X;h)$ gives $\rho=0.043$. The pre-registered comparisons are both ``$U_C$ better'': the
 difference of the two $\rho$ is 0.62 [0.620, 0.626] against $l(1)-l(0)$, and 0.66 [0.656, 0.663] against $I(X;h)$.
 12\,007 networks have $\VoI$ above 2 standard errors with $U_C\le10^{-9}$, and 41\,690 have $U_C>10^{-9}$ without such
 a $\VoI$.
 
+\textbf{Most of this comes from the viability gate (checks after the data, asked by a referee).} The comparison above
+is not fair to the two other scores. $U_C$ uses the viability function, and it is $\le0$ in the 49\,\% of networks
+where the sensor does not help. The two other scores do not use the viability. Three checks
+(\texttt{experiments/e38b\_j\_referee.py}, bootstrap intervals with 200 resamples):
+\begin{itemize}
+\item The yes/no score ``the sensor helps'' ($V(1)>V(0)$ in the LNA) alone gives $\rho=0.816$ [0.815, 0.816], more than
+$U_C$ (difference 0.113 [0.112, 0.115]). The gated difference $\mathbf{1}[V(1)>V(0)]\,(l(1)-l(0))$ gives 0.708
+[0.706, 0.710], the same as $U_C$.
+\item In the 167\,813 networks where the sensor helps, $\rho(U_C,\VoI)=0.447$ [0.443, 0.451], $\rho(l(1)-l(0),\VoI)=0.434$
+[0.430, 0.438] and $\rho(I(X;h),\VoI)=0.398$ [0.394, 0.402]. $U_C$ is better than $l(1)-l(0)$ by only 0.013 [0.011, 0.014].
+\item In 94.3\,\% of the networks with $U_C>10^{-9}$, the only feasible filter of class C is $H=1$, so $U_C=l(1)-l(0)$.
+\end{itemize}
+So in these networks $U_C$ ranks the value of the sensor mainly because it knows whether the sensor helps. Among the
+networks where the sensor helps, it adds little to the plain learning-rate difference. This agrees with the linear
+systems (Sec.~\ref{sec:linear}), where $H=1$ was the only feasible causal filter in 99\,\% of the helpful systems. The
+part of the claim that stands is the one that the negative controls test: the learning-rate difference and the mutual
+information are positive where the sensor is useless, and $U_C$ is not.
+
+\textbf{Censoring (check after the data).} The 95\,774 networks with a path that were too stiff to simulate have
+$U_C>10^{-9}$ in 40.7\,\% of cases, against 46.2\,\% in the simulated ones (median $U_C$ among them: 0.59 against 0.91).
+The sensor helps in 48.3\,\% and 51.1\,\%. So the simulated networks are not far from the skipped ones in these
+numbers, but the skipped ones are faster, and we cannot rule out a different relation between $U_C$ and $\VoI$ there.
+
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_j3.pdf}
 \caption{Random chemical reaction networks. (a) The fraction of networks whose sensor helps the target, and the
 fraction with $U_C>10^{-9}$, against the number of internal reactions $m$ (999\,998 networks). (b) The Spearman
-correlation of three scores with the simulated value of the sensor, $\VoI$, on 328\,368 networks. The whisker is the
-95\,\% bootstrap interval of $\rho(U_C,\VoI)$. The intervals of the differences are in the text.}
+correlation of four scores with the simulated value of the sensor, $\VoI$, on 328\,368 networks. The gray bar is the
+yes/no score ``the sensor helps'', a check after the data. Whiskers: 95\,\% bootstrap intervals. The intervals of the
+differences are in the text.}
 \label{fig:j3}
 \end{figure}
 
-\textbf{A reading (not tested here).} A sensor can raise the learning rate whether or not the target uses the signal.
-Then $l(1)-l(0)>0$ also where the sensor does not help, while the minimum over viability-keeping filters gives
-$U_C\le0$ there. We showed this effect in the homeostat without feedback (Sec.~\ref{sec:linear}). We did not test
-whether it explains the gap between the two scores in the chemical networks.
+\textbf{The price is observed in the chemistry, and proved only in the LNA.} In all 381\,778 networks with
+$U_C>10^{-9}$, $U_C\le\sigma_\mathrm{chem}$ (largest ratio 0.67). Theorem~\ref{thm:price} proves the bound by the LNA
+value $q_X$ only.
 
 \section{Evolution}\label{sec:evo}
 
@@ -347,35 +398,21 @@ lineages where both $F$ and $U_C$ rise, they rise at the same time (median lag 0
 Spearman $\rho$ of the final $U_C$ with the mean fitness gain in the new environments is $-0.43$ [$-0.445$, $-0.417$]
 (Fig.~\ref{fig:j4}a). The two other scores give the same ($-0.45$ and $-0.43$).
 
-\subsection{Chemical networks (J4c)}
+\textbf{The price of heat is a confounder (check after the data, asked by a referee).} $\lambda$ spans three orders of
+magnitude and lowers $U_C$ strongly. With both the training gain and $\lambda$ as controls, the partial $\rho$ of $U_C$
+is $-0.21$ [$-0.230$, $-0.192$] (200 bootstrap resamples). So about half of the negative relation comes from $\lambda$.
+The rest is still negative: with the same training gain and the same price, more used information goes with a lower
+fitness in new environments.
 
-Each of 10\,000 lineages starts from a new J3 network with a path and at least one internal reaction. The genes are the
-log rate constants of all reactions except the push. At the start, the sensor reaction is slowed by $e^{5}$. The fitness
-is $F=-\ln(\mathrm{Var}(x_n)/x_n^{*2})-\lambda q_X$. A genome is not allowed if a rate leaves $[10^{-4},10^{4}]$, if
-there is no stable steady state, if a species has fewer than 10 molecules, or if $\tau_E$ times the fastest rate exceeds
-2500 (a speed limit, needed to simulate the final networks). The selection is as in J4.
-
-\textbf{Checks.} Lemma~\ref{lem:pos} and Theorem~\ref{thm:price} hold at all 510\,000 records. The check of $l(1)$
-against $\tr M_{XX}$ failed as written, for the same reason as J3a: in exact arithmetic, on the 8 worst final networks,
-$l(1)$ is right to $2\times10^{-9}$ and $q_X$ to $4\times10^{-7}$.
-
-\textbf{Results.} Only 12\,\% of lineages end with $U_C>10^{-9}$. In the 4418 lineages where $F$ and $U_C$ both rise,
-$U_C$ rises first (median lag $-20$ generations, [$-20$, $-20$]). The price of heat does not lower $U_C$:
-$\rho(\lambda,U_C)=-0.020$ [$-0.039$, $0.0001$]. And again, $U_C$ does not predict the fitness in new environments: the
-partial $\rho$ is $-0.18$ [$-0.217$, $-0.141$] (Fig.~\ref{fig:j4}b).
-
-\textbf{Limits of J4c (after the data).} The speed limit binds: 80\,\% of the final networks need at least 90\,\% of the
-step cap. The simulation test is weak: the band was 2 standard deviations of the \emph{start} network, and evolution
-lowered the variance so much that in 99.7\,\% of final networks no trajectory leaves the band. So the pre-registered
-comparisons of the simulated survival (``no agreement'' with the fitness gain, and $\rho(U_C,\VoI)=0.29$ [0.27, 0.31])
-rest on the 5\,\% of lineages with a nonzero $\VoI$. We do not draw conclusions from them.
+A second evolution experiment, with chemical networks (J4c), is in Appendix~\ref{app:j4c}. Its simulation test was too
+weak to give a result, and we report it as an inconclusive attempt.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_j4.pdf}
 \caption{Evolution. The partial Spearman correlation of three scores of the final genome with the mean fitness gain in
 six new environments, with the fitness gain in the training environment as control. Whiskers: 95\,\% bootstrap
-intervals. (a) 20\,000 lineages of linear agents. (b) 9889 lineages of chemical networks.}
+intervals. (a) 20\,000 lineages of linear agents. (b) 9889 lineages of chemical networks (Appendix~\ref{app:j4c}).}
 \label{fig:j4}
 \end{figure}
 
@@ -386,16 +423,19 @@ interventions that keep the viability. Unlike the observed semantic information,
 the second law bounds it. The causal class is essential: non-causal filters make the measure negative in almost all
 systems.
 
-\textbf{What the tests show.} In random chemistry, $U_C$ separates the information that a network uses from the
-information that it only holds. This is where the learning rate and the mutual information fail: a sensor raises both
-in a network that does not use the signal. The use of information appears with the first internal reaction and costs
-very little: about 3\,\% of the linear heat and 0.005\,\% of the chemical dissipation (medians).
+\textbf{What the tests show.} On negative controls, $U_C$ is zero where the sensor holds information that the system does
+not use, and the learning-rate difference and the mutual information are positive there. In random chemistry, the use
+of information appears with the first internal reaction and costs very little: about 3\,\% of the linear heat and
+0.005\,\% of the chemical dissipation (medians).
 
-\textbf{What the tests do not show.} In evolution, more used information does not mean better generalization. With the
-same training gain, a larger final $U_C$ goes with a \emph{lower} fitness in new environments, in linear agents and in
-chemical networks, and the other two scores show the same. A plausible reading, which we did not test, is that a lineage
-that tunes its sensor to the training environment specializes. The bound of Theorem~\ref{thm:price} is loose (0.2 to
-3\,\% of the heat in the medians), so it is a price, not a tight cost.
+\textbf{What the tests do not show.} $U_C$ is not a better ranking of the value of a sensor than a simple yes/no score
+of whether the sensor helps. In almost all helpful systems the only feasible causal filter is $H=1$, so $U_C$ is the
+plain learning-rate difference gated by the viability. In a scalar Markov environment, it is also a function of static
+mutual informations (Proposition~\ref{prop:static}). A richer causal class, or a tolerance on the viability, may give
+$U_C$ more room. We did not test them. In evolution, more used information does not mean better generalization, also
+with the price of heat as a control. A plausible reading, which we did not test, is that a lineage that tunes its
+sensor to the training environment specializes. The bound of Theorem~\ref{thm:price} is loose (0.2 to 3\,\% of the heat
+in the medians), so it is a price, not a tight cost.
 
 \textbf{Limits.}
 (i) $U_C$ needs a linear Gaussian description, and in the chemical networks it uses the linear noise approximation
@@ -403,7 +443,8 @@ around a steady state. (ii) The heat $q_X$ needs one bath per coordinate. In che
 description, not the chemical entropy production. (iii) $U_C$ is defined for one channel and one target. (iv) $U_C$ can
 be negative where the sensor helps (48 of 1388 linear systems), a known limit of the learning rate
 \cite{BrittainJonesOuldridge17}. (v) In badly conditioned networks, floating-point checks of $l(1)$ fail and $q_X$ can
-be wrong (15\,\% in the worst of 16 networks checked exactly). (vi) The J4c simulation test is weak, and the speed limit
+be wrong (15\,\% in the worst of 16 networks checked exactly). We did not screen the condition number of all networks.
+(vi) 19\,\% of the networks were too stiff to simulate. (vii) The J4c simulation test is weak, and the speed limit
 binds.
 
 \textbf{Related work.} The learning rate and its thermodynamics are in
@@ -438,12 +479,39 @@ in $a$ and $b$ at $0^+$. So $0=\partial_a g+\partial_b g$ at $(0,0^+)$. $\partia
 $H$, $X_t$ is a function of the past of $h$ and of independent noises, and $h$ is Markov, so the data processing
 inequality gives $g(0,b)\le g(0,0)$ for $b>0$, and $\partial_b g\le0$. Hence $l(H)\ge0$.
 
+\section{Evolution of chemical networks (J4c): an inconclusive attempt}\label{app:j4c}
+
+Each of 10\,000 lineages starts from a new J3 network with a path and at least one internal reaction. The genes are the
+log rate constants of all reactions except the push. At the start, the sensor reaction is slowed by $e^{5}$. The fitness
+is $F=-\ln(\mathrm{Var}(x_n)/x_n^{*2})-\lambda q_X$. A genome is not allowed if a rate leaves $[10^{-4},10^{4}]$, if
+there is no stable steady state, if a species has fewer than 10 molecules, or if $\tau_E$ times the fastest rate exceeds
+2500 (a speed limit, needed to simulate the final networks). The selection is as in J4.
+
+\textbf{Checks.} Lemma~\ref{lem:pos} and Theorem~\ref{thm:price} hold at all 510\,000 records. The check of $l(1)$
+against $\tr M_{XX}$ failed as written, for the same reason as J3a: in exact arithmetic, on the 8 worst final networks,
+$l(1)$ is right to $2\times10^{-9}$ and $q_X$ to $4\times10^{-7}$.
+
+\textbf{Results.} Only 12\,\% of lineages end with $U_C>10^{-9}$. In the 4418 lineages where $F$ and $U_C$ both rise,
+$U_C$ rises first (median lag $-20$ generations, [$-20$, $-20$]). The price of heat does not lower $U_C$:
+$\rho(\lambda,U_C)=-0.020$ [$-0.039$, $0.0001$]. The partial $\rho$ of $U_C$ with the fitness in new environments is
+$-0.18$ [$-0.217$, $-0.141$] with the training gain as control (Fig.~\ref{fig:j4}b), and $-0.18$ [$-0.226$, $-0.147$]
+with $\lambda$ as a second control (after the data).
+
+\textbf{Why it is inconclusive (after the data).} The speed limit binds: 80\,\% of the final networks need at least
+90\,\% of the step cap. The simulation test is weak: the band was 2 standard deviations of the \emph{start} network, and
+evolution lowered the variance so much that in 99.7\,\% of final networks no trajectory leaves the band. So the
+pre-registered comparisons of the simulated survival (``no agreement'' with the fitness gain, and
+$\rho(U_C,\VoI)=0.29$ [0.27, 0.31]) rest on the 5\,\% of lineages with a nonzero $\VoI$. We do not draw conclusions from
+them. A new design would need a band relative to the final network and no speed limit.
+
 \section*{Pre-registration, deviations and checks after the data}
 Each step (H1--H3, J1, J1-r, J2, J3, J4, J4c) has its rules in \texttt{docs/H.md} and \texttt{docs/J.md}, committed
 before its runs. Changes made before a run are recorded there with their reason (for example, the frequency grid of J1
 after a smoke test, and the size of J3 and the addition of J4c before the cluster run). Checks after the data:
 the exact-arithmetic checks of J3a and J4c-a, the NaN count of J3d, and the band and speed analysis of J4c
-(\texttt{experiments/e38\_j\_posthoc.py}). The rule J1d (stability of the optimum in classes A and Z) failed, and the
+(\texttt{experiments/e38\_j\_posthoc.py}). After a referee report: the gate ablations, the censoring check, the check
+of Proposition~\ref{prop:static} on 848\,880 networks (median relative error $2\times10^{-14}$), and the partial
+correlations with $\lambda$ (\texttt{experiments/e38b\_j\_referee.py}). The rule J1d (stability of the optimum in classes A and Z) failed, and the
 post-hoc method J1-r failed one part of its rule, so classes A and Z are reported as upper bounds only.
 
 \section*{Code and data}
