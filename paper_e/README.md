@@ -1,6 +1,6 @@
 # Paper E (letter): arXiv source
 
-Semantic information of a measured signalling pathway: E. coli chemotaxis needs 44% of its bits. Source of the results: `docs/E.md` and `results/e30_*`.
+Under causal interventions, every bit counts: semantic information of the E. coli chemotaxis pathway. Source of the results: `docs/E.md`, `docs/E2.md`, `results/e30_*`, `results/e39_*` and `results/e40_*`. The first draft (title "... needs 44% of its bits") was rewritten after a referee report on 2026-12-09.
 
 | File | What |
 |---|---|
@@ -8,6 +8,7 @@ Semantic information of a measured signalling pathway: E. coli chemotaxis needs 
 | `refs.bib` | The bibliography. arXiv runs BibTeX on it |
 | `figures/` | The figures (PDF for pdfLaTeX, PNG to look at) |
 | `make_figures.py` | Makes the figures from the result files. Run it from the repository root |
+| `proofs/` | The proofs of Theorems 2 and 3, a check script and `paper_e_proofs_check.zip` for a reviewer |
 | `abstract_arxiv.txt` | The abstract as plain ASCII text for the arXiv abstract field (limit 1920 characters) |
 
 ## Build the PDF

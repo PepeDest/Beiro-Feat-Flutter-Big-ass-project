@@ -3,18 +3,20 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage{amsmath,amssymb}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
 \newcommand{\Idot}{\dot I}
 
-% DRAFT 1, 2026-12-09. Every number comes from docs/E.md and results/e30_e_coli.{md,json}.
-% Status: not compiled on this PC (no TeX). Compile on Overleaf with pdfLaTeX.
+% DRAFT 2, 2026-12-09. Rewritten after a referee report. Every number comes from docs/E.md, docs/E2.md and
+% results/e30_*, e39_*, e40_*. Status: not compiled on this PC (no TeX). Compile on Overleaf with pdfLaTeX.
 
-\title{Semantic information of a measured signalling pathway:\\ \emph{E.~coli} chemotaxis needs 44\,\% of its bits}
+\title{Under causal interventions, every bit counts:\\ semantic information of the \emph{E.~coli} chemotaxis pathway}
 \author{Alexander Beiro\\ \small Independent researcher}
 \date{}
 
@@ -22,152 +24,257 @@
 \maketitle
 
 \begin{abstract}
-Semantic information, in the sense of Kolchinsky and Wolpert, is the part of the information that a system has about
-its environment that it needs to stay viable. It has been computed in model systems but, to our knowledge, not for a
-measured pathway. We compute it for the chemotaxis pathway of \emph{Escherichia coli}, with the linear Gaussian model
-and the measured parameters of Mattingly et al.\ (Nature Physics 2021). The viability is the covariance of the kinase
-output and the up-gradient velocity, which sets the drift speed. The intervention garbles the signal before the
-pathway, with the pathway fixed, and keeps the law of the signal. The optimal garbling has a closed form at each
-frequency. If the garbling cannot shift the signal in time, the kinase needs $e_Z=0.439$ [0.431, 0.447] of the
-information that it receives; if it can, $e_A=0.086$ [0.085, 0.087]. The rest is lost because the kinase lags the
-signal: above 1.43\,rad/s its response is out of phase with the velocity and lowers the drift. The value 0.44 equals
-the fraction $0.66^2$ that Mattingly et al.\ infer from behaviour, but only at their kinase time constant
-$\tau_1=0.05$\,s; with the fitted $\tau_1=0.22$\,s, $e_Z=0.21$. The computation takes seconds for any linear pathway
-with a measured response, noise and signal spectrum.
+Semantic information, in the sense of Kolchinsky and Wolpert, is the smallest part of the information that a system
+has about its environment that keeps it viable. It is defined by interventions that destroy information, and the
+answer depends on which interventions are allowed. We compute it for the chemotaxis pathway of \emph{Escherichia coli},
+with the linear Gaussian model and the measured parameters of Mattingly et al.\ (Nature Physics 2021). The viability is
+the covariance of the kinase output and the up-gradient velocity, which sets the drift speed. If the intervention may
+use the future of the signal, the kinase needs only 44\,\% (no time shift) or 9\,\% (any filter) of the information
+that it receives. We prove that this unused information is an artifact. For a signal whose autocovariance is a positive
+mixture of decaying exponentials, such as the velocity of a run-and-tumble cell, and a response with a positive Laplace
+transform, the viability under a causal garbling depends only on the value of the filter at the decay rate. By the
+maximum modulus principle, no causal garbling can remove any information without a loss of drift. So under causal
+interventions the semantic information of the pathway equals all of its information, for every parameter value and
+with any downstream stage that has a positive response. We also give the exact causal optimum when a loss $\delta$ of
+the drift is allowed. For \emph{E.~coli} it is within 2.5\,\% of $(1-\delta)^2$: turning down the gain of the input
+is almost the best way to save information, so all bits are worth about the same. A control signal with an
+oscillating autocovariance breaks the condition, and there a causal garbling can remove information. The rules of each
+numerical test were fixed before its run.
 \end{abstract}
 
 \section{Introduction}
 
-A cell has information about its environment, but not all of it helps the cell. Kolchinsky and Wolpert proposed to
-measure the useful part by interventions: scramble a part of the information, keep everything else, and find the
+A cell has information about its environment, but perhaps not all of it helps the cell. Kolchinsky and Wolpert proposed
+to measure the useful part by interventions: scramble a part of the information, keep everything else, and find the
 smallest information that keeps the viability \cite{KolchinskyWolpert18}. This \emph{semantic information} has been
-computed only in models \cite{Beiro26b,Bartlett25}. Mattingly et al.\ measured the information rate from the
-chemical signal to the kinase in single \emph{E.~coli} cells, and showed that the cells climb gradients at 66\,\% of the
-speed that this rate allows \cite{MattinglyKaminoMachtaEmonet21}. Their model is linear and Gaussian, with measured
-spectra. This makes the semantic information computable in closed form.
+computed in models \cite{Beiro26b,Bartlett25}. Mattingly et al.\ measured the information rate from the chemical
+signal to the kinase in single \emph{E.~coli} cells, and showed that the cells climb gradients at 66\,\% of the speed
+that this rate allows \cite{MattinglyKaminoMachtaEmonet21}. Their model is linear and Gaussian, with measured spectra,
+so the semantic information is computable.
+
+The answer depends on the class of interventions. A first version of this work used two classes that act on each
+frequency separately, and found that the kinase needs 44\,\% or 9\,\% of its information. An anonymous referee pointed
+out that neither class is causal: a real filter that is not constant has an even impulse response, so it uses the
+future of the signal. Here we solve the causal problem. The result is simple and general (Theorems~\ref{thm:causal}
+and \ref{thm:exact}): for this pathway, a causal intervention cannot remove any information without a loss, and the
+best way to save information for a given loss is close to a plain reduction of the gain.
 
 \section{Model}
 
 We use the model of Ref.~\cite{MattinglyKaminoMachtaEmonet21} in a shallow gradient with steepness $g$. The signal is
-$s(t)=g\,v_x(t)$, with velocity spectrum $S_v(\omega)=2a_v\lambda/(\lambda^2+\omega^2)$. The kinase activity is
-$a=K*s+n$, with response and noise spectra
+$s(t)=g\,v_x(t)$. The up-gradient velocity has the autocovariance $a_v e^{-\lambda|t|}$ and the spectrum
+$S_v(\omega)=2a_v\lambda/(\lambda^2+\omega^2)$. The kinase activity is $a=k*s+n$, with a causal kernel
+$k(t)=G(1-e^{-t/\tau_1})e^{-t/\tau_2}$ for $t\ge0$, an independent Ornstein--Uhlenbeck noise $n$, and
 \begin{equation}
 K(\omega)=\frac{G/\tau_1}{(1/\tau_2+i\omega)(1/\tau_1+1/\tau_2+i\omega)},\qquad
 N(\omega)=\frac{2D_n}{1/\tau_n^2+\omega^2}.
 \end{equation}
-The information rate from the signal to the kinase is
-$\Idot_{s\to a}=\frac{1}{4\pi}\int g^2S_v|K|^2/N\,d\omega=\beta g^2$ \cite{MattinglyKaminoMachtaEmonet21,TostevinTenWolde09}.
 The parameters are those of Table~S1 of Ref.~\cite{MattinglyKaminoMachtaEmonet21} ($a_v=157.1$\,\textmu m$^2$/s$^2$,
 $\lambda=0.862$\,s$^{-1}$, $G=1.73$, $\tau_1=0.05$\,s, $\tau_2=9.9$\,s, $D_n=7.2\times10^{-4}$\,s$^{-1}$,
 $\tau_n=11.75$\,s) for one median cell.
 
-\textbf{Viability.} $\mathcal V=\mathrm{Cov}(a(t),s(t))=\frac{1}{2\pi}\int\mathrm{Re}[K(\omega)]\,g^2S_v(\omega)\,d\omega$.
-If the motors respond linearly to the kinase, the drift speed is proportional to $\mathcal V$ (Eq.~(19) of the
-supplement of Ref.~\cite{MattinglyKaminoMachtaEmonet21}).
+\textbf{Viability.} $\mathcal V=\mathrm{Cov}(a(t),s(t))$. If the motors respond linearly to the kinase, the drift speed
+is proportional to $\mathcal V$ (Eq.~(19) of the supplement of Ref.~\cite{MattinglyKaminoMachtaEmonet21}).
 
 \textbf{Intervention.} A pre-garbling of the channel input, as Eq.~(8) of Ref.~\cite{KolchinskyWolpert18}: replace $s$
-by $\hat s=h*s+\xi$, with $h$ a linear filter of frequency response $H(\omega)$, $|H|\le1$, and $\xi$ Gaussian noise
-independent of $s$ with spectrum $(1-|H|^2)g^2S_v$. Then $\hat s$ has the same law as $s$, and the pathway does not
-change. $H\equiv1$ is the actual cell and $H\equiv0$ is full scrambling. Under the intervention,
+by $\hat s=h*s+\xi$, with $h$ a real linear filter with frequency response $H(\omega)$, $|H|\le1$, and $\xi$ a Gaussian
+noise independent of $s$ with spectrum $(1-|H|^2)g^2S_v$. Then $\hat s$ has the same law as $s$, and the pathway does
+not change. $H\equiv1$ is the actual cell and $H\equiv0$ is full scrambling. The noises $\xi$ and $n$ are independent
+of $s$, so
 \begin{equation}
-\mathcal V(H)=\frac{1}{2\pi}\int\mathrm{Re}[K H]\,g^2S_v\,d\omega,\qquad
-\Idot(H)=\frac{1}{4\pi}\int|H|^2\,g^2S_v|K|^2/N\,d\omega.
+\mathcal V(H)=\frac{1}{2\pi}\int\mathrm{Re}[K H]\,g^2S_v\,d\omega .
 \end{equation}
-The semantic information is the smallest $\Idot(H)$ with $\mathcal V(H)=\mathcal V(1)$, and the efficiency is
-$e=\Idot(H^*)/\Idot_{s\to a}$. It does not depend on $g$.
 
-\textbf{Two classes.} Class A allows any complex $H$. The Lagrange condition gives, at each frequency,
-$H^*=\min(1,\mu N/|K|)\,e^{-i\arg K}$. Class Z allows only real $0\le H\le1$, a garbling with no time shift; then
-$H^*=\min(1,\max(0,\mu N\,\mathrm{Re}K/|K|^2))$. In both, $\mu$ is set by $\mathcal V(H^*)=\mathcal V(1)$. Each problem
-has a quadratic objective, a linear constraint and a convex set, so the Lagrange solution is the global minimum. A
-class-A garbling can advance the signal in time, so it is not causal. We report both.
-
-\textbf{Numerics and errors.} Integrals on a logarithmic grid of $2\times10^4$ frequencies; a grid of $2\times10^5$
-gives the same efficiencies to four decimals. Confidence intervals: $10^4$ draws of the parameters from their standard
-errors in Table~S1. The rules and the expectations were fixed before the run.
-
-\section{Results}
-
-\textbf{Check.} We reproduce the information rate: $\beta=0.216489$\,bits\,s$^{-1}$\,mm$^2$ from the closed form and
-from the integral (relative difference below $10^{-6}$), and $\beta=0.217$ [0.195, 0.241] with the errors of Table~S1,
-against $0.22\pm0.03$ in Ref.~\cite{MattinglyKaminoMachtaEmonet21}.
-
-\textbf{Semantic information.} Without a time shift (class Z) the kinase needs
+\textbf{Information rate.} The rate from the signal to the kinase is \cite{MattinglyKaminoMachtaEmonet21,TostevinTenWolde09}
 \begin{equation}
-e_Z=0.439\ [0.431,\,0.447]
+\Idot(H)=\frac{1}{4\pi}\int\ln\!\Big(1+\frac{g^2|H|^2S_v|K|^2}{N+g^2(1-|H|^2)S_v|K|^2}\Big)d\omega
+=\frac{g^2}{4\pi}\int|H|^2\,\frac{S_v|K|^2}{N}\,d\omega+O(g^4),
 \end{equation}
-of the information that it receives. With a time shift (class A), $e_A=0.086$ [0.085, 0.087]. The intervals are narrow
-because the parameters of Table~S1 have small errors. Random feasible garblings never beat the optimum: 171 of 1000
-random class-A garblings meet the constraint, and the best of them needs 1.42 times the optimal information. Random
-class-Z garblings almost never meet the constraint, so in a check after the data we perturbed the optimum and mixed it
-with $H=\mathbf 1\{\mathrm{Re}K>0\}$; the best of 961 feasible draws needs 1.0008 times the optimum.
+because the garbling noise reaches the kinase through $K$ and adds $g^2(1-|H|^2)S_v|K|^2$ to the noise spectrum. Both
+terms in $g^2$ are small against $N$ in a shallow gradient, so the expansion of the logarithm to first order gives the
+second form. We use it, as in Ref.~\cite{MattinglyKaminoMachtaEmonet21}. With $H=1$ it is $\beta g^2$. We write
+$w=g^2S_v|K|^2/N$.
+
+\textbf{Semantic information.} For a class $\mathcal C$ of filters and an allowed loss $\delta\ge0$ of the drift,
+\begin{equation}
+e_{\mathcal C}(\delta)=\frac{\min\{\Idot(H):H\in\mathcal C,\ \mathcal V(H)\ge(1-\delta)\mathcal V(1)\}}{\Idot(1)} .
+\end{equation}
+The semantic information in the strict sense of Ref.~\cite{KolchinskyWolpert18} is $\delta=0$. The ratio does not depend
+on $g$. We use three classes:
+\begin{itemize}
+\item \textbf{A}: any $H$ with $|H|\le1$. The Lagrange condition gives $H^*=\min(1,\mu N/|K|)\,e^{-i\arg K}$ at each
+frequency. This filter can advance the signal in time, so it is not causal.
+\item \textbf{Z}: real $0\le H\le1$, with no time shift. Then $H^*=\min(1,\max(0,\mu N\,\mathrm{Re}K/|K|^2))$. A real
+filter that is not constant has an even impulse response, so it is not causal either.
+\item \textbf{C}: causal filters, $h(t)=0$ for $t<0$, with $|H|\le1$. These are the interventions that a real
+experiment can make on a signal while it arrives.
+\end{itemize}
+
+\section{Two theorems for causal garblings}
+
+Write $\hat F(z)=\int_0^\infty e^{-zt}f(t)\,dt$ for the Laplace transform of a causal function.
+
+\begin{theorem}[a causal garbling cannot remove information without a loss]\label{thm:causal}
+Let the signal have the autocovariance $C_s(\tau)=\int e^{-\lambda|\tau|}\mu(d\lambda)$, with $\mu$ a nonzero positive
+finite measure on $(0,\infty)$, and let $\hat K(\lambda)>0$ for $\mu$-almost all $\lambda$. Then for every real, causal,
+stable $h$ with $|H|\le1$,
+\begin{equation}
+\mathcal V(H)=\int\hat K(\lambda)\,\hat H(\lambda)\,\mu(d\lambda),
+\end{equation}
+and $\mathcal V(H)\ge\mathcal V(1)$ implies $H\equiv1$.
+\end{theorem}
+\begin{proof}
+(1) $\mathcal V(H)=\mathrm{Cov}((k*h*s)(t),s(t))=\int_0^\infty(k*h)(\tau)\,C_s(\tau)\,d\tau$, because $k*h$ vanishes for
+$\tau<0$. (2) Insert $C_s$ and exchange the integrals. The inner integral is the Laplace transform of $k*h$ at $\lambda$,
+which is $\hat K(\lambda)\hat H(\lambda)$. (3) $\hat H$ is analytic and bounded in the right half plane, with boundary
+values $H(\omega)$. By the Poisson representation, $|\hat H(z)|\le\sup_\omega|H(\omega)|\le1$ there, and $\hat H(\lambda)$
+is real because $h$ is real. (4) So $\mathcal V(1)-\mathcal V(H)=\int\hat K(\lambda)(1-\hat H(\lambda))\,\mu(d\lambda)$
+has an integrand $\ge0$. If it is $\le0$, then $\hat H(\lambda)=1$ for $\mu$-almost all $\lambda$, so at some inner point
+$\lambda_0$. (5) $|\hat H|\le1$ in the open half plane and $|\hat H(\lambda_0)|=1$, so $\hat H$ is constant by the maximum
+modulus principle, and the constant is 1.
+\end{proof}
+
+\begin{corollary}\label{cor:ecoli}
+For the \emph{E.~coli} pathway, $e_C(0)=1$ for all values of $a_v,\lambda,G,\tau_1,\tau_2,D_n,\tau_n>0$. The same holds
+if a further causal stage with a kernel $m\ge0$ (for example a motor low-pass filter) acts between the kinase and the
+motors, because $\hat M\hat K>0$ at $\lambda$.
+\end{corollary}
+\begin{proof}
+The velocity has one decay rate $\lambda$, and $\hat K(\lambda)=(G/\tau_1)/((1/\tau_2+\lambda)(1/\tau_1+1/\tau_2+\lambda))>0$.
+\end{proof}
+
+\begin{theorem}[the exact causal optimum for one decay rate]\label{thm:exact}
+Let $C_s(\tau)=\sigma^2e^{-\lambda|\tau|}$ and $\hat K(\lambda)>0$, and let $P(\omega)=\lambda/(\pi(\lambda^2+\omega^2))$ be
+the Poisson kernel of the right half plane at $\lambda$. For $0\le\delta<1$, $e_C(\delta)$ is reached by the outer
+function with modulus
+\begin{equation}
+u(\omega)=\min\Big(1,\sqrt{\nu P(\omega)/(2w(\omega))}\Big),\qquad \int P\ln u\,d\omega=\ln(1-\delta),
+\end{equation}
+and $e_C(\delta)=\int u^2w\,d\omega/\int w\,d\omega$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:causal}, the constraint is $\hat H(\lambda)\ge1-\delta$. For a bounded analytic function,
+$\ln|\hat H(\lambda)|\le\int P\ln|H|\,d\omega$, with equality for an outer function. So every feasible $H$ has
+$\int P\ln|H|\ge\ln(1-\delta)$, and the objective depends only on $|H|$. The problem on $u=|H|$ (minimize $\int u^2w$
+with $\int P\ln u\ge\ln(1-\delta)$ and $0\le u\le1$) is convex, and its Lagrange condition $2uw=\nu P/u$ gives the
+formula. The outer function with modulus $u$ is real (as $u$ is even), causal and bounded by 1, and its value at
+$\lambda$ is $\exp\int P\ln u=1-\delta$. So it is feasible and reaches the bound.
+\end{proof}
+At $\delta=0$ the constraint forces $u=1$, which is Theorem~\ref{thm:causal} again. A plain gain $H=1-\delta$ is feasible
+and gives $(1-\delta)^2$, so $e_C(\delta)\le(1-\delta)^2$.
+
+\section{Numerical tests}
+
+The rules of each test, with their expected outcomes, were committed before its run (\texttt{docs/E.md} for the classes
+A and Z, \texttt{docs/E2.md} for the causal class). Integrals use a logarithmic grid of $2\times10^4$ frequencies in
+$[10^{-7},10^5]$\,rad/s. A grid of $2\times10^5$ gives the same efficiencies to four decimals.
+
+\textbf{Check of the model.} We reproduce the information rate: $\beta=0.216489$\,bits\,s$^{-1}$\,mm$^2$ from the closed
+form and from the integral, and $\beta=0.217$ [0.195, 0.241] with $10^4$ draws of the errors of Table~S1, against
+$0.22\pm0.03$ in Ref.~\cite{MattinglyKaminoMachtaEmonet21}.
+
+\textbf{The non-causal classes.} $e_Z(0)=0.439$ [0.431, 0.447] and $e_A(0)=0.086$ [0.085, 0.087], with $10^4$ draws of
+Table~S1. Class Z keeps the slow frequencies and removes those above 1.43\,rad/s, where the lag of the kinase makes
+$\mathrm{Re}\,K<0$, so that this part of the response lowers the drift. Class A also undoes the lag. A first version of
+this work stated that the causal value lies between $e_A$ and $e_Z$. This was wrong: class Z does not contain the
+causal class.
+
+\textbf{Theorem~\ref{thm:causal}.} Three tests passed as written. (i) On 1000 random stable causal rational filters (order
+1 to 4, half of them with a delay up to 2\,s), the frequency integral of $\mathcal V(H)$ equals $g^2a_v\hat K(\lambda)
+\hat H(\lambda)$ to $5\times10^{-12}$ (relative). (ii) None of $10^5$ random causal filters with $|H|\le1$ keeps
+$\mathcal V(1)$. (iii) $\hat K(\lambda)>0$ in all $10^4$ draws of the errors of Table~S1, both with $\tau_1=0.05$\,s and
+with the fitted $\tau_1=0.22$\,s.
+
+\textbf{Theorem~\ref{thm:exact}.} The closed form is below every member of three causal families (low-pass filters of
+order 1 to 3 with a gain, lead-lag filters, and a plain gain) for all tested $\delta$, as it must be. A minimum-phase
+filter built from $u$ (by the cepstrum on a uniform grid of $2^{20}$ points) meets the constraint
+$\mathcal V(H)=(1-\delta)\mathcal V(1)$ to four decimals. Table~\ref{tab:delta} and Fig.~\ref{fig:e} give the values.
+The causal optimum lowers a broad band of frequencies (by about 12\,\% at $\delta=0.1$) and leaves the rest (Fig.~\ref{fig:e}b). It is
+never below 1/2 for $\delta\le0.2$. The value hardly depends on $\tau_1$: $e_C(0.1)=0.807$, 0.804 and 0.789 for
+$\tau_1=0.01$, 0.05 and 0.22\,s.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_e.pdf}
-\caption{(a) The phase of the kinase response. Above $\omega=1.43$\,rad/s (dashed), $\mathrm{Re}\,K<0$: the kinase
-output at these frequencies is out of phase with the velocity and lowers the drift. (b) The optimal garbling at each
-frequency. Class Z (real $H$, no time shift) keeps the slow frequencies and removes those with $\mathrm{Re}\,K<0$.
-Class A (any $H$) can also undo the lag. Central values of Table~S1 of Ref.~\cite{MattinglyKaminoMachtaEmonet21}.}
+\caption{(a) The fraction of the information that the kinase needs, against the allowed loss $\delta$ of the drift,
+for three classes of garblings. The causal curve is the exact optimum of Theorem~\ref{thm:exact}. The dotted line is a
+plain gain, $H=1-\delta$. (b) The best garbling of each class at $\delta=0.1$. The causal optimum lowers all
+frequencies a little. The non-causal optima remove the fast frequencies. Central values of Table~S1 of
+Ref.~\cite{MattinglyKaminoMachtaEmonet21}.}
 \label{fig:e}
 \end{figure}
-
-\textbf{Why the rest is not needed.} The kinase lags the signal (Fig.~\ref{fig:e}a). Above $\omega=1.43$\,rad/s the
-real part of $K$ is negative, so information at these frequencies lowers the covariance with the velocity. The class-Z
-optimum removes these frequencies and keeps the slow ones (Fig.~\ref{fig:e}b). The class-A optimum also undoes the
-phase lag, so it needs far less information, but no real intervention can advance a signal in time. The semantic
-information under a causal garbling lies between the two values; we did not compute it. A causal class of this kind is
-studied in Ref.~\cite{Beiro26c}.
-
-\textbf{Comparison with the behavioural estimate.} Mattingly et al.\ find that the cells climb at $0.66\pm0.05$ of the
-speed that the information rate allows. Because the drift speed grows as the square root of the relevant information,
-about $0.66^2=0.44$ of the kinase information acts as information about the current signal at the motors. Our $e_Z$ is
-inside $0.44\pm0.07$. The two numbers come from different routes: ours from an intervention on the kinase input with
-the pathway fixed, theirs from the motors and from behaviour. The match depends on $\tau_1$ (Table~\ref{tab:sens}).
-With the fitted $\tau_1=0.22$\,s, $e_Z=0.21$; at this value the behavioural $\beta$ falls by 16\,\%, so their efficiency
-rises to about 0.72 and its square to about 0.52. So we report the match as a fact at $\tau_1=0.05$\,s, not as a law.
 
 \begin{table}[h]
 \centering
 \small
-\begin{tabular}{@{}lccc@{}}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
-Parameter & low & Table~S1 & high \\
+Allowed loss $\delta$ & 0.001 & 0.01 & 0.05 & 0.1 & 0.2 \\
 \midrule
-$\tau_1$ (s) & 0.01: 0.700 (0.089) & 0.05: 0.439 (0.086) & 0.22: 0.209 (0.076) \\
-$\lambda$ (s$^{-1}$) & 0.5: 0.630 (0.142) & 0.862: 0.439 (0.086) & 1.5: 0.242 (0.050) \\
-$\tau_2$ (s) & 5: 0.519 (0.099) & 9.9: 0.439 (0.086) & 20: 0.378 (0.084) \\
-$\tau_n$ (s) & 5: 0.581 (0.166) & 11.75: 0.439 (0.086) & 25: 0.404 (0.053) \\
+$e_C$ (exact, causal) & 0.998 & 0.979 & 0.898 & 0.804 & 0.632 \\
+$(1-\delta)^2$ (plain gain) & 0.998 & 0.980 & 0.903 & 0.810 & 0.640 \\
+$e_Z$ (no time shift) & 0.431 & 0.372 & 0.248 & 0.178 & 0.111 \\
+$e_A$ (any filter) & 0.086 & 0.085 & 0.078 & 0.070 & 0.055 \\
 \bottomrule
 \end{tabular}
-\caption{$e_Z$ ($e_A$) when one parameter changes and the others keep the central values of Table~S1. A check after
-the data, descriptive.}
-\label{tab:sens}
+\caption{The fraction of the information that the kinase needs for an allowed loss $\delta$ of the drift. Central
+values of Table~S1.}
+\label{tab:delta}
 \end{table}
+
+\textbf{A signal that breaks the condition.} As a mathematical control we replaced the velocity autocovariance by
+$a_ve^{-\lambda|\tau|}\cos(\Omega\tau)$, which is not a positive mixture of exponentials. Then
+$\mathcal V(H)\propto\mathrm{Re}[\hat K(\lambda+i\Omega)\hat H(\lambda+i\Omega)]$, and a causal filter can turn the phase
+at $\lambda+i\Omega$. The best member of the three families keeps the drift with $e_C(0)=1$ at $\Omega=0.5$\,rad/s, 0.866 at
+$\Omega=1$ and 0.233 at $\Omega=2$ (a lead-lag filter in both cases). So the condition of Theorem~\ref{thm:causal} is
+needed: with an oscillating signal, a causal intervention can remove information without a loss. At $\Omega=5$\,rad/s
+the actual response lowers the drift ($\mathcal V(1)<0$), and the problem is degenerate.
 
 \section{Discussion}
 
-The semantic information of Kolchinsky and Wolpert is computable for a measured pathway, in closed form at each
-frequency. For the \emph{E.~coli} kinase, slightly less than half of the received information keeps the drift, and the
-rest is lost to the lag of the response. The same computation applies to any linear pathway with a measured response,
-noise and signal spectrum; the code runs in seconds.
+\textbf{The unused information was an artifact.} With interventions that see the future of the signal, about half of
+the kinase information looks unused. With causal interventions, none of it is: for a signal with one decay rate, the
+drift depends on the filter only through $\hat H(\lambda)$, a weighted average of $\ln|H|$ over all frequencies with the
+Poisson weight $P$. Removing information at any frequency lowers this average. The non-causal classes escape this
+because they can drop the out-of-phase part of the response at no cost to the in-phase part, which a causal filter
+cannot do (a causal filter that removes high frequencies must also delay the low ones).
+
+\textbf{Every bit is worth about the same.} For a given loss, the best causal saving is almost a plain gain reduction:
+$e_C(\delta)$ is at most 2.5\,\% below $(1-\delta)^2$ for $\delta\le0.5$. So in this pathway no part of the signal, slow
+or fast, can be dropped more cheaply than the rest.
+
+\textbf{The behavioural estimate.} Mattingly et al.\ find that cells climb at $0.66\pm0.05$ of the speed that the
+information rate allows, so that about $0.66^2=0.44$ of the kinase information acts as information about the current
+signal at the motors. Our first version noted that $e_Z(0)=0.44$ matches this number. The match depends on
+$\tau_1$, and it compares a non-causal intervention on the kinase input with a behavioural optimum that includes the
+motors. We do not think it has a meaning. Their ``relevant bits'' are the information about the present signal
+\cite{MattinglyKaminoMachtaEmonet21}, a quantity that can be smaller than the total without any intervention. Our result
+says something different: no causal intervention on the input can remove a bit without a loss of drift.
+
+\textbf{For semantic information in general.} The class of interventions must be part of the definition, and a causal
+class is the natural one for a system that acts in time. Theorem~\ref{thm:causal} also gives a reason for a finding of
+a companion study: in random linear systems with an Ornstein--Uhlenbeck environment, the only causal filter of a
+two-parameter class that kept the viability was $H=1$ in 99\,\% of the systems \cite{Beiro26c}. There the viability is
+a variance, not a covariance, so the theorem does not apply directly.
 
 \textbf{Limits.} The viability is the covariance of the kinase output and the velocity, not the measured drift speed,
-and it assumes a linear motor response. Class A is not causal, and we did not solve the causal class. We use one median
-cell; the measured cells differ. The Gaussian form of the information rate holds in shallow gradients
-\cite{MattinglyKaminoMachtaEmonet21}. To our knowledge no earlier work computes this quantity for chemotaxis or for
-another measured pathway; this is a search result, not a proof.
+and it assumes a linear motor response. The information rate is the shallow-gradient form. We use one median cell. The
+theorems need a linear garbling with $|H|\le1$ that keeps the law of the signal. A signal with an oscillating or
+partly negative autocovariance, or a response with $\hat K(\lambda)\le0$, is outside Theorem~\ref{thm:causal}.
 
 \section*{Pre-registration, code and data}
-The rules (E1--E3) and the expectations are in \texttt{docs/E.md}, committed before the run. The checks of the class-Z
-optimum and of the parameter dependence are after the data, and labelled so. Code:
-\url{https://github.com/PepeDest/Beiro-Feat-Flutter-Big-ass-project}, \texttt{experiments/e30\_e\_coli.py} and
-\texttt{experiments/e30b\_posthoc\_z\_check.py}. Results: \texttt{results/e30\_e\_coli.md} and \texttt{.json}.
+The rules E1--E3 (classes A and Z) are in \texttt{docs/E.md}, and the rules E4--E7 (the causal class) in
+\texttt{docs/E2.md}, each committed before its run. The derivation of Theorem~\ref{thm:causal} was written in
+\texttt{docs/E2.md} before E4--E6, and Theorem~\ref{thm:exact} before E7. Two scratch checks with two families of causal
+filters, made before the theorems, are described there and are not results. Code:
+\url{https://github.com/PepeDest/Beiro-Feat-Flutter-Big-ass-project}, \texttt{experiments/e30\_e\_coli.py},
+\texttt{e39\_e\_causal.py} and \texttt{e40\_e\_exact.py}. Results: \texttt{results/e30\_*}, \texttt{e39\_*},
+\texttt{e40\_*}. A permanent archive with a DOI will follow before journal submission.
 
 \section*{Use of generative AI}
-The code, the analyses and a first draft of this text were produced with substantial help from Claude (Anthropic), a
-generative AI model, under the direction of the author. The author takes full responsibility for all contents of this
-paper.
+The code, the analyses, the proofs and a first draft of this text were produced with substantial help from Claude
+(Anthropic), a generative AI model, under the direction of the author. The author takes full responsibility for all
+contents of this paper.
 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}

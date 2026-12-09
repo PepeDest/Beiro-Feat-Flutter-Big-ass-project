@@ -1,17 +1,21 @@
-# Guida: i tre paper su arXiv
+# Guida: i quattro paper su arXiv
 
-Scritta il 2026-12-09. I paper sono bozze. Su questo PC non c'è TeX, quindi nessun paper è stato compilato. Compila
-ognuno su Overleaf prima di caricarlo.
+Scritta il 2026-12-09, aggiornata lo stesso giorno dopo le review. I paper sono bozze. Su questo PC non c'è TeX,
+quindi nessun paper è stato compilato. Compila ognuno su Overleaf prima di caricarlo.
 
-## I tre paper
+## I quattro paper
+
+Dopo le review, il vecchio `paper_df` è diviso in due: `paper_d` e `paper_f`.
 
 | Cartella | Titolo breve | Zip per Overleaf | Prima di arXiv serve |
 |---|---|---|---|
+| `paper_f/` | The free choices of Causal Leverage Density | `paper_f/paper_f_overleaf.zip` | niente. Facoltativo: un parere di Bartlett e Sowinski (email 5) |
+| `paper_d/` | How much viability needs no information? | `paper_d/paper_d_overleaf.zip` | la risposta di Sowinski, Frank e Ghoshal (email 3), oppure 3 settimane di attesa |
 | `paper_j/` | Used information with a thermodynamic price | `paper_j/paper_j_overleaf.zip` | il controllo delle dimostrazioni (email 1) |
-| `paper_df/` | How much viability needs no information? | `paper_df/paper_df_overleaf.zip` | la risposta di Sowinski, Frank e Ghoshal (email 2), oppure 3 settimane di attesa |
-| `paper_e/` | E. coli chemotaxis needs 44 % of its bits | `paper_e/paper_e_overleaf.zip` | facoltativo: un parere del gruppo di Emonet (email 4) |
+| `paper_e/` | Under causal interventions, every bit counts | `paper_e/paper_e_overleaf.zip` | il controllo dei due teoremi nuovi (email 1 o 2) |
 
-Ordine consigliato: prima `paper_e` (corto, non ha dimostrazioni), poi `paper_j`, poi `paper_df`.
+Ordine consigliato: prima `paper_f` (non ha dimostrazioni e non aspetta nessuno), poi `paper_d`, poi `paper_j` e
+`paper_e` dopo il controllo delle dimostrazioni.
 
 ## 1. Compila su Overleaf
 
@@ -39,8 +43,8 @@ a un ricercatore che conosci, oppure a uno degli esperti delle email qui sotto.
 
 ## 3. I numeri arXiv dei paper vecchi
 
-I tre paper citano i due paper vecchi (`paper/` e `paper_bc/`) come `Beiro26a` e `Beiro26b`. I paper nuovi si
-citano tra loro come `Beiro26c`. Ora le citazioni hanno solo il link a GitHub.
+I paper citano i due paper vecchi (`paper/` e `paper_bc/`) come `Beiro26a` e `Beiro26b`. I paper nuovi si
+citano tra loro come `Beiro26c` (J), `Beiro26d` (D) e `Beiro26f` (F). Ora le citazioni hanno solo il link a GitHub.
 
 - Se `paper/` e `paper_bc/` sono già su arXiv, dammi i numeri (per esempio 2612.01234). Li metto nelle citazioni.
 - Se non ci sono, va bene lo stesso. Il link a GitHub basta.
@@ -49,6 +53,15 @@ citano tra loro come `Beiro26c`. Ora le citazioni hanno solo il link a GitHub.
 
 Tutti i paper danno il link al repository GitHub. Il repository è pubblico (controllato il 2026-12-09), quindi il
 link funziona.
+
+**Una richiesta delle review.** I revisori chiedono un nome serio per il repository e un DOI permanente. Il modo più
+semplice è Zenodo:
+1. Crea un repository nuovo su GitHub con un nome semplice, per esempio `semantic-information-tests`.
+2. Copia lì il codice, le regole e i risultati.
+3. Collega GitHub a zenodo.org e crea una "release". Zenodo ti dà un DOI.
+4. Dammi il DOI. Lo metto nei paper.
+
+Questo serve prima di mandare i paper a una rivista. Per arXiv il link attuale basta.
 
 ## 5. Le email
 
