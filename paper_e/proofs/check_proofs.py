@@ -1,4 +1,4 @@
-"""Numerical checks of the steps of Theorems 2 and 3 of paper E (see PROOFS.md). Needs numpy and scipy only.
+"""Numerical checks of the steps of Theorems 1 and 2 of paper E (see PROOFS.md). Needs numpy and scipy only.
 
     python check_proofs.py
 
@@ -60,36 +60,36 @@ def main():
     lam = P0["lam"]
     sigma2 = g2 * P0["a_v"]
 
-    # Theorem 2, steps 1-2: V(H) = sigma^2 K(lam) H(lam)
+    # Theorem 1, steps 1-2: V(H) = sigma^2 K(lam) H(lam)
     devs = []
     for _ in range(30):
         H, ps = rand_filter(rng)
         Vf = V_freq(H, ps)
         Vl = sigma2 * float(np.real(K_of(lam) * H(np.array([lam + 0j]))[0]))
         devs.append(abs(Vf - Vl) / (sigma2 * K_of(lam).real))
-    report("Thm 2, steps 1-2: V(H) equals sigma^2 K(lam) H(lam)", max(devs) < 1e-7,
+    report("Thm 1, steps 1-2: V(H) equals sigma^2 K(lam) H(lam)", max(devs) < 1e-7,
            f"30 random causal filters, largest relative difference {max(devs):.1e}")
 
-    # Theorem 2, step 3: |H(z)| <= 1 inside the half plane when |H(iw)| <= 1
+    # Theorem 1, step 3: |H(z)| <= 1 inside the half plane when |H(iw)| <= 1
     worst = 0.0
     for _ in range(2000):
         H, _ = rand_filter(rng)
         z = 10 ** rng.uniform(-3, 3, 20) + 1j * rng.uniform(-50, 50, 20)
         worst = max(worst, float(np.abs(H(z)).max()))
-    report("Thm 2, step 3: max modulus in the right half plane is at most 1", worst <= 1 + 1e-9,
+    report("Thm 1, step 3: max modulus in the right half plane is at most 1", worst <= 1 + 1e-9,
            f"2000 filters, 20 inner points each, largest |H(z)| = {worst:.6f}")
 
-    # Theorem 2, claim: no random causal filter keeps V(1)
+    # Theorem 1, claim: no random causal filter keeps V(1)
     feas = 0
     for _ in range(20000):
         H, _ = rand_filter(rng)
         c = rng.uniform(0, 1)
         if c * float(np.real(H(np.array([lam + 0j]))[0])) >= 1 - 1e-12:
             feas += 1
-    report("Thm 2, claim: no causal filter with |H| <= 1 keeps V(1)", feas == 0,
+    report("Thm 1, claim: no causal filter with |H| <= 1 keeps V(1)", feas == 0,
            f"{feas} of 20000 random causal filters keep V(1)")
 
-    # Theorem 3
+    # Theorem 2
     w = np.geomspace(1e-7, 1e5, 20000)
     q = np.zeros_like(w); dw = np.diff(w); q[:-1] += dw / 2; q[1:] += dw / 2; q *= 2.0     # full-line weights
     wt = S_of(w) * np.abs(K_of(1j * w)) ** 2 / N_of(w)
@@ -118,7 +118,7 @@ def main():
                 val = (q * P * np.minimum(0.0, lu + mid)).sum()
                 lo, hi = (mid, hi) if val < np.log(1 - delta) else (lo, mid)
             best = min(best, obj(np.exp(np.minimum(0.0, lu + hi))))
-        report(f"Thm 3, step 4 (delta={delta}): perturbed feasible moduli are not better", best >= e * (1 - 1e-9),
+        report(f"Thm 2, step 4 (delta={delta}): perturbed feasible moduli are not better", best >= e * (1 - 1e-9),
                f"optimum e = {e:.5f}, best of 300 perturbations {best:.5f}")
         # random causal filters scaled to meet the constraint are not better
         bestf = np.inf
@@ -131,10 +131,10 @@ def main():
             if c > 1:
                 continue
             bestf = min(bestf, c ** 2 * obj(np.abs(H(1j * w))))
-        report(f"Thm 3, claim (delta={delta}): random causal filters are not better", bestf >= e * (1 - 1e-9),
+        report(f"Thm 2, claim (delta={delta}): random causal filters are not better", bestf >= e * (1 - 1e-9),
                f"optimum e = {e:.5f}, best random causal filter {bestf:.5f}, plain gain {(1 - delta) ** 2:.5f}")
 
-    # Theorem 3, step 5: the outer function reaches the constraint (cepstrum on a uniform grid)
+    # Theorem 2, step 5: the outer function reaches the constraint (cepstrum on a uniform grid)
     M, W = 2 ** 20, 1e4
     k = np.fft.fftfreq(M, d=1.0 / M); dwu = 2 * W / M; wu = k * dwu; aw = np.abs(wu)
     Pu = lam / (np.pi * (lam ** 2 + aw ** 2))
@@ -150,7 +150,7 @@ def main():
         H = np.exp(np.fft.fft(cm))
         Kw = K_of(1j * wu)
         ratio = float((np.real(Kw * H) * S_of(aw)).sum() / (np.real(Kw) * S_of(aw)).sum())
-        report(f"Thm 3, step 5 (delta={delta}): the outer function gives V/V(1) = 1 - delta", abs(ratio - (1 - delta)) < 1e-3,
+        report(f"Thm 2, step 5 (delta={delta}): the outer function gives V/V(1) = 1 - delta", abs(ratio - (1 - delta)) < 1e-3,
                f"V/V(1) = {ratio:.6f}")
 
     print(f"\n{sum(results)} PASS, {len(results) - sum(results)} FAIL")

@@ -8,7 +8,7 @@ Under causal interventions, every bit counts: semantic information of the E. col
 | `refs.bib` | The bibliography. arXiv runs BibTeX on it |
 | `figures/` | The figures (PDF for pdfLaTeX, PNG to look at) |
 | `make_figures.py` | Makes the figures from the result files. Run it from the repository root |
-| `proofs/` | The proofs of Theorems 2 and 3, a check script and `paper_e_proofs_check.zip` for a reviewer |
+| `proofs/` | The proofs of Theorems 1 and 2, a check script and `paper_e_proofs_check.zip` for a reviewer |
 | `abstract_arxiv.txt` | The abstract as plain ASCII text for the arXiv abstract field (limit 1920 characters) |
 
 ## Build the PDF

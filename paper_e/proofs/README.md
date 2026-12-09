@@ -10,7 +10,7 @@ script.
 
 | File | What |
 |---|---|
-| `PROOFS.md` | Theorems 2 and 3 of the paper, with each step |
+| `PROOFS.md` | Theorems 1 and 2 of the paper, with each step |
 | `check_proofs.py` | Checks each step numerically on the E. coli pathway and on random causal filters |
 | `main.pdf` (if present) | The paper |
 
@@ -29,7 +29,7 @@ script.
    1. Are the assumptions complete?
    2. Is each step of the proof correct?
    3. Is the statement new, as far as you know, or is it in the literature?
-4. Look at the "Points to check". Step 3 of Theorem 2 and Steps 2 and 5 of Theorem 3 need the most care.
+4. Look at the "Points to check". Step 3 of Theorem 1 and Steps 2 and 5 of Theorem 2 need the most care.
 5. Write your answers in a short text or in comments on `PROOFS.md`. Send them back.
 
 ## What the script proves and what it does not prove

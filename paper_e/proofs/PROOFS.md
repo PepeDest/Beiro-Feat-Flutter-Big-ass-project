@@ -1,6 +1,7 @@
 # Proofs of paper E: causal garblings of a linear pathway
 
-This file gives the two theorems of paper E with each step. The script `check_proofs.py` checks the steps numerically.
+This file gives the two theorems of paper E with each step. The numbers follow the paper. In `docs/E2.md` of the
+repository the same theorems are numbered 2 and 3. The script `check_proofs.py` checks the steps numerically.
 It runs in about 3 minutes on a laptop and needs only `numpy` and `scipy`.
 
 ## Setting
@@ -14,7 +15,7 @@ It runs in about 3 minutes on a laptop and needs only `numpy` and `scipy`.
 - Laplace transform: F̂(z) = ∫₀^∞ e^{−zt} f(t) dt. Fourier convention: H(ω) = Ĥ(iω).
 - Information rate (shallow gradient): İ(H) = (1/4π) ∫ |H|² w dω, with w = S_s |K|² / N.
 
-## Theorem 2
+## Theorem 1
 
 **Assumptions.**
 (i) C_s(τ) = ∫ e^{−λ|τ|} μ(dλ), with μ a nonzero positive finite measure on (0, ∞).
@@ -48,14 +49,14 @@ axis (H in H∞), the same holds by the Poisson representation of H∞ functions
 k(t) = G (1 − e^{−t/τ1}) e^{−t/τ2} ≥ 0 for t ≥ 0, so K̂(λ) = (G/τ1) / ((1/τ2 + λ)(1/τ1 + 1/τ2 + λ)) > 0. A further
 causal stage with a kernel m ≥ 0 gives the kernel m ∗ k ≥ 0, with a positive Laplace transform.
 
-## Theorem 3
+## Theorem 2
 
 **Assumptions.** One decay rate: C_s(τ) = σ² e^{−λ|τ|}, and K̂(λ) > 0. P(ω) = λ / (π (λ² + ω²)), so ∫ P dω = 1.
 
 **Claim.** For 0 ≤ δ < 1, the minimum of İ(H) over causal H with |H| ≤ 1 and V(H) ≥ (1 − δ) V(1) is reached by the
 outer function with modulus u(ω) = min(1, sqrt(ν P(ω) / (2 w(ω)))), where ν ≥ 0 solves ∫ P ln u dω = ln(1 − δ).
 
-**Step 1.** By Theorem 2, V(H) = σ² K̂(λ) Ĥ(λ), so the constraint is Ĥ(λ) ≥ 1 − δ > 0.
+**Step 1.** By Theorem 1, V(H) = σ² K̂(λ) Ĥ(λ), so the constraint is Ĥ(λ) ≥ 1 − δ > 0.
 
 **Step 2.** For H in H∞ of the right half plane, H = B · S_inner · O, with B a Blaschke product, S_inner a singular
 inner function and O the outer function with |O| = |H| on the axis. |B| ≤ 1 and |S_inner| ≤ 1 inside, and
@@ -74,7 +75,7 @@ impulse response is real. ln O(λ) = ∫ P ln u = ln(1 − δ), with a zero imag
 of an even function and the conjugate Poisson integral of an even function at a real point). So Ô(λ) = 1 − δ, and O is
 feasible. It reaches the lower bound of Step 3. ∎
 
-**Remark.** At δ = 0, Step 3 needs ∫ P ln u ≥ 0 with u ≤ 1, so u = 1 almost everywhere. This is Theorem 2 again for
+**Remark.** At δ = 0, Step 3 needs ∫ P ln u ≥ 0 with u ≤ 1, so u = 1 almost everywhere. This is Theorem 1 again for
 one decay rate.
 
 **Points to check.** Step 2 (the inner-outer factorization in the half plane), and that the outer function built from

@@ -17,6 +17,18 @@ Dopo le review, il vecchio `paper_df` è diviso in due: `paper_d` e `paper_f`.
 Ordine consigliato: prima `paper_f` (non ha dimostrazioni e non aspetta nessuno), poi `paper_d`, poi `paper_j` e
 `paper_e` dopo il controllo delle dimostrazioni.
 
+## 0. I PDF sono già pronti
+
+Dal 2026-12-09 questo PC ha Tectonic, un compilatore LaTeX senza interfaccia grafica
+(`C:\Users\Pietro Colombo\tools\tectonic\tectonic.exe`, versione 0.17.0, checksum controllato). Ogni cartella ha il suo
+`main.pdf`. Per compilare di nuovo un paper, dalla sua cartella:
+
+```powershell
+& "C:\Users\Pietro Colombo\tools\tectonic\tectonic.exe" main.tex
+```
+
+Overleaf serve solo se vuoi modificare il testo nel browser.
+
 ## 1. Compila su Overleaf
 
 1. Vai su overleaf.com. Fai clic su "New Project", poi "Upload Project".
