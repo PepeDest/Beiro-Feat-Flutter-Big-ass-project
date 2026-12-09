@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\Idot}{\dot I}
+
+% DRAFT 1, 2026-12-09. Every number comes from docs/E.md and results/e30_e_coli.{md,json}.
+% Status: not compiled on this PC (no TeX). Compile on Overleaf with pdfLaTeX.
+
+\title{Semantic information of a measured signalling pathway:\\ \emph{E.~coli} chemotaxis needs 44\,\% of its bits}
+\author{Alexander Beiro\\ \small Independent researcher}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Semantic information, in the sense of Kolchinsky and Wolpert, is the part of the information that a system has about
+its environment that it needs to stay viable. It has been computed in model systems but, to our knowledge, not for a
+measured pathway. We compute it for the chemotaxis pathway of \emph{Escherichia coli}, with the linear Gaussian model
+and the measured parameters of Mattingly et al.\ (Nature Physics 2021). The viability is the covariance of the kinase
+output and the up-gradient velocity, which sets the drift speed. The intervention garbles the signal before the
+pathway, with the pathway fixed, and keeps the law of the signal. The optimal garbling has a closed form at each
+frequency. If the garbling cannot shift the signal in time, the kinase needs $e_Z=0.439$ [0.431, 0.447] of the
+information that it receives; if it can, $e_A=0.086$ [0.085, 0.087]. The rest is lost because the kinase lags the
+signal: above 1.43\,rad/s its response is out of phase with the velocity and lowers the drift. The value 0.44 equals
+the fraction $0.66^2$ that Mattingly et al.\ infer from behaviour, but only at their kinase time constant
+$\tau_1=0.05$\,s; with the fitted $\tau_1=0.22$\,s, $e_Z=0.21$. The computation takes seconds for any linear pathway
+with a measured response, noise and signal spectrum.
+\end{abstract}
+
+\section{Introduction}
+
+A cell has information about its environment, but not all of it helps the cell. Kolchinsky and Wolpert proposed to
+measure the useful part by interventions: scramble a part of the information, keep everything else, and find the
+smallest information that keeps the viability \cite{KolchinskyWolpert18}. This \emph{semantic information} has been
+computed only in models \cite{Beiro26b,Bartlett25}. Mattingly et al.\ measured the information rate from the
+chemical signal to the kinase in single \emph{E.~coli} cells, and showed that the cells climb gradients at 66\,\% of the
+speed that this rate allows \cite{MattinglyKaminoMachtaEmonet21}. Their model is linear and Gaussian, with measured
+spectra. This makes the semantic information computable in closed form.
+
+\section{Model}
+
+We use the model of Ref.~\cite{MattinglyKaminoMachtaEmonet21} in a shallow gradient with steepness $g$. The signal is
+$s(t)=g\,v_x(t)$, with velocity spectrum $S_v(\omega)=2a_v\lambda/(\lambda^2+\omega^2)$. The kinase activity is
+$a=K*s+n$, with response and noise spectra
+\begin{equation}
+K(\omega)=\frac{G/\tau_1}{(1/\tau_2+i\omega)(1/\tau_1+1/\tau_2+i\omega)},\qquad
+N(\omega)=\frac{2D_n}{1/\tau_n^2+\omega^2}.
+\end{equation}
+The information rate from the signal to the kinase is
+$\Idot_{s\to a}=\frac{1}{4\pi}\int g^2S_v|K|^2/N\,d\omega=\beta g^2$ \cite{MattinglyKaminoMachtaEmonet21,TostevinTenWolde09}.
+The parameters are those of Table~S1 of Ref.~\cite{MattinglyKaminoMachtaEmonet21} ($a_v=157.1$\,\textmu m$^2$/s$^2$,
+$\lambda=0.862$\,s$^{-1}$, $G=1.73$, $\tau_1=0.05$\,s, $\tau_2=9.9$\,s, $D_n=7.2\times10^{-4}$\,s$^{-1}$,
+$\tau_n=11.75$\,s) for one median cell.
+
+\textbf{Viability.} $\mathcal V=\mathrm{Cov}(a(t),s(t))=\frac{1}{2\pi}\int\mathrm{Re}[K(\omega)]\,g^2S_v(\omega)\,d\omega$.
+If the motors respond linearly to the kinase, the drift speed is proportional to $\mathcal V$ (Eq.~(19) of the
+supplement of Ref.~\cite{MattinglyKaminoMachtaEmonet21}).
+
+\textbf{Intervention.} A pre-garbling of the channel input, as Eq.~(8) of Ref.~\cite{KolchinskyWolpert18}: replace $s$
+by $\hat s=h*s+\xi$, with $h$ a linear filter of frequency response $H(\omega)$, $|H|\le1$, and $\xi$ Gaussian noise
+independent of $s$ with spectrum $(1-|H|^2)g^2S_v$. Then $\hat s$ has the same law as $s$, and the pathway does not
+change. $H\equiv1$ is the actual cell and $H\equiv0$ is full scrambling. Under the intervention,
+\begin{equation}
+\mathcal V(H)=\frac{1}{2\pi}\int\mathrm{Re}[K H]\,g^2S_v\,d\omega,\qquad
+\Idot(H)=\frac{1}{4\pi}\int|H|^2\,g^2S_v|K|^2/N\,d\omega.
+\end{equation}
+The semantic information is the smallest $\Idot(H)$ with $\mathcal V(H)=\mathcal V(1)$, and the efficiency is
+$e=\Idot(H^*)/\Idot_{s\to a}$. It does not depend on $g$.
+
+\textbf{Two classes.} Class A allows any complex $H$. The Lagrange condition gives, at each frequency,
+$H^*=\min(1,\mu N/|K|)\,e^{-i\arg K}$. Class Z allows only real $0\le H\le1$, a garbling with no time shift; then
+$H^*=\min(1,\max(0,\mu N\,\mathrm{Re}K/|K|^2))$. In both, $\mu$ is set by $\mathcal V(H^*)=\mathcal V(1)$. Each problem
+has a quadratic objective, a linear constraint and a convex set, so the Lagrange solution is the global minimum. A
+class-A garbling can advance the signal in time, so it is not causal. We report both.
+
+\textbf{Numerics and errors.} Integrals on a logarithmic grid of $2\times10^4$ frequencies; a grid of $2\times10^5$
+gives the same efficiencies to four decimals. Confidence intervals: $10^4$ draws of the parameters from their standard
+errors in Table~S1. The rules and the expectations were fixed before the run.
+
+\section{Results}
+
+\textbf{Check.} We reproduce the information rate: $\beta=0.216489$\,bits\,s$^{-1}$\,mm$^2$ from the closed form and
+from the integral (relative difference below $10^{-6}$), and $\beta=0.217$ [0.195, 0.241] with the errors of Table~S1,
+against $0.22\pm0.03$ in Ref.~\cite{MattinglyKaminoMachtaEmonet21}.
+
+\textbf{Semantic information.} Without a time shift (class Z) the kinase needs
+\begin{equation}
+e_Z=0.439\ [0.431,\,0.447]
+\end{equation}
+of the information that it receives. With a time shift (class A), $e_A=0.086$ [0.085, 0.087]. The intervals are narrow
+because the parameters of Table~S1 have small errors. Random feasible garblings never beat the optimum: 171 of 1000
+random class-A garblings meet the constraint, and the best of them needs 1.42 times the optimal information. Random
+class-Z garblings almost never meet the constraint, so in a check after the data we perturbed the optimum and mixed it
+with $H=\mathbf 1\{\mathrm{Re}K>0\}$; the best of 961 feasible draws needs 1.0008 times the optimum.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_e.pdf}
+\caption{(a) The phase of the kinase response. Above $\omega=1.43$\,rad/s (dashed), $\mathrm{Re}\,K<0$: the kinase
+output at these frequencies is out of phase with the velocity and lowers the drift. (b) The optimal garbling at each
+frequency. Class Z (real $H$, no time shift) keeps the slow frequencies and removes those with $\mathrm{Re}\,K<0$.
+Class A (any $H$) can also undo the lag. Central values of Table~S1 of Ref.~\cite{MattinglyKaminoMachtaEmonet21}.}
+\label{fig:e}
+\end{figure}
+
+\textbf{Why the rest is not needed.} The kinase lags the signal (Fig.~\ref{fig:e}a). Above $\omega=1.43$\,rad/s the
+real part of $K$ is negative, so information at these frequencies lowers the covariance with the velocity. The class-Z
+optimum removes these frequencies and keeps the slow ones (Fig.~\ref{fig:e}b). The class-A optimum also undoes the
+phase lag, so it needs far less information, but no real intervention can advance a signal in time. The semantic
+information under a causal garbling lies between the two values; we did not compute it. A causal class of this kind is
+studied in Ref.~\cite{Beiro26c}.
+
+\textbf{Comparison with the behavioural estimate.} Mattingly et al.\ find that the cells climb at $0.66\pm0.05$ of the
+speed that the information rate allows. Because the drift speed grows as the square root of the relevant information,
+about $0.66^2=0.44$ of the kinase information acts as information about the current signal at the motors. Our $e_Z$ is
+inside $0.44\pm0.07$. The two numbers come from different routes: ours from an intervention on the kinase input with
+the pathway fixed, theirs from the motors and from behaviour. The match depends on $\tau_1$ (Table~\ref{tab:sens}).
+With the fitted $\tau_1=0.22$\,s, $e_Z=0.21$; at this value the behavioural $\beta$ falls by 16\,\%, so their efficiency
+rises to about 0.72 and its square to about 0.52. So we report the match as a fact at $\tau_1=0.05$\,s, not as a law.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Parameter & low & Table~S1 & high \\
+\midrule
+$\tau_1$ (s) & 0.01: 0.700 (0.089) & 0.05: 0.439 (0.086) & 0.22: 0.209 (0.076) \\
+$\lambda$ (s$^{-1}$) & 0.5: 0.630 (0.142) & 0.862: 0.439 (0.086) & 1.5: 0.242 (0.050) \\
+$\tau_2$ (s) & 5: 0.519 (0.099) & 9.9: 0.439 (0.086) & 20: 0.378 (0.084) \\
+$\tau_n$ (s) & 5: 0.581 (0.166) & 11.75: 0.439 (0.086) & 25: 0.404 (0.053) \\
+\bottomrule
+\end{tabular}
+\caption{$e_Z$ ($e_A$) when one parameter changes and the others keep the central values of Table~S1. A check after
+the data, descriptive.}
+\label{tab:sens}
+\end{table}
+
+\section{Discussion}
+
+The semantic information of Kolchinsky and Wolpert is computable for a measured pathway, in closed form at each
+frequency. For the \emph{E.~coli} kinase, slightly less than half of the received information keeps the drift, and the
+rest is lost to the lag of the response. The same computation applies to any linear pathway with a measured response,
+noise and signal spectrum; the code runs in seconds.
+
+\textbf{Limits.} The viability is the covariance of the kinase output and the velocity, not the measured drift speed,
+and it assumes a linear motor response. Class A is not causal, and we did not solve the causal class. We use one median
+cell; the measured cells differ. The Gaussian form of the information rate holds in shallow gradients
+\cite{MattinglyKaminoMachtaEmonet21}. To our knowledge no earlier work computes this quantity for chemotaxis or for
+another measured pathway; this is a search result, not a proof.
+
+\section*{Pre-registration, code and data}
+The rules (E1--E3) and the expectations are in \texttt{docs/E.md}, committed before the run. The checks of the class-Z
+optimum and of the parameter dependence are after the data, and labelled so. Code:
+\url{https://github.com/PepeDest/Beiro-Feat-Flutter-Big-ass-project}, \texttt{experiments/e30\_e\_coli.py} and
+\texttt{experiments/e30b\_posthoc\_z\_check.py}. Results: \texttt{results/e30\_e\_coli.md} and \texttt{.json}.
+
+\section*{Use of generative AI}
+The code, the analyses and a first draft of this text were produced with substantial help from Claude (Anthropic), a
+generative AI model, under the direction of the author. The author takes full responsibility for all contents of this
+paper.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}
