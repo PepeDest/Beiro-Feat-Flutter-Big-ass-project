@@ -245,11 +245,57 @@ unstable, 48 with a negative steady state, 42 too large, 20 that do not load. D4
 family I with "calm B" is in the results file.
 
 **What the failures mean.** K1a and K1e pass, so the calm test and its labels are right where the code can check them.
-K1b, K1c and K1d fail, so the D numbers above are not yet a finding. The next step is a post-hoc look, labeled as such:
-(1) remove the 29 models with the roadrunner error and compare J in amount units and concentration units, (2) compute
-the integral of K1c on a log scale of ω in the 97 models, (3) check the 6 points of K1d with a finer ε grid and the
-margin of their label. Against the expectation: family II has "calm B" in 42 %, just above our guess of 10 % to 40 %.
-Family I has fewer (28 %), as we guessed.
+K1b, K1c and K1d fail. The pre-registered verdicts stay as they are. Against the expectation: family II has "calm B" in
+42 %, just above our guess of 10 % to 40 %. Family I has fewer (28 %), as we guessed.
+
+### Post-hoc checks of K1 (2026-12-10, NOT pre-registered rules)
+We wrote these checks after we saw the failures. They explain the failures, but they do not change the verdicts.
+Code: `experiments/posthoc_k1_checks.py` (it replays the same random points of the run, with the same seeds) and
+`experiments/posthoc_k1_summary.py`, and `experiments/posthoc_k1_spread.py` for the 24 points below. Output: `results/e42_k1_posthoc.json`. Run: 151 tasks on 4 cores of one PC.
+
+**K1b, the Jacobian (54 flagged models).** We computed J again with the steps 10⁻⁴, 10⁻⁵, 10⁻⁷ and 10⁻⁸ and compared it
+with the J of the run (step 10⁻⁶).
+- In 35 of the 54 models, J does not change with the step (within 10⁻⁴, and within 10⁻⁶ in 32). Our J is right there.
+- In 19 models, J changes with the step by 4 × 10⁻⁴ to 0.88. Possible causes: rates that are not smooth at the steady
+  state, or a steady state that moves between two loads. These 19 models have no pathways of family I.
+- `getFullJacobian()` of roadrunner agrees with our J in none of the 25 other models, with four settings (concentration
+  mode with the steps 10⁻⁵, 10⁻⁷, 10⁻⁹, and amount mode). In 29 models it always stops with the "reorderRows" error.
+  Thus roadrunner was not a good reference for K1b in these models.
+
+**K1c, the identity (191 of the 195 bad points, replayed).** BIOMD0000000505 stops with an error: one boundary input
+(MalCoACYT) gives NaN in the finite difference. The run does not count that input as coupled, so D does not use it.
+- 40 points pass when we compute the integral on a log scale of ω, split at the eigenvalues of A.
+- 111 points have a noise ratio above 10⁴: Σ|c_i x_i| / |Re K(z)| with x = (zI − A)⁻¹ b. Re K(z) is then a small
+  difference of large numbers. With J from central differences (relative error about 10⁻¹⁰), a check at 10⁻⁶ cannot pass.
+- 16 points have a cancellation ratio ∫|g| / |V| above 10⁶. The integral is then a small difference of large numbers.
+- 24 points have neither. In all 24, the error is at most 3 times the difference between two computations of K
+  (LU solve and complex Schur form). In 18 of them, the pathway is not coupled: the run draws the K1c points from all
+  pathways, also from the uncoupled ones that D does not use.
+- In all: 88 of the 191 bad points are on coupled pathways (the pathways of D). 40 of these pass on the log scale, 48
+  are at the precision limit of double arithmetic.
+- We found no point where the identity fails and the arithmetic is accurate.
+
+**K1d, the theorem on the data.** All 5 failed points (the sixth is in BIOMD0000000505) have a label B close to the
+boundary of the cone: |φ| − (π/2 − θ) is between 2 × 10⁻⁴ and 10⁻² rad. A finer grid (4001 values of ε for the two
+first-order forms, the second-order all-pass of Theorem 4 (b), η down to 10⁻¹⁴) finds a feasible witness in all 5. The
+gain is small (2 × 10⁻⁸ to 5 × 10⁻⁵ of V). The fine grid also finds a witness in all 230 replayed points with label B.
+Thus the coarse ε grid of the run, not the theorem, caused the failures.
+
+**D without the flagged models.**
+
+| Models left out | Family I: models, pathways, "calm B", M(1) < 1 | Family II: models, pathways, "calm B", M(1) < 1 |
+|---|---|---|
+| none (the run) | 91, 5414, 28 %, 50 % | 286, 440 321, 42 %, 70 % |
+| J not stable (19) | 91, 5414, 28 %, 50 % | 267, 433 783, 42 %, 70 % |
+| K1b flag (54) | 75, 4576, 28 %, 52 % | 232, 427 645, 42 %, 70 % |
+| K1c flag (97) | 48, 2297, 26 %, 43 % | 189, 65 282, 24 %, 60 % |
+| all flags | 41, 1845, 26 %, 46 % | 155, 56 066, 24 %, 60 % |
+
+Family I is stable: "calm B" stays between 26 % and 28 %. Family II is not: without the models with a K1c flag, "calm B"
+goes from 42 % to 24 %. Most pathways of family II (375 000 of 440 000) are in a few large models with a K1c flag.
+In these models K is often at the precision limit, so a sign change of K on the real grid can be noise. Our reading:
+the 42 % of family II is not a finding. The 24 % of the models without a flag is inside our guess of 10 % to 40 %.
+An open item: a calm test that skips the grid points where K is below the noise floor of the arithmetic.
 
 ## What K does not claim
 - A model in BioModels is a model, not a cell. "Wasted bits" in a model is a claim about the model.
