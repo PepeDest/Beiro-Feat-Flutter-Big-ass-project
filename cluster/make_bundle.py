@@ -9,6 +9,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 _rel = lambda p: str(p.relative_to(ROOT)).replace("\\", "/")
 FILES = (["cluster/run_cluster.py", "cluster/requirements.txt", "cluster/run_linux.sh", "cluster/pbs_job.sh",
           "cluster/run_windows.bat", "cluster/LEGGIMI.md", "cluster/README.md", "cluster/fetch_biomodels.py",
+          "cluster/make_biomodels_manifest.py", "cluster/data/biomodels_curated_manifest.tsv",
+          "cluster/data/biomodels_curated_manifest_excluded.tsv",
           "experiments/e41_k5_criterion.py", "experiments/e42_k1_biomodels.py",
           "experiments/e31_h_energy.py", "experiments/e35_j3_crn.py", "experiments/common.py",
           "docs/K.md", "docs/ROADMAP_K.md", "docs/E2.md", "docs/J.md"]

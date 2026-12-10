@@ -117,14 +117,23 @@ expectation. K5f: "pass" for the consequence, the counts are descriptive.
 ## K1. The sieve of BioModels
 
 ### Data
-- BioModels Database release 31 (2017-06-26), the SBML archive:
-  https://ftp.ebi.ac.uk/pub/databases/biomodels/releases/2017-06-26/BioModels_Database-r31_pub-sbml_files.tar.bz2
-- Size 192 581 610 bytes. SHA-256:
-  `b6fba03e9441157196cf566b493b64f3e2d08a07294786c672c9518a4c110532`
-- We use the 640 files `curated/BIOMD*.xml` of the archive. `cluster/fetch_biomodels.py` downloads the file, checks the
-  size and the SHA-256, and stops if they differ.
-- This release is old (the current database holds about 1100 curated models). We use it because it is the newest
-  release that EBI gives as one fixed file. A later run on the current models is a separate step with its own rules.
+- The manually curated models of BioModels (biomodels.org), one fixed version of each model. The list
+  `cluster/data/biomodels_curated_manifest.tsv` holds, for each model, the id, the version, the name of the main SBML
+  file, its size and its SHA-256. The SHA-256 values come from BioModels (the field `sha256sum` of its API).
+- The list has 1075 models (21 curated entries are out: their main file is not SBML but a COMBINE archive, ONNX,
+  MATLAB or another format, see
+  `cluster/data/biomodels_curated_manifest_excluded.tsv`). The list was built on 2026-12-10 by
+  `cluster/make_biomodels_manifest.py`. SHA-256 of the list:
+  `46b52036c6b8765abfbca6c2fe1c0f68cc28c1fcc9c1dfbada6097959d102a22`
+- `cluster/fetch_biomodels.py` checks the SHA-256 of the list, downloads each file from
+  `https://biomodels.org/model/download/<id>.<version>?filename=<file>`, checks its size and SHA-256, and stops with
+  an error if one check fails. A version of a BioModels entry does not change, so the data is fixed.
+- **Change of 2026-12-10 (before any run of K1).** The first version of these rules used release 31 of 2017 (640
+  curated models, one archive). EBI gives no checksum for that archive: the SHA-256 in the first version was our own
+  value. The current database gives an official SHA-256 for each file and has more models. No run of K1 used the old
+  data.
+- The SHA-256 protects against a broken or changed download. It does not protect against a change on the server of
+  BioModels. A copy of the data on Zenodo, with a DOI, is a separate step.
 
 ### Software
 libroadrunner 2.12.0 (PyPI wheel; the SHA-256 of the Windows wheel is
@@ -173,7 +182,7 @@ A model enters if all of these hold:
   oscillation is slower than the decay).
 - D4: a table of the models of family I with "calm B", with the model name, the input and the output.
 
-**Smoke test (2026-12-10, not a rule).** The code ran on K1a and on 10 models (every fourth model of the first 40).
+**Smoke test (2026-12-10, not a rule).** The code ran on K1a and on 10 models of release 31 (every fourth model of the first 40).
 It found and fixed: species and boundary species set by assignment rules, a calm test that missed a zero between two
 small grid points, and the pencil errors of K1e. After the fixes, K1a passed and K1e agreed in 892 of 893 pathways of
 three models. 4 of the 10 models entered. The slowest needed 37 s.
@@ -182,7 +191,7 @@ three models. 4 of the 10 models entered. The slowest needed 37 s.
 stiff rates. K1e "pass". D2 and D3: no firm expectation. Our guess: "calm B" in 10 % to 40 % of family II (paths of
 opposite sign are common in networks) and in fewer pathways of family I.
 
-**Where it runs.** The cluster, job `k1` (one task for each model), or this PC. The 640 models need minutes to hours.
+**Where it runs.** The cluster, job `k1` (one task for each model), or this PC. The 1075 models need a few core-hours.
 
 ## What K does not claim
 - A model in BioModels is a model, not a cell. "Wasted bits" in a model is a claim about the model.

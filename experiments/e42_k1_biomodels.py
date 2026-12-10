@@ -1,13 +1,13 @@
 """Niche K, step K1 (docs/K.md): the sieve of BioModels with Theorem 4.
 
-For each curated model of BioModels release 31: the steady state, the reduced Jacobian, the pathways of families I
+For each manually curated model of BioModels (the fixed list cluster/data/biomodels_curated_manifest.tsv): the steady state, the reduced Jacobian, the pathways of families I
 (boundary species -> floating species) and II (reaction flux -> floating species), the calm label (Corollary 4.1) and
 the oscillating labels with the timing margin (Corollary 4.2). Checks K1a (synthetic kernels), K1b (Jacobian against
 roadrunner), K1c (V identity), K1d (the theorem on the data) and K1e (calm grid against exact zeros).
 
     python cluster/fetch_biomodels.py                     # the data, with the SHA-256 check
     python experiments/e42_k1_biomodels.py --smoke        # K1a and 5 models, for the code only
-    python cluster/run_cluster.py --jobs k1               # all 640 models (one task for each model)
+    python cluster/run_cluster.py --jobs k1               # all models of the list (one task for each model)
     python experiments/e42_k1_biomodels.py --analyze OUT  # the verdicts and the tables from the output folder OUT
 """
 import argparse, json, pathlib, sys, time
@@ -16,7 +16,7 @@ import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
-DATA = ROOT / "cluster" / "data" / "biomodels_r31" / "curated"
+DATA = ROOT / "cluster" / "data" / "biomodels_curated"
 
 N_MAX, SS_TOL, NEG_TOL, STAB_TOL = 300, 1e-9, 1e-9, 1e-9
 FD_STEP, RANK_TOL = 1e-6, 1e-10
