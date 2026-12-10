@@ -1,0 +1,200 @@
+# Roadmap grande: i prossimi passi (dal 2026-12-11)
+
+Scritta il 2026-12-10, dopo i risultati di K1, K1n e K5 e dopo una ricerca con quattro sub agenti:
+- i punti aperti del progetto,
+- i dati aperti di singole cellule,
+- gli archivi di modelli e di parametri,
+- gli articoli recenti vicini al nostro lavoro.
+
+Ho aperto e controllato di persona ogni articolo e ogni dataset dei punti principali (titolo, licenza, dimensione). I
+rapporti completi dei sub agenti sono in `docs/roadmap_sources/`.
+
+Nessun calcolo nuovo è partito. Ogni passo nuovo scrive le sue regole nel suo file `docs/*.md` prima dei calcoli, come
+sempre.
+
+## Dove siamo, in cinque righe
+
+1. Quattro paper sono pronti come bozze compilate: D, E, F, J. Nessuno è su arXiv.
+2. Il ramo `niche-k` ha tutto il lavoro dopo il 9 dicembre. Il ramo `main` su GitHub non ha ancora i paper corretti.
+3. K1 (il setaccio di BioModels): circa un segnale su quattro (26 %, in 53 modelli su 87) può avere bit inutili. Il
+   numero regge a tutti i controlli. Tre regole scritte prima sono fallite, per motivi numerici, e lo diciamo.
+4. K5: nel 99 % dei sistemi del paper J nessun filtro causale, di nessuna classe, toglie bit senza danno.
+5. La letteratura recente non anticipa i nostri risultati principali, ma due filoni sono vicini (vedi la fase 2).
+
+## Le decisioni che servono da te
+
+| # | Decisione | Perché serve | Blocca |
+|---|---|---|---|
+| A | Aprire la PR di `niche-k` e unirla a `main` | I paper citano GitHub. Oggi un lettore non trova i file citati | tutti e quattro i paper |
+| B | Scegliere una licenza per il codice (proposta: MIT per il codice, CC BY 4.0 per i testi e i dati) | Senza licenza nessuno può riusare il codice in modo legale | niente, ma serve prima di arXiv |
+| C | Mandare le email 1 e 3 (`docs/EMAIL_BOZZE.md`) | Sono il "cancello" che ci siamo dati per i paper J, E e D | J, E, D |
+| D | Trovare chi fa da garante su arXiv (endorsement) | arXiv lo può chiedere al primo caricamento | il primo paper |
+| E | Aprire un account Zenodo (gratuito) | Dà un DOI fisso al codice e ai dati. Tutti e tre i referee lo hanno chiesto | le riviste, non arXiv |
+| F | Dare l'OK ai download grandi (sopra 1 GB) e ai calcoli lunghi | Regola del progetto | le fasi 3 e 4 |
+
+## Fase 0. Mettere in ordine il progetto (ore, solo qui sul PC)
+
+| # | Passo | Dimensione | Da cosa dipende |
+|---|---|---|---|
+| 0.1 | PR di `niche-k` su GitHub, con il browser | ore | decisione A |
+| 0.2 | Fissare le versioni esatte dei pacchetti (`requirements-lock.txt` con Python 3.14.3, numpy 2.5.3, scipy 1.18.1, libroadrunner 2.12.0 e gli altri) | ore | niente |
+| 0.3 | Aggiungere `LICENSE` | minuti | decisione B |
+| 0.4 | Togliere dai `main.tex` il commento "DRAFT, not compiled" e correggere l'inizio di `ARXIV_GUIDA.md` | minuti | niente |
+| 0.5 | Rifare gli zip per Overleaf/arXiv dei quattro paper (lo zip di J è vecchio: non ha la nota su U_C) | minuti | niente |
+| 0.6 | Test automatici per il codice di K (e41, e42, e43) e per la formula dei residui di K5 | giorni | niente |
+| 0.7 | Archivio Zenodo: il codice (una versione con DOI), i 1075 file di BioModels, `cluster_out_j` (1,3 GB) e `cluster_out_k` (circa 1 GB) | giorni | decisione E |
+
+## Fase 1. I quattro paper su arXiv (settimane, quasi tutto attesa)
+
+Ordine: F, poi D, poi J, poi E. È lo stesso ordine di `ARXIV_GUIDA.md`.
+
+### Correzioni piccole che servono a tutti (ore)
+
+- **Citazioni nuove.** La ricerca ha trovato lavori che un referee citerà di sicuro. Li ho controllati su Crossref o arXiv:
+  - Tanaka, Esfahani e Mitter, IEEE TAC 2018, doi:10.1109/TAC.2017.2709618 (controllo LQG con la minima informazione
+    diretta). Va nei paper E e J, con un paragrafo che dice cosa è nuovo da noi.
+  - Kostina e Hassibi, IEEE TAC 2019 (lo stesso tema). Paper E e J.
+  - Das e ten Wolde, arXiv:2607.26798 (2026): in E. coli il moto dipende dall'informazione nei due sensi tra sensore e
+    motore. Paper E.
+  - Chen, Leighton, Clark ed Emonet, arXiv:2607.26295 (2026): i flussi di informazione prevedono la navigazione di
+    batteri, vermi e mosche. La produzione di entropia la prevede male, come nel paper J. Paper E e J.
+  - Brand et al., GLOBECOM 2024, doi:10.1109/GLOBECOM52923.2024.10901664: la prima informazione semantica per la
+    chemiotassi. Paper E e D.
+  - Tjalma et al., PNAS 2023, doi:10.1073/pnas.2303078120: "i bit più informativi costano di più". Il paper E deve dire
+    perché questo non è in contrasto con "ogni bit conta".
+  - Il paper J cita Matsumoto, Sasa e Dechant solo come arXiv. Ora è J. Stat. Mech. 2025, 093202,
+    doi:10.1088/1742-5468/adf4be.
+- **Frasi vecchie dopo K5.** Paper E, righe 256-260, e paper J, righe 434-438: K5 ora risponde alla domanda che il testo
+  lascia aperta. Da aggiornare con l'etichetta "post hoc".
+- **Nota su U_C nel paper J.** Aggiungere "un controllo dopo i dati" e i 3 casi con r = 0.
+- **Paper E.** Il numero "2,5 % per δ ≤ 0,5" non è in nessun file di risultati. Va aggiunto al file `e40`.
+- **Paper E.** Una frase nella discussione: la condizione del teorema non vale sempre. In BioModels fallisce in circa un
+  segnale su quattro (K1).
+
+### Per ogni paper
+
+| Paper | Cosa manca prima di arXiv | Dimensione |
+|---|---|---|
+| F | Niente di suo. Le correzioni comuni e la decisione A | ore |
+| D | La risposta del gruppo di Rochester (email 3), oppure 3 settimane di attesa | attesa |
+| J | `PROOFS.md` non ha la nuova Proposizione 2 e ha una numerazione diversa dal paper. Va aggiornato prima dell'email 1 | ore, poi attesa |
+| E | Il controllo dei due teoremi (email 1 o 2) | attesa |
+
+## Fase 2. Teoria (giorni o settimane)
+
+| # | Passo | Perché | Dimensione |
+|---|---|---|---|
+| T1 | Scrivere il Teorema 4 come `PROOFS.md` con uno script di controllo. Chiudere il caso al bordo (min Φ = 0 o Ψ = 0) | Il paper E, il paper J e tutto K ne dipendono | giorni |
+| T2 | **Test esatto con la matrice di Pick** al posto della griglia in K1 e K5 | Toglie gli errori di tolleranza di K5f e dà un certificato esatto per ogni via | giorni |
+| T3 | Scrivere il problema causale del paper E come il problema SDP di Tanaka, con la sopravvivenza come costo | È la risposta più forte al rischio di "già fatto" (vedi sotto). Dà risultati esatti per sistemi con più variabili | settimane |
+| T4 | Un prezzo più stretto per U_C (con la disuguaglianza di Matsumoto, Sasa e Dechant) | Oggi U_C è lo 0,2-3 % del calore: il limite è largo | settimane |
+| T5 | Dimostrare U_C ≤ σ_chem (vale in 381 778 reti su 381 778, ma non è dimostrato) | Rafforza il paper J | settimane |
+
+**Il rischio di "già fatto".** Il lavoro più vicino è la teoria del controllo "rate-cost" (Tanaka 2018, Kostina 2019).
+Un referee può dire che il nostro ottimo con perdita δ è un caso speciale. Le nostre differenze: un canale fisso, un tasso
+di apprendimento con un prezzo in calore, e il teorema "a perdita zero". T3 trasforma il rischio in un risultato.
+
+## Fase 3. Esperimenti su dati aperti (il cuore della roadmap)
+
+Il teorema dice dove cercare bit inutili: segnali che oscillano, o risposte che cambiano segno. Questi sono i dati
+aperti migliori che abbiamo trovato. Ho controllato titolo, licenza e dimensione di ognuno il 2026-12-10.
+
+| # | Passo | Dati aperti | Licenza, dimensione | Cosa possiamo calcolare | Valore |
+|---|---|---|---|---|---|
+| K4a | **ERK con luce a caso** | Zenodo 7808385: impulsi di luce a tempi casuali su optoFGFR, risposta ERK in singole cellule | CC BY 4.0, 724 MB | Il nucleo K(t) di ogni cellula da un ingresso noto e casuale. Poi il test del Teorema 4 cellula per cellula | il più alto |
+| K4b | **Msn2 nel lievito** | Dryad 97vt8: impulsi di Msn2 con frequenza e ampiezza fissate, e l'espressione dei geni bersaglio. Più Zenodo 2755026 (ogni 2,5 minuti) | CC0, 37 MB, più CC BY 4.0, 311 MB | Ingresso controllato che pulsa: il caso B del teorema, su dati veri | alto |
+| K4c | **NF-κB e ciclo cellulare** | Dryad th18q: NF-κB ed E2F dopo TNF, con la durata del ciclo delle stesse cellule | CC0, 19 MB | Un esito della stessa cellula (quando si divide). È la cosa più vicina a una "sopravvivenza" | alto |
+| K4d | **NF-κB nei macrofagi** | Dryad 8cz8w9h3d: 5 segnali a 3 dosi, ogni 5 minuti | CC0. Tutto è 11 GB, ma i file utili sono sotto 60 MB | Il confronto tra segnali diversi nella stessa via | medio |
+| K3 | **Batteri che vanno avanti e indietro** | Dryad 6t1g1jxfj: *Vibrio anguillarum* con impulsi di nutrienti ogni 3, 10, 33 o 100 s, e il nutriente che ogni cellula incontra | CC0, 426 MB | La previsione "E. coli usa ogni bit, un batterio che inverte può sprecarne". Le tracce sono corte (1,25 s): il test resta parziale | medio |
+| K2 | **E. coli, chinasi** | Dryad nvx0k6dzz: FRET della chinasi in singole cellule dopo gradini noti | CC0, 251 MB | Il nucleo K̂(s) di ogni cellula. Non esistono dati aperti con chinasi e nuoto della stessa cellula: il test resta a metà | medio |
+| K7 | **Vermi e mosche (nuovo)** | I dati di Chen et al. 2026 (oltre 600 ore di vermi, 13 ore di mosche) | da controllare | La previsione: i batteri non sprecano bit, vermi e mosche possono. I loro segnali oscillano | alto, se i dati sono aperti |
+| K8 | **E. coli e antibiotico (nuovo)** | Dryad rr4xgxdbj: madre-macchina con ampicillina ripetuta e sopravvivenza di ogni cellula | CC0, 33 MB | Una sopravvivenza vera, misurata, per ogni cellula | medio |
+
+Dati che NON usiamo, o non ancora:
+- HMS LINCS 20300 (ERK in MCF 10A): il 2026-12-10 il server dava errore (HTTP 500), e i termini d'uso non sono una
+  licenza CC.
+- Dryad 66t1g1k3q (ERK in cellule staminali di topo): 31 GB di immagini, senza tracce. Serve segmentare le cellule.
+- Zenodo 824793 (operone lac): 39 GB in tutto.
+- Zenodo 10894034 (P. putida): licenza CC BY-NC-ND, che non permette lavori derivati.
+
+**Il problema comune a K2, K3 e K4.** Le cellule non hanno una "sopravvivenza" misurata. Per ogni passo bisogna fissare
+prima dei calcoli quale grandezza fa da sopravvivenza (per esempio, la durata del ciclo in K4c). Questa scelta è il
+punto debole, e va scritta nelle regole.
+
+**Ordine proposto:** K4a e K4b per primi (dati piccoli o medi, ingresso controllato, licenza aperta), poi K4c e K3,
+poi K7 se i dati sono aperti.
+
+## Fase 4. Allargare il setaccio K1
+
+| # | Passo | Dimensione |
+|---|---|---|
+| K1-m | **Guardare le 1290 vie "calm B" della famiglia I.** Quali circuiti sono? Anticipo in avanti incoerente, adattamento, retroazione negativa? È il contenuto biologico di K1, e nessuno lo ha ancora guardato | giorni |
+| K1-r | Rifare K1b, K1c e K1d come regole scritte prima, con i metodi migliori dei controlli post hoc (un Jacobiano esatto dall'SBML, l'integrale in scala logaritmica, la griglia fine) | giorni |
+| K1-v | Una seconda sopravvivenza (una varianza, come nel paper J) | giorni |
+| K1-x | Più modelli (vedi la sezione "Archivi di modelli") | giorni |
+| K1-p | **Il prezzo di un bit in ATP.** Con le energie libere di reazione di eQuilibrator, dare un costo in calore alle vie di K1 | settimane |
+| KP | **Un paper breve su K:** "una legge o un'eccezione". Teorema 4, K1n, K5, e le regole fallite dette chiaramente | settimane |
+
+## Fase 5. Continuare i paper J, D ed F
+
+| # | Passo | Dimensione | Dove gira |
+|---|---|---|---|
+| J4 | Rendere relativa la tolleranza di `used_flow`, ricalcolare le 104 reti e le statistiche di J3. Poi controllare J4 e J4c | ore o giorni | PC |
+| J7 | L'esempio "S_Z/q_X = 500" con una tolleranza (tenere il 99 % del guadagno). Lo ha chiesto il referee | ore | PC |
+| J8 | Il numero di condizione di S su tutte le reti di J3 (il referee: q_X può sbagliare del 15 %) | giorni | cluster |
+| J13 | Un nuovo disegno per J4c (oggi non conclusivo) | settimane | cluster |
+| D3 | Un calcolo mirato con v = 30 e Δt = 0,005, per provare la causa di D1c | ore | PC |
+| D2 | La variazione delle scelte aperte del modello di Rochester, dopo la loro risposta | settimane | cluster |
+| D8 | Controlli a informazione zero per altri lavori di informazione semantica (Brand 2024 e altri) | settimane | PC |
+| F1 | Il controllo dell'errore sistematico di CLD contro il numero di celle piene (i dati ci sono già) | ore | PC |
+
+## Fase 6. Esperimenti di teoria su modelli (settimane)
+
+- **Ogni bit conta, oltre il caso lineare.** Il modello dettagliato del recettore di E. coli, con il metodo esatto PWS
+  (path weight sampling). Un filtro causale tiene il moto con meno informazione quando la non linearità conta?
+- **Dove si perde l'informazione "sprecata".** Applicare il teorema a ogni stadio: recettore, chinasi, CheY-P, motore.
+  Risponde al dibattito "E. coli è bravo nella chemiotassi?" (Mattingly 2026, Endres 2026).
+- **Bit con prezzi diversi.** Ripetere l'ottimo con perdita δ, dove ogni bit costa la sua potenza chimica (come in
+  Tjalma 2023).
+
+## Archivi di modelli e di parametri
+
+Il quarto sub agente ha controllato ogni archivio il 2026-12-10. Io ho controllato di nuovo il numero dei modelli non
+curati di BioModels (1717, di cui 1474 in SBML).
+
+| Archivio | Cosa contiene | Licenza | A cosa ci serve | Valore |
+|---|---|---|---|---|
+| **BioModels, modelli non curati** (biomodels.org) | 1717 modelli, 1474 in SBML, 676 con l'etichetta "ODE" | CC0 | **K1-x:** circa 600-700 modelli in più, con lo stesso codice e la stessa regola SHA-256. Sono di qualità più bassa | il più alto |
+| **eQuilibrator** (equilibrator-api, Python) | Le energie libere ΔG di circa 500 000 composti, con le correzioni per pH e forza ionica | MIT | **K1-p e paper J:** il calore di una via di K1 nel suo stato stazionario, quindi un prezzo per bit. 1 ATP vale circa 28 k_B T ln 2. La prima installazione scarica circa 1,5 GB | il più alto |
+| **Dissipazione di Gibbs di cellule intere** (Nature Metabolism 2019, doi:10.1038/s42255-018-0006-7) | Il calore misurato di lievito ed E. coli, con un tetto uguale nei due organismi | dati del giornale | **Paper J:** un tetto misurato al calore di una cellula, quindi un tetto ai bit che una cellula può pagare | alto |
+| **ODEbase** (odebase.org) | 662 modelli di BioModels con le equazioni in forma simbolica | non dichiarata | **K1-r:** un Jacobiano esatto per i 29 modelli in cui roadrunner falliva (K1b) | alto |
+| **Raccolta PEtab** (GitHub, Benchmark-Models-PEtab) | 35 modelli con dati misurati e parametri stimati, con la loro incertezza | BSD-3 | Quanto cambia l'etichetta "calm B" dentro l'incertezza dei parametri | alto |
+| **SABIO-RK** e **BRENDA** | Leggi cinetiche e costanti misurate (kcat, Km) | SABIO-RK: solo uso accademico. BRENDA: CC BY 4.0 | **Reti casuali del paper J:** costanti prese da dati veri, non da una scelta nostra | medio |
+| **Rhea**, **Reactome**, **SIGNOR** | Reazioni bilanciate, vie, grafi causali con segno | CC BY 4.0 o CC0 | Le topologie vere e i segni, per i circuiti di K1-m | medio |
+| **JWS Online**, **CellML/PMR** | 826 e 1108 modelli, molti oscillatori del calcio e del ciclo cellulare | JWS: non dichiarata. PMR: per lo più CC BY 3.0 | Un secondo controllo dei modelli di K1, e oscillatori. PMR richiede una conversione di formato | medio |
+| KEGG, MetaCyc | Vie e reazioni | **Non aperte** (KEGG: solo uso accademico, i dati in blocco sono a pagamento. MetaCyc: abbonamento) | Da non usare per dati che pubblichiamo | basso |
+
+**Modelli oscillanti.** BioModels ha 75 modelli sul ritmo circadiano, 199 sul ciclo cellulare e 126 sul calcio. Con
+una lista di ricerca fissata prima, i 185 modelli "instabili" di K1 si possono dividere in cicli limite e altre
+instabilità. È un K1 per i segnali che oscillano.
+
+**I 283 modelli esclusi per eventi o regole di velocità.** Il sub agente prova ora una regola fissa per recuperarne una
+parte. Il risultato va in questa sezione quando arriva.
+
+## Calcolo: cosa gira dove
+
+| Lavoro | PC di casa (4 core) | Cluster |
+|---|---|---|
+| Fase 0, fase 1, T1, T2 | sì | no |
+| K4a, K4b, K4c, K3, K2, K8 | sì (dati sotto 1 GB) | no |
+| K1-r, K1-x, K1-m | sì (K1 intero dura circa 2,4 ore) | se i modelli diventano molti di più |
+| J8, J13, D2 | no | sì |
+
+## Regole di lavoro (le stesse di prima)
+
+- Le regole di ogni passo vanno nel suo file `docs/*.md` con un commit, prima dei calcoli.
+- Ogni controllo dopo i dati porta l'etichetta "post hoc". I verdetti scritti prima non cambiano.
+- Ogni download ha un checksum controllato. Prima di un download sopra 1 GB chiedo l'OK.
+- Prima di un calcolo pesante sul PC di casa chiedo l'OK.
+- I dati di altri si citano con il loro DOI, e si rispettano le loro licenze.
+- Si lavora su un ramo, con una PR. L'utente unisce a `main`.
