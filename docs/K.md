@@ -1,0 +1,191 @@
+# Niche K: wasted bits in open data (rules, fixed before the runs)
+
+Written 2026-12-10. Roadmap: `docs/ROADMAP_K.md`. This file holds the theory, the rules and the expectations of
+steps K1 and K5. A commit puts it in git before any run of `e41` or `e42`. A check that we add after we see the data
+gets the label "post hoc".
+
+## Why
+
+Theorem 2 of `docs/E2.md` (Theorem 1 of paper E) says: for a completely monotone signal and a kernel with K̂ > 0, the
+only causal garbling that keeps the viability is H ≡ 1. It gives a sufficient condition. K needs a condition that is
+also necessary, so that a model can fall on the "wasted bits" side. Theorem 4 below gives it. K1 applies it to the
+curated models of BioModels. K5 applies it to the linear systems of niche J (J1) and to the chemical networks of J3.
+
+## Theorem 4 (when a causal garbling can keep the viability)
+
+**Setting.** h is the impulse response of a real, causal garbling with |H(iω)| ≤ 1, and Ĥ(s) is its Laplace
+transform (analytic and bounded by 1 in Re s > 0). The viability is linear in H and reads H at a finite set of points
+of the open right half plane:
+
+  V(H) − V(1) = Re Σ_j b_j (Ĥ(s_j) − 1),
+
+where the set {(s_j, b_j)} is closed under complex conjugation. Write
+
+  Φ(t) = Re Σ_j b_j s_j / (s_j² + t²)  for t ∈ [0, ∞),    Ψ = Re Σ_j b_j s_j.
+
+**Claim.**
+(a) If Φ(t) > 0 for all t ∈ [0, ∞) and Ψ > 0, then V(H) ≥ V(1) gives H ≡ 1. Every bit counts.
+(b) If Φ(t₀) < 0 for some t₀, or Ψ < 0, then there is a causal garbling with |H(iω)| < 1 at all frequencies and
+V(H) > V(1). The channel then carries bits that the viability does not need ("wasted bits").
+
+**Proof.**
+1. Put g = 1 − Ĥ. Then Re g ≥ 0 in Re s > 0 (because |Ĥ| ≤ 1), and g is real on the real axis (h is real). So g is a
+   positive-real function. V(H) − V(1) = −L(g), with L(g) = Re Σ_j b_j g(s_j).
+2. A positive-real function has the representation g(s) = c s + ∫_{[0,∞)} 2s / (s² + t²) ρ(dt), with c ≥ 0 and ρ a
+   positive measure with ∫ ρ(dt) / (1 + t²) < ∞ (Herglotz–Nevanlinna, written for the right half plane and for real
+   symmetry). The set is finite, so the sum and the integral change order.
+3. Thus L(g) = c Ψ + 2 ∫ Φ(t) ρ(dt). Under (a), L(g) > 0 unless c = 0 and ρ = 0, that is g ≡ 0. V(H) ≥ V(1) needs
+   L(g) ≤ 0. So g ≡ 0 and H ≡ 1.
+4. Under (b) with Φ(t₀) < 0, take g₀(s) = s / (s² + t₀²) and, for ε > 0,
+   H_ε(s) = (1 − ε g₀) / (1 + ε g₀) = (s² − ε s + t₀²) / (s² + ε s + t₀²).
+   Its poles have real part −ε/2, so it is causal and stable. |H_ε(iω)| = 1 (an all-pass filter). Then
+   V(H_ε) − V(1) = −2ε Φ(t₀) + O(ε²) > 0 for a small ε. For Ψ < 0 use g₀(s) = s, H_ε = (1 − ε s) / (1 + ε s).
+5. V is continuous in H. So (1 − η) H_ε, with a small η > 0, still has V > V(1), and its modulus is 1 − η < 1 at all
+   frequencies. ∎
+
+**What the witness means.** The all-pass H_ε changes only the timing of the signal, not its content. If a pure change
+of timing raises the viability, the system reads the signal at the wrong time. Then a small loss of content does not
+lower the viability below V(1).
+
+**The cases (a) and (b) leave a gap.** If the smallest value of Φ, or Ψ, is exactly 0, the first order does not
+decide. The runs give this case its own label ("boundary") with a tolerance.
+
+**Check of Theorem 2.** For a completely monotone signal, s_j = λ_j real and b_j = K̂(λ_j) μ_j. With K̂ > 0, every
+term of Φ and Ψ is positive. So Theorem 2 of `docs/E2.md` is a special case of (a).
+
+### Corollary 4.1 (a calm world: completely monotone signals)
+Take V(H) = Cov((k ∗ h ∗ s)(t), s(t)) as in E. There is a completely monotone signal for which the pathway k carries
+wasted bits if and only if K̂(λ) changes sign on (0, ∞). Proof: if K̂ has no change of sign, multiply by −1 if needed
+and use Theorem 2. If K̂ changes sign between λ₁ and λ₂, take μ with two point masses c₁ at λ₁ and c₂ at λ₂. With
+K̂(λ₁) > 0 > K̂(λ₂), a choice of weights gives V(1) > 0 and Ψ < 0 (or Φ(0) < 0). Then use (b).
+
+A change of sign of K̂ on (0, ∞) is a real zero of the transfer function in the right half plane (a real
+non-minimum-phase zero).
+
+### Corollary 4.2 (one oscillating mode)
+Take the signal autocovariance C_s(τ) = σ² e^{−λ|τ|} cos(Ωτ). Then V(H) = σ² Re[K̂(z) Ĥ(z)] with z = λ + iΩ. Put
+θ = arctan(Ω/λ), and let φ be the phase of K̂(z), with the sign of K̂ chosen so that V(1) > 0, that is |φ| < π/2.
+The numerator of Φ is linear in t², so its sign is extreme at t = 0 and at t → ∞. Thus every bit counts if and only if
+
+  |φ| < π/2 − θ.
+
+In words: the phase lag of the pathway at the complex rate z, plus the angle of the oscillation, must stay below 90°.
+For a fixed λ, the smallest Ω where the condition fails is the **timing margin** Ω*(λ). A larger margin means that
+the pathway uses all its bits in faster oscillating worlds.
+
+### Corollary 4.3 (the linear systems of niche J)
+In J1 and J3, the viability is −Var(target), and the garbling acts on the channel from h to the sensor, with the noise
+that keeps the law of the channel input. Var(target) is linear in Δ = H − 1 (`docs/J.md`, J1). The frequency integral
+closes in the right half plane, and the residues give (a derivation check on 6 systems found and fixed a factor 2,
+see below)
+
+  V(H) − V(1) = Σ_j r_j (Ĥ(s_j) − 1),
+
+with s_j ∈ {λ_h} ∪ eig(B_XX): the rate of the environment and the relaxation rates of the agent. Here
+F(s) = 4 D_hh / (λ_h² − s²) · u_T(s) · ṽ_T(s), u_T(s) = e_Tᵀ (s I + B_XX)⁻¹ b_s, ṽ_T(s) = e_Tᵀ (B_XX − s I)⁻¹ b_p, and
+r_j = Res(F, s_j). (b_s is the channel input and b_p the direct push of h, as in `semcontrols.usedflow`.) This
+assumes simple poles. A system with a repeated pole gets the label "degenerate" and stays out of the counts.
+
+## K5. The theorem for niche J
+
+| Rule | Question | Verdict |
+|---|---|---|
+| K5a | Is the residue formula right? | For each helpful J1 system: 3 random first-order filters p/(1 + sθ) and 3 random all-pass filters H_ε (p, θ, t₀, ε drawn as in `e41`). "pass" if the residue value of Var(target) and the frequency grid value of `semcontrols.usedflow._Spec` agree within 10⁻⁴ × Var(target) in all of them (the frequency grid of J has a relative error of about 10⁻⁵) |
+| K5b | Does (a) give H* = 1 in J1? | "pass" if every helpful J1 system of case (a) has p_C = 1 and θ_C = 0 in `results/e33_j1_used_flow.json` |
+| K5c | Is the witness of (b) feasible? | For each helpful J1 system of case (b): the best H_ε over ε/t₀ ∈ {0.01, 0.03, 0.1, 0.3, 1, 3} (for t₀ = ∞: the same numbers divided by max |s_j|. For t₀ = 0: the same numbers times min |s_j|), times (1 − η) with the largest η ∈ {10⁻¹, 10⁻², …, 10⁻⁶} that keeps Var(target) ≤ Var(target at H = 1) on the grid of `_Spec`. "pass" if a feasible witness exists in at least 99 % of these systems |
+| K5d | How much of the 99 % with H* = 1 comes from (a)? | Descriptive: the counts of (a), (b), boundary and degenerate among the 1388 helpful J1 systems, and among the 1376 with H* = 1 |
+| K5e | Does the first-order search of J miss better filters? | Descriptive: in case (b), the fraction of systems where the witness of K5c has a smaller learning rate than the first-order optimum of e33 (then U_C of e33 is an upper bound, not the minimum) |
+| K5f | The same in J3 | The chemical networks of J3 (`e35_j3_crn.py`, k = 0 … 999 999). Descriptive: the counts of (a), (b), boundary and degenerate among the networks with ok, helpful and a nonzero channel. "pass" for the consequence of the theorem if every network of case (a) has p = 1 and θ = 0 in the j3n results |
+
+Tolerance for the labels. Put S = max |s_j| and Φ̃(t) = Φ(t) (t² + S²) / S. Φ̃ has the sign of Φ and the limit Ψ / S
+at t → ∞. The run takes the minimum m of Φ̃ over t = 0, a log grid of 4001 points over [10⁻⁴, 10⁴] × S (with a
+bounded scalar refinement around the best grid point) and t = ∞. Label (a) if m > 10⁻⁹ · Σ_j |r_j|, label (b) if
+m < −10⁻⁹ · Σ_j |r_j|, otherwise "boundary". "degenerate" if two s_j
+are closer than 10⁻⁷ × max |s_j|.
+
+**Derivation check (2026-12-10, smoke test, not a rule).** On 6 J1 systems the first version of the residues was
+exactly half of the grid value (ratio 1.99998). The weights of the grid count both signs of ω. The factor 4 above is
+the corrected value. After the fix, the largest relative difference on the 6 systems was 4 × 10⁻⁵.
+
+**Expectations.** K5a "pass". K5b "pass" (it is a theorem, so a failure means a bug or a grid error). K5c "pass".
+K5d: no firm expectation. Our guess: case (a) for all 400 systems of family H and for most of family R. K5e: no firm
+expectation. K5f: "pass" for the consequence, the counts are descriptive.
+
+**Where it runs.** K5a to K5e: this PC or the cluster, job `k5j1`, a few core-hours at most. K5f: the cluster, job
+`k5j3` (one steady state and one eigenvalue problem for each of 10⁶ networks).
+
+## K1. The sieve of BioModels
+
+### Data
+- BioModels Database release 31 (2017-06-26), the SBML archive:
+  https://ftp.ebi.ac.uk/pub/databases/biomodels/releases/2017-06-26/BioModels_Database-r31_pub-sbml_files.tar.bz2
+- Size 192 581 610 bytes. SHA-256:
+  `b6fba03e9441157196cf566b493b64f3e2d08a07294786c672c9518a4c110532`
+- We use the 640 files `curated/BIOMD*.xml` of the archive. `cluster/fetch_biomodels.py` downloads the file, checks the
+  size and the SHA-256, and stops if they differ.
+- This release is old (the current database holds about 1100 curated models). We use it because it is the newest
+  release that EBI gives as one fixed file. A later run on the current models is a separate step with its own rules.
+
+### Software
+libroadrunner 2.12.0 (PyPI wheel; the SHA-256 of the Windows wheel is
+`a190fa6e3d48aa8d0b859083c2ed6323911681c1dca83f40828e9351825985fa`, the same as on PyPI).
+
+### Which models (fixed before the run)
+A model enters if all of these hold:
+1. It loads in libroadrunner 2.12.0, it has no events, no rate rules and no algebraic rules, and it has 2 to 300
+   floating species that no assignment rule sets (these species are the state).
+2. `steadyState()` with conserved moiety analysis gives max |dx/dt| ≤ 10⁻⁹ × max(1, max |x|). If it fails, the run
+   simulates from t = 0 to t = 10⁴ (model time units), then tries `steadyState()` again.
+3. All steady-state concentrations are ≥ −10⁻⁹.
+4. The reduced Jacobian A = Qᵀ J Q is stable: max Re eig(A) < −10⁻⁹ × r, with r the geometric mean of |eig(A)|.
+   J is the Jacobian of the concentration rates (central differences, step 10⁻⁶ × max(|x_i|, 10⁻⁹)). Q is an
+   orthonormal basis of the range of the stoichiometry matrix in concentration units (rank tolerance 10⁻¹⁰ times the
+   largest singular value).
+
+### Which pathways
+- **Family I (primary): signals.** Input: each boundary species B that no assignment rule sets (b = Qᵀ ∂f/∂B,
+  central differences). Output: each state species y (c = Qᵀ e_y).
+- **Family II (secondary): all flux inputs.** Input: each reaction k as an extra flux (b = Qᵀ N_c[:, k]). Output:
+  each state species.
+- K(s) = cᵀ (s I − A)⁻¹ b. A pathway enters if max |K| over the real grid is > 10⁻⁹ × |c| |b| / r (no coupling
+  otherwise).
+
+### What the run computes
+- **Calm test (Corollary 4.1).** K(λ) on the real grid λ = r × 10^x, x from −4 to 4 in 2001 steps. Keep the grid
+  points with |K| > 10⁻⁸ × max |K|. "calm B" if these points do not all have the same sign. Otherwise "calm A".
+- **Oscillating test (Corollary 4.2).** λ = κ r with κ ∈ {10⁻², 10^−1.5, …, 10²} (9 values), and Ω/λ ∈ {0} ∪ 41
+  log-spaced values over [10⁻², 10²]. For each pair: the label from |φ| < π/2 − θ (with "boundary" if Re K̂(z) = 0
+  within 10⁻¹² × |K̂(z)|). The timing margin M(κ) is the smallest Ω/λ of the grid with "B", or "> 100" if none.
+
+### Rules
+| Rule | Question | Verdict |
+|---|---|---|
+| K1a | Is the code right on known kernels? | Three synthetic systems: (1) the E. coli kernel of paper E, (2) K(s) = (1 − s)/((s + 1)(s + 3)), (3) K(s) = 1/(s² + 0.2 s + 1). "pass" if the calm label and the 9 × 42 oscillating labels agree with the closed forms, and if the sign change of (2) is found within one grid step of s = 1 |
+| K1b | Are the Jacobians right? | For each model that enters: the largest entry of |J − J_rr| ≤ 10⁻⁴ × max |J_rr|, with J_rr from `getFullJacobian()` of roadrunner. "pass" if this holds in ≥ 95 % of the models. A model that fails stays in the run and gets a flag |
+| K1c | Is the identity V(H) = σ² Re[K̂(z) Ĥ(z)] right? | In each model that enters and each family, 4 random (pathway, κ, Ω/λ) points (seed [4201, model index]), about 2000 points in all: V from the frequency integral (1/π) ∫₀^∞ Re[K(iω) H(iω)] S_s(ω) dω (scipy `quad`, relative tolerance 10⁻¹²) against the closed form, for H = 1 and for one random all-pass. The difference is relative to max(|V(H)|, 10⁻³ |V(1)|). "pass" if it is ≤ 10⁻⁶ in all points |
+| K1d | Does the theorem hold on the data? | On the same points: if the label is A, 1000 random causal filters (products of 1 to 3 all-pass factors and one low-pass p/(1 + sτ)) never give V(H) > V(1) (1 + 10⁻⁹). If the label is B, the witness of Theorem 4 (b) gives V > V(1) with |H| < 1. "pass" if both hold in all points |
+| K1e | Does the calm grid test agree with the zeros of the transfer function? | In each model that enters and each family, 8 random coupled pathways (about 5000 in all). The candidates are the real zeros in (10⁻⁴ r, 10⁴ r) of the Rosenbrock pencil, after a diagonal balancing of A. A candidate z counts if K(0.9 z) and K(1.1 z) have opposite signs, both above 10⁻⁸ × max |K|. (The pencil alone is not accurate in stiff models: a derivation check found errors up to 7 % in the zeros.) "pass" if "calm B" and "a candidate counts" agree in ≥ 99 % of the pathways |
+
+### What we report (descriptive)
+- D1: the counts of models (at each entry rule) and of pathways (families I and II).
+- D2: the fraction of pathways with "calm B" (wasted bits in some calm world), by family. Also by model.
+- D3: the timing margin M(1): its distribution, and the fraction of pathways with M(1) < 1 (wasted bits when the
+  oscillation is slower than the decay).
+- D4: a table of the models of family I with "calm B", with the model name, the input and the output.
+
+**Smoke test (2026-12-10, not a rule).** The code ran on K1a and on 10 models (every fourth model of the first 40).
+It found and fixed: species and boundary species set by assignment rules, a calm test that missed a zero between two
+small grid points, and the pencil errors of K1e. After the fixes, K1a passed and K1e agreed in 892 of 893 pathways of
+three models. 4 of the 10 models entered. The slowest needed 37 s.
+
+**Expectations.** K1a, K1c, K1d "pass" (they test the code and the theorem). K1b "pass", but some models can have
+stiff rates. K1e "pass". D2 and D3: no firm expectation. Our guess: "calm B" in 10 % to 40 % of family II (paths of
+opposite sign are common in networks) and in fewer pathways of family I.
+
+**Where it runs.** The cluster, job `k1` (one task for each model), or this PC. The 640 models need minutes to hours.
+
+## What K does not claim
+- A model in BioModels is a model, not a cell. "Wasted bits" in a model is a claim about the model.
+- The viability of K1 is the covariance of the output with the signal (as in E). Another viability can give another
+  answer.
+- Theorem 4 is linear: a linear viability and a linear response around a steady state.

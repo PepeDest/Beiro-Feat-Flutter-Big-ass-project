@@ -1,7 +1,9 @@
-"""Runner for the long jobs of niches D, F, G (docs/ROADMAP_DI.md) and J (docs/J.md, J3, J4 and J4c). Uses all cores.
+"""Runner for the long jobs of niches D, F, G (docs/ROADMAP_DI.md), J (docs/J.md) and K (docs/K.md). Uses all cores.
 
+    python cluster/fetch_biomodels.py                  # niche K, once: the BioModels data, with the SHA-256 check
     python cluster/run_cluster.py --smoke              # a short test (a few minutes)
-    python cluster/run_cluster.py                      # the jobs of niche J: j3n j3s j4 j4c, in cluster_out_j/
+    python cluster/run_cluster.py                      # the jobs of niche K: k1 k5j1 k5j3, in cluster_out_k/
+    python cluster/run_cluster.py --jobs j3n,j3s,j4,j4c --out cluster_out_j   # the jobs of niche J (done)
     python cluster/run_cluster.py --part 1/2           # half of the tasks (machine 1 of 2)
     python cluster/run_cluster.py --part 3-5/20        # the slices 3, 4 and 5 of 20 (a machine with more cores)
     qsub -v PART=1/8 cluster/pbs_job.sh                # on a PBS cluster: one job for each slice
@@ -24,7 +26,8 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "experiments")); sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "semcontrols" / "src"))
 JOBS = {"d1": "e27_d_rochester", "d2": "e27_d_rochester", "f": "e28_f_cld_map", "g3": "e29_g_te_dt",
-        "j3n": "e35_j3_crn", "j3s": "e35_j3_crn", "j4": "e36_j4_evolve", "j4c": "e37_j4c_chem"}
+        "j3n": "e35_j3_crn", "j3s": "e35_j3_crn", "j4": "e36_j4_evolve", "j4c": "e37_j4c_chem",
+        "k1": "e42_k1_biomodels", "k5j1": "e41_k5_criterion", "k5j3": "e41_k5_criterion"}
 
 
 def module(job):
@@ -68,11 +71,11 @@ def in_part(name, part):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--jobs", default="j3n,j3s,j4,j4c")
+    ap.add_argument("--jobs", default="k1,k5j1,k5j3")
     ap.add_argument("--part", default="1/1")
     ap.add_argument("--workers", type=int, default=os.cpu_count())
     ap.add_argument("--smoke", action="store_true")
-    ap.add_argument("--out", default=str(ROOT / "cluster_out_j"))
+    ap.add_argument("--out", default=str(ROOT / "cluster_out_k"))
     ap.add_argument("--pack", action="store_true")
     a = ap.parse_args()
     out = pathlib.Path(a.out + ("_smoke" if a.smoke else ""))

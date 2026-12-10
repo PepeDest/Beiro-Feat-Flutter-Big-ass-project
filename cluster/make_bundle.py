@@ -1,17 +1,17 @@
 """Build the zip for the cluster machines: python cluster/make_bundle.py (from the repository root).
 
-The zip holds the runner, the jobs of niche J (J3, J4, J4c) and of niches D, F, G, the package semcontrols (used_flow) and
-the library vlife."""
+The zip holds the runner, the jobs of niche K (K1, K5), the scripts of niche J that K5 needs, the package semcontrols
+(used_flow) and the library vlife. The BioModels data is not in the zip: cluster/fetch_biomodels.py downloads it and
+checks its SHA-256."""
 import hashlib, pathlib, time, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 _rel = lambda p: str(p.relative_to(ROOT)).replace("\\", "/")
 FILES = (["cluster/run_cluster.py", "cluster/requirements.txt", "cluster/run_linux.sh", "cluster/pbs_job.sh",
-          "cluster/run_windows.bat", "cluster/LEGGIMI.md", "cluster/README.md", "cluster/data/f_units.json",
-          "experiments/e27_d_rochester.py", "experiments/e28_f_cld_map.py", "experiments/e29_g_te_dt.py",
-          "experiments/e35_j3_crn.py", "experiments/e36_j4_evolve.py", "experiments/e37_j4c_chem.py",
-          "experiments/common.py",
-          "docs/D.md", "docs/F.md", "docs/G.md", "docs/ROADMAP_DI.md", "docs/J.md", "docs/ROADMAP_J.md"]
+          "cluster/run_windows.bat", "cluster/LEGGIMI.md", "cluster/README.md", "cluster/fetch_biomodels.py",
+          "experiments/e41_k5_criterion.py", "experiments/e42_k1_biomodels.py",
+          "experiments/e31_h_energy.py", "experiments/e35_j3_crn.py", "experiments/common.py",
+          "docs/K.md", "docs/ROADMAP_K.md", "docs/E2.md", "docs/J.md"]
          + sorted(_rel(p) for p in (ROOT / "src" / "vlife").glob("*.py"))
          + sorted(_rel(p) for p in (ROOT / "semcontrols" / "src" / "semcontrols").rglob("*")
                   if p.is_file() and p.suffix in (".py", ".json")))
