@@ -343,6 +343,41 @@ pathways are "noise" with F = 10. The largest model (BIOMD0000000595) needs abou
 **Where it runs.** This PC or the cluster: `python cluster/run_cluster.py --jobs k1n`, then
 `python experiments/e43_k1_noise_floor.py --analyze cluster_out_k`. Code: `experiments/e43_k1_noise_floor.py`.
 
+### Results of K1n (run of 2026-12-10)
+The run used 4 cores of one PC: 1076 tasks in 13 minutes. Output: `results/e43_k1_noise_floor.json`.
+
+Two tasks (BIOMD0000000505 and BIOMD0000000835) stopped with an error in the first pass: one boundary input of each
+gives NaN, and the Schur solve of scipy refuses NaN. We changed one line (`check_finite=False`, so a NaN input stays
+NaN and is not coupled, as in e42) and ran these two tasks again. No other task changed. BIOMD0000000776 is out: its
+second load (step 10⁻⁵) gives an unstable A. Thus 285 models enter, not 286.
+
+| Check | Verdict | Numbers |
+|---|---|---|
+| K1n-a | pass | The three synthetic kernels keep their calm label and M(1) |
+| K1n-b | pass | 285 of 285 models give the same coupled pathways and the same old calm labels as the run of K1 |
+
+| Description | Family I (signals) | Family II (flux inputs) |
+|---|---|---|
+| Pathways (coupled, as in K1) | 5414 in 91 models | 440 313 in 285 models |
+| "noise" pathways, F = 1 / 10 / 100 | 4 / 48 / 74 | 14 769 / 80 905 / 134 204 |
+| "calm B" among resolved, old rule | 28.4 % | 41.9 % |
+| "calm B" among resolved, F = 1 | 27.5 % | 30.4 % |
+| **"calm B" among resolved, F = 10 (the rule)** | **27.4 %, in 56 models** | **13.7 %, in 168 models** |
+| "calm B" among resolved, F = 100 | 27.4 % | 12.1 % |
+| robust label = old label (F = 10) | 99.2 % | 70.9 % |
+| M(1) < 1, old / robust (F = 10) | 49.8 % / 49.0 % | 69.9 % / 44.6 % |
+
+**Against the expectations.** K1n-a and K1n-b pass, as expected. Family I: 27.4 %, inside the expected 24 % to 30 %.
+The noise floor changes less than 1 % of the labels. Family II: 13.7 %, below the expected 20 % to 35 %. The noise floor
+changes 29 % of the labels of family II, and the value depends on F between 1 and 10 (30 % to 14 %), but not much
+between 10 and 100 (14 % to 12 %).
+
+**What K1 finds (our reading).** For the signals of BioModels (family I), about one pathway in four (27 %, in 56 of 91
+models) has "calm B": a real zero of K̂ on (0, ∞), so in some calm world a filter of the signal can keep the viability
+with less information (Corollary 4.1). This number does not change with the noise floor or without the flagged models.
+For the flux inputs (family II), the old 42 % was mostly noise: with the noise floor it is 12 % to 14 %. About half of
+the pathways of family I have M(1) < 1: an oscillation slower than the decay already makes some bits useless.
+
 ## What K does not claim
 - A model in BioModels is a model, not a cell. "Wasted bits" in a model is a claim about the model.
 - The viability of K1 is the covariance of the output with the signal (as in E). Another viability can give another

@@ -46,7 +46,7 @@ def k_three(A1, A2, Q, B1, B2, svals):
     Kb, Kc = np.empty_like(Ka), np.empty_like(Ka)
     for i, s in enumerate(svals):
         Ka[i] = Q @ np.linalg.solve(s * I - A1, B1)
-        Kb[i] = QZ @ solve_triangular(s * I - T, ZB)
+        Kb[i] = QZ @ solve_triangular(s * I - T, ZB, check_finite=False)   # NaN inputs stay NaN (not coupled, as in e42)
         Kc[i] = Q @ np.linalg.solve(s * I - A2, B2)
     return Ka, Kb, Kc
 
