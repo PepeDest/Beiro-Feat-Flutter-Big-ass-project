@@ -1,36 +1,82 @@
-"""Post-hoc look at the K5f failures (not a rule): the p, theta and the label margin of the 104 networks."""
-import json, glob, pathlib, sys
+"""Post-hoc look at the K5f failures (docs/K.md). NOT a pre-registered rule.
+
+K5f failed: 104 J3 networks have label (a) of Theorem 4, but the j3n optimum of semcontrols.used_flow is not H = 1.
+For each of these networks, this script takes the (p, theta) of the j3n optimum and computes the change of Var(target)
+in three ways: (1) the exact residue formula of Corollary 4.3, (2) the frequency grid of used_flow (28 000 points over
+[1e-6, 1e9]), (3) a grid 10 times finer (280 000 points over [1e-8, 1e10]). If (1) and (3) say that Var(target) goes
+up, the filter is not feasible, and the grid of used_flow made the j3n optimum.
+
+    python experiments/posthoc_k5f.py --out cluster_out_k --j3n cluster_out_j/j3n
+"""
+import argparse, glob, json, os, pathlib, sys
+os.environ.setdefault("OMP_NUM_THREADS", "1")
 import numpy as np
 
-out_dir, j3n_dir = pathlib.Path(sys.argv[1]), sys.argv[2]
-net = {}
-for f in glob.glob(str(pathlib.Path(j3n_dir) / "*.json")):
-    for r in json.load(open(f))["result"]:
-        net[r["k"]] = r
-k3 = [r for f in sorted((out_dir / "k5j3").glob("*.json")) for r in json.loads(f.read_text())["result"]]
-use = [r for r in k3 if r.get("ok") and not r.get("zero_channel") and net.get(r["k"], {}).get("helpful")]
-a3 = [r for r in use if r["label"] == "a"]
-bad = [r for r in a3 if not (net[r["k"]]["p"] is not None and net[r["k"]]["p"] >= 1 - 1e-9 and net[r["k"]]["theta"] <= 1e-9)]
-print("keys of a k5j3 row", sorted(bad[0].keys()))
-p = np.array([np.nan if net[r["k"]]["p"] is None else net[r["k"]]["p"] for r in bad])
-th = np.array([net[r["k"]]["theta"] for r in bad])
-print("n bad", len(bad), "p None", int(np.isnan(p).sum()))
-print("1 - p quantiles", np.nanquantile(1 - p, [0, 0.25, 0.5, 0.75, 1]))
-print("theta quantiles", np.quantile(th, [0, 0.25, 0.5, 0.75, 1]))
-gain = np.array([(net[r["k"]]["l1"] - net[r["k"]]["U"] - net[r["k"]]["l0"]) / net[r["k"]]["l1"] for r in bad])
-print("relative gain of J3 optimum over H=1, quantiles", np.quantile(gain, [0, 0.25, 0.5, 0.75, 1]))
-gain_all = np.array([(net[r["k"]]["l1"] - net[r["k"]]["U"] - net[r["k"]]["l0"]) / net[r["k"]]["l1"] for r in a3])
-print("same for all case (a)", np.quantile(gain_all, [0, 0.5, 0.99, 1]))
-for key in ("phi_min_n", "margin", "min_phi"):
-    if key in bad[0]:
-        v = np.array([r[key] for r in bad])
-        print(key, np.quantile(v, [0, 0.5, 1]))
-for r in bad[:5]:
-    n = net[r["k"]]
-    print(r["k"], "p", n["p"], "theta", n["theta"], "U", n["U"], "l1", n["l1"], "l0", n["l0"], "lmin", n["l_min"])
-rel = lambda rows: np.array([r["phi_min"] / r["scale"] for r in rows])
-print("phi_min/scale bad", np.quantile(rel(bad), [0, 0.1, 0.5, 0.9, 1]))
-print("phi_min/scale all a", np.quantile(rel(a3), [0, 0.001, 0.01, 0.1, 0.5]))
-print("bad with phi_min/scale < 1e-6:", int(np.sum(rel(bad) < 1e-6)), " all a:", int(np.sum(rel(a3) < 1e-6)))
-print("bad with gain > 1e-2:", int(np.sum(gain > 1e-2)), " > 1e-1:", int(np.sum(gain > 1e-1)))
-print("p == 1:", int(np.sum(p >= 1 - 1e-9)), " theta median for p==1:", np.median(th[p >= 1 - 1e-9]), " gain<1e-2:", int(np.sum(gain < 1e-2)))
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent
+for p in (HERE, ROOT / "src", ROOT / "semcontrols" / "src"):
+    sys.path.insert(0, str(p))
+import e41_k5_criterion as e41
+
+FINE = dict(n=280_000, lo=1e-8, hi=1e10)
+
+
+def look(k, p, th):
+    import e35_j3_crn as e35
+    from semcontrols.usedflow import _Spec, GRID
+    net = e35.draw(k)
+    x = e35.steady(net)
+    s_, _, _ = e35.lna(net, x)
+    X, h, T = list(s_.agent), s_.env[0], s_.target[0]
+    B, D, S = (np.asarray(a, float) for a in (s_.B, s_.D, s_.S))
+    chan = np.array([a not in s_.target for a in X])
+    s, r, deg = e41.residues(B, D, X, h, T, chan)
+    lab, fmin, tmin, psi = e41.label(s, r)
+    H = e41.H_first(p, th)
+    vt1 = float(S[T, T])
+    out = dict(k=k, p=p, theta=th, label=lab, phi_min_rel=fmin / float(np.sum(np.abs(r))), vt1=vt1,
+               dVar_exact=-e41.dV_res(s, r, H))
+    for name, grid in (("grid", GRID), ("fine", FINE)):
+        sp = _Spec(B, D, S, X, h, T, chan, grid)
+        z = 1j * sp.w
+        out[f"dVar_{name}"] = float(sp.var_T(sp.functionals(H(z) - 1.0)[0])) - vt1
+        # the grid error of the H = 0 point, as a scale of the grid error
+        out[f"err0_{name}"] = float(sp.var_T(sp.functionals(-np.ones_like(sp.w))[0]) - vt1
+                                     - (-e41.dV_res(s, r, lambda zz: 0.0 * zz)))
+    out["tol_used_flow"] = 1e-12 * (1 + abs(vt1))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="cluster_out_k")
+    ap.add_argument("--j3n", default="cluster_out_j/j3n")
+    a = ap.parse_args()
+    net = {}
+    for f in glob.glob(str(pathlib.Path(a.j3n) / "*.json")):
+        for r in json.load(open(f))["result"]:
+            net[r["k"]] = r
+    k3 = [r for f in sorted((pathlib.Path(a.out) / "k5j3").glob("*.json")) for r in json.loads(f.read_text())["result"]]
+    use = [r for r in k3 if r.get("ok") and not r.get("zero_channel") and net.get(r["k"], {}).get("helpful")]
+    bad = [r["k"] for r in use if r["label"] == "a" and not (net[r["k"]]["p"] is not None and net[r["k"]]["p"] >= 1 - 1e-9
+                                                            and net[r["k"]]["theta"] <= 1e-9)]
+    rows = []
+    for i, k in enumerate(bad):
+        n = net[k]
+        row = look(k, n["p"], n["theta"])
+        row["gain"] = (n["l1"] - n["U"] - n["l0"]) / n["l1"]
+        rows.append(row)
+        print(i + 1, len(bad), {q: (f"{v:.3g}" if isinstance(v, float) else v) for q, v in row.items()}, flush=True)
+    up_exact = sum(r["dVar_exact"] > 0 for r in rows)
+    up_fine = sum(r["dVar_fine"] > 0 for r in rows)
+    feas_grid = sum(r["dVar_grid"] <= r["tol_used_flow"] for r in rows)
+    summ = dict(n=len(rows), feasible_on_grid=feas_grid, var_up_exact=up_exact, var_up_fine=up_fine,
+                label_changed=[r["k"] for r in rows if r["label"] != "a"],
+                not_explained=[r["k"] for r in rows if not r["dVar_exact"] > 0])
+    res = dict(summary=summ, rows=rows)
+    (ROOT / "results" / "e41_k5f_posthoc.json").write_text(json.dumps(res, indent=1))
+    print(json.dumps(summ, indent=1))
+
+
+if __name__ == "__main__":
+    main()

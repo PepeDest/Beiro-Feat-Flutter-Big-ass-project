@@ -135,10 +135,21 @@ tight for this grid in these systems.
 
 **Post-hoc check of K5f (not a rule).** In 94 of the 104 networks, the j3n optimum has p = 1 and a small θ (median
 2.5 × 10⁻³, near the low end of the θ grid of J3). The gain of that optimum over H = 1 is small: median 0.25 % of the
-learning rate, below 1 % in 77 networks. In 12 networks the gain is above 10 %, and one network has p = 0.10. We do
-not know the cause yet. Two candidates: (1) a difference between the J3 system that `run_j3` rebuilds and the system
-that the j3n optimizer used, (2) the frequency grid of J3. The theorem itself passed K5b on J1. This is an open item.
-Script: `experiments/posthoc_k5f.py`. The numbers of the K1 failures in the K1 results below come from `experiments/posthoc_k1.py`.
+learning rate, below 1 % in 77 networks. In 12 networks the gain is above 10 %, and one network has p = 0.10. 
+
+**Cause of the K5f failures (post hoc, 2026-12-10, not a rule).** For each of the 104 networks we took the (p, θ) of
+the j3n optimum and computed the change of Var(target) with the exact residue formula, with the grid of `used_flow`,
+and with a grid 10 times finer. In all 104 networks the exact change is positive: Var(target) goes up, so the filter
+does not keep the viability, as Theorem 4 (a) says. But the change is very small: at most 1.0 × 10⁻¹² (median
+0.92 × 10⁻¹²), and at most 10⁻⁶ of Var(target). The feasibility test of `used_flow` accepts a filter if Var(target)
+goes up by at most 10⁻¹² (1 + Var(target)), an absolute tolerance. The optimizer of J3 uses this small margin to lower the
+learning rate. In 12 networks the gain is above 10 %: there a strong filter changes Var(target) by less than the
+tolerance. The grid of `used_flow` agrees with the exact value, so the grid is not the cause. Thus
+K5f fails because of the tolerance of `used_flow`, not because of the theorem. A side note for paper J: in these 104
+networks (0.024 % of the networks that enter K5f), U_C of J3 is too small. Script: `experiments/posthoc_k5f.py`,
+output: `results/e41_k5f_posthoc.json`.
+
+The numbers of the first look at the K1 failures in the K1 results below come from `experiments/posthoc_k1.py`.
 
 ## K1. The sieve of BioModels
 
