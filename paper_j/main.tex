@@ -515,6 +515,10 @@ the exact-arithmetic checks of J3a and J4c-a, the NaN count of J3d, and the band
 of Proposition~\ref{prop:static} on 848\,880 networks (median relative error $2\times10^{-14}$), and the partial
 correlations with $\lambda$ (\texttt{experiments/e38b\_j\_referee.py}). The rule J1d (stability of the optimum in classes A and Z) failed, and the
 post-hoc method J1-r failed one part of its rule, so classes A and Z are reported as upper bounds only.
+A later check with an exact criterion for $H^*=1$ (\texttt{docs/K.md}, step K5) found a small error in the optimizer of
+$U_C$: its feasibility test lets $\mathrm{Var}(T)$ rise by up to $10^{-12}(1+\mathrm{Var}(T))$. In 101 of the
+428\,574 helpful networks of J3 (0.024\,\%), the optimum uses this margin (the rise is at most $1.2\times10^{-12}$),
+so $U_C$ is below its true value there. We did not run the J3 statistics again.
 
 \section*{Code and data}
 All code, rules, result files and logs: \url{https://github.com/PepeDest/Beiro-Feat-Flutter-Big-ass-project}. The used
