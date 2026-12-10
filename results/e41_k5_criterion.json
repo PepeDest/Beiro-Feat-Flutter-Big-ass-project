@@ -1,0 +1,75 @@
+{
+  "K5a": {
+    "max_err": 0.0006454299726990628,
+    "n": 1388,
+    "verdict": "fail"
+  },
+  "K5b": {
+    "n_a": 1367,
+    "n_a_not_one": 0,
+    "examples": [],
+    "verdict": "pass"
+  },
+  "K5c": {
+    "n_b": 21,
+    "n_feasible": 21,
+    "verdict": "pass"
+  },
+  "K5d": {
+    "helpful": {
+      "a": 1367,
+      "b": 21,
+      "boundary": 0,
+      "degenerate": 0
+    },
+    "helpful_n": 1388,
+    "H_one": {
+      "a": 1367,
+      "b": 9,
+      "boundary": 0,
+      "degenerate": 0
+    },
+    "H_one_n": 1376,
+    "by_family": {
+      "H": {
+        "a": 400,
+        "b": 0,
+        "boundary": 0,
+        "degenerate": 0
+      },
+      "R": {
+        "a": 967,
+        "b": 21,
+        "boundary": 0,
+        "degenerate": 0
+      }
+    }
+  },
+  "K5e": {
+    "n_b_feasible": 21,
+    "n_witness_below_e33": 10
+  },
+  "K5f": {
+    "n": 428574,
+    "counts": {
+      "a": 397607,
+      "b": 30876,
+      "boundary": 73,
+      "degenerate": 18
+    },
+    "n_a_not_one": 104,
+    "examples": [
+      16970,
+      39022,
+      40039,
+      48714,
+      58673,
+      67440,
+      87048,
+      99205,
+      109035,
+      109846
+    ],
+    "verdict": "fail"
+  }
+}

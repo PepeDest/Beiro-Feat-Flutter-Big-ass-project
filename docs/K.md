@@ -114,6 +114,32 @@ expectation. K5f: "pass" for the consequence, the counts are descriptive.
 **Where it runs.** K5a to K5e: this PC or the cluster, job `k5j1`, a few core-hours at most. K5f: the cluster, job
 `k5j3` (one steady state and one eigenvalue problem for each of 10⁶ networks).
 
+### Results of K5 (run of 2026-12-10)
+The run used 4 cores of one PC: 3124 tasks of K1 and K5 in 2.35 h, 0 errors. The verdicts come from
+`python experiments/e41_k5_criterion.py --analyze cluster_out_k --j3n cluster_out_j/j3n`, and the file
+`results/e41_k5_criterion.json` holds them.
+
+| Rule | Verdict | Numbers |
+|---|---|---|
+| K5a | **fail** | Largest error 6.45 × 10⁻⁴ of Var(target), threshold 10⁻⁴. 24 of 2400 checks are above 10⁻⁴, 370 are above 10⁻⁵. The median is 1.4 × 10⁻⁶ |
+| K5b | pass | 1367 systems in case (a). All have H* = 1 in e33 |
+| K5c | pass | 21 of 21 systems in case (b) have a feasible witness |
+| K5d | — | Helpful systems: 1367 (a), 21 (b), 0 boundary, 0 degenerate. Family H: 400 of 400 in (a). Family R: 967 (a), 21 (b). Of the 1376 systems with H* = 1: 1367 (a), 9 (b) |
+| K5e | — | In 10 of the 21 systems of case (b), the witness has a smaller learning rate than the e33 optimum. There, U_C of e33 is an upper bound |
+| K5f | **fail** (for the consequence) | 428 574 networks enter: 397 607 (a), 30 876 (b), 73 boundary, 18 degenerate. 104 networks of case (a) (0.026 %) do not have p = 1 and θ = 0 in the j3n results |
+
+**Post-hoc check of K5a (not a rule).** For the 3 systems with the largest error (R1391, R1068, R97), we compared the
+grid of `_Spec` with a grid 10 times finer (280 000 points over [10⁻⁸, 10¹⁰]). The error went from 6.5 × 10⁻⁴ to
+6.4 × 10⁻⁶. Thus the residue formula is right, and the frequency grid of J sets the error. The threshold 10⁻⁴ was too
+tight for this grid in these systems.
+
+**Post-hoc check of K5f (not a rule).** In 94 of the 104 networks, the j3n optimum has p = 1 and a small θ (median
+2.5 × 10⁻³, near the low end of the θ grid of J3). The gain of that optimum over H = 1 is small: median 0.25 % of the
+learning rate, below 1 % in 77 networks. In 12 networks the gain is above 10 %, and one network has p = 0.10. We do
+not know the cause yet. Two candidates: (1) a difference between the J3 system that `run_j3` rebuilds and the system
+that the j3n optimizer used, (2) the frequency grid of J3. The theorem itself passed K5b on J1. This is an open item.
+Script: `experiments/posthoc_k5f.py`. The numbers of the K1 failures in the K1 results below come from `experiments/posthoc_k1.py`.
+
 ## K1. The sieve of BioModels
 
 ### Data
@@ -192,6 +218,38 @@ stiff rates. K1e "pass". D2 and D3: no firm expectation. Our guess: "calm B" in 
 opposite sign are common in networks) and in fewer pathways of family I.
 
 **Where it runs.** The cluster, job `k1` (one task for each model), or this PC. The 1075 models need a few core-hours.
+
+### Results of K1 (run of 2026-12-10)
+The verdicts come from `python experiments/e42_k1_biomodels.py --analyze cluster_out_k`, and the file
+`results/e42_k1_biomodels.json` holds them.
+
+| Rule | Verdict | Numbers |
+|---|---|---|
+| K1a | pass | The three synthetic systems agree with the closed forms |
+| K1b | **fail** | 232 of 286 models (81 %) are within 10⁻⁴. In 29 models `getFullJacobian()` stops with a "reorderRows" error (its matrix has more rows than our state species). Of the other 257 models, 232 (90 %) are within 10⁻⁴ and 247 within 10⁻² |
+| K1c | **fail** | 1146 of 1342 points (85 %) are within 10⁻⁶, and 888 are within 10⁻¹². 195 points in 97 models are above 10⁻⁶. The largest error is 5 × 10²⁸³ and one point gives NaN, so `quad` breaks down there |
+| K1d | **fail** | 1339 points: 731 with label A, 608 with label B. All points with label A pass. In 6 points with label B, the witness search finds no feasible witness. 4 of these 6 points pass K1c with an error below 10⁻⁹ |
+| K1e | pass | 2834 of 2862 pathways agree (99.0 %) |
+
+| Description | Family I (signals) | Family II (flux inputs) |
+|---|---|---|
+| D1: models that enter | 91 | 286 |
+| D1: pathways | 5414 | 440 321 |
+| D2: pathways with "calm B" | 1535 (28 %), in 59 models | 184 665 (42 %), in 170 models |
+| D3: pathways with M(1) < 1 | 50 % | 70 % |
+| D3: quartiles of M(1) | 0.63, 1.0, 1.26 | 0.50, 0.63, 1.0 |
+| D3: no "B" up to Ω/λ = 100 | 0.02 % | 0.10 % |
+
+D1, models at each entry rule (1075 in all): 286 ok, 283 with events or rate rules, 209 without a steady state, 187
+unstable, 48 with a negative steady state, 42 too large, 20 that do not load. D4: the table of the 1535 pathways of
+family I with "calm B" is in the results file.
+
+**What the failures mean.** K1a and K1e pass, so the calm test and its labels are right where the code can check them.
+K1b, K1c and K1d fail, so the D numbers above are not yet a finding. The next step is a post-hoc look, labeled as such:
+(1) remove the 29 models with the roadrunner error and compare J in amount units and concentration units, (2) compute
+the integral of K1c on a log scale of ω in the 97 models, (3) check the 6 points of K1d with a finer ε grid and the
+margin of their label. Against the expectation: family II has "calm B" in 42 %, just above our guess of 10 % to 40 %.
+Family I has fewer (28 %), as we guessed.
 
 ## What K does not claim
 - A model in BioModels is a model, not a cell. "Wasted bits" in a model is a claim about the model.
