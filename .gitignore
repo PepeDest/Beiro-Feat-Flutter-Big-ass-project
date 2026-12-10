@@ -26,3 +26,6 @@ semcontrols/build/
 # K1 data (download with cluster/fetch_biomodels.py, SHA-256 checked)
 cluster/data/biomodels_r31/
 cluster/data/biomodels_curated/
+
+# files that the work does not need any more (see DATA.md)
+archive/
