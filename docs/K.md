@@ -38,7 +38,7 @@ V(H) > V(1). The channel then carries bits that the viability does not need ("wa
    L(g) ≤ 0. So g ≡ 0 and H ≡ 1.
 4. Under (b) with Φ(t₀) < 0, take g₀(s) = s / (s² + t₀²) and, for ε > 0,
    H_ε(s) = (1 − ε g₀) / (1 + ε g₀) = (s² − ε s + t₀²) / (s² + ε s + t₀²).
-   Its poles have real part −ε/2, so it is causal and stable. |H_ε(iω)| = 1 (an all-pass filter). Then
+   Its poles have real part −ε/2 (for ε < 2t₀; for ε ≥ 2t₀ they are real and negative), so it is causal and stable. |H_ε(iω)| = 1 (an all-pass filter). Then
    V(H_ε) − V(1) = −2ε Φ(t₀) + O(ε²) > 0 for a small ε. For Ψ < 0 use g₀(s) = s, H_ε = (1 − ε s) / (1 + ε s).
 5. V is continuous in H. So (1 − η) H_ε, with a small η > 0, still has V > V(1), and its modulus is 1 − η < 1 at all
    frequencies. ∎
@@ -121,7 +121,7 @@ The run used 4 cores of one PC: 3124 tasks of K1 and K5 in 2.35 h, 0 errors. The
 
 | Rule | Verdict | Numbers |
 |---|---|---|
-| K5a | **fail** | Largest error 6.45 × 10⁻⁴ of Var(target), threshold 10⁻⁴. 24 of 2400 checks are above 10⁻⁴, 370 are above 10⁻⁵. The median is 1.4 × 10⁻⁶ |
+| K5a | **fail** | Largest error 6.45 × 10⁻⁴ of Var(target), threshold 10⁻⁴. Of the 1388 helpful systems (each value is the largest of its 6 filters), 24 are above 10⁻⁴ and 370 are above 10⁻⁵. The median is 3.2 × 10⁻⁶ |
 | K5b | pass | 1367 systems in case (a). All have H* = 1 in e33 |
 | K5c | pass | 21 of 21 systems in case (b) have a feasible witness |
 | K5d | — | Helpful systems: 1367 (a), 21 (b), 0 boundary, 0 degenerate. Family H: 400 of 400 in (a). Family R: 967 (a), 21 (b). Of the 1376 systems with H* = 1: 1367 (a), 9 (b) |
@@ -130,23 +130,34 @@ The run used 4 cores of one PC: 3124 tasks of K1 and K5 in 2.35 h, 0 errors. The
 
 **Post-hoc check of K5a (not a rule).** For the 3 systems with the largest error (R1391, R1068, R97), we compared the
 grid of `_Spec` with a grid 10 times finer (280 000 points over [10⁻⁸, 10¹⁰]). The error went from 6.5 × 10⁻⁴ to
-6.4 × 10⁻⁶. Thus the residue formula is right, and the frequency grid of J sets the error. The threshold 10⁻⁴ was too
+6.4 × 10⁻⁶ (R1068: 5.6 × 10⁻⁴ to 5.6 × 10⁻⁶, R97: 4.3 × 10⁻⁴ to 4.3 × 10⁻⁶). Script: `experiments/posthoc_k5a.py`. Thus the residue formula is right, and the frequency grid of J sets the error. The threshold 10⁻⁴ was too
 tight for this grid in these systems.
 
 **Post-hoc check of K5f (not a rule).** In 94 of the 104 networks, the j3n optimum has p = 1 and a small θ (median
-2.5 × 10⁻³, near the low end of the θ grid of J3). The gain of that optimum over H = 1 is small: median 0.25 % of the
-learning rate, below 1 % in 77 networks. In 12 networks the gain is above 10 %, and one network has p = 0.10. 
+2.5 × 10⁻³, near the low end of the θ grid of J3). Over all 104 networks, the gain of the j3n optimum over H = 1 is small:
+median 0.25 % of the learning rate, below 1 % in 77 networks. In 12 networks the gain is above 10 %. 10 networks have
+p < 1, the smallest p is 0.011.
 
 **Cause of the K5f failures (post hoc, 2026-12-10, not a rule).** For each of the 104 networks we took the (p, θ) of
 the j3n optimum and computed the change of Var(target) with the exact residue formula, with the grid of `used_flow`,
-and with a grid 10 times finer. In all 104 networks the exact change is positive: Var(target) goes up, so the filter
-does not keep the viability, as Theorem 4 (a) says. But the change is very small: at most 1.0 × 10⁻¹² (median
-0.92 × 10⁻¹²), and at most 10⁻⁶ of Var(target). The feasibility test of `used_flow` accepts a filter if Var(target)
-goes up by at most 10⁻¹² (1 + Var(target)), an absolute tolerance. The optimizer of J3 uses this small margin to lower the
-learning rate. In 12 networks the gain is above 10 %: there a strong filter changes Var(target) by less than the
-tolerance. The grid of `used_flow` agrees with the exact value, so the grid is not the cause. Thus
-K5f fails because of the tolerance of `used_flow`, not because of the theorem. A side note for paper J: in these 104
-networks (0.024 % of the networks that enter K5f), U_C of J3 is too small. Script: `experiments/posthoc_k5f.py`,
+and with a grid 10 times finer. The networks fall in two groups.
+- 101 networks: the exact change is positive, so Var(target) goes up and the filter does not keep the viability, as
+  Theorem 4 (a) says. But the change is very small: at most 1.18 × 10⁻¹² (median 0.93 × 10⁻¹²), and at most
+  1.05 × 10⁻⁶ of Var(target). The feasibility test of `used_flow` accepts a filter if Var(target) goes up by at most
+  10⁻¹² (1 + Var(target)), an absolute tolerance. The optimizer of J3 uses this small margin to lower the learning
+  rate. (In 2 of the 101 the change is above the tolerance by a relative 6 × 10⁻⁸ and 3 × 10⁻⁶: rounding at the
+  boundary of the test.) In 9 of them the gain is above 10 %: there a strong filter changes Var(target) by less than
+  the tolerance. The grid of `used_flow` agrees with the exact value, so the grid is not the cause.
+- 3 networks (k = 39022, 109846, 255597, the ones with p = 0.10, 0.077 and 0.011): the target does not depend on the
+  channel at all. All Markov parameters e_T (−B_XX)ʲ b_s are exactly 0, so all r_j are 0 and Var(target) does not
+  depend on H. The computed r_j are rounding noise (Σ|r_j| between 2 × 10⁻¹⁹ and 2 × 10⁻¹⁶, against Var(target) of
+  about 10⁻³). The label tolerance 10⁻⁹ Σ|r_j| is relative, so it cannot see r ≡ 0, and the noise gives label (a).
+  Their "helpful" flag in j3n is grid noise too. Theorem 4 does not apply to them (Φ ≡ 0).
+
+Thus K5f fails because of the tolerance of `used_flow` (101 networks) and because of a label rule that cannot see
+r ≡ 0 (3 networks), not because of the theorem. The verdict stays "fail". A side note for paper J: in the 101 networks
+(0.024 % of the 428 574 networks that enter K5f; 104 is 0.026 % of the 397 607 networks in case (a)), U_C of J3 is too
+small. Script: `experiments/posthoc_k5f.py`,
 output: `results/e41_k5f_posthoc.json`.
 
 The numbers of the first look at the K1 failures in the K1 results below come from `experiments/posthoc_k1.py`.

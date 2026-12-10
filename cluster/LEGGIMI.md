@@ -1,4 +1,4 @@
-# Calcoli della nicchia K (K1 e K5): cosa fare
+# Calcoli della nicchia K (K1, K1n e K5): cosa fare
 
 Lo zip contiene tutto il codice. I dati di K1 non sono nello zip: il passo 3 li scarica e controlla lo SHA-256 di
 ogni file. Ogni compito finito viene salvato subito. Se il calcolo si ferma, fai ripartire lo stesso comando: il
@@ -15,7 +15,8 @@ programma salta i compiti già fatti.
 Il programma `cluster/fetch_biomodels.py` fa tre controlli:
 1. Controlla lo SHA-256 della lista.
 2. Scarica ogni modello da `https://biomodels.org/model/download/<id>.<versione>?filename=<file>`.
-3. Controlla la dimensione e lo SHA-256 di ogni file. Se un controllo fallisce, si ferma con un errore.
+3. Controlla la dimensione e lo SHA-256 di ogni file. Se un file non passa il controllo, il programma non lo salva,
+   passa al file dopo e alla fine si ferma con un errore.
 
 Per controllare a mano lo SHA-256 della lista su Linux:
 ```
@@ -70,15 +71,17 @@ Il lavoro chiede 1 nodo intero, 72 core e al massimo 4 ore:
 - Se un lavoro finisce il tempo, manda di nuovo la stessa riga `qsub`. Il lavoro riparte da dove era.
 
 ## Quanto dura
-Il lavoro totale è circa 18 ore di un core del PC di casa:
+Il lavoro totale è circa 10 ore di un core del PC di casa (misurate nel calcolo del 10 dicembre 2026):
 
 | Lavoro | Compiti | Ore di un core |
 |---|---|---|
-| k1: 1075 modelli di BioModels | 1076 | circa 4 |
-| k5j1: 2400 sistemi lineari di J1 | 48 | meno di 1 |
-| k5j3: 1 000 000 reti chimiche di J3 | 2000 | circa 14 |
+| k1: 1075 modelli di BioModels | 1076 | circa 1,9 (il compito più lungo: 44 minuti) |
+| k5j1: 2400 sistemi lineari di J1 | 48 | circa 0,1 |
+| k5j3: 1 000 000 reti chimiche di J3 | 2000 | circa 7,4 |
+| k1n: il test calmo di K1 con il limite di rumore | 1076 | circa 0,5 |
 
-Con 72 core: meno di 1 ora. La stima vale per un core veloce come quello del PC di casa.
+Con 72 core: meno di 1 ora (il compito più lungo dura circa 44 minuti). La stima vale per un core veloce come quello
+del PC di casa.
 
 ## Se qualcosa va storto
 - "models failed the check": alcuni download sono rotti. Rifai il passo 3: il programma scarica di nuovo solo i file

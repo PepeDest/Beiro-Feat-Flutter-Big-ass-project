@@ -545,7 +545,7 @@ run goes on these nodes in place of the 2 machines. One PBS job takes one node a
 changes: the tasks, the seeds and the rules are the same. The seeds come from the network or lineage number, so the
 results do not depend on the machines.
 
-**Where it runs.** `cluster/run_cluster.py` (default jobs j3n, j3s, j4, j4c, output `cluster_out_j/`), started by
+**Where it runs.** `cluster/run_cluster.py --jobs j3n,j3s,j4,j4c --out cluster_out_j` (these were the default jobs at the time of the J run), started by
 `cluster/pbs_job.sh` in 8 jobs with `--part 1/8` to `--part 8/8`. Analysis on this PC: `python experiments/e35_j3_crn.py cluster_out_j`,
 `python experiments/e36_j4_evolve.py cluster_out_j` and `python experiments/e37_j4c_chem.py cluster_out_j`.
 

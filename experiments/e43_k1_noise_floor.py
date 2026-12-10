@@ -6,7 +6,7 @@ grid points and takes the spread as a noise floor:
 
   K_a   LU solve with A from central differences, step 1e-6 (as in the run of e42)
   K_b   triangular solve in the complex Schur form of the same A (a second arithmetic path)
-  K_c   LU solve with A from central differences, step 1e-5 (a second Jacobian and a second steady state)
+  K_c   LU solve with A from central differences, step 1e-5 (a second Jacobian: the steady state is the same)
 
   delta = F * max(|K_a - K_b|, |K_a - K_c|) at each grid point, F = 10 (also F = 1 and F = 100, descriptive)
 
@@ -217,7 +217,7 @@ def analyze(out_dir):
         keep = ~g(f"noise_{F_MAIN:g}").astype(bool)
         r["D3"] = dict(frac_m1_below_1_old=float(np.mean(m_old < 1)),
                        frac_m1_below_1_robust=float(np.mean(m_rob[keep] < 1)) if keep.any() else None,
-                       m1_robust_quartiles=[float(x) for x in np.quantile(m_rob[keep], [0.25, 0.5, 0.75])]
+                       m1_robust_quartiles=[float(x) for x in np.quantile(m_rob[keep], [0.25, 0.5, 0.75], method="nearest")]
                        if keep.any() else None)
         res[fam] = r
     (ROOT / "results").mkdir(exist_ok=True)

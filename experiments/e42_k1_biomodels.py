@@ -348,9 +348,14 @@ def run_model(path, seed):
 
 # ---------------------------------------------------------------- the runner interface (cluster/run_cluster.py)
 def tasks(smoke=False):
-    files = sorted(DATA.glob("BIOMD*.xml"))
-    if not files:
-        raise SystemExit(f"no models in {DATA}: run python cluster/fetch_biomodels.py first")
+    # the list and the seeds come from the fixed manifest (the seed of a model is its index in the sorted list)
+    man = ROOT / "cluster" / "data" / "biomodels_curated_manifest.tsv"
+    ids = sorted(line.split("\t")[0] for line in man.read_text().splitlines()[1:] if line.strip())   # line 1: header
+    files = [DATA / f"{i}.xml" for i in ids]
+    missing = [f.name for f in files if not f.exists()]
+    if missing:
+        raise SystemExit(f"{len(missing)} models missing in {DATA} (first: {missing[0]}): "
+                         "run python cluster/fetch_biomodels.py first")
     if smoke:
         files = files[:5]
     out = [dict(job="k1", name="k1_synthetic", kind="synthetic", cost=5)]

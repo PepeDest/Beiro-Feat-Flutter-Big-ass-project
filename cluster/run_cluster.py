@@ -2,8 +2,7 @@
 
     python cluster/fetch_biomodels.py                  # niche K, once: the BioModels data, with the SHA-256 check
     python cluster/run_cluster.py --smoke              # a short test (a few minutes)
-    python cluster/run_cluster.py                      # the jobs of niche K: k1 k5j1 k5j3, in cluster_out_k/
-    python cluster/run_cluster.py --jobs k1n           # niche K, K1n: the calm test with a noise floor
+    python cluster/run_cluster.py                      # the jobs of niche K: k1 k5j1 k5j3 k1n, in cluster_out_k/
     python cluster/run_cluster.py --jobs j3n,j3s,j4,j4c --out cluster_out_j   # the jobs of niche J (done)
     python cluster/run_cluster.py --part 1/2           # half of the tasks (machine 1 of 2)
     python cluster/run_cluster.py --part 3-5/20        # the slices 3, 4 and 5 of 20 (a machine with more cores)
@@ -73,7 +72,7 @@ def in_part(name, part):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--jobs", default="k1,k5j1,k5j3")
+    ap.add_argument("--jobs", default="k1,k5j1,k5j3,k1n")
     ap.add_argument("--part", default="1/1")
     ap.add_argument("--workers", type=int, default=os.cpu_count())
     ap.add_argument("--smoke", action="store_true")

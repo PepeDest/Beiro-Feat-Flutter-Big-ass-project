@@ -258,7 +258,11 @@ def analyze(out_dir, e33_json, j3n_dir=None):
     res["K5e"] = dict(n_b_feasible=n_feas, n_witness_below_e33=better)
     if j3n_dir:
         net = {}
-        for f in glob.glob(str(pathlib.Path(j3n_dir) / "*.json")):
+        j3n_files = glob.glob(str(pathlib.Path(j3n_dir) / "*.json"))
+        if not j3n_files:
+            raise SystemExit(f"no j3n results in {j3n_dir}: K5f needs the output of the j3n job of niche J "
+                             "(python cluster/run_cluster.py --jobs j3n --out cluster_out_j)")
+        for f in j3n_files:
             for r in json.load(open(f))["result"]:
                 net[r["k"]] = r
         k3 = [r for f in sorted((out_dir / "k5j3").glob("*.json")) for r in json.loads(f.read_text())["result"]]
