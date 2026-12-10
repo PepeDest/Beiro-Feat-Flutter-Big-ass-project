@@ -81,7 +81,34 @@ No dedicated, maintained database of biochemical oscillators exists that we coul
 
 ## 6. How many of the 283 "events or rate rules" models can a fixed rule recover?
 
-(The sub agent was still testing a recovery rule when this copy was made. See docs/ROADMAP_NEXT.md.)
+**Tools that exist (checked).** libroadrunner 2.12.0 (the K1 version) has model-editing calls: `removeEvent`,
+`removeEventAssignments`, `removeRules`, `removeAlgebraicRule`, `removeInitialAssignment`, and `add*` versions (checked in
+the API reference and in the local installation). libSBML has the converter `SBMLRateRuleConverter` (option
+`inferReactions`), which turns species rate rules into reactions, and the inverse `SBMLReactionConverter`
+(python-libsbml is not installed on this PC). There is no "ignore events" option for `steadyState()`. A rate rule is not a
+real problem: libroadrunner integrates rate-rule variables as state variables, so the K1 rule could keep them as extra
+state components (with the selection `x'` for their rate).
+
+**Our quick count (post-hoc, NOT the pre-registered K1 code, scripts in the scratchpad: `classify_excluded.py`,
+`recover_test.py`, results in `excluded_classes.json`, `recover_results.json`).** From the XML of the 1075 cached
+curated files, 287 models have events, rate rules or algebraic rules (283 of them load in roadrunner and are the K1
+"events or rate rules" class). 136 have only events (109 of them have only time-triggered events, typically a dose or a
+switch at a fixed time). 119 have only rate rules (81 on species, 32 on parameters, 6 on compartments or mixed). 32 have
+both. None has algebraic rules. Then we applied two fixed rules and an approximation of K1 rules 1 to 4 (steady state with
+the same thresholds, non-negative state, and stability of the full numeric Jacobian after we drop the eigenvalues with
+|λ| ≤ 10⁻⁹ max |λ| as conserved directions, instead of the Qᵀ J Q of K1):
+
+- **Rule E, delete all events and keep the initial values:** 60 of 136 pass (28 without a steady state, 27 unstable, 14
+  negative, 7 errors or timeouts). 54 of the 60 have only time-triggered events.
+- **Rule R, keep the rate rules as state variables:** 39 of 119 pass (22 unstable, 14 without a steady state, 3
+  negative, 2 too small). Our script could not read the rate of 37 species with rate rules (a selection problem in the
+  quick script, not a model problem), and 2 models have delays.
+
+So a fixed rule can recover about **100 models** (60 + 39), and up to about 115 if the 37 untested models pass at the
+same rate. This would raise the K1 entry set from 284 to about 380 to 400. Two cautions. (1) Rule E changes the model:
+without its events, a model loses its dose or its switch, so its steady state is the steady state of "the model before
+the first event". This is defensible only for time-triggered events, and it must be a new pre-registered family, not a
+silent addition to K1. (2) The 32 models with both events and rate rules and the 2 delay models stay out.
 
 ## Sources opened (2026-12-10)
 

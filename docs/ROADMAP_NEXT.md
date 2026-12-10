@@ -131,7 +131,9 @@ poi K7 se i dati sono aperti.
 | K1-m | **Guardare le 1290 vie "calm B" della famiglia I.** Quali circuiti sono? Anticipo in avanti incoerente, adattamento, retroazione negativa? È il contenuto biologico di K1, e nessuno lo ha ancora guardato | giorni |
 | K1-r | Rifare K1b, K1c e K1d come regole scritte prima, con i metodi migliori dei controlli post hoc (un Jacobiano esatto dall'SBML, l'integrale in scala logaritmica, la griglia fine) | giorni |
 | K1-v | Una seconda sopravvivenza (una varianza, come nel paper J) | giorni |
-| K1-x | Più modelli (vedi la sezione "Archivi di modelli") | giorni |
+| K1-x | Più modelli: i 1474 non curati di BioModels in SBML (vedi la sezione "Archivi di modelli") | giorni |
+| K1-e | Recuperare circa 100 dei modelli esclusi per eventi o regole di velocità, come famiglia nuova | giorni |
+| K1-o | Un setaccio per i modelli che oscillano (ritmo circadiano, ciclo cellulare, calcio) | settimane |
 | K1-p | **Il prezzo di un bit in ATP.** Con le energie libere di reazione di eQuilibrator, dare un costo in calore alle vie di K1 | settimane |
 | KP | **Un paper breve su K:** "una legge o un'eccezione". Teorema 4, K1n, K5, e le regole fallite dette chiaramente | settimane |
 
@@ -178,8 +180,18 @@ curati di BioModels (1717, di cui 1474 in SBML).
 una lista di ricerca fissata prima, i 185 modelli "instabili" di K1 si possono dividere in cicli limite e altre
 instabilità. È un K1 per i segnali che oscillano.
 
-**I 283 modelli esclusi per eventi o regole di velocità.** Il sub agente prova ora una regola fissa per recuperarne una
-parte. Il risultato va in questa sezione quando arriva.
+**I modelli esclusi per eventi o regole di velocità.** Il sub agente ne conta 287 tra i modelli curati: 136 con soli
+eventi, 119 con sole regole di velocità, 32 con tutte e due. (K1 ne esclude 283 per questo motivo, perché 4 modelli
+cadono prima per un'altra regola.) Una prova rapida, NON con il codice di K1 e con versioni approssimate delle regole
+1-4, dà questi numeri:
+- senza gli eventi, 60 modelli su 136 entrano;
+- con le regole di velocità come variabili di stato, 39 su 119 entrano. Altri 37 non sono provati, per un errore dello
+  script e non dei modelli.
+
+In tutto circa 100 modelli in più, forse fino a 115. Attenzione: un modello senza i suoi eventi è un modello diverso.
+Per questo la regola deve togliere solo gli eventi legati al tempo (per esempio uno stimolo che parte a t = 100), e i
+modelli recuperati vanno in una famiglia nuova, con regole scritte prima (passo K1-e della fase 4). Gli script della
+prova non sono nel repository.
 
 ## Calcolo: cosa gira dove
 
