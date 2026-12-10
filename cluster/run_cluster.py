@@ -3,6 +3,7 @@
     python cluster/fetch_biomodels.py                  # niche K, once: the BioModels data, with the SHA-256 check
     python cluster/run_cluster.py --smoke              # a short test (a few minutes)
     python cluster/run_cluster.py                      # the jobs of niche K: k1 k5j1 k5j3, in cluster_out_k/
+    python cluster/run_cluster.py --jobs k1n           # niche K, K1n: the calm test with a noise floor
     python cluster/run_cluster.py --jobs j3n,j3s,j4,j4c --out cluster_out_j   # the jobs of niche J (done)
     python cluster/run_cluster.py --part 1/2           # half of the tasks (machine 1 of 2)
     python cluster/run_cluster.py --part 3-5/20        # the slices 3, 4 and 5 of 20 (a machine with more cores)
@@ -27,7 +28,8 @@ sys.path.insert(0, str(ROOT / "experiments")); sys.path.insert(0, str(ROOT / "sr
 sys.path.insert(0, str(ROOT / "semcontrols" / "src"))
 JOBS = {"d1": "e27_d_rochester", "d2": "e27_d_rochester", "f": "e28_f_cld_map", "g3": "e29_g_te_dt",
         "j3n": "e35_j3_crn", "j3s": "e35_j3_crn", "j4": "e36_j4_evolve", "j4c": "e37_j4c_chem",
-        "k1": "e42_k1_biomodels", "k5j1": "e41_k5_criterion", "k5j3": "e41_k5_criterion"}
+        "k1": "e42_k1_biomodels", "k5j1": "e41_k5_criterion", "k5j3": "e41_k5_criterion",
+        "k1n": "e43_k1_noise_floor"}
 
 
 def module(job):

@@ -308,6 +308,41 @@ In these models K is often at the precision limit, so a sign change of K on the 
 the 42 % of family II is not a finding. The 24 % of the models without a flag is inside our guess of 10 % to 40 %.
 An open item: a calm test that skips the grid points where K is below the noise floor of the arithmetic.
 
+### K1n. The calm test with a noise floor (rule written 2026-12-10, before its run)
+This rule comes after the K1 run and after the post-hoc checks above. Thus it is not blind: we know the old D numbers.
+We write the rule, the code and the expectations before the run of K1n, and we do not change them after the run.
+
+**What it computes.** For each model that enters (the rules 1 to 4 of K1, the same code) and each coupled pathway (the
+same coupling rule), K is computed three times on the same points:
+- K_a: LU solve with A from central differences, step 10⁻⁶ (the K of the run of K1),
+- K_b: triangular solve in the complex Schur form of the same A (a second arithmetic path),
+- K_c: LU solve with A from central differences, step 10⁻⁵, from a second load of the model (a second Jacobian and a
+  second steady state).
+
+The noise floor at each point is δ = F · max(|K_a − K_b|, |K_a − K_c|), with F = 10. A point of the real grid is
+resolved if |K_a| > δ and |K_a| > 10⁻⁸ max |K_a| (the old rule). "calm B" (robust) if the resolved points of a pathway do
+not all have the same sign. A pathway with no resolved point is "noise", and it does not count. For D3, a label B at
+z = r(1 + iΩ/λ) counts only if |Re K_a(z)| > δ(z). We also report F = 1 and F = 100 (descriptive).
+
+**Checks.**
+- K1n-a: on the three synthetic kernels of K1a, the noise floor does not change the calm label or M(1). "pass" if this
+  holds for all three.
+- K1n-b: the code gives the same coupled pathways and the same old calm labels as the run of K1 (a reproduction check).
+  "pass" if this holds in all models where the second load works.
+
+**What we report (descriptive).** For each family: the number of "noise" pathways, the fraction of "calm B" among the
+resolved pathways, the agreement of the robust label with the old label, and the fraction with M(1) < 1 (robust).
+
+**Expectations.** K1n-a and K1n-b "pass". Family I: "calm B" between 24 % and 30 % (the post-hoc checks gave 26 % to
+28 %). Family II: "calm B" between 20 % and 35 %, below the old 42 %.
+
+**Smoke test (2026-12-10, not a rule).** K1n-a passed. On BIOMD0000000103, BIOMD0000000581 and BIOMD0000000636 the code
+gave the same coupled pathways and the same old labels as the run. In BIOMD0000000636 family II, 201 of 6648
+pathways are "noise" with F = 10. The largest model (BIOMD0000000595) needs about 15 minutes on one core.
+
+**Where it runs.** This PC or the cluster: `python cluster/run_cluster.py --jobs k1n`, then
+`python experiments/e43_k1_noise_floor.py --analyze cluster_out_k`. Code: `experiments/e43_k1_noise_floor.py`.
+
 ## What K does not claim
 - A model in BioModels is a model, not a cell. "Wasted bits" in a model is a claim about the model.
 - The viability of K1 is the covariance of the output with the signal (as in E). Another viability can give another
