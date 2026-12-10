@@ -27,13 +27,19 @@ def main():
     # ---- K1b
     B = [json.loads(f.read_text()) for f in sorted(pdir.glob("b_*.json"))]
     B = [b for b in B if b.get("status") == "ok"]
-    fd = [max(b["fd_dev"].get("1e-05", np.inf), b["fd_dev"].get("1e-07", np.inf)) for b in B]
+    # the largest change of J over all four other steps (1e-4, 1e-5, 1e-7, 1e-8) against the step of the run (1e-6)
+    fd = [max([v for k, v in b["fd_dev"].items() if k != "1e-06"], default=np.inf) for b in B]
     rr_best = [min([v for v in b["rr_dev"].values() if v is not None], default=None) for b in B]
     rr_err = [b["id"] for b in B if b.get("k1b_error")]
+    rr_kinds = {}
+    for b in B:
+        if b.get("k1b_error"):
+            k = b["k1b_error"].split(":")[0] if b["k1b_error"].startswith("reorderRows") else " ".join(b["k1b_error"].split()[:4])
+            rr_kinds[k] = rr_kinds.get(k, 0) + 1
     res["K1b"] = dict(
         models=len(B),
         fd_stable_1e6=sum(x <= 1e-6 for x in fd), fd_stable_1e4=sum(x <= 1e-4 for x in fd), fd_dev_quartiles=q(fd),
-        rr_error_models=len(rr_err),
+        rr_error_models=len(rr_err), rr_error_kinds=rr_kinds,
         rr_best_within_1e4=sum(x is not None and x <= 1e-4 for x in rr_best),
         rr_best_none=sum(x is None for x in rr_best),
         rr_by_setting={k: sum(1 for b in B if b["rr_dev"].get(k) is not None and b["rr_dev"][k] <= 1e-4)

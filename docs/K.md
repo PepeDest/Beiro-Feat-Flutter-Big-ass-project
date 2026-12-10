@@ -241,82 +241,99 @@ opposite sign are common in networks) and in fewer pathways of family I.
 
 **Where it runs.** The cluster, job `k1` (one task for each model), or this PC. The 1075 models need a few core-hours.
 
-### Results of K1 (run of 2026-12-10)
+### Results of K1 (run of 2026-12-10, with the fix of rule 2)
 The verdicts come from `python experiments/e42_k1_biomodels.py --analyze cluster_out_k`, and the file
 `results/e42_k1_biomodels.json` holds them.
+
+**A fix after the run (2026-12-10).** A code review after the run found a bug in rule 2. The steady-state test compared
+the amount rates (`getRatesOfChange()`) with a tolerance in concentration units. In models with very small volumes (for
+example 4 × 10⁻¹² in BIOMD0000000009), it accepted points that are not steady states. Example: in BIOMD0000000009 the accepted point has
+concentration rates up to 9 × 10⁻⁵, 7.5 × 10⁴ times the tolerance. The fix tests the concentration rates
+(`getFloatingSpeciesConcentrationRates()`, the f of the Jacobian). The rule text did not change. We ran the 15 models
+that the fix touches again (the other 1060 models give the same result, because their test does not change):
+- 4 models do not enter any more (no steady state): BIOMD0000000173, 192, 505, 835.
+- 2 models enter now (before: a negative point that was not a steady state): BIOMD0000000183, 737.
+- 5 models enter with the true steady state, and their labels change: BIOMD0000000002, 009, 569, 636, 692. In 009, the
+  coupled pathways go from 277 to 424 and "calm B" from 20 to 99.
+- 3 models stay out, now under rule 2: BIOMD0000000506, 547, 968. In BIOMD0000000150 the point changes very little,
+  and the labels stay the same.
+The verdicts did not change with the fix. The outputs before the fix are in `cluster_out_k/before_rule2_fix/`. Before
+the fix, family I had 5414 pathways in 91 models with 28.4 % "calm B", and family II had 440 321 pathways in 286 models
+with 41.9 %.
 
 | Rule | Verdict | Numbers |
 |---|---|---|
 | K1a | pass | The three synthetic systems agree with the closed forms |
-| K1b | **fail** | 232 of 286 models (81 %) are within 10⁻⁴. In 29 models `getFullJacobian()` stops with a "reorderRows" error (its matrix has more rows than our state species). Of the other 257 models, 232 (90 %) are within 10⁻⁴ and 247 within 10⁻² |
-| K1c | **fail** | 1146 of 1342 points (85 %) are within 10⁻⁶, and 888 are within 10⁻¹². 195 points in 97 models are above 10⁻⁶. The largest error is 5 × 10²⁸³ and one point gives NaN, so `quad` breaks down there |
-| K1d | **fail** | 1339 points: 731 with label A, 608 with label B. All points with label A pass. In 6 points with label B, the witness search finds no feasible witness. 4 of these 6 points pass K1c with an error below 10⁻⁹ |
-| K1e | pass | 2834 of 2862 pathways agree (99.0 %) |
+| K1b | **fail** | 231 of 284 models (81 %) are within 10⁻⁴. In 29 models `getFullJacobian()` stops with an error (7 with "reorderRows", 22 with "Could not set value"). Of the other 255 models, 231 (91 %) are within 10⁻⁴ and 245 within 10⁻² |
+| K1c | **fail** | 1133 of 1320 points (86 %) are within 10⁻⁶, and 880 are within 10⁻¹². 187 points in 96 models are above 10⁻⁶. The largest error is 5 × 10²⁸³, so `quad` breaks down there |
+| K1d | **fail** | 1317 points: 716 with label A, 601 with label B. All points with label A pass. In 5 points with label B, the witness search finds no feasible witness. 4 of these 5 points pass K1c with an error below 10⁻⁹ |
+| K1e | pass | 2786 of 2814 pathways agree (99.0 %) |
 
 | Description | Family I (signals) | Family II (flux inputs) |
 |---|---|---|
-| D1: models that enter | 91 | 286 |
-| D1: pathways | 5414 | 440 321 |
-| D2: pathways with "calm B" | 1535 (28 %), in 59 models | 184 665 (42 %), in 170 models |
-| D3: pathways with M(1) < 1 | 50 % | 70 % |
-| D3: quartiles of M(1) | 0.63, 1.0, 1.26 | 0.50, 0.63, 1.0 |
-| D3: no "B" up to Ω/λ = 100 | 0.02 % | 0.10 % |
+| D1: models that enter | 87 | 284 |
+| D1: pathways | 4778 | 459 800 |
+| D2: pathways with "calm B" | 1290 (27 %), in 55 models | 188 238 (41 %), in 168 models |
+| D3: pathways with M(1) < 1 | 51 % | 70 % |
+| D3: quartiles of M(1) | 0.63, 0.79, 1.26 | 0.50, 0.63, 1.0 |
+| D3: no "B" up to Ω/λ = 100 | 0 % | 0.09 % |
 
-D1, models at each entry rule (1075 in all): 286 ok, 283 with events or rate rules, 209 without a steady state, 187
-unstable, 48 with a negative steady state, 42 too large, 20 that do not load. D4: the table of the 1535 pathways of
-family I with "calm B" is in the results file.
+D1, models at each entry rule (1075 in all): 284 ok, 283 with events or rate rules, 216 without a steady state, 185
+unstable, 45 with a negative steady state, 42 too large, 20 that do not load (in 2 of these, BIOMD0000000731 and 771,
+the load works but the numerics give NaN). D4: the table of the 1290 pathways of family I with "calm B" is in the
+results file.
 
 **What the failures mean.** K1a and K1e pass, so the calm test and its labels are right where the code can check them.
 K1b, K1c and K1d fail. The pre-registered verdicts stay as they are. Against the expectation: family II has "calm B" in
-42 %, just above our guess of 10 % to 40 %. Family I has fewer (28 %), as we guessed.
+41 %, just above our guess of 10 % to 40 %. Family I has fewer (27 %), as we guessed.
 
 ### Post-hoc checks of K1 (2026-12-10, NOT pre-registered rules)
 We wrote these checks after we saw the failures. They explain the failures, but they do not change the verdicts.
-Code: `experiments/posthoc_k1_checks.py` (it replays the same random points of the run, with the same seeds) and
-`experiments/posthoc_k1_summary.py`, and `experiments/posthoc_k1_spread.py` for the 24 points below. Output: `results/e42_k1_posthoc.json`. Run: 151 tasks on 4 cores of one PC.
+Code: `experiments/posthoc_k1_checks.py` (it replays the same random points of the run, with the same seeds),
+`experiments/posthoc_k1_summary.py`, and `experiments/posthoc_k1_spread.py` for the 20 points below. Output:
+`results/e42_k1_posthoc.json`. Run: 154 tasks on 4 cores of one PC, then the flagged models of the fix of rule 2 again.
 
-**K1b, the Jacobian (54 flagged models).** We computed J again with the steps 10⁻⁴, 10⁻⁵, 10⁻⁷ and 10⁻⁸ and compared it
-with the J of the run (step 10⁻⁶).
-- In 35 of the 54 models, J does not change with the step (within 10⁻⁴, and within 10⁻⁶ in 32). Our J is right there.
-- In 19 models, J changes with the step by 4 × 10⁻⁴ to 0.88. Possible causes: rates that are not smooth at the steady
-  state, or a steady state that moves between two loads. These 19 models have no pathways of family I.
-- `getFullJacobian()` of roadrunner agrees with our J in none of the 25 other models, with four settings (concentration
-  mode with the steps 10⁻⁵, 10⁻⁷, 10⁻⁹, and amount mode). In 29 models it always stops with the "reorderRows" error.
-  Thus roadrunner was not a good reference for K1b in these models.
+**K1b, the Jacobian (53 flagged models).** We computed J again with the steps 10⁻⁴, 10⁻⁵, 10⁻⁷ and 10⁻⁸ and compared it
+with the J of the run (step 10⁻⁶). The number below is the largest change over the four steps.
+- In 32 of the 53 models, J does not change with the step (within 10⁻⁴, and within 10⁻⁶ in 29). Our J is right there.
+- In 21 models, J changes with the step by 10⁻⁴ to 5.5. Possible causes: rates that are not smooth at the steady
+  state, or a steady state that moves between two loads.
+- `getFullJacobian()` of roadrunner agrees with our J in none of the 24 other models, with four settings (concentration
+  mode with the steps 10⁻⁵, 10⁻⁷, 10⁻⁹, and amount mode). In 29 models it always stops with an error (7 with
+  "reorderRows", 22 with "Could not set value"). Thus roadrunner was not a good reference for K1b in these models.
 
-**K1c, the identity (191 of the 195 bad points, replayed).** BIOMD0000000505 stops with an error: one boundary input
-(MalCoACYT) gives NaN in the finite difference. The run does not count that input as coupled, so D does not use it.
-- 40 points pass when we compute the integral on a log scale of ω, split at the eigenvalues of A.
-- 111 points have a noise ratio above 10⁴: Σ|c_i x_i| / |Re K(z)| with x = (zI − A)⁻¹ b. Re K(z) is then a small
+**K1c, the identity (all 187 bad points, replayed).**
+- 39 points pass when we compute the integral on a log scale of ω, split at the eigenvalues of A.
+- 112 points have a noise ratio above 10⁴: Σ|c_i x_i| / |Re K(z)| with x = (zI − A)⁻¹ b. Re K(z) is then a small
   difference of large numbers. With J from central differences (relative error about 10⁻¹⁰), a check at 10⁻⁶ cannot pass.
 - 16 points have a cancellation ratio ∫|g| / |V| above 10⁶. The integral is then a small difference of large numbers.
-- 24 points have neither. In all 24, the error is at most 3 times the difference between two computations of K
-  (LU solve and complex Schur form). In 18 of them, the pathway is not coupled: the run draws the K1c points from all
+- 20 points have neither. In all 20, the error is at most 3 times the difference between two computations of K
+  (LU solve and complex Schur form). In 17 of them, the pathway is not coupled: the run draws the K1c points from all
   pathways, also from the uncoupled ones that D does not use.
-- In all: 88 of the 191 bad points are on coupled pathways (the pathways of D). 40 of these pass on the log scale, 48
+- In all: 86 of the 187 bad points are on coupled pathways (the pathways of D). 39 of these pass on the log scale, 47
   are at the precision limit of double arithmetic.
 - We found no point where the identity fails and the arithmetic is accurate.
 
-**K1d, the theorem on the data.** All 5 failed points (the sixth is in BIOMD0000000505) have a label B close to the
-boundary of the cone: |φ| − (π/2 − θ) is between 2 × 10⁻⁴ and 10⁻² rad. A finer grid (4001 values of ε for the two
-first-order forms, the second-order all-pass of Theorem 4 (b), η down to 10⁻¹⁴) finds a feasible witness in all 5. The
-gain is small (2 × 10⁻⁸ to 5 × 10⁻⁵ of V). The fine grid also finds a witness in all 230 replayed points with label B.
-Thus the coarse ε grid of the run, not the theorem, caused the failures.
+**K1d, the theorem on the data.** All 5 failed points have a label B close to the boundary of the cone:
+|φ| − (π/2 − θ) is between 2 × 10⁻⁴ and 10⁻² rad. A finer grid (4001 values of ε for the two first-order forms, the
+second-order all-pass of Theorem 4 (b), η down to 10⁻¹⁴) finds a feasible witness in all 5. The gain is small
+(2 × 10⁻⁸ to 5 × 10⁻⁵ of V). The fine grid also finds a witness in all 231 replayed points with label B. Thus the
+coarse ε grid of the run, not the theorem, caused the failures.
 
 **D without the flagged models.**
 
 | Models left out | Family I: models, pathways, "calm B", M(1) < 1 | Family II: models, pathways, "calm B", M(1) < 1 |
 |---|---|---|
-| none (the run) | 91, 5414, 28 %, 50 % | 286, 440 321, 42 %, 70 % |
-| J not stable (19) | 91, 5414, 28 %, 50 % | 267, 433 783, 42 %, 70 % |
-| K1b flag (54) | 75, 4576, 28 %, 52 % | 232, 427 645, 42 %, 70 % |
-| K1c flag (97) | 48, 2297, 26 %, 43 % | 189, 65 282, 24 %, 60 % |
-| all flags | 41, 1845, 26 %, 46 % | 155, 56 066, 24 %, 60 % |
+| none (the run) | 87, 4778, 27 %, 51 % | 284, 459 800, 41 %, 70 % |
+| J not stable (21) | 85, 4757, 27 %, 51 % | 263, 453 102, 41 %, 70 % |
+| K1b flag (53) | 71, 3940, 26 %, 54 % | 231, 447 164, 41 %, 71 % |
+| K1c flag (96) | 46, 2235, 27 %, 43 % | 188, 64 858, 24 %, 60 % |
+| all flags | 39, 1783, 26 %, 45 % | 155, 55 682, 24 %, 60 % |
 
-Family I is stable: "calm B" stays between 26 % and 28 %. Family II is not: without the models with a K1c flag, "calm B"
-goes from 42 % to 24 %. Most pathways of family II (375 000 of 440 000) are in a few large models with a K1c flag.
+Family I is stable: "calm B" stays between 26 % and 27 %. Family II is not: without the models with a K1c flag, "calm B"
+goes from 41 % to 24 %. Most pathways of family II (395 000 of 460 000) are in a few large models with a K1c flag.
 In these models K is often at the precision limit, so a sign change of K on the real grid can be noise. Our reading:
-the 42 % of family II is not a finding. The 24 % of the models without a flag is inside our guess of 10 % to 40 %.
+the 41 % of family II is not a finding. The 24 % of the models without a flag is inside our guess of 10 % to 40 %.
 An open item: a calm test that skips the grid points where K is below the noise floor of the arithmetic.
 
 ### K1n. The calm test with a noise floor (rule written 2026-12-10, before its run)
@@ -327,13 +344,15 @@ We write the rule, the code and the expectations before the run of K1n, and we d
 same coupling rule), K is computed three times on the same points:
 - K_a: LU solve with A from central differences, step 10⁻⁶ (the K of the run of K1),
 - K_b: triangular solve in the complex Schur form of the same A (a second arithmetic path),
-- K_c: LU solve with A from central differences, step 10⁻⁵, from a second load of the model (a second Jacobian and a
-  second steady state).
+- K_c: LU solve with A from central differences, step 10⁻⁵, from a second load of the model (a second Jacobian. The
+  review found that the second load gives the same steady state, bit for bit, so K_c changes only the step).
 
 The noise floor at each point is δ = F · max(|K_a − K_b|, |K_a − K_c|), with F = 10. A point of the real grid is
 resolved if |K_a| > δ and |K_a| > 10⁻⁸ max |K_a| (the old rule). "calm B" (robust) if the resolved points of a pathway do
 not all have the same sign. A pathway with no resolved point is "noise", and it does not count. For D3, a label B at
-z = r(1 + iΩ/λ) counts only if |Re K_a(z)| > δ(z). We also report F = 1 and F = 100 (descriptive).
+z = r(1 + iΩ/λ) counts only if |Re K_a(z)| > δ(z). We also report F = 1 and F = 100 (descriptive). (On the real grid K
+is real, so the differences are differences of real parts. At z the code also uses the real parts: the δ of z is
+F · max(|Re K_a − Re K_b|, |Re K_a − Re K_c|).)
 
 **Checks.**
 - K1n-a: on the three synthetic kernels of K1a, the noise floor does not change the calm label or M(1). "pass" if this
@@ -354,40 +373,46 @@ pathways are "noise" with F = 10. The largest model (BIOMD0000000595) needs abou
 **Where it runs.** This PC or the cluster: `python cluster/run_cluster.py --jobs k1n`, then
 `python experiments/e43_k1_noise_floor.py --analyze cluster_out_k`. Code: `experiments/e43_k1_noise_floor.py`.
 
-### Results of K1n (run of 2026-12-10)
+### Results of K1n (run of 2026-12-10, with the fix of rule 2)
 The run used 4 cores of one PC: 1076 tasks in 13 minutes. Output: `results/e43_k1_noise_floor.json`.
 
 Two tasks (BIOMD0000000505 and BIOMD0000000835) stopped with an error in the first pass: one boundary input of each
 gives NaN, and the Schur solve of scipy refuses NaN. We changed one line (`check_finite=False`, so a NaN input stays
-NaN and is not coupled, as in e42) and ran these two tasks again. No other task changed. BIOMD0000000776 is out: its
-second load (step 10⁻⁵) gives an unstable A. Thus 285 models enter, not 286.
+NaN and is not coupled, as in e42) and ran these two tasks again. After the fix of rule 2 (see the K1 results), we ran
+the same 15 models of K1n again. BIOMD0000000776 is out: its second load (step 10⁻⁵) gives an unstable A. Thus 283
+models enter, not 284. Before the fix of rule 2, the F = 10 values were 27.4 % (family I) and 13.7 % (family II).
 
 | Check | Verdict | Numbers |
 |---|---|---|
 | K1n-a | pass | The three synthetic kernels keep their calm label and M(1) |
-| K1n-b | pass | 285 of 285 models give the same coupled pathways and the same old calm labels as the run of K1 |
+| K1n-b | pass | 283 of 283 models give the same coupled pathways and the same old calm labels as the run of K1 |
 
 | Description | Family I (signals) | Family II (flux inputs) |
 |---|---|---|
-| Pathways (coupled, as in K1) | 5414 in 91 models | 440 313 in 285 models |
-| "noise" pathways, F = 1 / 10 / 100 | 4 / 48 / 74 | 14 769 / 80 905 / 134 204 |
-| "calm B" among resolved, old rule | 28.4 % | 41.9 % |
-| "calm B" among resolved, F = 1 | 27.5 % | 30.4 % |
-| **"calm B" among resolved, F = 10 (the rule)** | **27.4 %, in 56 models** | **13.7 %, in 168 models** |
-| "calm B" among resolved, F = 100 | 27.4 % | 12.1 % |
-| robust label = old label (F = 10) | 99.2 % | 70.9 % |
-| M(1) < 1, old / robust (F = 10) | 49.8 % / 49.0 % | 69.9 % / 44.6 % |
+| Pathways (coupled, as in K1) | 4778 in 87 models | 459 792 in 283 models |
+| "noise" pathways, F = 1 / 10 / 100 | 4 / 48 / 74 | 14 749 / 80 841 / 134 195 |
+| "calm B" among resolved, old rule | 27.0 % | 40.9 % |
+| "calm B" among resolved, F = 1 | 26.1 % | 29.8 % |
+| **"calm B" among resolved, F = 10 (the rule)** | **25.9 %, in 53 models** | **13.9 %, in 166 models** |
+| "calm B" among resolved, F = 100 | 26.0 % | 12.4 % |
+| robust label = old label (F = 10) | 99.2 % | 72.4 % |
+| M(1) < 1, old / robust (F = 10) | 50.6 % / 49.7 % | 70.3 % / 46.4 % |
 
-**Against the expectations.** K1n-a and K1n-b pass, as expected. Family I: 27.4 %, inside the expected 24 % to 30 %.
-The noise floor changes less than 1 % of the labels. Family II: 13.7 %, below the expected 20 % to 35 %. The noise floor
-changes 29 % of the labels of family II, and the value depends on F between 1 and 10 (30 % to 14 %), but not much
+The robust M(1) counts a pathway with no resolved label B up to Ω/λ = 100 as "M(1) ≥ 1". In family II many pathways
+have no resolved point at z at all, and most of the drop from 70 % to 46 % comes from them. Thus the robust M(1) of
+family II is a lower bound, not a finding.
+
+**Against the expectations.** K1n-a and K1n-b pass, as expected. Family I: 25.9 %, inside the expected 24 % to 30 %.
+The noise floor changes less than 1 % of the labels. Family II: 13.9 %, below the expected 20 % to 35 %. The noise floor
+changes 28 % of the labels of family II, and the value depends on F between 1 and 10 (30 % to 14 %), but not much
 between 10 and 100 (14 % to 12 %).
 
-**What K1 finds (our reading).** For the signals of BioModels (family I), about one pathway in four (27 %, in 56 of 91
+**What K1 finds (our reading).** For the signals of BioModels (family I), about one pathway in four (26 %, in 53 of 87
 models) has "calm B": a real zero of K̂ on (0, ∞), so in some calm world a filter of the signal can keep the viability
-with less information (Corollary 4.1). This number does not change with the noise floor or without the flagged models.
-For the flux inputs (family II), the old 42 % was mostly noise: with the noise floor it is 12 % to 14 %. About half of
-the pathways of family I have M(1) < 1: an oscillation slower than the decay already makes some bits useless.
+with less information (Corollary 4.1). This number changes by at most 1 point with the noise floor, without the flagged
+models, or with the fix of rule 2. For the flux inputs (family II), the old 41 % was mostly noise: with the noise floor
+it is 12 % to 14 %. About half of the pathways of family I have M(1) < 1: an oscillation slower than the decay already
+makes some bits useless.
 
 ## What K does not claim
 - A model in BioModels is a model, not a cell. "Wasted bits" in a model is a claim about the model.

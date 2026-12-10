@@ -142,7 +142,9 @@ def load_model(path):
 
     def ss_ok():
         x = np.array(rs.model.getFloatingSpeciesConcentrations())
-        res = np.max(np.abs(rs.getRatesOfChange())) if len(x) else 0.0
+        # concentration rates, the units of x (fix of 2026-12-10: the first run used getRatesOfChange(), the amount
+        # rates, and accepted points that are not steady states in models with small volumes)
+        res = np.max(np.abs(rs.model.getFloatingSpeciesConcentrationRates())) if len(x) else 0.0
         return res <= SS_TOL * max(1.0, float(np.max(np.abs(x)))), res
     try:
         rs.steadyState()
