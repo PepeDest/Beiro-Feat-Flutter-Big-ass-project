@@ -184,7 +184,8 @@ def class_C(sp):
     """Grid over (p, theta), then Nelder-Mead from the best feasible point. Returns (U_C, p, theta, l values)."""
     l0 = float(sp.l_of(-np.ones_like(sp.w)))
     vt1 = sp.S1[sp.iT, sp.iT]
-    tol = 1e-12 * (1 + abs(vt1))
+    # relative tolerance (fix of 2026-12-11, docs/J.md, J3-tol). The run of 2026-12 used 1e-12 * (1 + |vt1|)
+    tol = 1e-12 * abs(vt1)
     allvals, best = [], (np.inf, None, None)
     R1, c1_, k1_ = sp.functionals(np.ones_like(sp.w))
     for th in TH_GRID:

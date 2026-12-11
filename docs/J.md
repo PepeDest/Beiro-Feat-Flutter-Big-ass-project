@@ -667,3 +667,40 @@ faster. The J4c results hold for evolution with this limit.
    the lineages where both rise, but U_C rises in only 44 % of the lineages, and the final U_C is above 0 in only 12 %.
 5. Limits. The check of l(1) in floats fails in badly conditioned networks, and q_X can be wrong there (15 % in the
    worst of 16 networks). The J4c simulation test is weak (the band), and the speed limit binds in most J4c lineages.
+
+## J3-tol. The tolerance of used_flow (rule written 2026-12-11, before its run)
+
+**Why.** A check after the data (`docs/K.md`, K5f) found that the feasibility test of `semcontrols.used_flow`
+accepts a filter if Var(target) rises by at most 10⁻¹² (1 + Var(target at H = 1)). This tolerance is absolute when
+Var(target) is small. In 101 J3 networks the optimizer used it, and U_C is too small there.
+
+**The fix.** The tolerance becomes relative: 10⁻¹² · |Var(target at H = 1)|. Nothing else in `used_flow` changes.
+A smaller tolerance only removes filters from the feasible set. So U_C can only rise, and only in a network whose old
+optimum is no longer feasible.
+
+**What runs.** For each J3 network with ok = true in j3n and an old optimum (p, θ) that is not H = 1:
+1. The screen: Var(target) at the old (p, θ), with the frequency grid of `used_flow` (the same test as the fix). If
+   its rise is at most 10⁻¹² · Var(target at H = 1), the old optimum is still feasible and the minimum over a smaller
+   set, so U_C does not change.
+2. Otherwise, `used_flow` runs again with the fix, and the new U_C, p and θ replace the old ones.
+
+The same for the 2400 J1 systems of e33. The outputs go to new folders (`cluster_out_j/j3n_tolfix/`,
+`results/e33_j1_used_flow_tolfix.json`). The old outputs stay as they are. Then the analysis of J3 (`e35_j3_crn.py`)
+runs on the new j3n folder, with the same j3s simulations, and writes `results/e35_j3_crn_tolfix.json`.
+
+**What we report.** The number of networks whose U_C changes, the largest change, and the J3 values of the table above
+(J3c, J3e, J3f, J3g, J3h) before and after. J4 and J4c (evolution) use U_C as a score inside the evolution, and a rerun
+needs the cluster. They are not part of this step.
+
+**Expectations.** U_C changes in about 100 networks (the K5f networks) and in few others. No verdict of J3 changes,
+and the values of J3f, J3g and J3h change in the third digit at most.
+
+**Smoke test and one change before the run (2026-12-11).** On the first 4 output files (2000 networks), U_C changed in
+39 networks (37 helpful), much more than the expectation above: the networks of case (b) also used the tolerance,
+not only the K5f networks. The largest rise of U_C was 3.2 × 10⁻⁴. These outputs were deleted, and the full run starts
+again from zero. The grid screen needs about 10 hours on 4 cores. So we add a pre-screen before it: the exact rise of
+Var(target) from the residues of Corollary 4.3 (`docs/proofs_k/PROOFS.md`). If it is below −10⁻³ · Var(target), the
+old optimum is feasible, because the error of the grid is below 7 × 10⁻⁴ · Var(target) in all filters of K5a. Two
+thirds of the networks pass the pre-screen. The others get the grid screen as above. The expectations above stay as
+they are.
+

@@ -68,7 +68,9 @@ class _Spec:
 def _class_C(sp):
     l0 = float(sp.l_of(-np.ones_like(sp.w)))
     vt1 = sp.S1[sp.iT, sp.iT]
-    tol = 1e-12 * (1 + abs(vt1))
+    # relative tolerance (fix of 2026-12-11, docs/J.md, J3-tol): the old 1e-12 * (1 + |vt1|) was absolute for a
+    # small Var(target), and the optimizer used it as a margin
+    tol = 1e-12 * abs(vt1)
     allvals, best = [], (np.inf, None, None)
     R1, c1_, k1_ = sp.functionals(np.ones_like(sp.w))
     for th in TH_GRID:
