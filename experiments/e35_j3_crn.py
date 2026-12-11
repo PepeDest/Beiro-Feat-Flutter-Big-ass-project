@@ -409,9 +409,9 @@ def _boot_rho(a, y, n_boot=2000, seed=0):
     return dict(rho=float(spearmanr(a, y)[0]), ci=[float(lo), float(hi)])
 
 
-def analyze(out_dir):
+def analyze(out_dir, j3n="j3n"):
     out_dir = pathlib.Path(out_dir)
-    rows = [r for f in sorted((out_dir / "j3n").glob("*.json")) for r in json.loads(f.read_text())["result"]]
+    rows = [r for f in sorted((out_dir / j3n).glob("*.json")) for r in json.loads(f.read_text())["result"]]
     sims = [r for f in sorted((out_dir / "j3s").glob("*.json")) for r in json.loads(f.read_text())["result"]]
     ok = [r for r in rows if r["ok"]]
     v, res = {}, dict(n_networks=len(rows), n_steady=len(ok), n_sim=len(sims))
@@ -470,10 +470,10 @@ def analyze(out_dir):
     return v, res
 
 
-def main_analysis(out_dir, name="e35_j3_crn"):
+def main_analysis(out_dir, name="e35_j3_crn", j3n="j3n"):
     sys.path.insert(0, str(pathlib.Path(__file__).parent))
     from common import RES, save_json
-    v, res = analyze(out_dir)
+    v, res = analyze(out_dir, j3n)
     save_json(name + ".json", dict(verdicts=v, results=res))
     lines = [f"# E35: random chemical reaction networks (docs/J.md, J3)", "", "| Rule | Verdict |", "|---|---|"]
     lines += [f"| {k} | {x} |" for k, x in v.items()] + ["", "```", json.dumps(res, indent=1, default=float), "```"]

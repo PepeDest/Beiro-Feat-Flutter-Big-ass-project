@@ -704,3 +704,27 @@ old optimum is feasible, because the error of the grid is below 7 × 10⁻⁴ ·
 thirds of the networks pass the pre-screen. The others get the grid screen as above. The expectations above stay as
 they are.
 
+### J3-tol. Results (run 2026-12-11 on this PC, 2 to 4 cores)
+
+Output: `cluster_out_j/j3n_tolfix/`, `results/e44_j3_tolfix_summary.json`, `results/e35_j3_crn_tolfix.json`,
+`results/e33_j1_used_flow_tolfix.json`.
+
+| What | Value |
+|---|---|
+| J1: systems with a new U_C | 15 of 2400. Largest relative change 1.0 × 10⁻⁵ |
+| J3: networks with a new U_C | 20 234 of 999 998 (2.0 %), 19 487 of them helpful |
+| J3: relative change of U_C | median 2 × 10⁻⁸. Above 1 %: 381 networks. Above 10 %: 120 networks |
+| J3: U_C ≤ 10⁻⁹ before, above it now | 4 networks. The other way: 0 |
+| J3: U_C lower now | 234 networks, by 16 % at most |
+| J3 verdicts | all the same |
+| J3 values of the table above | all the same at the precision of the table. J3g: n = 381 782 (was 381 778) |
+| K5f networks | 99 of 104 have H* = 1 now. 4 have a coupling below 10⁻¹² Var(target) (Φ ≡ 0 up to rounding). 1 (k = 264497) has p = 1 and θ = 0.0025 |
+
+**Against the expectations.** U_C changes in 2 % of the networks, not in about 100. The networks of case (b) used the
+margin too. The changes are small, and no J3 value changes, as expected.
+
+**A side finding: the optimizer is not global.** In 234 networks the new U_C is lower than the old one, although the
+feasible set is smaller. The stricter test changes the best grid point, so Nelder-Mead starts at another point and finds
+a better local minimum. So U_C from `used_flow` is an upper bound on the true minimum over class C, in J3 as in
+classes A and Z of J1. We did not measure this gap in the other networks.
+

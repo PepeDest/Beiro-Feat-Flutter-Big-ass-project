@@ -168,6 +168,10 @@ r ≡ 0 (3 networks), not because of the theorem. The verdict stays "fail". A si
 small. Script: `experiments/posthoc_k5f.py`,
 output: `results/e41_k5f_posthoc.json`.
 
+**After the fix of the tolerance (2026-12-11, step J3-tol of `docs/J.md`).** With the relative tolerance, 99 of the
+104 networks have H* = 1. 4 have a coupling below 10⁻¹² Var(target), so every H is feasible up to rounding. The last
+one (k = 264497) has p = 1 and θ = 0.0025, a filter very near H = 1. The pre-registered verdict of K5f stays "fail".
+
 **Exact labels without the t-grid (post hoc, 2026-12-11, not a rule).** Φ(t) is a rational function of t², and its
 sign on [0, ∞) is the sign of a polynomial A(t²). `experiments/posthoc_k5_exact.py` finds the roots of A with 60 digits
 (mpmath) and labels each system again. Output: `results/e41_k5_exact_labels.json`.

@@ -26,6 +26,7 @@ Each line must end with `OK`.
 | `cluster_out/` | 120 MB | The two zips above, unzipped: `d1/`, `d2/`, `f/`, `g3/`. Each machine had a `machine.json` and a `progress.log`. Here they are `machine_part1.json`, `progress_part1.log` and so on | `experiments/e27_d_rochester.py`, `e28_f_cld_map.py`, `e29_g_te_dt.py` |
 | `archive/zips/results_cluster.zip` | 344 MB | The output of the niche J run on 8 PBS jobs of 72 cores (2026-12-09): 31 009 files | Niche J (J3, J4, J4c) |
 | `cluster_out_j/` | 1.3 GB | The zip above, unzipped: `j3n/` (2000), `j3s/` (25 000), `j4/` (2000), `j4c/` (2000), 8 files `machine_<k>of8.json` and `progress.log` | `experiments/e35_j3_crn.py`, `e36_j4_evolve.py`, `e37_j4c_chem.py` |
+| `cluster_out_j/j3n_tolfix/` | 560 MB | Made on this PC, not in a zip: j3n again with the relative tolerance of `used_flow` (2000 files, step J3-tol of `docs/J.md`). Run `python experiments/e44_j3_tolfix.py --j3` to make it again | `experiments/e44_j3_tolfix.py` |
 | `archive/zips/cluster_bundle_20261205.zip`, `archive/zips/cluster_bundle_20261208.zip` | 0.2 MB each | The code for the niche J run. The 2026-12-08 zip is the one that ran | `cluster/LEGGIMI.md` |
 | `archive/smoke/cluster_out_smoke/`, `archive/smoke/cluster_out_k_smoke/` | 2 MB | The smoke tests of the cluster code on this PC. Not results | — |
 | `archive/zips/cluster_bundle_20261127.zip` | 0.1 MB | The code and data that we sent to the cluster machines (`cluster/make_bundle.py`) | `cluster/LEGGIMI.md` |

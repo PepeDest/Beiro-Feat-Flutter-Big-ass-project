@@ -527,9 +527,14 @@ correlations with $\lambda$ (\texttt{experiments/e38b\_j\_referee.py}). The rule
 post-hoc method J1-r failed one part of its rule, so classes A and Z are reported as upper bounds only.
 A later check after the data, with an exact criterion for $H^*=1$ (\texttt{docs/K.md}, step K5), found a small error
 in the optimizer of $U_C$: its feasibility test lets $\mathrm{Var}(T)$ rise by up to $10^{-12}(1+\mathrm{Var}(T))$. In
-101 of the 428\,574 J3 networks that enter that check (0.024\,\%), the optimum uses this margin (the rise is at most
-$1.2\times10^{-12}$), so $U_C$ is below its true value there. In 3 more networks the target does not depend on the
-channel at all, and their ``helpful'' flag is numerical noise. We did not run the J3 statistics again.
+101 of the 428\,574 J3 networks that enter that check (0.024\,\%), the optimum uses this margin, so $U_C$ is below
+its true value there. In 3 more networks the target does not depend on the channel at all, and their ``helpful'' flag is
+numerical noise. We then made the tolerance relative ($10^{-12}\,\mathrm{Var}(T)$) and computed $U_C$ again, with a
+rule written before the run (\texttt{docs/J.md}, step J3-tol). $U_C$ changes in 20\,234 of the $10^6$ J3 networks
+(2\,\%), with a median relative change of $2\times10^{-8}$, and in 15 of the 2400 J1 systems (by $10^{-5}$ at most).
+No verdict and no value of Sections~\ref{sec:linear} and~\ref{sec:crn} changes at the precision we report. We did
+not run the evolution of Section~\ref{sec:evo} again. In 234 networks the new $U_C$ is lower,
+because the search found a better local minimum, so $U_C$ is an upper bound on the minimum over class C.
 
 \section*{Code and data}
 All code, rules, result files and logs: \url{https://github.com/PepeDest/Beiro-Feat-Flutter-Big-ass-project}. The used
