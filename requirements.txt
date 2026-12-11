@@ -1,3 +1,5 @@
+# Lower bounds are not fixed here. The exact versions of the runs are in requirements-lock.txt
+# (experiments e0 to e40) and cluster/requirements-lock.txt (niche K, which also needs libroadrunner).
 numpy
 scipy
 scikit-learn

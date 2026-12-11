@@ -1,0 +1,8 @@
+# Exact versions of the environment of the niche K run (2026-12-10), Python 3.14.3, Windows 10.
+# The experiments e41, e42 and e43 and the post-hoc scripts ran with these versions.
+# Install: python -m pip install -r cluster/requirements-lock.txt
+# The files of cluster/requirements.txt give the lower bounds for a cluster.
+numpy==2.5.3
+scipy==1.18.1
+libroadrunner==2.12.0
+matplotlib==3.11.2

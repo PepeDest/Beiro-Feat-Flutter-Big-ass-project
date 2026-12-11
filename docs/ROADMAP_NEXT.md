@@ -34,6 +34,8 @@ sempre.
 
 ## Fase 0. Mettere in ordine il progetto (ore, solo qui sul PC)
 
+**Stato al 2026-12-11:** fatti 0.2, 0.4, 0.5 e 0.6. 0.1, 0.3 e 0.7 aspettano le decisioni A, B ed E.
+
 | # | Passo | Dimensione | Da cosa dipende |
 |---|---|---|---|
 | 0.1 | PR di `niche-k` su GitHub, con il browser | ore | decisione A |

@@ -51,7 +51,7 @@ log of the reruns.
 | `results_shipped/` | The results that came with the original zip, kept to compare against |
 | `DATA.md`, `data_checksums.sha256` | The list of all data sets, with the large files that are not in git and their checksums |
 | `docs/` | Theory, rules and results of each step, provenance of every formula, references, the code review and the reruns |
-| `tests/` | 75 tests (`pytest`). The OpenCL tests also run on a CPU with `pip install "pyopencl[pocl]"` |
+| `tests/` | 124 tests (`pytest`), 11 of them for the niche K code. The OpenCL tests also run on a CPU with `pip install "pyopencl[pocl]"` |
 | `legacy/` | The original script that started the project |
 
 ## How to run
@@ -66,6 +66,9 @@ You need Python 3.10 or later. On Windows, use PowerShell or Git Bash.
    ```
 
    On Linux or macOS, use `.venv/bin/python` instead of `.venv/Scripts/python`.
+
+   For the exact versions of our runs, install `requirements-lock.txt` in place of `requirements.txt`. Niche K
+   also needs libroadrunner: `cluster/requirements-lock.txt` has the versions of that run.
 
 2. Run the tests (about 2 minutes):
 

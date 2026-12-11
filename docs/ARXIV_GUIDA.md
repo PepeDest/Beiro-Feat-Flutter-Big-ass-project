@@ -1,7 +1,8 @@
 # Guida: i quattro paper su arXiv
 
-Scritta il 2026-12-09, aggiornata lo stesso giorno dopo le review. I paper sono bozze. Su questo PC non c'è TeX,
-quindi nessun paper è stato compilato. Compila ognuno su Overleaf prima di caricarlo.
+Scritta il 2026-12-09, aggiornata dopo le review e il 2026-12-11. I paper sono bozze. Ogni cartella ha il suo
+`main.pdf`, compilato con Tectonic su questo PC (vedi la sezione 0). Gli zip per Overleaf e arXiv sono del 2026-12-11.
+I passi che restano prima di arXiv sono anche in `docs/ROADMAP_NEXT.md` (fase 1).
 
 ## I quattro paper
 
