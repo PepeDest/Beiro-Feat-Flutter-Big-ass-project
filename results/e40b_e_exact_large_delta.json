@@ -1,0 +1,30 @@
+{
+ "note": "check after the data, not a rule (paper E, the 2.5 % claim)",
+ "rows": [
+  {
+   "delta": 0.2,
+   "eC_exact": 0.6317677087761269,
+   "gain_reduction": 0.6400000000000001,
+   "rel_gap": 0.01286295503730196
+  },
+  {
+   "delta": 0.3,
+   "eC_exact": 0.4815857720418396,
+   "gain_reduction": 0.48999999999999994,
+   "rel_gap": 0.017171893792163932
+  },
+  {
+   "delta": 0.4,
+   "eC_exact": 0.3523785523168117,
+   "gain_reduction": 0.36,
+   "rel_gap": 0.021170688008856353
+  },
+  {
+   "delta": 0.5,
+   "eC_exact": 0.24376208684515996,
+   "gain_reduction": 0.25,
+   "rel_gap": 0.024951652619360165
+  }
+ ],
+ "max_rel_gap": 0.024951652619360165
+}

@@ -433,8 +433,12 @@ of information appears with the first internal reaction and costs very little: a
 \textbf{What the tests do not show.} $U_C$ is not a better ranking of the value of a sensor than a simple yes/no score
 of whether the sensor helps. In almost all helpful systems the only feasible causal filter is $H=1$, so $U_C$ is the
 plain learning-rate difference gated by the viability. In a scalar Markov environment, it is also a function of static
-mutual informations (Proposition~\ref{prop:static}). A richer causal class, or a tolerance on the viability, may give
-$U_C$ more room. We did not test them. In evolution, more used information does not mean better generalization, also
+mutual informations (Proposition~\ref{prop:static}). A later check after the data (\texttt{docs/K.md}, step K5,
+with a criterion that is not yet checked by an expert) shows why: in 1367 of the 1388 helpful linear systems, and in
+397\,607 of the 428\,574 chemical networks that enter that check, no causal filter of any class keeps the viability
+except $H=1$. So a richer causal class gives $U_C$ no more room there. In the other 21 linear systems, a filter outside
+our class keeps the viability with a smaller learning rate in 10, so there $U_C$ is an upper bound. A tolerance on the
+viability may give $U_C$ more room. We did not test it. In evolution, more used information does not mean better generalization, also
 with the price of heat as a control. A plausible reading, which we did not test, is that a lineage that tunes its
 sensor to the training environment specializes. The bound of Theorem~\ref{thm:price} is loose (0.2 to 3\,\% of the heat
 in the medians), so it is a price, not a tight cost.
@@ -452,7 +456,13 @@ binds.
 \textbf{Related work.} The learning rate and its thermodynamics are in
 Refs.~\cite{HorowitzEsposito14,BaratoHartichSeifert14,HartichBaratoSeifert14,HartichBaratoSeifert16}. Prediction and
 heat are linked in Ref.~\cite{Still12}. A bound tighter than the second law, whose linear case we also derive, is in
-Ref.~\cite{MatsumotoSasaDechant25}. Semantic information in agent models is computed in
+Ref.~\cite{MatsumotoSasaDechant25}. The work needed to run a feedback controller is bounded by an information change
+in Ref.~\cite{EhrichStillSivak23}. In control theory, the smallest directed information that a causal policy needs for a
+given quadratic cost is a rate-cost function \cite{TanakaEsfahaniMitter18,KostinaHassibi19}. It is a design problem
+for the encoder, with directed information and no heat. $U_C$ garbles a fixed channel, uses the learning rate and has a
+price in heat. Information flows between sensing and behaviour predict navigation in bacteria, worms and flies, while
+the entropy production does so less well \cite{ChenLeightonClarkEmonet26}. This agrees with our loose bound.
+Semantic information in agent models is computed in
 Refs.~\cite{Sowinski23,SowinskiEtAl25}. We know of no paper that defines a semantic information as a learning rate under
 interventions, or that proves a thermodynamic bound for a semantic information. This is the result of a search, not a
 proof.
@@ -462,7 +472,7 @@ proof.
 
 The full proofs, with each step, are in \texttt{paper\_j/proofs/PROOFS.md} of the repository. The script
 \texttt{paper\_j/proofs/check\_proofs.py} checks every algebraic identity in exact rational arithmetic on random
-systems, and Lemma~\ref{lem:pos} on 900 random cases with an exact Markov form of the filter. Here we give the steps.
+systems, and Lemma~\ref{lem:pos} and Proposition~\ref{prop:static} on 900 random cases with an exact Markov form of the filter. Here we give the steps.
 
 \textbf{Proposition~\ref{prop:second}.} (a) $BSM^\top = (M+DS^{-1})SM^\top = MSM^\top + DM^\top$. With $D_{hx}=0$,
 $(DM^\top)_{XX}=D_{XX}(M^\top)_{XX}$, so $D_{XX}^{-1}(BSM^\top)_{XX}-D_{XX}^{-1}(MSM^\top)_{XX}=(M^\top)_{XX}$. Take the
@@ -515,10 +525,11 @@ the exact-arithmetic checks of J3a and J4c-a, the NaN count of J3d, and the band
 of Proposition~\ref{prop:static} on 848\,880 networks (median relative error $2\times10^{-14}$), and the partial
 correlations with $\lambda$ (\texttt{experiments/e38b\_j\_referee.py}). The rule J1d (stability of the optimum in classes A and Z) failed, and the
 post-hoc method J1-r failed one part of its rule, so classes A and Z are reported as upper bounds only.
-A later check with an exact criterion for $H^*=1$ (\texttt{docs/K.md}, step K5) found a small error in the optimizer of
-$U_C$: its feasibility test lets $\mathrm{Var}(T)$ rise by up to $10^{-12}(1+\mathrm{Var}(T))$. In 101 of the
-428\,574 helpful networks of J3 (0.024\,\%), the optimum uses this margin (the rise is at most $1.2\times10^{-12}$),
-so $U_C$ is below its true value there. We did not run the J3 statistics again.
+A later check after the data, with an exact criterion for $H^*=1$ (\texttt{docs/K.md}, step K5), found a small error
+in the optimizer of $U_C$: its feasibility test lets $\mathrm{Var}(T)$ rise by up to $10^{-12}(1+\mathrm{Var}(T))$. In
+101 of the 428\,574 J3 networks that enter that check (0.024\,\%), the optimum uses this margin (the rise is at most
+$1.2\times10^{-12}$), so $U_C$ is below its true value there. In 3 more networks the target does not depend on the
+channel at all, and their ``helpful'' flag is numerical noise. We did not run the J3 statistics again.
 
 \section*{Code and data}
 All code, rules, result files and logs: \url{https://github.com/PepeDest/Beiro-Feat-Flutter-Big-ass-project}. The used

@@ -27,13 +27,15 @@ Bastano Python 3 e i pacchetti numpy e scipy. Tempo stimato: 2–4 ore per legge
    1. Are the assumptions complete?
    2. Is each step of the proof correct?
    3. Is the statement new, as far as you know, or is it in the literature?
-4. Look at the "Point to check" in Section 3 (Lemma 1). It is the step that needs the most care.
+4. Look at the "Point to check" in Section 3 (Lemma 1). It is the step that needs the most care. Proposition 4
+   (Section 3b) uses the same step.
 5. Write your answers in a short text or in comments on `PROOFS.md`. Send them back.
 
 ## What the script proves and what it does not prove
 
 - The script catches an error in a formula or a sign. It does not replace the proofs.
 - Parts 1 to 3 are exact. An identity passes only if the difference is exactly 0 in rational arithmetic.
-- Part 4 (Lemma 1) is numerical, in floating point, on 900 random cases. A pass means "no counterexample found".
+- Part 4 (Lemma 1 and Proposition 4) is numerical, in floating point, on 900 random cases. A pass means "no
+  counterexample found".
 - Section 5 of `PROOFS.md` lists the statements of the paper that are NOT proofs (numerical results). Do not check
   them as proofs.

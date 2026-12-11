@@ -53,6 +53,9 @@ Ordine: F, poi D, poi J, poi E. È lo stesso ordine di `ARXIV_GUIDA.md`.
 
 ### Correzioni piccole che servono a tutti (ore)
 
+**Stato al 2026-12-11:** fatte tutte le correzioni di questa sezione, e `PROOFS.md` del paper J (con la
+Proposizione 2 e uno script che la controlla). Restano le email 1 e 3, il garante di arXiv e la PR.
+
 - **Citazioni nuove.** La ricerca ha trovato lavori che un referee citerà di sicuro. Li ho controllati su Crossref o arXiv:
   - Tanaka, Esfahani e Mitter, IEEE TAC 2018, doi:10.1109/TAC.2017.2709618 (controllo LQG con la minima informazione
     diretta). Va nei paper E e J, con un paragrafo che dice cosa è nuovo da noi.

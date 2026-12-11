@@ -49,10 +49,23 @@ numerical test were fixed before its run.
 A cell has information about its environment, but perhaps not all of it helps the cell. Kolchinsky and Wolpert proposed
 to measure the useful part by interventions: scramble a part of the information, keep everything else, and find the
 smallest information that keeps the viability \cite{KolchinskyWolpert18}. This \emph{semantic information} has been
-computed in models \cite{Beiro26b,Bartlett25}. Mattingly et al.\ measured the information rate from the chemical
-signal to the kinase in single \emph{E.~coli} cells, and showed that the cells climb gradients at 66\,\% of the speed
-that this rate allows \cite{MattinglyKaminoMachtaEmonet21}. Their model is linear and Gaussian, with measured spectra,
-so the semantic information is computable.
+computed in models \cite{Beiro26b,Bartlett25,Ruzzante23}, also for an agent-based model of bacterial chemotaxis on a
+lattice, where the interventions limit the number of sensed sites \cite{Brand24}. Mattingly et al.\ measured the
+information rate from the chemical signal to the kinase in single \emph{E.~coli} cells, and showed that the cells climb
+gradients at 66\,\% of the speed that this rate allows \cite{MattinglyKaminoMachtaEmonet21}. Their model is linear and
+Gaussian, with measured spectra, so the semantic information is computable. A later study found that the kinase gets
+about two orders of magnitude less information than the arrivals of ligand molecules carry, because of internal noise
+\cite{Mattingly26}. Cells thus seem to discard much of the available information \cite{Endres26}. We ask a different
+question: is the information that reaches the kinase all used?
+
+\textbf{Related work.} The smallest directed information that a causal controller needs for a given quadratic cost is
+known in control theory as a rate-cost function. For linear Gaussian systems the optimal policy is linear and an SDP
+finds it \cite{TanakaEsfahaniMitter18,KostinaHassibi19}. Our problem differs in three ways. The channel is fixed and we
+only garble its input with a noise that keeps its law, we do not design an encoder. The viability is a covariance with
+the signal, not a cost of a closed loop. And our main result is a statement at zero loss: no causal garbling can
+remove a bit. In shallow gradients the drift of a navigating cell is set by the feedforward and feedback transfer
+entropies \cite{DasTenWolde26}, and information flows between sensing and behaviour predict navigation in bacteria,
+worms and flies \cite{ChenLeightonClarkEmonet26}. These works relate information to performance without interventions.
 
 The answer depends on the class of interventions. A first version of this work used two classes that act on each
 frequency separately, and found that the kinase needs 44\,\% or 9\,\% of its information. An anonymous referee pointed
@@ -243,7 +256,9 @@ cannot do (a causal filter that removes high frequencies must also delay the low
 
 \textbf{Every bit is worth about the same.} For a given loss, the best causal saving is almost a plain gain reduction:
 $e_C(\delta)$ is at most 2.5\,\% below $(1-\delta)^2$ for $\delta\le0.5$. So in this pathway no part of the signal, slow
-or fast, can be dropped more cheaply than the rest.
+or fast, can be dropped more cheaply than the rest. This is a statement about the drift per bit. The chemical cost per
+bit can differ between bits: in prediction, the most informative bits of the past signal are also the most costly
+\cite{Tjalma23}.
 
 \textbf{The behavioural estimate.} Mattingly et al.\ find that cells climb at $0.66\pm0.05$ of the speed that the
 information rate allows, so that about $0.66^2=0.44$ of the kinase information acts as information about the current
@@ -257,7 +272,16 @@ says something different: no causal intervention on the input can remove a bit w
 class is the natural one for a system that acts in time. Theorem~\ref{thm:causal} also gives a reason for a finding of
 a companion study: in random linear systems with an Ornstein--Uhlenbeck environment, the only causal filter of a
 two-parameter class that kept the viability was $H=1$ in 99\,\% of the systems \cite{Beiro26c}. There the viability is
-a variance, not a covariance, so the theorem does not apply directly.
+a variance, not a covariance, so Theorem~\ref{thm:causal} does not apply as it stands. A later check after the data,
+with a generalisation of the same argument to a viability that reads $\hat H$ at several points of the right half plane
+(\texttt{docs/K.md}, step K5, not yet checked by an expert), puts 1367 of the 1388 systems where the sensor helps in
+the case where no causal garbling of any class keeps the viability except $H=1$.
+
+\textbf{The condition is not generic.} By the same generalisation, a completely monotone signal can carry bits that the
+response does not need if and only if $\hat K$ changes sign on $(0,\infty)$. In a sieve of the curated models of
+BioModels (\texttt{docs/K.md}, step K1), about one signal pathway in four (26\,\%, in 53 of 87 models) has such a sign
+change. Three numerical checks of that sieve failed as written, and the 26\,\% rests on checks after the data. So
+``every bit counts'' is a property of this pathway, not a law of cell signalling.
 
 \textbf{Limits.} The viability is the covariance of the kinase output and the velocity, not the measured drift speed,
 and it assumes a linear motor response. The information rate is the shallow-gradient form. We use one median cell. The
@@ -268,7 +292,10 @@ partly negative autocovariance, or a response with $\hat K(\lambda)\le0$, is out
 The rules E1--E3 (classes A and Z) are in \texttt{docs/E.md}, and the rules E4--E7 (the causal class) in
 \texttt{docs/E2.md}, each committed before its run. The derivation of Theorem~\ref{thm:causal} was written in
 \texttt{docs/E2.md} before E4--E6, and Theorem~\ref{thm:exact} before E7. Two scratch checks with two families of causal
-filters, made before the theorems, are described there and are not results. Code:
+filters, made before the theorems, are described there and are not results. Checks after the data: the values of
+$e_C(\delta)$ for $\delta$ from 0.2 to 0.5 (the rule E7 saved $\delta\le0.2$), in
+\texttt{experiments/e40b\_e\_exact\_large\_delta.py} (largest gap to $(1-\delta)^2$: 2.50\,\% at $\delta=0.5$), and
+step K5 of \texttt{docs/K.md} for the Discussion. Code:
 \url{https://github.com/PepeDest/Beiro-Feat-Flutter-Big-ass-project}, \texttt{experiments/e30\_e\_coli.py},
 \texttt{e39\_e\_causal.py} and \texttt{e40\_e\_exact.py}. Results: \texttt{results/e30\_*}, \texttt{e39\_*},
 \texttt{e40\_*}. A permanent archive with a DOI will follow before journal submission.

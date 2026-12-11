@@ -329,9 +329,10 @@ def learning_rate(Bx, Dx, h, X):
 
 
 def part4():
-    print("\nPart 4. Lemma 1 (l(H) >= 0 for a causal H), numerically, floating point")
+    print("\nPart 4. Lemma 1 (l(H) >= 0 for a causal H) and Proposition 2, numerically, floating point")
     rng = np.random.default_rng(7)
     lmin, n, law_err, lpos, l0max = np.inf, 0, 0.0, np.inf, np.inf
+    static_err = 0.0
     for t in range(300):
         dx = int(rng.integers(2, 5))
         B, D = draw(dx, block_noise=bool(t % 2))
@@ -340,6 +341,11 @@ def part4():
             Bx, Dx, h, X = markov_form(Bf, Df, p, th)
             l, S = learning_rate(Bx, Dx, h, X)
             lmin = min(lmin, l); n += 1
+            # Proposition 2: l(H) = B_hh (e^{2 I_H(X;h)} - 1) = B_hh a / (S_hh - a), a = c^T S_XX^-1 c
+            c = S[X, h]
+            a = float(c @ np.linalg.solve(S[np.ix_(X, X)], c))
+            l_static = Bx[h, h] * a / (S[h, h] - a)
+            static_err = max(static_err, abs(l - l_static) / max(abs(l), Bx[h, h] * 1e-12))
             if p > 0:
                 lpos = min(lpos, l)
             else:
@@ -355,6 +361,8 @@ def part4():
     report("L2 l(0) >= 0: the channel scrambled, the push kept (the case of Theorem 1)", l0max >= -1e-12,
            f"(smallest l(0): {l0max:.3e})")
     report("L1 check of the Markov form: Var(h_hat) = Var(h)", law_err < 1e-9, f"(largest relative error: {law_err:.1e})")
+    report("S1 Proposition 2: l(H) = B_hh (exp(2 I_H(X;h)) - 1) for causal H", static_err < 1e-6,
+           f"(largest relative error over {n} cases: {static_err:.1e})")
 
 
 if __name__ == "__main__":

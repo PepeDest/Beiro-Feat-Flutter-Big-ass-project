@@ -10,6 +10,17 @@ correct? (3) Is the statement new, as far as you know, or is it in the literatur
 Run the checks: `python check_proofs.py` (Python 3.9 or later, numpy, scipy). It needs about 3 seconds and prints
 PASS or FAIL for each check.
 
+**The numbers in this file and in the paper.** This file numbers some statements in another way than the paper:
+
+| Paper | This file |
+|---|---|
+| Proposition 1 (a), (b): q_X − σ_X = l_X, σ_X ≥ 0 | Proposition 1 (c), (d), (e) |
+| Proposition 1 (c): l_X is the learning rate and the information flow | Proposition 2 |
+| (not numbered) the intervention keeps the law of h, and Var(target) is affine in H | Proposition 3 |
+| Lemma 1 | Lemma 1 |
+| Theorem 1 | Theorem 1 |
+| Proposition 2: the learning rate is a function of the static information | Proposition 4 (Section 3b) |
+
 ## 0. Setting and notation
 
 - z = (h, x) ∈ ℝ^{1+n}. h is the environment (a scalar), x = (x_1, …, x_n) is the agent X.
@@ -134,6 +145,30 @@ Checks: L1 and L2 (numerical, 900 random cases, with an exact Markov form of the
 The Markov form: y = H ∗ h is the state dy = (p h − y)/θ dt. ξ is one white noise through the filter
 (iωθ + √(1−p²)) / ((1 + iωθ)(B_hh + iω)), written as two Ornstein–Uhlenbeck states driven by the same noise. The check
 "Var(ĥ) = Var(h)" tests this construction.
+
+## 3b. Proposition 4 (Proposition 2 of the paper): the learning rate and the static information
+
+An anonymous referee pointed out this identity (2026-12-09).
+
+**Proposition 4.** If H is causal and h is a scalar Ornstein–Uhlenbeck process (B_hx = 0, D_hx = 0, as in Section 0),
+then l(H) = B_hh (e^{2 I_H(X;h)} − 1), with I_H(X;h) the stationary mutual information between X_t and h_t, in nats.
+
+*Proof.* (i) With a causal H, X_t is a function of the past of h (up to t), of ξ, and of the noises of the agent, and
+these noises are independent of h. h is Markov: h_{t+τ} = e^{−B_hh τ} h_t + ζ, with ζ independent of the past of h and
+of all the other noises. So for τ ≥ 0, Cov(X_t, h_{t+τ}) = e^{−B_hh τ} c, with c = Cov(X_t, h_t).
+(ii) For jointly Gaussian X (a vector) and h (a scalar), I(X; h) = −½ ln(1 − cᵀ Σ_X⁻¹ c / S_hh), with Σ_X the
+stationary covariance of X. With (i), I(X_t; h_{t+τ}) = −½ ln(1 − e^{−2 B_hh τ} a / S_hh), a = cᵀ Σ_X⁻¹ c.
+Its derivative at τ = 0⁺ is −B_hh a / (S_hh − a).
+(iii) In the proof of Lemma 1, 0 = ∂_a g + ∂_b g at (0, 0⁺), and ∂_a g = l(H). The derivative in (ii) is ∂_b g. So
+l(H) = B_hh a / (S_hh − a).
+(iv) From (ii) at τ = 0, e^{2 I_H} = S_hh / (S_hh − a), so e^{2 I_H} − 1 = a / (S_hh − a). This gives the claim. ∎
+
+**Consequences.** Lemma 1 follows at once (a ≥ 0 because Σ_X is positive definite). With H = 1 this is step (iii) of
+Proposition 2. The used flow is U_C = B_hh (e^{2 I_{H*}} − e^{2 I_0}), a difference of static informations at the best
+feasible filter H* and at H = 0. With an environment that is not scalar or not Markov, step (i) fails, and the learning
+rate and the static information differ.
+
+Check: S1 (numerical, floating point, the same 900 cases as L1, with the exact Markov form of the filter).
 
 ## 4. Theorem 1: the used flow has a thermodynamic price
 
