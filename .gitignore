@@ -29,3 +29,4 @@ cluster/data/biomodels_curated/
 
 # files that the work does not need any more (see DATA.md)
 archive/
+data_open/
