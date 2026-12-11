@@ -88,6 +88,11 @@ Proposizione 2 e uno script che la controlla). Restano le email 1 e 3, il garant
 
 ## Fase 2. Teoria (giorni o settimane)
 
+**Stato al 2026-12-11:** T1 fatto (`docs/proofs_k/`: la dimostrazione completa, il caso al bordo chiuso, 11
+controlli che passano). T2 fatto come controllo dopo i dati: le etichette esatte, senza griglia, coincidono con quelle
+della griglia in tutti i 1388 sistemi di J1 e nei 4000 di J3 provati. T2 non toglie gli errori di K5f: quelli vengono
+dalla tolleranza di `used_flow` (passo J4). T3, T4 e T5 non sono iniziati.
+
 | # | Passo | Perché | Dimensione |
 |---|---|---|---|
 | T1 | Scrivere il Teorema 4 come `PROOFS.md` con uno script di controllo. Chiudere il caso al bordo (min Φ = 0 o Ψ = 0) | Il paper E, il paper J e tutto K ne dipendono | giorni |

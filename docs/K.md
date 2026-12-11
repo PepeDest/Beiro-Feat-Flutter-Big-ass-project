@@ -53,6 +53,14 @@ decide. The runs give this case its own label ("boundary") with a tolerance.
 **Check of Theorem 2.** For a completely monotone signal, s_j = λ_j real and b_j = K̂(λ_j) μ_j. With K̂ > 0, every
 term of Φ and Ψ is positive. So Theorem 2 of `docs/E2.md` is a special case of (a).
 
+**Addendum (2026-12-11, after the runs of K1 and K5).** The full proof is now in `docs/proofs_k/PROOFS.md`, with a
+check script (`docs/proofs_k/check_theorem4.py`, 11 checks, all pass). It closes the gap above: a bounded
+positive-real function has no point masses in its representation, so (a) also holds when Φ ≥ 0 has zeros, if Φ is
+not identically 0 (statement (a′)). If Φ ≡ 0, the viability does not depend on H. In Corollary 4.2 the equality
+|φ| = π/2 − θ is thus "every bit counts". The rules and the verdicts of K1 and K5 do not change. The check C6 also
+confirms the residue formula of Corollary 4.3 against an exact Lyapunov solve, to 6 × 10⁻¹⁴ of Var(target). No expert
+has checked the proof yet.
+
 ### Corollary 4.1 (a calm world: completely monotone signals)
 Take V(H) = Cov((k ∗ h ∗ s)(t), s(t)) as in E. There is a completely monotone signal for which the pathway k carries
 wasted bits if and only if K̂(λ) changes sign on (0, ∞). Proof: if K̂ has no change of sign, multiply by −1 if needed
@@ -159,6 +167,18 @@ r ≡ 0 (3 networks), not because of the theorem. The verdict stays "fail". A si
 (0.024 % of the 428 574 networks that enter K5f; 104 is 0.026 % of the 397 607 networks in case (a)), U_C of J3 is too
 small. Script: `experiments/posthoc_k5f.py`,
 output: `results/e41_k5f_posthoc.json`.
+
+**Exact labels without the t-grid (post hoc, 2026-12-11, not a rule).** Φ(t) is a rational function of t², and its
+sign on [0, ∞) is the sign of a polynomial A(t²). `experiments/posthoc_k5_exact.py` finds the roots of A with 60 digits
+(mpmath) and labels each system again. Output: `results/e41_k5_exact_labels.json`.
+- J1: 1388 of 1388 helpful systems get the same label as the grid (1367 (a), 21 (b)).
+- J3, a random sample of 2000 networks of label (a) and 2000 of label (b): all agree with the grid.
+- J3, the 73 helpful networks with the label "boundary": all 73 are exactly (a) (Φ ≥ 0 with a zero, case (a′) of
+  `docs/proofs_k/PROOFS.md`), and all 73 have H* = 1 in j3n, as the theorem says.
+- J3, the 104 networks of the K5f failure: 100 are exactly (a). In 4 the residues are below 10⁻¹² of Var(target): the 3
+  networks with r ≡ 0 above, and k = 808765, where the coupling is not exactly 0 but very weak
+  (Σ|r_j| = 6.7 × 10⁻¹³ Var(target)). Without the rule for rounding noise, these 4 are (a) too.
+Thus the grid of the labels missed no case, and the K5f failure comes from the tolerance of `used_flow`, as above.
 
 The numbers of the first look at the K1 failures in the K1 results below come from `experiments/posthoc_k1.py`.
 

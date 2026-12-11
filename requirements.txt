@@ -8,3 +8,5 @@ pytest
 numba
 # optional, for the GPU version of S6b and S6c (experiments e11 and e12): needs an OpenCL GPU with float64
 pyopencl
+# for experiments/posthoc_k5_exact.py (exact labels of Theorem 4)
+mpmath
