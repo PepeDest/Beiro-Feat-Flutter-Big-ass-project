@@ -101,3 +101,7 @@ The controls and the reference results come from the repository `variational_lif
 - S. J. Bartlett, "Causal Leverage Density: a general approach to semantic information", arXiv:2407.07335 (2024).
 - D. R. Sowinski et al., "Causal Leverage Density: a universal framework for semantic information", ALIFE 2025,
   article 43 (2025).
+
+## Licence
+
+MIT (`LICENSE`).

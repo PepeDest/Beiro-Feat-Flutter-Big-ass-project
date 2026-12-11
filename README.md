@@ -126,3 +126,9 @@ kernel against the numba kernel, the numba kernel against the numpy code, and th
 - **References.** Every formula in the code has a `[Key]` tag. `docs/REFERENCES.md` resolves it (with DOIs), and
   `docs/PROVENANCE.md` says whether it is established, adapted, a hypothesis or new.
 - **The original README** of the zip is in `docs/README_v0.md`.
+
+## Licence
+
+The code is under the MIT licence (`LICENSE`). The texts, figures and data are under CC BY 4.0
+(`LICENSE-CC-BY-4.0.md`, which also says which licence applies to which file). Data of other people keep their own
+licence.
