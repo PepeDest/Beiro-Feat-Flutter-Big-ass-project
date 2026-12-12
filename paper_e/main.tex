@@ -16,7 +16,7 @@
 \newcommand{\Idot}{\dot I}
 
 % DRAFT 2, 2026-12-09. Rewritten after a referee report. Every number comes from docs/E.md, docs/E2.md and
-% results/e30_*, e39_*, e40_*. Compiles with pdfLaTeX or Tectonic (main.pdf).
+% results/e30_*, e39_*, e40_*, and docs/T3.md, results/e47_* for the SDP (added 2026-12-12). Compiles with pdfLaTeX or Tectonic (main.pdf).
 
 \title{Under causal interventions, every bit counts:\\ semantic information of the \emph{E.~coli} chemotaxis pathway}
 \author{Alexander Beiro\\ \small Independent researcher}
@@ -40,7 +40,9 @@ interventions the semantic information of the pathway equals all of its informat
 with any downstream stage that has a positive response. We also give the exact causal optimum when a loss $\delta$ of
 the drift is allowed. For \emph{E.~coli} it is within 2.5\,\% of $(1-\delta)^2$: turning down the gain of the input
 is almost the best way to save information, so all bits are worth about the same. A control signal with an
-oscillating autocovariance breaks the condition, and there a causal garbling can remove information. The rules of each
+oscillating autocovariance breaks the condition, and there a causal garbling can remove information. A semidefinite
+program over causal delay lines finds the exact optimum within 1.7\,\%. It shows that no information can be removed
+below a timing margin. The rules of each
 numerical test were fixed before its run.
 \end{abstract}
 
@@ -245,6 +247,23 @@ $\Omega=1$ and 0.233 at $\Omega=2$ (a lead-lag filter in both cases). So the con
 needed: with an oscillating signal, a causal intervention can remove information without a loss. At $\Omega=5$\,rad/s
 the actual response lowers the drift ($\mathcal V(1)<0$), and the problem is degenerate.
 
+\textbf{A semidefinite program for any spectrum.} Theorem~\ref{thm:exact} needs one decay rate. To get exact numbers
+for other spectra, we wrote the causal problem as an SDP of the kind used in rate-cost control
+\cite{TanakaEsfahaniMitter18}. The garbling is a delay line $h(t)=\sum_{j=0}^{N-1}h_j\,\delta(t-j\Delta)$, which is causal.
+Then $\mathcal V$ is linear in $(h_j)$, $\Idot$ is a quadratic form, and $|H|\le1$ is a linear matrix inequality (the
+bounded real lemma). The delay lines are a subset of class C, so the program gives an upper bound $e_N\ge e_C$. We used
+$N=120$ and $\Delta=1/6$\,s (a window of 20\,s), with the rules in \texttt{docs/T3.md}. For one decay rate the program
+is within 1.7\,\% of $e_C$ for $\delta\le0.5$, and always above it. At $\delta=0.2$ the gap is 0.89\,\%, 0.47\,\% and
+0.22\,\% for $(N,\Delta)=(60,1/3\,\mathrm{s})$, $(120,1/6\,\mathrm{s})$ and $(200,0.1\,\mathrm{s})$. At $\delta=0$ it
+gives $e_N(0)=1.0000$ for one decay rate and for two decay rates ($\lambda$ and $10\lambda$), as
+Theorem~\ref{thm:causal} says. For the oscillating signal, the generalisation of Theorem~\ref{thm:causal} in
+\texttt{docs/K.md} gives a timing margin: no causal garbling removes information if $\Omega/\lambda<1.01$ for this cell.
+The program agrees: $e_N(0)=1.0000$ at six values $\Omega/\lambda\le0.81$, and $e_N(0)=0.78$, 0.39, 0.12 and 0.009 at
+$\Omega/\lambda=1.23$, 1.87, 2.85 and 4.33. So just above the margin a causal garbling can already remove a fifth of the
+information, and at twice the margin more than half. The two larger values of the grid ($\Omega/\lambda=6.6$ and 10)
+have $\mathcal V(1)<0$, the degenerate case above. The step $\Delta$ matters for fast oscillations: at
+$\Omega/\lambda=10$, $e_N(0)$ is 0.35, 0.100 and 0.094 for the three $(N,\Delta)$ above.
+
 \section{Discussion}
 
 \textbf{The unused information was an artifact.} With interventions that see the future of the signal, about half of
@@ -295,10 +314,15 @@ The rules E1--E3 (classes A and Z) are in \texttt{docs/E.md}, and the rules E4--
 filters, made before the theorems, are described there and are not results. Checks after the data: the values of
 $e_C(\delta)$ for $\delta$ from 0.2 to 0.5 (the rule E7 saved $\delta\le0.2$), in
 \texttt{experiments/e40b\_e\_exact\_large\_delta.py} (largest gap to $(1-\delta)^2$: 2.50\,\% at $\delta=0.5$), and
-step K5 of \texttt{docs/K.md} for the Discussion. Code:
+step K5 of \texttt{docs/K.md} for the Discussion. The SDP rules T3a--T3e are in \texttt{docs/T3.md}, committed
+before the run. Two changes before the run are written there: the default $N$ went from 200 to 120 after a timing test,
+and the sign of $\mathcal V$ is chosen so that $\mathcal V(1)>0$. The run with $N=200$ used a lighter but exact form of
+$|H|\le1$ (the trace form of a positive trigonometric polynomial), checked against the first form at $N=60$. The note
+that $\mathcal V(1)<0$ at $\Omega/\lambda=6.6$ and 10 is a check after the data. Code for the SDP:
+\texttt{experiments/e47\_t3\_sdp.py} and \texttt{e47b\_t3e.py}. Code:
 \url{https://github.com/PepeDest/Beiro-Feat-Flutter-Big-ass-project}, \texttt{experiments/e30\_e\_coli.py},
 \texttt{e39\_e\_causal.py} and \texttt{e40\_e\_exact.py}. Results: \texttt{results/e30\_*}, \texttt{e39\_*},
-\texttt{e40\_*}. A permanent archive with a DOI will follow before journal submission.
+\texttt{e40\_*}, \texttt{e47\_*}. A permanent archive with a DOI will follow before journal submission.
 
 \section*{Use of generative AI}
 The code, the analyses, the proofs and a first draft of this text were produced with substantial help from Claude

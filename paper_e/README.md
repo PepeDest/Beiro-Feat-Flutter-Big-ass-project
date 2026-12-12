@@ -1,6 +1,6 @@
 # Paper E (letter): arXiv source
 
-Under causal interventions, every bit counts: semantic information of the E. coli chemotaxis pathway. Source of the results: `docs/E.md`, `docs/E2.md`, `results/e30_*`, `results/e39_*` and `results/e40_*`. The first draft (title "... needs 44% of its bits") was rewritten after a referee report on 2026-12-09.
+Under causal interventions, every bit counts: semantic information of the E. coli chemotaxis pathway. Source of the results: `docs/E.md`, `docs/E2.md`, `results/e30_*`, `results/e39_*`, `results/e40_*`, and for the SDP paragraph `docs/T3.md` and `results/e47_*`. The first draft (title "... needs 44% of its bits") was rewritten after a referee report on 2026-12-09.
 
 | File | What |
 |---|---|
