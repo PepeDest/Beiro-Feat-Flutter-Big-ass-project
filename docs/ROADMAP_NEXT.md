@@ -94,7 +94,8 @@ della griglia in tutti i 1388 sistemi di J1 e nei 4000 di J3 provati. T2 non tog
 dalla tolleranza di `used_flow` (passo J4). J4 fatto il 2026-12-11 (`docs/J.md`, J3-tol): nessun verdetto cambia.
 T3 fatto il 2026-12-12 (`docs/T3.md`): il programma SDP ritrova l'ottimo esatto del paper E entro l'1,7 % e il
 margine del Corollario 4.2. Sopra il margine misura quanti bit sono sprecati (22 % a 1,2 volte il margine). Per le
-oscillazioni veloci la misura non è stabile. T4 e T5 non sono iniziati.
+oscillazioni veloci serve un passo fine: con Δ = 1/6 s e Δ = 0,1 s lo spreco a Ω/λ = 10 è 90 % e 91 % (T3e, N = 200).
+T4 e T5 non sono iniziati.
 
 **Fase 3, stato al 2026-12-12:** K4a (ERK) e K4b (Msn2) fatti (`docs/K4.md`). In tutti e due il controllo sintetico
 passa e il controllo del fit lineare fallisce. ERK: il nucleo medio non ha zeri reali ("calm A") in 5 file su 6.

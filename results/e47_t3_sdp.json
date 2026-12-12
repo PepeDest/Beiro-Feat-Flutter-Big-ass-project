@@ -5,7 +5,7 @@
   "T3b": "pass",
   "T3c": "pass",
   "T3d": "descriptive",
-  "T3e": "descriptive (incomplete: N = 200 did not finish)"
+  "T3e": "descriptive"
  },
  "results": {
   "T3a": [
@@ -193,14 +193,35 @@
      "dt": 0.3333333333333333,
      "e_T3a_02": 0.637402006855821,
      "e_T3d_max": 0.35051250981136933
+    },
+    {
+     "N": 200,
+     "dt": 0.1,
+     "e_T3a_02": 0.6331512204957876,
+     "e_T3d_max": 0.09370918599236586,
+     "form": "trace form, experiments/e47b_t3e.py"
     }
    ],
-   "missing": "N = 200, dt = 0.1 s: the run used 12 GB of RAM and stopped before the end",
    "rel_change_N60": {
     "T3a_02": 0.004173888932776515,
     "T3d_max": 2.5138344511695627
-   }
+   },
+   "rel_change_N200": {
+    "T3a_02": -0.00252287170535348,
+    "T3d_max": -0.060579702823631565
+   },
+   "wasted_T3d_max": {
+    "N60": 0.6494874901886307,
+    "N120": 0.9002478589465981,
+    "N200": 0.9062908140076341
+   },
+   "gap_to_e_C_T3a_02": {
+    "N60": 0.008918306525366848,
+    "N120": 0.004724697231106578,
+    "N200": 0.0021899057207923622
+   },
+   "max_rel_change": 2.5138344511695627
   }
  },
- "note": "Rebuilt from results/e47_t3_sdp.log: the run stopped during the last step (T3e, N = 200)"
+ "note": "Rebuilt from results/e47_t3_sdp.log: the first run stopped during the last step (T3e, N = 200). The N = 200 rows come from the rerun with the trace form (results/e47b_t3e/)."
 }
