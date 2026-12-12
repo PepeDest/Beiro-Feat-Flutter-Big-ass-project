@@ -10,3 +10,5 @@ numba
 pyopencl
 # for experiments/posthoc_k5_exact.py (exact labels of Theorem 4)
 mpmath
+# for experiments/e47_t3_sdp.py (step T3)
+cvxpy
