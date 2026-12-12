@@ -100,6 +100,9 @@ T4 e T5 non sono iniziati.
 **Fase 3, stato al 2026-12-12:** K4a (ERK) e K4b (Msn2) fatti (`docs/K4.md`). In tutti e due il controllo sintetico
 passa e il controllo del fit lineare fallisce. ERK: il nucleo medio non ha zeri reali ("calm A") in 5 file su 6.
 Msn2: i nuclei hanno artefatti, quindi K4b non dice nulla sul teorema. Dryad ora chiede un login per scaricare i file.
+K4c (NF-κB dopo TNF, ridotto) fatto (`docs/K4c.md`): la risposta media è "calm A" in tutte le fasi del ciclo, e solo
+1 cellula su 99 è "calm B". Il controllo sintetico fallisce di una cellula (3 % contro 2 %). La durata del ciclo di
+ogni cellula non è nei dati aperti, quindi il confronto con il ciclo è solo per gruppi.
 
 | # | Passo | Perché | Dimensione |
 |---|---|---|---|

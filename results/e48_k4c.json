@@ -1,0 +1,1820 @@
+{
+ "n_traces": 146,
+ "traces_by_phase": {
+  "G1": 46,
+  "G1/S": 51,
+  "S": 33,
+  "G2": 16
+ },
+ "K4c-s": {
+  "A": {
+   "true_label": "calm A",
+   "n": 99,
+   "counts": {
+    "calm A": 85,
+    "unresolved": 14
+   },
+   "right_or_unres": 1.0,
+   "wrong": 0.0,
+   "mean": {
+    "label": "calm A",
+    "frac_change": 0.0,
+    "point_change": false,
+    "n": 99
+   }
+  },
+  "B": {
+   "true_label": "calm B",
+   "n": 99,
+   "counts": {
+    "calm B": 26,
+    "unresolved": 70,
+    "calm A": 3
+   },
+   "right_or_unres": 0.9696969696969697,
+   "wrong": 0.030303030303030304,
+   "mean": {
+    "label": "calm B",
+    "frac_change": 1.0,
+    "point_change": true,
+    "n": 99
+   }
+  },
+  "verdict": "fail"
+ },
+ "K4c-1": {
+  "main": {
+   "T_min": 120.0,
+   "lam_min": 0.025000000000000005,
+   "lam_max": 0.1,
+   "cells": [
+    {
+     "i": 0,
+     "sheet": "G1 Part 1",
+     "col": 1,
+     "name": "Cell 1",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 1,
+     "sheet": "G1 Part 1",
+     "col": 7,
+     "name": "Cell 2",
+     "phase": "G1",
+     "certain": true,
+     "label": "unresolved",
+     "frac_change": 0.545,
+     "point_change": true
+    },
+    {
+     "i": 2,
+     "sheet": "G1 Part 1",
+     "col": 13,
+     "name": "Cell 3",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 3,
+     "sheet": "G1 Part 1",
+     "col": 19,
+     "name": "Cell 4",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.045,
+     "point_change": false
+    },
+    {
+     "i": 4,
+     "sheet": "G1 Part 1",
+     "col": 25,
+     "name": "Cell 5",
+     "phase": "G1",
+     "certain": false,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 5,
+     "sheet": "G1 Part 1",
+     "col": 31,
+     "name": "Cell 6",
+     "phase": "G1",
+     "certain": false,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 6,
+     "sheet": "G1 Part 1",
+     "col": 37,
+     "name": "Cell 7",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 7,
+     "sheet": "G1 Part 1",
+     "col": 43,
+     "name": "Cell 8",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 8,
+     "sheet": "G1 Part 1",
+     "col": 49,
+     "name": "Cell 9",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 9,
+     "sheet": "G1 Part 1",
+     "col": 55,
+     "name": "Cell 10",
+     "phase": "G1",
+     "certain": false,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 10,
+     "sheet": "G1 Part 1",
+     "col": 61,
+     "name": "Cell 11",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 11,
+     "sheet": "G1 Part 1",
+     "col": 67,
+     "name": "Cell 12",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 12,
+     "sheet": "G1 Part 1",
+     "col": 73,
+     "name": "Cell 13",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 13,
+     "sheet": "G1 Part 1",
+     "col": 79,
+     "name": "Cell 14",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 14,
+     "sheet": "G1 Part 1",
+     "col": 85,
+     "name": "Cell 15",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 15,
+     "sheet": "G1 Part 1",
+     "col": 91,
+     "name": "Cell 16",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 16,
+     "sheet": "G1 Part 1",
+     "col": 103,
+     "name": "Cell 18",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.045,
+     "point_change": false
+    },
+    {
+     "i": 17,
+     "sheet": "G1 Part 1",
+     "col": 109,
+     "name": "Cell 19",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 18,
+     "sheet": "G1 Part 1",
+     "col": 115,
+     "name": "Cell 20",
+     "phase": "G1",
+     "certain": false,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 19,
+     "sheet": "G1 Part 1",
+     "col": 121,
+     "name": "Cell 21",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 20,
+     "sheet": "G1 Part 1",
+     "col": 127,
+     "name": "Cell 22",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 21,
+     "sheet": "G1 Part 1",
+     "col": 133,
+     "name": "Cell 23",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 22,
+     "sheet": "G1 Part 1",
+     "col": 139,
+     "name": "Cell 24",
+     "phase": "G1",
+     "certain": false,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 23,
+     "sheet": "G1 Part 1",
+     "col": 145,
+     "name": "cell 25",
+     "phase": "G1",
+     "certain": true,
+     "label": "unresolved",
+     "frac_change": 0.155,
+     "point_change": false
+    },
+    {
+     "i": 24,
+     "sheet": "G1 Part 1",
+     "col": 151,
+     "name": "Cell 26",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 25,
+     "sheet": "G1 Part 1",
+     "col": 157,
+     "name": "Cell 27",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.05,
+     "point_change": false
+    },
+    {
+     "i": 36,
+     "sheet": "G1 Part 1",
+     "col": 223,
+     "name": "Cell 4",
+     "phase": "G1",
+     "certain": false,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 37,
+     "sheet": "G1 Part 1",
+     "col": 229,
+     "name": "Cell 5",
+     "phase": "G1",
+     "certain": false,
+     "label": "unresolved",
+     "frac_change": 0.45,
+     "point_change": true
+    },
+    {
+     "i": 38,
+     "sheet": "G1 Part 1",
+     "col": 235,
+     "name": "Cell 6",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 39,
+     "sheet": "G1 Part 1",
+     "col": 241,
+     "name": "Cell 11",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 40,
+     "sheet": "G1 Part 1",
+     "col": 247,
+     "name": "Cell 12",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 41,
+     "sheet": "G1 Part 2",
+     "col": 1,
+     "name": "Cell 28",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 42,
+     "sheet": "G1 Part 2",
+     "col": 7,
+     "name": "Cell 35",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 46,
+     "sheet": "G1S Part 1",
+     "col": 1,
+     "name": "Cell 1",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 47,
+     "sheet": "G1S Part 1",
+     "col": 7,
+     "name": "Cell 2",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 48,
+     "sheet": "G1S Part 1",
+     "col": 13,
+     "name": "Cell 3",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm B",
+     "frac_change": 1.0,
+     "point_change": true
+    },
+    {
+     "i": 49,
+     "sheet": "G1S Part 1",
+     "col": 19,
+     "name": "Cell 4",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 50,
+     "sheet": "G1S Part 1",
+     "col": 25,
+     "name": "Cell 5",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 51,
+     "sheet": "G1S Part 1",
+     "col": 31,
+     "name": "Cell 6",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 52,
+     "sheet": "G1S Part 1",
+     "col": 37,
+     "name": "Cell 7",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 53,
+     "sheet": "G1S Part 1",
+     "col": 43,
+     "name": "Cell 8",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 54,
+     "sheet": "G1S Part 1",
+     "col": 49,
+     "name": "Cell 9",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 55,
+     "sheet": "G1S Part 1",
+     "col": 55,
+     "name": "Cell 10",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 56,
+     "sheet": "G1S Part 1",
+     "col": 61,
+     "name": "Cell 11",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "unresolved",
+     "frac_change": 0.285,
+     "point_change": false
+    },
+    {
+     "i": 57,
+     "sheet": "G1S Part 1",
+     "col": 67,
+     "name": "Cell 12",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 58,
+     "sheet": "G1S Part 1",
+     "col": 85,
+     "name": "Cell 15",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 59,
+     "sheet": "G1S Part 1",
+     "col": 91,
+     "name": "Cell 16",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "unresolved",
+     "frac_change": 0.065,
+     "point_change": false
+    },
+    {
+     "i": 61,
+     "sheet": "G1S Part 1",
+     "col": 109,
+     "name": "Cell 19",
+     "phase": "G1/S",
+     "certain": false,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 62,
+     "sheet": "G1S Part 1",
+     "col": 115,
+     "name": "Cell 20",
+     "phase": "G1/S",
+     "certain": false,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 63,
+     "sheet": "G1S Part 1",
+     "col": 121,
+     "name": "Cell 21",
+     "phase": "G1/S",
+     "certain": false,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 81,
+     "sheet": "G1S Part 1",
+     "col": 229,
+     "name": "Cell 1",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 82,
+     "sheet": "G1S Part 1",
+     "col": 235,
+     "name": "Cell 2",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 83,
+     "sheet": "G1S Part 1",
+     "col": 241,
+     "name": "Cell 3",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 84,
+     "sheet": "G1S Part 2",
+     "col": 1,
+     "name": "cell 13",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 85,
+     "sheet": "G1S Part 2",
+     "col": 7,
+     "name": "Cell 14",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 86,
+     "sheet": "G1S Part 2",
+     "col": 13,
+     "name": "Cell 15",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 87,
+     "sheet": "G1S Part 2",
+     "col": 19,
+     "name": "Cell 18",
+     "phase": "G1/S",
+     "certain": false,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 88,
+     "sheet": "G1S Part 2",
+     "col": 25,
+     "name": "Cell 19",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 89,
+     "sheet": "G1S Part 2",
+     "col": 31,
+     "name": "Cell 20",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 90,
+     "sheet": "G1S Part 2",
+     "col": 37,
+     "name": "Cell 26",
+     "phase": "G1/S",
+     "certain": false,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 91,
+     "sheet": "G1S Part 2",
+     "col": 43,
+     "name": "Cell 27",
+     "phase": "G1/S",
+     "certain": false,
+     "label": "unresolved",
+     "frac_change": 0.12,
+     "point_change": false
+    },
+    {
+     "i": 92,
+     "sheet": "G1S Part 2",
+     "col": 49,
+     "name": "Cell 29",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 93,
+     "sheet": "G1S Part 2",
+     "col": 55,
+     "name": "Cell 32",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 94,
+     "sheet": "G1S Part 2",
+     "col": 61,
+     "name": "Cell 33",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 95,
+     "sheet": "G1S Part 2",
+     "col": 67,
+     "name": "Cell 34",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 96,
+     "sheet": "G1S Part 2",
+     "col": 73,
+     "name": "",
+     "phase": "G1/S",
+     "certain": false,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 97,
+     "sheet": "S Phase Part 1",
+     "col": 1,
+     "name": "Cell 1",
+     "phase": "S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 100,
+     "sheet": "S Phase Part 1",
+     "col": 19,
+     "name": "Cell 4",
+     "phase": "S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 103,
+     "sheet": "S Phase Part 1",
+     "col": 37,
+     "name": "Cell 7",
+     "phase": "S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 104,
+     "sheet": "S Phase Part 1",
+     "col": 43,
+     "name": "Cell 8",
+     "phase": "S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 105,
+     "sheet": "S Phase Part 1",
+     "col": 49,
+     "name": "Cell 9",
+     "phase": "S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 106,
+     "sheet": "S Phase Part 1",
+     "col": 55,
+     "name": "Cell 10",
+     "phase": "S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 107,
+     "sheet": "S Phase Part 1",
+     "col": 61,
+     "name": "Cell 11",
+     "phase": "S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 108,
+     "sheet": "S Phase Part 1",
+     "col": 67,
+     "name": "Cell 12",
+     "phase": "S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 109,
+     "sheet": "S Phase Part 1",
+     "col": 73,
+     "name": "",
+     "phase": "S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 110,
+     "sheet": "S Phase Part 1",
+     "col": 79,
+     "name": "Cell 15",
+     "phase": "S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 111,
+     "sheet": "S Phase Part 1",
+     "col": 85,
+     "name": "Cell 16",
+     "phase": "S",
+     "certain": true,
+     "label": "unresolved",
+     "frac_change": 0.505,
+     "point_change": true
+    },
+    {
+     "i": 112,
+     "sheet": "S Phase Part 1",
+     "col": 91,
+     "name": "Cell 17",
+     "phase": "S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 116,
+     "sheet": "S Phase Part 1",
+     "col": 121,
+     "name": "Cell 22",
+     "phase": "S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 119,
+     "sheet": "S Phase Part 1",
+     "col": 139,
+     "name": "Cell 7",
+     "phase": "S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 120,
+     "sheet": "S Phase Part 1",
+     "col": 145,
+     "name": "Cell 8",
+     "phase": "S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 121,
+     "sheet": "S Phase Part 1",
+     "col": 151,
+     "name": "Cell 16",
+     "phase": "S",
+     "certain": true,
+     "label": "unresolved",
+     "frac_change": 0.215,
+     "point_change": false
+    },
+    {
+     "i": 122,
+     "sheet": "S Phase Part 1",
+     "col": 157,
+     "name": "Cell 17",
+     "phase": "S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 123,
+     "sheet": "S Phase Part 1",
+     "col": 163,
+     "name": "Cell 21",
+     "phase": "S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.045,
+     "point_change": false
+    },
+    {
+     "i": 124,
+     "sheet": "S Phase Part 1",
+     "col": 169,
+     "name": "Cell 22",
+     "phase": "S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 125,
+     "sheet": "S Phase Part 1",
+     "col": 175,
+     "name": "",
+     "phase": "S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 126,
+     "sheet": "S Phase Part 1",
+     "col": 181,
+     "name": "Cell 24",
+     "phase": "S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 127,
+     "sheet": "S Phase Part 1",
+     "col": 187,
+     "name": "Cell 25",
+     "phase": "S",
+     "certain": true,
+     "label": "unresolved",
+     "frac_change": 0.08,
+     "point_change": false
+    },
+    {
+     "i": 128,
+     "sheet": "S Phase Part 1",
+     "col": 193,
+     "name": "Cell 30",
+     "phase": "S",
+     "certain": true,
+     "label": "unresolved",
+     "frac_change": 0.235,
+     "point_change": false
+    },
+    {
+     "i": 129,
+     "sheet": "S Phase Part 1",
+     "col": 199,
+     "name": "Cell 31",
+     "phase": "S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 130,
+     "sheet": "G2",
+     "col": 77,
+     "name": "",
+     "phase": "G2",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 133,
+     "sheet": "G2",
+     "col": 12,
+     "name": "",
+     "phase": "G2",
+     "certain": true,
+     "label": "unresolved",
+     "frac_change": 0.415,
+     "point_change": false
+    },
+    {
+     "i": 134,
+     "sheet": "G2",
+     "col": 16,
+     "name": "",
+     "phase": "G2",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.015,
+     "point_change": false
+    },
+    {
+     "i": 136,
+     "sheet": "G2",
+     "col": 24,
+     "name": "",
+     "phase": "G2",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 137,
+     "sheet": "G2",
+     "col": 28,
+     "name": "",
+     "phase": "G2",
+     "certain": true,
+     "label": "unresolved",
+     "frac_change": 0.095,
+     "point_change": false
+    },
+    {
+     "i": 138,
+     "sheet": "G2",
+     "col": 32,
+     "name": "",
+     "phase": "G2",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 139,
+     "sheet": "G2",
+     "col": 36,
+     "name": "",
+     "phase": "G2",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 140,
+     "sheet": "G2",
+     "col": 40,
+     "name": "",
+     "phase": "G2",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 144,
+     "sheet": "G2",
+     "col": 64,
+     "name": "",
+     "phase": "G2",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    }
+   ],
+   "summary": {
+    "G1": {
+     "n": 33,
+     "frac": {
+      "calm A": 0.9090909090909091,
+      "calm B": 0.0,
+      "unresolved": 0.09090909090909091
+     },
+     "mean": {
+      "label": "calm A",
+      "frac_change": 0.04,
+      "point_change": false,
+      "n": 33
+     }
+    },
+    "G1/S": {
+     "n": 33,
+     "frac": {
+      "calm A": 0.8787878787878788,
+      "calm B": 0.030303030303030304,
+      "unresolved": 0.09090909090909091
+     },
+     "mean": {
+      "label": "calm A",
+      "frac_change": 0.0,
+      "point_change": false,
+      "n": 33
+     }
+    },
+    "S": {
+     "n": 24,
+     "frac": {
+      "calm A": 0.8333333333333334,
+      "calm B": 0.0,
+      "unresolved": 0.16666666666666666
+     },
+     "mean": {
+      "label": "calm A",
+      "frac_change": 0.0,
+      "point_change": false,
+      "n": 24
+     }
+    },
+    "G2": {
+     "n": 9,
+     "frac": {
+      "calm A": 0.7777777777777778,
+      "calm B": 0.0,
+      "unresolved": 0.2222222222222222
+     },
+     "mean": {
+      "label": "calm A",
+      "frac_change": 0.0,
+      "point_change": false,
+      "n": 9
+     }
+    },
+    "all": {
+     "n": 99,
+     "frac": {
+      "calm A": 0.8686868686868687,
+      "calm B": 0.010101010101010102,
+      "unresolved": 0.12121212121212122
+     },
+     "mean": {
+      "label": "calm A",
+      "frac_change": 0.0,
+      "point_change": false,
+      "n": 99
+     }
+    }
+   }
+  },
+  "wide": {
+   "T_min": 360.0,
+   "lam_min": 0.008333333333333337,
+   "lam_max": 0.1,
+   "cells": [
+    {
+     "i": 0,
+     "sheet": "G1 Part 1",
+     "col": 1,
+     "name": "Cell 1",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 1,
+     "sheet": "G1 Part 1",
+     "col": 7,
+     "name": "Cell 2",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm B",
+     "frac_change": 1.0,
+     "point_change": true
+    },
+    {
+     "i": 2,
+     "sheet": "G1 Part 1",
+     "col": 13,
+     "name": "Cell 3",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 3,
+     "sheet": "G1 Part 1",
+     "col": 19,
+     "name": "Cell 4",
+     "phase": "G1",
+     "certain": true,
+     "label": "unresolved",
+     "frac_change": 0.16,
+     "point_change": false
+    },
+    {
+     "i": 4,
+     "sheet": "G1 Part 1",
+     "col": 25,
+     "name": "Cell 5",
+     "phase": "G1",
+     "certain": false,
+     "label": "calm A",
+     "frac_change": 0.01,
+     "point_change": false
+    },
+    {
+     "i": 5,
+     "sheet": "G1 Part 1",
+     "col": 31,
+     "name": "Cell 6",
+     "phase": "G1",
+     "certain": false,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 6,
+     "sheet": "G1 Part 1",
+     "col": 37,
+     "name": "Cell 7",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 7,
+     "sheet": "G1 Part 1",
+     "col": 43,
+     "name": "Cell 8",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 8,
+     "sheet": "G1 Part 1",
+     "col": 49,
+     "name": "Cell 9",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 9,
+     "sheet": "G1 Part 1",
+     "col": 55,
+     "name": "Cell 10",
+     "phase": "G1",
+     "certain": false,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 10,
+     "sheet": "G1 Part 1",
+     "col": 61,
+     "name": "Cell 11",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 11,
+     "sheet": "G1 Part 1",
+     "col": 67,
+     "name": "Cell 12",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 12,
+     "sheet": "G1 Part 1",
+     "col": 73,
+     "name": "Cell 13",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 13,
+     "sheet": "G1 Part 1",
+     "col": 79,
+     "name": "Cell 14",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 14,
+     "sheet": "G1 Part 1",
+     "col": 85,
+     "name": "Cell 15",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 15,
+     "sheet": "G1 Part 1",
+     "col": 91,
+     "name": "Cell 16",
+     "phase": "G1",
+     "certain": true,
+     "label": "unresolved",
+     "frac_change": 0.1,
+     "point_change": false
+    },
+    {
+     "i": 16,
+     "sheet": "G1 Part 1",
+     "col": 103,
+     "name": "Cell 18",
+     "phase": "G1",
+     "certain": true,
+     "label": "unresolved",
+     "frac_change": 0.14,
+     "point_change": false
+    },
+    {
+     "i": 17,
+     "sheet": "G1 Part 1",
+     "col": 109,
+     "name": "Cell 19",
+     "phase": "G1",
+     "certain": true,
+     "label": "unresolved",
+     "frac_change": 0.415,
+     "point_change": false
+    },
+    {
+     "i": 18,
+     "sheet": "G1 Part 1",
+     "col": 115,
+     "name": "Cell 20",
+     "phase": "G1",
+     "certain": false,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 19,
+     "sheet": "G1 Part 1",
+     "col": 121,
+     "name": "Cell 21",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 20,
+     "sheet": "G1 Part 1",
+     "col": 127,
+     "name": "Cell 22",
+     "phase": "G1",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 21,
+     "sheet": "G1 Part 1",
+     "col": 133,
+     "name": "Cell 23",
+     "phase": "G1",
+     "certain": true,
+     "label": "unresolved",
+     "frac_change": 0.745,
+     "point_change": true
+    },
+    {
+     "i": 22,
+     "sheet": "G1 Part 1",
+     "col": 139,
+     "name": "Cell 24",
+     "phase": "G1",
+     "certain": false,
+     "label": "calm B",
+     "frac_change": 1.0,
+     "point_change": true
+    },
+    {
+     "i": 23,
+     "sheet": "G1 Part 1",
+     "col": 145,
+     "name": "cell 25",
+     "phase": "G1",
+     "certain": true,
+     "label": "unresolved",
+     "frac_change": 0.16,
+     "point_change": false
+    },
+    {
+     "i": 46,
+     "sheet": "G1S Part 1",
+     "col": 1,
+     "name": "Cell 1",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 47,
+     "sheet": "G1S Part 1",
+     "col": 7,
+     "name": "Cell 2",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 48,
+     "sheet": "G1S Part 1",
+     "col": 13,
+     "name": "Cell 3",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm B",
+     "frac_change": 1.0,
+     "point_change": true
+    },
+    {
+     "i": 50,
+     "sheet": "G1S Part 1",
+     "col": 25,
+     "name": "Cell 5",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.015,
+     "point_change": false
+    },
+    {
+     "i": 51,
+     "sheet": "G1S Part 1",
+     "col": 31,
+     "name": "Cell 6",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 52,
+     "sheet": "G1S Part 1",
+     "col": 37,
+     "name": "Cell 7",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 55,
+     "sheet": "G1S Part 1",
+     "col": 55,
+     "name": "Cell 10",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "unresolved",
+     "frac_change": 0.14,
+     "point_change": false
+    },
+    {
+     "i": 56,
+     "sheet": "G1S Part 1",
+     "col": 61,
+     "name": "Cell 11",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "unresolved",
+     "frac_change": 0.24,
+     "point_change": false
+    },
+    {
+     "i": 57,
+     "sheet": "G1S Part 1",
+     "col": 67,
+     "name": "Cell 12",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 59,
+     "sheet": "G1S Part 1",
+     "col": 91,
+     "name": "Cell 16",
+     "phase": "G1/S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.05,
+     "point_change": false
+    },
+    {
+     "i": 62,
+     "sheet": "G1S Part 1",
+     "col": 115,
+     "name": "Cell 20",
+     "phase": "G1/S",
+     "certain": false,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 63,
+     "sheet": "G1S Part 1",
+     "col": 121,
+     "name": "Cell 21",
+     "phase": "G1/S",
+     "certain": false,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 96,
+     "sheet": "G1S Part 2",
+     "col": 73,
+     "name": "",
+     "phase": "G1/S",
+     "certain": false,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 97,
+     "sheet": "S Phase Part 1",
+     "col": 1,
+     "name": "Cell 1",
+     "phase": "S",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 130,
+     "sheet": "G2",
+     "col": 77,
+     "name": "",
+     "phase": "G2",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 133,
+     "sheet": "G2",
+     "col": 12,
+     "name": "",
+     "phase": "G2",
+     "certain": true,
+     "label": "unresolved",
+     "frac_change": 0.395,
+     "point_change": false
+    },
+    {
+     "i": 137,
+     "sheet": "G2",
+     "col": 28,
+     "name": "",
+     "phase": "G2",
+     "certain": true,
+     "label": "unresolved",
+     "frac_change": 0.085,
+     "point_change": false
+    },
+    {
+     "i": 138,
+     "sheet": "G2",
+     "col": 32,
+     "name": "",
+     "phase": "G2",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    },
+    {
+     "i": 139,
+     "sheet": "G2",
+     "col": 36,
+     "name": "",
+     "phase": "G2",
+     "certain": true,
+     "label": "calm A",
+     "frac_change": 0.0,
+     "point_change": false
+    }
+   ],
+   "summary": {
+    "G1": {
+     "n": 24,
+     "frac": {
+      "calm A": 0.6666666666666666,
+      "calm B": 0.08333333333333333,
+      "unresolved": 0.25
+     },
+     "mean": {
+      "label": "calm A",
+      "frac_change": 0.0,
+      "point_change": false,
+      "n": 24
+     }
+    },
+    "G1/S": {
+     "n": 13,
+     "frac": {
+      "calm A": 0.7692307692307693,
+      "calm B": 0.07692307692307693,
+      "unresolved": 0.15384615384615385
+     },
+     "mean": {
+      "label": "calm A",
+      "frac_change": 0.0,
+      "point_change": false,
+      "n": 13
+     }
+    },
+    "S": {
+     "n": 1,
+     "frac": {
+      "calm A": 1.0,
+      "calm B": 0.0,
+      "unresolved": 0.0
+     },
+     "mean": null
+    },
+    "G2": {
+     "n": 5,
+     "frac": {
+      "calm A": 0.6,
+      "calm B": 0.0,
+      "unresolved": 0.4
+     },
+     "mean": {
+      "label": "calm A",
+      "frac_change": 0.01,
+      "point_change": false,
+      "n": 5
+     }
+    },
+    "all": {
+     "n": 43,
+     "frac": {
+      "calm A": 0.6976744186046512,
+      "calm B": 0.06976744186046512,
+      "unresolved": 0.23255813953488372
+     },
+     "mean": {
+      "label": "calm A",
+      "frac_change": 0.0,
+      "point_change": false,
+      "n": 43
+     }
+    }
+   }
+  }
+ },
+ "K4c-2": {
+  "verdict": "not testable",
+  "n_calmB": 1,
+  "table": [
+   [
+    24,
+    0
+   ],
+   [
+    23,
+    1
+   ],
+   [
+    20,
+    0
+   ],
+   [
+    7,
+    0
+   ]
+  ]
+ },
+ "K4c-3": {
+  "book1": {
+   "non treated": {
+    "n": 72,
+    "median_h": 19.85833333333335,
+    "ci95": [
+     18.7575,
+     20.5
+    ]
+   },
+   "treated late G1": {
+    "n": 48,
+    "median_h": 23.575000000000003,
+    "ci95": [
+     22.447499999999998,
+     24.915187499999956
+    ]
+   },
+   "treated early S": {
+    "n": 33,
+    "median_h": 19.475,
+    "ci95": [
+     19.27,
+     20.5
+    ]
+   }
+  },
+  "labels_main": {
+   "G1/S": "calm A",
+   "S": "calm A"
+  },
+  "labels_wide": {
+   "G1/S": "calm A",
+   "S": null
+  }
+ }
+}

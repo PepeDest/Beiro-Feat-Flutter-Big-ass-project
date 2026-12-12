@@ -67,3 +67,46 @@ smaller. Our guess: the mean response is "calm A" in all phases. 5 % to 30 % of 
 "unresolved", more in S phase, where the paper reports a smaller response. K4c-2: "no evidence" or "not testable".
 
 Script: `experiments/e48_k4c.py`. Result: `results/e48_k4c.json`.
+
+## Results (run 2026-12-12 on this PC)
+
+### A clarification after the first run
+
+The rules ask for "at least 5 points and 60 min before TNF". The first run of the script counted the 5 points only
+inside the 60 min before TNF. The cells with a step of 12.6 min have only 4 points there, so the first run kept 64
+cells. The structural count that we made before the rules counted the points over all the time before TNF, which is
+the meaning of the rules. The corrected run counts them so, and also asks for at least 3 points in the 60 min before
+TNF (the blocks of 3 need them). It keeps 99 cells. We report both runs. The corrected run is the result of K4c. The
+output of the first run is in `results/e48_k4c_firstrun.json`.
+
+### Verdicts
+
+| Rule | Corrected run (99 cells, the result) | First run (64 cells) |
+|---|---|---|
+| K4c-s | **fail**: kernel B, 3 of 99 cells "calm A" (3.0 %, limit 2 %). Kernel A: 85 right, 14 unresolved, 0 wrong. The mean label is right for both | pass: kernel B, 1 of 64 wrong (1.6 %) |
+| K4c-1, main grid | Mean response "calm A" in all four phases and for all cells. Cells: 87 % calm A, 1 % calm B (1 cell, G1/S), 12 % unresolved | Mean "calm A" in G1/S, S and G2, "unresolved" in G1 (12 cells). Cells: 84 % calm A, 0 % calm B, 16 % unresolved |
+| K4c-1, wide grid | 43 cells (only 1 in S phase). Mean "calm A" in G1, G1/S and G2. Cells: 70 % calm A, 7 % calm B (3 cells), 23 % unresolved | 12 cells. 67 % calm A, 0 % calm B, 33 % unresolved |
+| K4c-2 | **not testable**: 1 cell calm B (the limit is 10) | not testable: 0 cells calm B |
+| K4c-3 | Book1, median cycle length: non treated 19.9 h [18.8, 20.5], TNF in late G1 23.6 h [22.4, 24.9], TNF in early S 19.5 h [19.3, 20.5]. The mean response is "calm A" in both G1/S and S | the same |
+
+Per phase, main grid (corrected run): G1 33 cells (91 % calm A, 9 % unresolved), G1/S 33 (88 %, 3 % calm B, 9 %),
+S 24 (83 %, 17 %), G2 9 (78 %, 22 %).
+
+### What K4c shows
+
+1. The NF-κB response of these HeLa cells to one TNF step has no sign change in its Laplace transform, for the
+   mean of every phase and for almost every cell, on the grid. By Corollary 4.1, in a calm world whose decay rates
+   lie on the grid, this pathway cannot carry wasted bits for the viability of K4.
+2. K4c-s failed by one cell (3 % against 2 %). The error goes in one direction: the method can call a true
+   calm B cell "calm A". So the 1 % of calm B cells is a lower bound. The mean labels are not affected: the
+   synthetic mean label was right for both kernels.
+3. The phase at TNF changes the size of the response (the paper reports a smaller response in S phase), but not its
+   sign structure. TNF in late G1 makes the cycle 3.7 h longer, and TNF in early S does not, but the label is
+   "calm A" in both groups. So in these data the label does not follow the change of the cycle length. This is a
+   comparison of groups, not of cells.
+4. This agrees with the expectations, except K4c-s.
+
+**Limits.** One input level and one input shape per cell, so linearity is not tested. The window after TNF is short
+for many cells (120 min on the main grid), so the grid covers only λ from 1/40 to 1/10 per minute. The cycle lengths
+are not joined to the cells.
+
