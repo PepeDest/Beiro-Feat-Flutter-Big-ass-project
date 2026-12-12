@@ -108,7 +108,10 @@ ogni bit, ma con un margine piccolo. Con un nucleo 1,84 volte più lento spreca 
 Il controllo K3a fallisce per la griglia dell'integrale, non per le etichette.
 K3p (*P. putida*, parametri da Theves et al., EPL 2015) fatto: un'inversione da sola non spreca bit. Con tempi di
 corsa a picco (k = 3) e cellule nel canale, il teorema dice "wasted" anche con il nucleo di E. coli, ma lo spreco è
-minimo e l'SDP con 6 s non lo vede (K3p-2 "do not agree"). Con 12 s di memoria l'SDP trova il 4,7 % (post hoc). Con un nucleo 3 volte più lento lo spreco è del 19,5 %.
+minimo e l'SDP con 6 s non lo vede (K3p-2 "do not agree"). Con 12 s di memoria l'SDP trova il 4,7 % (post hoc).
+K8 (E. coli e ampicillina, Dryad rr4xgxdbj) fatto (`docs/K8.md`): la crescita di una cellula ogni 4 min è troppo rumorosa,
+l'79 % delle cellule resta "unresolved". Le cellule risolte sono quasi tutte calm A (377 contro 8). Il legame con la
+sopravvivenza non è testabile (solo 8 cellule calm B). Il controllo K8-s fallisce di poco (2,07 % contro 2 %). Con un nucleo 3 volte più lento lo spreco è del 19,5 %.
 
 | # | Passo | Perché | Dimensione |
 |---|---|---|---|
