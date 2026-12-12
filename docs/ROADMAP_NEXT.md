@@ -91,7 +91,14 @@ Proposizione 2 e uno script che la controlla). Restano le email 1 e 3, il garant
 **Stato al 2026-12-11:** T1 fatto (`docs/proofs_k/`: la dimostrazione completa, il caso al bordo chiuso, 11
 controlli che passano). T2 fatto come controllo dopo i dati: le etichette esatte, senza griglia, coincidono con quelle
 della griglia in tutti i 1388 sistemi di J1 e nei 4000 di J3 provati. T2 non toglie gli errori di K5f: quelli vengono
-dalla tolleranza di `used_flow` (passo J4). T3, T4 e T5 non sono iniziati.
+dalla tolleranza di `used_flow` (passo J4). J4 fatto il 2026-12-11 (`docs/J.md`, J3-tol): nessun verdetto cambia.
+T3 fatto il 2026-12-12 (`docs/T3.md`): il programma SDP ritrova l'ottimo esatto del paper E entro l'1,7 % e il
+margine del Corollario 4.2. Sopra il margine misura quanti bit sono sprecati (22 % a 1,2 volte il margine). Per le
+oscillazioni veloci la misura non è stabile. T4 e T5 non sono iniziati.
+
+**Fase 3, stato al 2026-12-12:** K4a (ERK) e K4b (Msn2) fatti (`docs/K4.md`). In tutti e due il controllo sintetico
+passa e il controllo del fit lineare fallisce. ERK: il nucleo medio non ha zeri reali ("calm A") in 5 file su 6.
+Msn2: i nuclei hanno artefatti, quindi K4b non dice nulla sul teorema. Dryad ora chiede un login per scaricare i file.
 
 | # | Passo | Perché | Dimensione |
 |---|---|---|---|
