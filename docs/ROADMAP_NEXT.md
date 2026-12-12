@@ -103,6 +103,9 @@ Msn2: i nuclei hanno artefatti, quindi K4b non dice nulla sul teorema. Dryad ora
 K4c (NF-κB dopo TNF, ridotto) fatto (`docs/K4c.md`): la risposta media è "calm A" in tutte le fasi del ciclo, e solo
 1 cellula su 99 è "calm B". Il controllo sintetico fallisce di una cellula (3 % contro 2 %). La durata del ciclo di
 ogni cellula non è nei dati aperti, quindi il confronto con il ciclo è solo per gruppi.
+K3 (batteri che invertono, solo modello) fatto (`docs/K3.md`): con il nucleo di E. coli, *V. alginolyticus* usa
+ogni bit, ma con un margine piccolo. Con un nucleo 1,84 volte più lento spreca bit (18 % a 3 volte, 80 % a 10 volte).
+Il controllo K3a fallisce per la griglia dell'integrale, non per le etichette.
 
 | # | Passo | Perché | Dimensione |
 |---|---|---|---|
