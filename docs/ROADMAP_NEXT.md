@@ -106,6 +106,9 @@ ogni cellula non è nei dati aperti, quindi il confronto con il ciclo è solo pe
 K3 (batteri che invertono, solo modello) fatto (`docs/K3.md`): con il nucleo di E. coli, *V. alginolyticus* usa
 ogni bit, ma con un margine piccolo. Con un nucleo 1,84 volte più lento spreca bit (18 % a 3 volte, 80 % a 10 volte).
 Il controllo K3a fallisce per la griglia dell'integrale, non per le etichette.
+K3p (*P. putida*, parametri da Theves et al., EPL 2015) fatto: un'inversione da sola non spreca bit. Con tempi di
+corsa a picco (k = 3) e cellule nel canale, il teorema dice "wasted" anche con il nucleo di E. coli, ma lo spreco è
+minimo e l'SDP con 6 s non lo vede (K3p-2 "do not agree"). Con un nucleo 3 volte più lento lo spreco è del 19,5 %.
 
 | # | Passo | Perché | Dimensione |
 |---|---|---|---|
