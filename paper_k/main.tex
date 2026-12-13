@@ -17,7 +17,7 @@
 \newtheorem{corollary}{Corollary}
 \newtheorem{lemma}{Lemma}
 
-% DRAFT 1, 2026-12-13. Every number comes from docs/K.md, docs/K1m.md, docs/K1r.md, docs/K2.md, docs/K3.md,
+% DRAFT 2, 2026-12-13 (draft 1 plus the proof appendix, from docs/proofs_k/PROOFS.md). Every number comes from docs/K.md, docs/K1m.md, docs/K1r.md, docs/K2.md, docs/K3.md,
 % docs/K4.md, docs/K4c.md, docs/K4d.md, docs/K7.md, docs/K8.md and their results files. Plan: docs/KP_OUTLINE.md.
 % Compiles with Tectonic (tectonic main.tex) or pdfLaTeX + BibTeX.
 
@@ -76,20 +76,21 @@ Put
 \end{equation}
 
 \begin{theorem}\label{thm:4}
-(a) If $\Phi(t) \ge 0$ for all $t$, $\Phi \not\equiv 0$, and $\Psi \ge 0$, then $V(H) \ge V(1)$ implies $H \equiv 1$:
+(a) If $\Phi(t) \ge 0$ for all $t \in [0,\infty)$ and $\Phi \not\equiv 0$, then $V(H) \ge V(1)$ implies $H \equiv 1$:
 every bit counts.
-(b) If $\Phi(t_0) < 0$ for some $t_0$, or $\Psi < 0$, then a causal garbling with $|H(i\omega)| < 1$ at all
-frequencies has $V(H) > V(1)$: the channel carries wasted bits.
+(b) If $\Phi(t_0) < 0$ for some $t_0$, then a causal garbling with $|H(i\omega)| < 1$ at all frequencies has
+$V(H) > V(1)$: the channel carries wasted bits. ($\Psi < 0$ is a special case, because $\Phi(t) = \Psi/t^2 +
+O(t^{-4})$.)
+(c) If $\Phi \equiv 0$, then $V(H) = V(1)$ for every $H$: the viability does not use the channel.
 \end{theorem}
 
 \begin{proof}[Sketch]
-$g = 1 - \hat H$ is a positive-real function, so it has the Herglotz--Nevanlinna representation
-$g(s) = c s + \int_{[0,\infty)} 2s/(s^2+t^2)\,\rho(dt)$ with $c \ge 0$ and a positive measure $\rho$
-\cite{Akhiezer65}. Thus $V(1) - V(H) = c\Psi + 2\int \Phi(t)\,\rho(dt)$, which gives (a). For (b), the all-pass filter
-$H_\varepsilon(s) = (s^2 - \varepsilon s + t_0^2)/(s^2 + \varepsilon s + t_0^2)$ gives
+$g = 1 - \hat H$ is a bounded positive-real function, so it has the representation
+$g(s) = \int_{[0,\infty)} 2s/(s^2+t^2)\,\rho(dt)$ with a positive measure $\rho$ that has no atoms
+(Lemma~\ref{lem:pr} in Appendix~\ref{app:proofs}). Thus $V(1) - V(H) = 2\int \Phi(t)\,\rho(dt)$, which gives (a) and
+(c). For (b), the all-pass filter $H_\varepsilon(s) = (s^2 - \varepsilon s + t_0^2)/(s^2 + \varepsilon s + t_0^2)$ gives
 $V(H_\varepsilon) - V(1) = -2\varepsilon\Phi(t_0) + O(\varepsilon^2) > 0$, and $(1-\eta)H_\varepsilon$ with a small
-$\eta$ keeps the gain with $|H| < 1$. The full proof, with the case of zeros of $\Phi$, is in the repository with a
-check script (11 checks).
+$\eta$ keeps the gain with $|H| < 1$. Appendix~\ref{app:proofs} gives the full proofs.
 \end{proof}
 
 The witness is an all-pass filter: it changes only the timing of the signal, not its content. If a pure change of
@@ -107,11 +108,11 @@ changes sign on $(0,\infty)$, that is, if $\hat K$ has a real zero in the right 
 \begin{corollary}[one oscillating mode]\label{cor:osc}
 For $C_s(\tau) = \sigma^2 e^{-\lambda|\tau|}\cos(\Omega\tau)$, put $\theta = \arctan(\Omega/\lambda)$ and let
 $\varphi$ be the phase of $\hat K(\lambda + i\Omega)$, with the sign chosen so that $V(1) > 0$. Every bit counts if
-and only if $|\varphi| < \pi/2 - \theta$.
+and only if $|\varphi| \le \pi/2 - \theta$.
 \end{corollary}
 
 Figure~\ref{fig:theory} shows both cases. For a pure delay $d$, $|\varphi| = \Omega d$, so every bit counts if and
-only if $d < (\pi/2 - \theta)/\Omega$: the pathway has a timing margin. For a linear system with simple poles, the
+only if $d \le (\pi/2 - \theta)/\Omega$: the pathway has a timing margin. For a linear system with simple poles, the
 residues of the frequency integral give the points $s_j$ and weights $b_j$ of Eq.~(\ref{eq:V}) in closed form.
 
 \begin{figure}[t]
@@ -119,7 +120,7 @@ residues of the frequency integral give the points $s_j$ and weights $b_j$ of Eq
 \includegraphics[width=\textwidth]{figures/fig1_theory.pdf}
 \caption{(a) Corollary~\ref{cor:calm}. A kernel with no real zero (blue) uses every bit of every calm signal. A kernel
 with a real zero at $\lambda = 1$ (orange) wastes bits for some calm signal. (b) Corollary~\ref{cor:osc}. For one
-oscillating mode, every bit counts below the line $|\varphi| = 90^\circ - \theta$.}
+oscillating mode, every bit counts on and below the line $|\varphi| = 90^\circ - \theta$.}
 \label{fig:theory}
 \end{figure}
 
@@ -158,7 +159,7 @@ an oscillating signal slower than its decay rate already makes some bits useless
 of the Jacobian, 99.8\,\% of the resolved calm~B pathways of family~I have two paths of opposite sign from input to
 output: an incoherent feed-forward, in a wide sense. A lemma, from the Coates (Mason) formula, explains this.
 
-\begin{lemma}
+\begin{lemma}\label{lem:motif}
 If all signed paths from the input to the output in the graph of the Jacobian have the same sign, and no part of the
 network off a path is unstable on its own, then $\hat K(\lambda)$ has one sign on $(0,\infty)$. In particular,
 negative feedback alone never gives calm~B.
@@ -282,6 +283,106 @@ can give another answer. A model is a model, not a cell.
 All code, the rules of each test with the date of their commit, the results and the checksums of all downloaded data
 are at \url{https://github.com/PepeDest/Beiro-Feat-Flutter-Big-ass-project}. The data sets are open, with the DOIs in
 the references.
+
+
+\appendix
+\section{Proofs}\label{app:proofs}
+
+\textbf{Setting.} $h$ is the impulse response of a real, causal, stable garbling with $|H(i\omega)| \le 1$. Then
+$\hat H$ is analytic in $\mathrm{Re}\,s > 0$, $|\hat H| \le 1$ there, and $\hat H$ is real on the real axis. The set
+$\{(s_j, b_j)\}$ of Eq.~(\ref{eq:V}) is finite, with $\mathrm{Re}\,s_j > 0$, and closed under complex conjugation. So
+$\Phi$ is a real rational function of $t^2$, with no pole on $[0,\infty)$, and $\Phi(t) = \Psi/t^2 + O(t^{-4})$ as
+$t \to \infty$.
+
+\begin{lemma}\label{lem:pr}
+Let $g$ be analytic in $\mathrm{Re}\,s > 0$, with $\mathrm{Re}\,g \ge 0$ there, real on the real axis, and bounded.
+Then $g(s) = \int_{[0,\infty)} 2s/(s^2+t^2)\,\rho(dt)$, with $\rho$ a positive measure, $\int \rho(dt)/(1+t^2) <
+\infty$, and $\rho$ has no atoms.
+\end{lemma}
+
+\begin{proof}
+(i) $F(w) = i\,g(-iw)$ has $\mathrm{Im}\,F \ge 0$ for $\mathrm{Im}\,w > 0$, so it is a Nevanlinna function:
+$F(w) = \alpha + \beta w + \int_{\mathbb R} \bigl(1/(x-w) - x/(1+x^2)\bigr)\mu(dx)$, with $\alpha$ real, $\beta \ge 0$,
+$\mu \ge 0$ and $\int \mu(dx)/(1+x^2) < \infty$ \cite{Akhiezer65}.
+(ii) Back to $g$: $g$ is real on the real axis, so $\alpha = 0$ and $\mu$ is symmetric. For a pair $\pm x$,
+$-i[1/(x-is) + 1/(-x-is)] = 2s/(s^2+x^2)$, and the terms $-x/(1+x^2)$ cancel. So
+$g(s) = \beta s + \int_{[0,\infty)} 2s/(s^2+t^2)\,\rho(dt)$, with $\rho$ the folded $\mu$.
+(iii) $g$ is bounded and every term of the integral has a real part $\ge 0$ on the real axis, so $g(\sigma)/\sigma
+\to \beta$ gives $\beta = 0$.
+(iv) An atom $m > 0$ at $t_0 > 0$ gives the term $2ms/(s^2+t_0^2)$, whose real part at $s = \sigma + it_0$ grows like
+$m/\sigma$ as $\sigma \to 0^+$. All other terms have a real part $\ge 0$, so $g$ is not bounded. An atom at $t_0 = 0$
+gives $2m/s$, and $\mathrm{Re}\,g(\sigma) \ge 2m/\sigma$. So $\rho$ has no atoms.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:4}]
+Put $g = 1 - \hat H$. Then $\mathrm{Re}\,g \ge 0$, $|g| \le 2$, and $g$ is real on the real axis. Lemma~\ref{lem:pr}
+applies. The sum over $j$ is finite and $|2s/(s^2+t^2)| \le C/(1+t^2)$ for a fixed $s$, so the sum and the integral
+change order:
+\[
+L(g) := \mathrm{Re}\sum_j b_j\, g(s_j) = 2\int_{[0,\infty)} \Phi(t)\,\rho(dt), \qquad V(H) - V(1) = -L(g).
+\]
+(a) If $V(H) \ge V(1)$, then $L(g) \le 0$. With $\Phi \ge 0$, $L(g) \ge 0$, so $L(g) = 0$ and $\rho$ puts no mass
+where $\Phi > 0$. $\Phi$ is a nonzero rational function of $t^2$, so it has finitely many zeros on $[0,\infty)$. A
+measure with no atoms on a finite set is zero. So $\rho = 0$, $g \equiv 0$ and $\hat H \equiv 1$.
+
+(b) Take $t_0$ with $\Phi(t_0) < 0$ and $g_0(s) = s/(s^2+t_0^2)$ ($g_0 = 1/s$ for $t_0 = 0$). Put
+$\hat H_\varepsilon = (1 - \varepsilon g_0)/(1 + \varepsilon g_0) = (s^2 - \varepsilon s + t_0^2)/(s^2 + \varepsilon s
++ t_0^2)$. Its poles have negative real part, so it is causal and stable. $g_0(i\omega)$ is imaginary, so
+$|\hat H_\varepsilon(i\omega)| = 1$. Since $1 - \hat H_\varepsilon = 2\varepsilon g_0/(1 + \varepsilon g_0)$, we get
+$L(1 - \hat H_\varepsilon) = 2\varepsilon\Phi(t_0) + O(\varepsilon^2) < 0$ for a small $\varepsilon$, so
+$V(\hat H_\varepsilon) > V(1)$. $V$ is affine in $\hat H$, so $(1-\eta)\hat H_\varepsilon$ keeps $V > V(1)$ for a
+small $\eta > 0$, and its modulus is $1 - \eta < 1$ at all frequencies.
+
+(c) If $\Phi \equiv 0$, then $L(g) = 0$ for every $g$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:calm}]
+For $C_s(\tau) = \sum_j c_j e^{-\lambda_j|\tau|}$ with $c_j > 0$, the points are $s_j = \lambda_j$ and $b_j \propto c_j
+\hat K(\lambda_j)$. If $\hat K$ has one sign on $(0,\infty)$ (take it positive), every $b_j \ge 0$, so $\Phi(t) =
+\sum_j b_j\lambda_j/(\lambda_j^2+t^2) \ge 0$, and $\Phi \not\equiv 0$ if $V(1) > 0$. Case (a) applies. (For a signal
+whose spectral measure is not discrete, Theorem~2 of the companion paper \cite{BeiroE26} gives the same result.) If
+$\hat K(\lambda_1) > 0 > \hat K(\lambda_2)$, take two point masses with $b_1 = 1$ and $b_2 = -\beta$. For $\lambda_1 <
+\lambda_2$ and $\lambda_1/\lambda_2 < \beta < 1$: $V(1) \propto 1 - \beta > 0$ and $\Psi = \lambda_1 - \beta\lambda_2 <
+0$. For $\lambda_1 > \lambda_2$ and $\lambda_2/\lambda_1 < \beta < 1$: $V(1) > 0$ and $\Phi(0) = 1/\lambda_1 -
+\beta/\lambda_2 < 0$. Both weights $c_j = b_j/\hat K(\lambda_j)$ are positive, so the signal is completely monotone,
+and case (b) applies.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:osc}]
+With $z = \lambda + i\Omega$, $V(H) = \sigma^2\,\mathrm{Re}[\hat K(z)\hat H(z)]$, so
+$\Phi(t) = \sigma^2\bigl(\mathrm{Re}[\hat K z \bar z^2] + t^2\,\mathrm{Re}[\hat K z]\bigr)/|z^2+t^2|^2$. The numerator
+is linear in $t^2$, so $\Phi \ge 0$ on $[0,\infty)$ if and only if $\mathrm{Re}[\hat K\bar z] \ge 0$ and
+$\mathrm{Re}[\hat K z] \ge 0$. With $\hat K = |\hat K|e^{i\varphi}$ and $z = |z|e^{i\theta}$, these read
+$\cos(\varphi - \theta) \ge 0$ and $\cos(\varphi + \theta) \ge 0$, that is $|\varphi| + \theta \le \pi/2$. At equality
+only one of the two is zero ($\theta > 0$), so $\Phi \not\equiv 0$ and case (a) applies. Otherwise case (b) applies.
+\end{proof}
+
+\textbf{Linear systems (the residue form).} For the linear systems of the companion paper \cite{Beiro26b}, the part of
+the variance of the target that depends on $H$ is a frequency integral of $(H - 1)F_0$, with $F_0$ rational and
+$O(|s|^{-4})$. The contour closes in the right half plane, and $V(H) - V(1) = \mathrm{Re}\sum_j r_j(\hat H(s_j) - 1)$,
+with $s_j$ the rate of the environment and the relaxation rates of the agent, and $r_j$ the residues. A check against
+an exact Lyapunov solve on 200 random systems gives a largest error of $6 \times 10^{-14}$ of the variance.
+
+\begin{proof}[Proof of Lemma~\ref{lem:motif}]
+Let $J$ be the Jacobian of the state species and $b$ the input column. The eigenvalues of $J$ are those of the stable
+reduced matrix and one zero for each conservation law, so $\det(\lambda I - J) > 0$ for $\lambda > 0$. The Coates
+(Mason) formula gives
+\[
+\hat K(\lambda)\det(\lambda I - J) = \sum_i b_i \sum_{P:\, i \to y} w(P)\,\det(\lambda I - J_{\bar P}),
+\]
+with the sum over the simple paths $P$ from an input node $i$ to the output $y$ in the signed graph of $J$, $w(P)$ the
+product of the entries of $J$ along $P$, and $J_{\bar P}$ the matrix $J$ without the nodes of $P$. If all products
+$b_i w(P)$ have one sign, and $\det(\lambda I - J_{\bar P}) > 0$ for every path (no part off a path is unstable on its
+own), the right side has one sign. A negative feedback loop through the path drops out of $J_{\bar P}$, and a stable
+loop off the path keeps the determinant positive.
+\end{proof}
+
+\textbf{Numerical checks.} A script in the repository checks each step: the representation of Lemma~\ref{lem:pr} by
+Stieltjes inversion (to $4\times10^{-12}$), cases (a) and (b) on 18\,000 random real Schur functions, the slope
+$2\varepsilon\Phi(t_0)$ of the witness, Corollary~\ref{cor:calm} on 2000 random pairs of rates,
+Corollary~\ref{cor:osc} on 4000 random phases, and the residue form. All 11 checks pass. The checks do not replace the
+proofs, and no expert has checked the proofs yet. We did not find Theorem~\ref{thm:4} in the literature, but this is
+the result of a search, not a proof.
 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}

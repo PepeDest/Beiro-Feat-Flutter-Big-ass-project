@@ -1,4 +1,4 @@
-# Paper K (short paper): draft 1
+# Paper K (short paper): draft 2
 
 Every bit counts, or not: a test for wasted information, applied to 1075 models and seven data sets. The plan is
 `docs/KP_OUTLINE.md`. The numbers come from `docs/K.md`, `docs/K1m.md`, `docs/K1r.md`, `docs/K2.md`, `docs/K3.md`,
@@ -10,7 +10,7 @@ Every bit counts, or not: a test for wasted information, applied to 1075 models 
 | `refs.bib` | The bibliography. The data set entries come from the Crossref and DataCite records of their DOIs |
 | `figures/` | The figures (PDF) |
 | `make_figures.py` | Makes the figures. Run it from the repository root |
-| `main.pdf` | The compiled draft |
+| `main.pdf` | The compiled draft (9 pages, with the proof appendix from `docs/proofs_k/PROOFS.md`) |
 
 ## Build the PDF
 
@@ -25,6 +25,5 @@ I, 25.9 % "calm B", 53 models with at least one "calm B" pathway.
 
 ## Still to do
 
-- The full proof of Theorem 1 as an appendix (now in `docs/proofs_k/PROOFS.md`).
 - The plain-text abstract for arXiv.
 - A read by a second person.
