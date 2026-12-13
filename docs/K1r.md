@@ -59,3 +59,67 @@ alone (no Jacobian comparison, no labels) ran on all 284 models: 278 are covered
 **Where it runs.** This PC, 3 processes. Code: `experiments/e53_k1r.py` and `experiments/sbml_eval.py`.
 `load_model` in `experiments/e42_k1_biomodels.py` now also returns the roadrunner object, the state indices, N_c and
 the boundary indices. No K1 result changes.
+
+## Results (run of 2026-12-13 on this PC)
+
+`python experiments/e53_k1r.py --run cluster_out_k/k1r --procs 3`, then `--analyze`. Output: `results/e53_k1r.json`.
+All 284 models ran (2.0 core-hours).
+
+| Rule | Verdict | Numbers |
+|---|---|---|
+| K1r-a | pass | 93 models with family I inputs: the same coupled sets, and 4778 of 4778 labels the same as K1 |
+| K1r-b | **fail** | 278 models covered (the 6 of the smoke test are not). 254 of 278 (91.4 %, the limit is 95 %) are within 10⁻⁴. The median difference is 8 × 10⁻¹¹, the 90th percentile 3 × 10⁻⁶. 24 models are above 10⁻⁴, two of them at 100 % |
+| K1r-c | **fail** | 1484 points. 215 are precision-limited (14.5 %, the limit is 25 %): 196 by the noise ratio, 49 by the cancellation ratio. Of the other 1269 points, 1248 have an error ≤ 10⁻⁶, 5 pass by the spread clause, and 16 fail. The largest failed error is 2.1 (BIOMD0000001022) |
+| K1r-d | pass | 1484 points: 822 with label A, 662 with label B. All pass |
+
+**Descriptive.** The family I labels with the exact Jacobian agree with the K1 labels in 4767 of 4778 pathways
+(99.8 %, all 93 models stable). "calm B" goes from 1290 to 1293.
+
+**Against the expectations.** K1r-a and K1r-d pass, as expected. K1r-b and K1r-c fail. The pre-registered verdicts
+stay as they are.
+
+### Post-hoc checks (2026-12-13, NOT pre-registered rules)
+
+Code: `experiments/posthoc_k1r.py` and `experiments/posthoc_k1r_dense.py`. Output: `results/e53_k1r_posthoc.json`.
+
+1. **K1r-b: the 24 models above 10⁻⁴.** In all 24, the largest difference is in the column of a species with a
+   steady-state concentration of almost zero (|x| ≤ 6 × 10⁻¹³, in most models 10⁻¹⁶ to 10⁻³⁶). The central
+   difference of K1 uses the step h = 10⁻⁶ × max(|x|, 10⁻⁹) = 10⁻¹⁵ there. With this step, the rounding of the rates
+   is larger than the change. In 15 of the 24 models, a central difference of our own evaluator (real arithmetic,
+   the same step) gives the roadrunner J within 10⁻⁸. So the evaluator and roadrunner agree, and the error is in
+   the central difference, not in the evaluator. In most of these models, the J of K1 also changes by 10⁻³ to 0.9
+   with the step 10⁻⁷. The complex-step J has no such error. The effect on the labels is small (the descriptive
+   line above).
+2. **K1r-c: the 16 failed points.**
+   - 3 points are in BIOMD0000001022 (Creemers 2021, 4 species). Its reduced A has two eigenvalues at −4 × 10⁻¹⁶
+     and −6 × 10⁻¹³, so it is stable only by the tolerance of rule 4 of K1 (the geometric mean r is 7 × 10⁻⁸).
+     K then has poles almost on the imaginary axis, and the frequency integral cannot see them. A plain
+     linear-scale `quad` gives the same errors (2.09, 2.01 and 1.4 × 10⁻³). So this model, not the identity, makes
+     these failures.
+   - The other 13 points have errors from 1.6 × 10⁻⁶ to 9.5 × 10⁻³ (12 of them below 10⁻⁴). A denser log-scale
+     integral (20 sub-intervals for each decade) gave the same errors, to 3 digits, for the 3 points it reached
+     (BIOMD0000000080 and 162). The dense run then stopped at its 50-minute limit. So for these 3 points the grid is
+     not the cause. The cause must be the arithmetic of K at these points (their noise ratios are 1.9 to 840, below
+     the limit of the rule).
+   - 5 more points pass only by the spread clause. One of them has an error of 44 with a spread of more than 4.
+
+### What K1-r says
+
+1. **The Jacobian of K1 is wrong in a known place.** Where a species has a steady-state concentration of almost
+   zero, the step 10⁻¹⁵ of the central difference is too small. The complex-step J fixes this. It changes 11 of the
+   4778 family I labels, and "calm B" goes from 1290 to 1293. So the K1 result (about one pathway in four is "calm
+   B") does not depend on this error.
+2. **The theorem holds on all 1484 new points** (K1r-d), with the fine witness grid. The 5 failures of K1d came from
+   the coarse grid, as the post-hoc check of K1 said.
+3. **The identity fails only where the arithmetic or the model is at its limit.** 1248 of the 1269 points that are
+   not precision-limited are within 10⁻⁶. The worst failures come from one model with eigenvalues of almost zero.
+4. Two rule texts were too strict for these models: the step rule of K1b (no lower bound for the step) and the
+   stability tolerance of K1 (eigenvalues of −10⁻¹⁶ count as stable). A next version of K1 must fix both before
+   its run.
+
+### Limits
+
+- The evaluator covers 278 of 284 models. The coverage check perturbs each concentration by up to 1 %. This
+  does not move a species at zero, so the check does not test the rates near zero.
+- The exact J is exact for the evaluator. It is the J of roadrunner only where the evaluator and roadrunner agree,
+  and the check shows this at 4 states only.

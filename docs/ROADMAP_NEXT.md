@@ -120,6 +120,9 @@ dati non hanno eccezioni. Ma l'incoerenza non basta: solo il 28 % delle vie inco
 K4d (NF-κB nei macrofagi, Dryad 8cz8w9h3d) fatto (`docs/K4d.md`): 14 gruppi su 19 hanno la risposta media "calm A".
 Nessun gruppo scende sotto l'inizio dopo il picco. L'unico gruppo "calm B" è Pam3CSK4 alla dose più bassa: un piccolo calo
 all'inizio, poi una salita lenta. K4d-2 è "unclear": TNF, LPS, Pam3CSK4 e CpG "calm A", poly(I:C) "unresolved".
+K1-r fatto (`docs/K1r.md`): K1r-a e K1r-d passano (il teorema vale su 1484 punti nuovi). K1r-b fallisce (91 % contro
+95 %): il Jacobiano di K1 sbaglia dove una specie ha concentrazione quasi zero (passo 10⁻¹⁵). Con il Jacobiano esatto
+cambiano 11 etichette su 4778, e "calm B" va da 1290 a 1293. K1r-c fallisce per 16 punti, 3 in un modello quasi instabile.
 
 | # | Passo | Perché | Dimensione |
 |---|---|---|---|
@@ -168,7 +171,7 @@ poi K7 se i dati sono aperti.
 | # | Passo | Dimensione |
 |---|---|---|
 | K1-m | **(fatto)** **Guardare le 1290 vie "calm B" della famiglia I.** Quali circuiti sono? Anticipo in avanti incoerente, adattamento, retroazione negativa? È il contenuto biologico di K1, e nessuno lo ha ancora guardato | giorni |
-| K1-r | Rifare K1b, K1c e K1d come regole scritte prima, con i metodi migliori dei controlli post hoc (un Jacobiano esatto dall'SBML, l'integrale in scala logaritmica, la griglia fine) | giorni |
+| K1-r | **(fatto)** Rifare K1b, K1c e K1d come regole scritte prima, con i metodi migliori dei controlli post hoc (un Jacobiano esatto dall'SBML, l'integrale in scala logaritmica, la griglia fine) | giorni |
 | K1-v | Una seconda sopravvivenza (una varianza, come nel paper J) | giorni |
 | K1-x | Più modelli: i 1474 non curati di BioModels in SBML (vedi la sezione "Archivi di modelli") | giorni |
 | K1-e | Recuperare circa 100 dei modelli esclusi per eventi o regole di velocità, come famiglia nuova | giorni |
