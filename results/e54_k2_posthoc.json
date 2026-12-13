@@ -1,0 +1,203 @@
+{
+ "null_pre_step": {
+  "groups": {
+   "calm A": 44,
+   "calm B": 0,
+   "unresolved": 435,
+   "too few": 0
+  },
+  "cells": {
+   "calm A": 2481,
+   "calm B": 3,
+   "unresolved": 18266
+  },
+  "n_groups": 479,
+  "n_units": 20750,
+  "calm_B_groups": []
+ },
+ "k2_3_by_rank": {
+  "0": {
+   "calm A": 2332,
+   "calm B": 23
+  },
+  "1": {
+   "calm A": 3117,
+   "calm B": 27
+  },
+  "2": {
+   "calm A": 4023,
+   "calm B": 14
+  },
+  "3": {
+   "calm A": 4602,
+   "calm B": 20
+  },
+  "4": {
+   "calm A": 4688,
+   "calm B": 15
+  }
+ },
+ "k2_3_total_B": 99,
+ "file_240202": {
+  "240202_FOV1.mat": {
+   "first_s_values": [
+    2.0
+   ],
+   "last_s_values": [
+    1.1,
+    1.2,
+    1.4,
+    1.8,
+    2.0
+   ],
+   "background": "1uM maltose",
+   "foreground": "maltose"
+  },
+  "240202_FOV2.mat": {
+   "first_s_values": [
+    2.0
+   ],
+   "last_s_values": [
+    1.1,
+    1.2,
+    1.4,
+    1.8,
+    2.0
+   ],
+   "background": "1uM maltose",
+   "foreground": "maltose"
+  },
+  "groups": [
+   {
+    "name": "240202_FOV1.mat",
+    "step_up_from_1uM": 0.1,
+    "n_cells": 35,
+    "label": "calm A",
+    "frac_change": 0.05,
+    "cells": {
+     "calm A": 4,
+     "calm B": 0,
+     "unresolved": 31,
+     "too few": 0
+    }
+   },
+   {
+    "name": "240202_FOV1.mat",
+    "step_up_from_1uM": 0.2,
+    "n_cells": 35,
+    "label": "calm A",
+    "frac_change": 0.0,
+    "cells": {
+     "calm A": 9,
+     "calm B": 0,
+     "unresolved": 26,
+     "too few": 0
+    }
+   },
+   {
+    "name": "240202_FOV1.mat",
+    "step_up_from_1uM": 0.4,
+    "n_cells": 35,
+    "label": "calm A",
+    "frac_change": 0.0,
+    "cells": {
+     "calm A": 12,
+     "calm B": 0,
+     "unresolved": 23,
+     "too few": 0
+    }
+   },
+   {
+    "name": "240202_FOV1.mat",
+    "step_up_from_1uM": 0.8,
+    "n_cells": 35,
+    "label": "calm A",
+    "frac_change": 0.0,
+    "cells": {
+     "calm A": 14,
+     "calm B": 0,
+     "unresolved": 21,
+     "too few": 0
+    }
+   },
+   {
+    "name": "240202_FOV1.mat",
+    "step_up_from_1uM": 1.0,
+    "n_cells": 35,
+    "label": "calm A",
+    "frac_change": 0.0,
+    "cells": {
+     "calm A": 24,
+     "calm B": 0,
+     "unresolved": 11,
+     "too few": 0
+    }
+   },
+   {
+    "name": "240202_FOV2.mat",
+    "step_up_from_1uM": 0.1,
+    "n_cells": 16,
+    "label": "calm A",
+    "frac_change": 0.0,
+    "cells": {
+     "calm A": 5,
+     "calm B": 0,
+     "unresolved": 11,
+     "too few": 0
+    }
+   },
+   {
+    "name": "240202_FOV2.mat",
+    "step_up_from_1uM": 0.2,
+    "n_cells": 16,
+    "label": "calm A",
+    "frac_change": 0.015,
+    "cells": {
+     "calm A": 4,
+     "calm B": 0,
+     "unresolved": 12,
+     "too few": 0
+    }
+   },
+   {
+    "name": "240202_FOV2.mat",
+    "step_up_from_1uM": 0.4,
+    "n_cells": 16,
+    "label": "calm A",
+    "frac_change": 0.0,
+    "cells": {
+     "calm A": 9,
+     "calm B": 1,
+     "unresolved": 6,
+     "too few": 0
+    }
+   },
+   {
+    "name": "240202_FOV2.mat",
+    "step_up_from_1uM": 0.8,
+    "n_cells": 16,
+    "label": "calm A",
+    "frac_change": 0.0,
+    "cells": {
+     "calm A": 10,
+     "calm B": 0,
+     "unresolved": 6,
+     "too few": 0
+    }
+   },
+   {
+    "name": "240202_FOV2.mat",
+    "step_up_from_1uM": 1.0,
+    "n_cells": 16,
+    "label": "calm A",
+    "frac_change": 0.0,
+    "cells": {
+     "calm A": 13,
+     "calm B": 0,
+     "unresolved": 3,
+     "too few": 0
+    }
+   }
+  ]
+ }
+}

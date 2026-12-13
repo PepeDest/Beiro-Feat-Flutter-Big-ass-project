@@ -123,6 +123,10 @@ all'inizio, poi una salita lenta. K4d-2 è "unclear": TNF, LPS, Pam3CSK4 e CpG "
 K1-r fatto (`docs/K1r.md`): K1r-a e K1r-d passano (il teorema vale su 1484 punti nuovi). K1r-b fallisce (91 % contro
 95 %): il Jacobiano di K1 sbaglia dove una specie ha concentrazione quasi zero (passo 10⁻¹⁵). Con il Jacobiano esatto
 cambiano 11 etichette su 4778, e "calm B" va da 1290 a 1293. K1r-c fallisce per 16 punti, 3 in un modello quasi instabile.
+K2 (chinasi di E. coli, Dryad nvx0k6dzz) fatto (`docs/K2.md`): nei 4 s dopo un gradino di attrattore, tutti i 710
+gruppi risolti sono "calm A", nessuno "calm B". Solo lo 0,52 % delle cellule risolte è "calm B". Il test è debole: la
+finestra di 4 s non vede l'adattamento lento. Post hoc: nei file 240202 il primo valore di `s` è sbagliato, quindi K2-0
+non è un vero controllo. Un falso gradino prima del gradino vero dà 0 gruppi "calm B" su 479.
 
 | # | Passo | Perché | Dimensione |
 |---|---|---|---|
@@ -148,7 +152,7 @@ aperti migliori che abbiamo trovato. Ho controllato titolo, licenza e dimensione
 | K4c | **NF-κB e ciclo cellulare** | Dryad th18q: NF-κB ed E2F dopo TNF, con la durata del ciclo delle stesse cellule | CC0, 19 MB | Un esito della stessa cellula (quando si divide). È la cosa più vicina a una "sopravvivenza" | alto |
 | K4d | **(fatto)** **NF-κB nei macrofagi** | Dryad 8cz8w9h3d: 5 segnali a 3 dosi, ogni 5 minuti | CC0. Tutto è 11 GB, ma i file utili sono sotto 60 MB | Il confronto tra segnali diversi nella stessa via | medio |
 | K3 | **Batteri che vanno avanti e indietro** | Dryad 6t1g1jxfj: *Vibrio anguillarum* con impulsi di nutrienti ogni 3, 10, 33 o 100 s, e il nutriente che ogni cellula incontra | CC0, 426 MB | La previsione "E. coli usa ogni bit, un batterio che inverte può sprecarne". Le tracce sono corte (1,25 s): il test resta parziale | medio |
-| K2 | **E. coli, chinasi** | Dryad nvx0k6dzz: FRET della chinasi in singole cellule dopo gradini noti | CC0, 251 MB | Il nucleo K̂(s) di ogni cellula. Non esistono dati aperti con chinasi e nuoto della stessa cellula: il test resta a metà | medio |
+| K2 | **(fatto)** **E. coli, chinasi** | Dryad nvx0k6dzz: FRET della chinasi in singole cellule dopo gradini noti | CC0, 251 MB | Il nucleo K̂(s) di ogni cellula. Non esistono dati aperti con chinasi e nuoto della stessa cellula: il test resta a metà | medio |
 | K7 | **Vermi e mosche (nuovo)** | I dati di Chen et al. 2026 (oltre 600 ore di vermi, 13 ore di mosche) | da controllare | La previsione: i batteri non sprecano bit, vermi e mosche possono. I loro segnali oscillano | alto, se i dati sono aperti |
 | K8 | **E. coli e antibiotico (nuovo)** | Dryad rr4xgxdbj: madre-macchina con ampicillina ripetuta e sopravvivenza di ogni cellula | CC0, 33 MB | Una sopravvivenza vera, misurata, per ogni cellula | medio |
 
