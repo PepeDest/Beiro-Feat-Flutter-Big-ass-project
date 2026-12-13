@@ -220,7 +220,9 @@ def load_model(path):
         info["fam1_proj_residual"] = float(np.linalg.norm(BI - Q @ (Q.T @ BI)) / max(np.linalg.norm(BI), 1e-300))
         fam["I"] = (Q.T @ BI, bnames)
     fam["II"] = (Q.T @ Nc, list(N.colnames))
-    return dict(info=info, A=A, Q=Q, fam=fam, ids=ids, r=r), "ok"
+    # J and the raw input columns are returned for K1-m (docs/K1m.md). They do not change any K1 result.
+    return dict(info=info, A=A, Q=Q, fam=fam, ids=ids, r=r, J=J, BI=(np.array(Bin).T if Bin else None),
+                bnames=bnames), "ok"
 
 
 def check_points(A, Q, Bz, r, rng):
