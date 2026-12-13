@@ -111,7 +111,12 @@ corsa a picco (k = 3) e cellule nel canale, il teorema dice "wasted" anche con i
 minimo e l'SDP con 6 s non lo vede (K3p-2 "do not agree"). Con 12 s di memoria l'SDP trova il 4,7 % (post hoc).
 K8 (E. coli e ampicillina, Dryad rr4xgxdbj) fatto (`docs/K8.md`): la crescita di una cellula ogni 4 min è troppo rumorosa,
 il 79 % delle cellule resta "unresolved". Le cellule risolte sono quasi tutte calm A (377 contro 8). Il legame con la
-sopravvivenza non è testabile (solo 8 cellule calm B). Il controllo K8-s fallisce di poco (2,07 % contro 2 %). Con un nucleo 3 volte più lento lo spreco è del 19,5 %.
+sopravvivenza non è testabile (solo 8 cellule calm B). Il controllo K8-s fallisce di poco (2,07 % contro 2 %).
+(Per K3p: con un nucleo 3 volte più lento lo spreco è del 19,5 %.)
+K1-m fatto (`docs/K1m.md`): il 99,8 % delle vie "calm B" risolte viene da due percorsi di segno opposto (anticipo
+in avanti incoerente, in senso largo). La retroazione negativa da sola non dà mai "calm B": lo dice un lemma, e i
+dati non hanno eccezioni. Ma l'incoerenza non basta: solo il 28 % delle vie incoerenti è "calm B". L'82 % delle vie
+"calm B" è in 14 modelli del metabolismo. K1m-a e K1m-4 falliscono per motivi numerici (vedi i controlli post hoc).
 
 | # | Passo | Perché | Dimensione |
 |---|---|---|---|
@@ -159,7 +164,7 @@ poi K7 se i dati sono aperti.
 
 | # | Passo | Dimensione |
 |---|---|---|
-| K1-m | **Guardare le 1290 vie "calm B" della famiglia I.** Quali circuiti sono? Anticipo in avanti incoerente, adattamento, retroazione negativa? È il contenuto biologico di K1, e nessuno lo ha ancora guardato | giorni |
+| K1-m | **(fatto)** **Guardare le 1290 vie "calm B" della famiglia I.** Quali circuiti sono? Anticipo in avanti incoerente, adattamento, retroazione negativa? È il contenuto biologico di K1, e nessuno lo ha ancora guardato | giorni |
 | K1-r | Rifare K1b, K1c e K1d come regole scritte prima, con i metodi migliori dei controlli post hoc (un Jacobiano esatto dall'SBML, l'integrale in scala logaritmica, la griglia fine) | giorni |
 | K1-v | Una seconda sopravvivenza (una varianza, come nel paper J) | giorni |
 | K1-x | Più modelli: i 1474 non curati di BioModels in SBML (vedi la sezione "Archivi di modelli") | giorni |

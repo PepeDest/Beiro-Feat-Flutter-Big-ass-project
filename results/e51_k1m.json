@@ -1,0 +1,558 @@
+{
+ "models": 87,
+ "models_ok": 87,
+ "pathways": 4778,
+ "K1m-a": {
+  "synthetic": {
+   "iffl": {
+    "stable": true,
+    "calm_B": true,
+    "mask": 3,
+    "ok": true
+   },
+   "negative_feedback": {
+    "stable": true,
+    "calm_B": false,
+    "mask": 1,
+    "offpath_negative": false,
+    "ok": true
+   },
+   "offpath_loop": {
+    "stable": true,
+    "calm_B": true,
+    "mask": 1,
+    "offpath_negative": true,
+    "ok": true
+   },
+   "ok": true
+  },
+  "same_as_stored": 4778,
+  "not_in_stored": 0,
+  "full_agree": 4715,
+  "verdict": "fail"
+ },
+ "K1m-b": {
+  "calm_B": 1230,
+  "resolved": 1203,
+  "incoherent": 1201,
+  "coherent": 2,
+  "coherent_resolved": 1,
+  "coherent_offpath": 1,
+  "unexplained": [],
+  "n_unexplained": 0,
+  "verdict": "pass"
+ },
+ "K1m-1": {
+  "frac_incoherent": 0.99833748960931,
+  "unresolved": 27,
+  "verdict": "incoherent paths dominate"
+ },
+ "K1m-2": {
+  "incoherent": 4299,
+  "frac_calm_B_in_incoherent": 0.27936729471970223,
+  "coherent": 227,
+  "frac_calm_B_in_coherent": 0.00881057268722467,
+  "frac_incoherent_all": 0.9117709437963945,
+  "unresolved": 189,
+  "verdict": "incoherence is common, calm B is not"
+ },
+ "K1m-3": {
+  "calm_B": 1230,
+  "reversal": 1052,
+  "dip": 178,
+  "adapter_in_B": 79,
+  "adapter_in_A": 182,
+  "calm_A": 3485,
+  "reversal_and_adapter": 63
+ },
+ "K1m-4": {
+  "n": 1364,
+  "agree": 1277,
+  "verdict": "fail"
+ },
+ "drop_check": {
+  "incoherent_B": 1201,
+  "still_incoherent": 1184,
+  "drop_incomplete": 0
+ },
+ "by_model": [
+  {
+   "model": "BIOMD0000000503",
+   "name": "Messiha2013 - combined glycolysis and pentose phosphate pathway model",
+   "calm_B": 339,
+   "incoherent": 332,
+   "reversal": 288,
+   "adapter": 34,
+   "pathways": 840
+  },
+  {
+   "model": "BIOMD0000000070",
+   "name": "Holzhutter2004_Erythrocyte_Metabolism",
+   "calm_B": 87,
+   "incoherent": 86,
+   "reversal": 70,
+   "adapter": 0,
+   "pathways": 200
+  },
+  {
+   "model": "BIOMD0000000426",
+   "name": "Mosca2012 - Central Carbon Metabolism Regulated by AKT",
+   "calm_B": 85,
+   "incoherent": 85,
+   "reversal": 66,
+   "adapter": 2,
+   "pathways": 189
+  },
+  {
+   "model": "BIOMD0000000268",
+   "name": "Reed2008_Glutathione_Metabolism",
+   "calm_B": 64,
+   "incoherent": 63,
+   "reversal": 56,
+   "adapter": 2,
+   "pathways": 204
+  },
+  {
+   "model": "BIOMD0000000515",
+   "name": "Kerkhoven2013 - Glycolysis and Pentose Phosphate Pathway in T.brucei - MODEL C in fructose medium (with glucosomal ribokinase)",
+   "calm_B": 62,
+   "incoherent": 58,
+   "reversal": 47,
+   "adapter": 7,
+   "pathways": 240
+  },
+  {
+   "model": "BIOMD0000000392",
+   "name": "Arnold2011_Laisk2006_CalvinCycle_Starch_Sucrose",
+   "calm_B": 61,
+   "incoherent": 57,
+   "reversal": 58,
+   "adapter": 0,
+   "pathways": 184
+  },
+  {
+   "model": "BIOMD0000000516",
+   "name": "Kerkhoven2013 - Glycolysis and Pentose Phosphate Pathway in T.brucei - MODEL D in fructose medium (with ATP:ADP antiporter)",
+   "calm_B": 57,
+   "incoherent": 53,
+   "reversal": 39,
+   "adapter": 2,
+   "pathways": 232
+  },
+  {
+   "model": "BIOMD0000000511",
+   "name": "Kerkhoven2013 - Glycolysis and Pentose Phosphate Pathway in T.brucei - MODEL D (with ATP:ADP antiporter)",
+   "calm_B": 53,
+   "incoherent": 52,
+   "reversal": 48,
+   "adapter": 1,
+   "pathways": 148
+  },
+  {
+   "model": "BIOMD0000000247",
+   "name": "Ralser2007_Carbohydrate_Rerouting_ROS",
+   "calm_B": 45,
+   "incoherent": 44,
+   "reversal": 42,
+   "adapter": 3,
+   "pathways": 96
+  },
+  {
+   "model": "BIOMD0000000510",
+   "name": "Kerkhoven2013 - Glycolysis and Pentose Phosphate Pathway in T.brucei - MODEL C (with glucosomal ribokinase)",
+   "calm_B": 39,
+   "incoherent": 37,
+   "reversal": 32,
+   "adapter": 0,
+   "pathways": 152
+  },
+  {
+   "model": "BIOMD0000000064",
+   "name": "Teusink2000_Glycolysis",
+   "calm_B": 31,
+   "incoherent": 31,
+   "reversal": 29,
+   "adapter": 7,
+   "pathways": 70
+  },
+  {
+   "model": "BIOMD0000000176",
+   "name": "Conant2007_WGD_glycolysis_2A3AB",
+   "calm_B": 31,
+   "incoherent": 31,
+   "reversal": 30,
+   "adapter": 2,
+   "pathways": 68
+  },
+  {
+   "model": "BIOMD0000000172",
+   "name": "Pritchard2002_glycolysis",
+   "calm_B": 30,
+   "incoherent": 29,
+   "reversal": 27,
+   "adapter": 10,
+   "pathways": 68
+  },
+  {
+   "model": "BIOMD0000000177",
+   "name": "Conant2007_glycolysis_2C",
+   "calm_B": 29,
+   "incoherent": 28,
+   "reversal": 25,
+   "adapter": 0,
+   "pathways": 72
+  },
+  {
+   "model": "BIOMD0000000015",
+   "name": "Curto1998 - purine metabolism",
+   "calm_B": 17,
+   "incoherent": 17,
+   "reversal": 13,
+   "adapter": 0,
+   "pathways": 32
+  },
+  {
+   "model": "BIOMD0000000636",
+   "name": "Nair2015 - Interaction between neuromodulators via GPCRs - Effect on cAMP/PKA signaling (D2 Neuron)",
+   "calm_B": 17,
+   "incoherent": 15,
+   "reversal": 15,
+   "adapter": 0,
+   "pathways": 112
+  },
+  {
+   "model": "BIOMD0000000017",
+   "name": "Hoefnagel2002_PyruvateBranches",
+   "calm_B": 15,
+   "incoherent": 15,
+   "reversal": 15,
+   "adapter": 3,
+   "pathways": 77
+  },
+  {
+   "model": "BIOMD0000000212",
+   "name": "Curien2009_Aspartate_Metabolism",
+   "calm_B": 15,
+   "incoherent": 15,
+   "reversal": 15,
+   "adapter": 1,
+   "pathways": 112
+  },
+  {
+   "model": "BIOMD0000000576",
+   "name": "Kolodkin2013 - Nuclear receptor-mediated cortisol signalling network",
+   "calm_B": 12,
+   "incoherent": 12,
+   "reversal": 9,
+   "adapter": 0,
+   "pathways": 163
+  },
+  {
+   "model": "BIOMD0000000635",
+   "name": "Nair2015 - Interaction between neuromodulators via GPCRs - Effect on cAMP/PKA signaling (D1 Neuron)",
+   "calm_B": 11,
+   "incoherent": 11,
+   "reversal": 10,
+   "adapter": 0,
+   "pathways": 115
+  },
+  {
+   "model": "BIOMD0000000162",
+   "name": "Hernjak2005_Calcium_Signaling",
+   "calm_B": 10,
+   "incoherent": 10,
+   "reversal": 9,
+   "adapter": 0,
+   "pathways": 132
+  },
+  {
+   "model": "BIOMD0000000038",
+   "name": "Rohwer2000_Phosphotransferase_System",
+   "calm_B": 9,
+   "incoherent": 9,
+   "reversal": 8,
+   "adapter": 1,
+   "pathways": 52
+  },
+  {
+   "model": "BIOMD0000000502",
+   "name": "Messiha2013 - Pentose phosphate pathway model",
+   "calm_B": 9,
+   "incoherent": 9,
+   "reversal": 8,
+   "adapter": 0,
+   "pathways": 88
+  },
+  {
+   "model": "BIOMD0000000581",
+   "name": "DallePezze2012 - TSC-independent mTORC2 regulation",
+   "calm_B": 9,
+   "incoherent": 9,
+   "reversal": 9,
+   "adapter": 0,
+   "pathways": 40
+  },
+  {
+   "model": "BIOMD0000000602",
+   "name": "Stavrum2013 - Tryptophan Metabolism in Liver",
+   "calm_B": 8,
+   "incoherent": 8,
+   "reversal": 7,
+   "adapter": 0,
+   "pathways": 111
+  },
+  {
+   "model": "BIOMD0000000513",
+   "name": "Kerkhoven2013 - Glycolysis in T.brucei - MODEL A",
+   "calm_B": 7,
+   "incoherent": 7,
+   "reversal": 6,
+   "adapter": 0,
+   "pathways": 48
+  },
+  {
+   "model": "BIOMD0000000071",
+   "name": "Bakker2001_Glycolysis",
+   "calm_B": 6,
+   "incoherent": 6,
+   "reversal": 4,
+   "adapter": 0,
+   "pathways": 26
+  },
+  {
+   "model": "BIOMD0000000211",
+   "name": "Albert2005_Glycolysis",
+   "calm_B": 6,
+   "incoherent": 6,
+   "reversal": 5,
+   "adapter": 1,
+   "pathways": 48
+  },
+  {
+   "model": "BIOMD0000000389",
+   "name": "Arnold2011_Hahn1986_CalvinCycle_Starch_Sucrose",
+   "calm_B": 6,
+   "incoherent": 6,
+   "reversal": 5,
+   "adapter": 3,
+   "pathways": 21
+  },
+  {
+   "model": "BIOMD0000000390",
+   "name": "Arnold2011_Giersch1990_CalvinCycle",
+   "calm_B": 6,
+   "incoherent": 6,
+   "reversal": 6,
+   "adapter": 0,
+   "pathways": 21
+  },
+  {
+   "model": "BIOMD0000000498",
+   "name": "Mitchell2013 - Liver Iron Metabolism",
+   "calm_B": 6,
+   "incoherent": 6,
+   "reversal": 6,
+   "adapter": 0,
+   "pathways": 36
+  },
+  {
+   "model": "BIOMD0000000257",
+   "name": "Piedrafita2010_MR_System",
+   "calm_B": 5,
+   "incoherent": 5,
+   "reversal": 5,
+   "adapter": 0,
+   "pathways": 20
+  },
+  {
+   "model": "BIOMD0000000029",
+   "name": "Markevich2004_MAPK_phosphoRandomMM",
+   "calm_B": 4,
+   "incoherent": 4,
+   "reversal": 4,
+   "adapter": 0,
+   "pathways": 8
+  },
+  {
+   "model": "BIOMD0000000269",
+   "name": "Liu2010_Hormonal_Crosstalk_Arabidopsis",
+   "calm_B": 4,
+   "incoherent": 4,
+   "reversal": 4,
+   "adapter": 0,
+   "pathways": 54
+  },
+  {
+   "model": "BIOMD0000000428",
+   "name": "Achcar2012 - Glycolysis in bloodstream form T. brucei",
+   "calm_B": 4,
+   "incoherent": 4,
+   "reversal": 4,
+   "adapter": 0,
+   "pathways": 52
+  },
+  {
+   "model": "BIOMD0000000023",
+   "name": "Rohwer2001_Sucrose",
+   "calm_B": 3,
+   "incoherent": 3,
+   "reversal": 2,
+   "adapter": 0,
+   "pathways": 30
+  },
+  {
+   "model": "BIOMD0000000213",
+   "name": "Nijhout2004_Folate_Cycle",
+   "calm_B": 3,
+   "incoherent": 3,
+   "reversal": 3,
+   "adapter": 0,
+   "pathways": 48
+  },
+  {
+   "model": "BIOMD0000000870",
+   "name": "Simon2019 - NIK-dependent p100 processing into p52 and IkBd degradation, mass action, SBML 2v4",
+   "calm_B": 3,
+   "incoherent": 3,
+   "reversal": 3,
+   "adapter": 0,
+   "pathways": 6
+  },
+  {
+   "model": "BIOMD0000000027",
+   "name": "Markevich2004 - MAPK double phosphorylation,  ordered Michaelis-Menton",
+   "calm_B": 2,
+   "incoherent": 2,
+   "reversal": 2,
+   "adapter": 0,
+   "pathways": 6
+  },
+  {
+   "model": "BIOMD0000000094",
+   "name": "Yamada2003_JAK_STAT_SOCS1_knockout",
+   "calm_B": 2,
+   "incoherent": 2,
+   "reversal": 2,
+   "adapter": 0,
+   "pathways": 26
+  },
+  {
+   "model": "BIOMD0000000218",
+   "name": "Singh2006_TCA_mtu_model2",
+   "calm_B": 2,
+   "incoherent": 2,
+   "reversal": 1,
+   "adapter": 0,
+   "pathways": 27
+  },
+  {
+   "model": "BIOMD0000000219",
+   "name": "Singh2006_TCA_mtu_model1",
+   "calm_B": 2,
+   "incoherent": 2,
+   "reversal": 1,
+   "adapter": 0,
+   "pathways": 27
+  },
+  {
+   "model": "BIOMD0000000221",
+   "name": "Singh2006_TCA_Ecoli_acetate",
+   "calm_B": 2,
+   "incoherent": 2,
+   "reversal": 2,
+   "adapter": 0,
+   "pathways": 24
+  },
+  {
+   "model": "BIOMD0000000222",
+   "name": "Singh2006_TCA_Ecoli_glucose",
+   "calm_B": 2,
+   "incoherent": 2,
+   "reversal": 2,
+   "adapter": 0,
+   "pathways": 24
+  },
+  {
+   "model": "BIOMD0000000388",
+   "name": "Arnold2011_Zhu2009_CalvinCycle",
+   "calm_B": 2,
+   "incoherent": 2,
+   "reversal": 2,
+   "adapter": 0,
+   "pathways": 5
+  },
+  {
+   "model": "BIOMD0000000031",
+   "name": "Markevich2004_MAPK_orderedMM2kinases",
+   "calm_B": 1,
+   "incoherent": 1,
+   "reversal": 1,
+   "adapter": 0,
+   "pathways": 9
+  },
+  {
+   "model": "BIOMD0000000093",
+   "name": "Yamada2003_JAK_STAT_pathway",
+   "calm_B": 1,
+   "incoherent": 1,
+   "reversal": 1,
+   "adapter": 0,
+   "pathways": 33
+  },
+  {
+   "model": "BIOMD0000000230",
+   "name": "Ihekwaba2004_NFkB_Sensitivity",
+   "calm_B": 1,
+   "incoherent": 1,
+   "reversal": 1,
+   "adapter": 0,
+   "pathways": 20
+  },
+  {
+   "model": "BIOMD0000000253",
+   "name": "Teusink1998_Glycolysis_TurboDesign",
+   "calm_B": 1,
+   "incoherent": 1,
+   "reversal": 1,
+   "adapter": 0,
+   "pathways": 3
+  },
+  {
+   "model": "BIOMD0000000325",
+   "name": "Palini2011_Minimal_2_Feedback_Model",
+   "calm_B": 1,
+   "incoherent": 1,
+   "reversal": 1,
+   "adapter": 0,
+   "pathways": 5
+  },
+  {
+   "model": "BIOMD0000000458",
+   "name": "Smallbone2013 - Serine biosynthesis",
+   "calm_B": 1,
+   "incoherent": 1,
+   "reversal": 1,
+   "adapter": 0,
+   "pathways": 10
+  },
+  {
+   "model": "BIOMD0000000600",
+   "name": "Celli\u00e8re2011 - Plasticity of TGF-\u03b2 Signalling",
+   "calm_B": 1,
+   "incoherent": 1,
+   "reversal": 1,
+   "adapter": 0,
+   "pathways": 17
+  },
+  {
+   "model": "BIOMD0000000625",
+   "name": "Leber2016 - Expanded model of Tfh-Tfr differentiation - Helicobacter pylori infection",
+   "calm_B": 1,
+   "incoherent": 1,
+   "reversal": 1,
+   "adapter": 0,
+   "pathways": 17
+  }
+ ],
+ "seconds": 299.6746635437012
+}

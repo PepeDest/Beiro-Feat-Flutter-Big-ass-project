@@ -91,3 +91,80 @@ calm B is not", because one path is often much stronger than the other at every 
 "reversal" (one zero is the simplest case).
 
 **Where it runs.** This PC, one process. The smoke test took a few minutes.
+
+## Results (run of 2026-12-13 on this PC)
+
+`python experiments/e51_k1m.py --run cluster_out_k/k1m`, then `--analyze`. Output: `results/e51_k1m.json`. All 87
+models ran. The run took 5 minutes.
+
+| Rule | Verdict | Numbers |
+|---|---|---|
+| K1m-a | **fail** | (i) The three synthetic circuits give the known answers. (ii) The reduced labels are the same as the stored K1 labels in 4778 of 4778 pathways. (iii) The full-J labels agree in 4715 of 4778 (98.7 %, the limit is 99 %). 60 of the 63 differences are "calm B" in the reduced system and "calm A" with the full J |
+| K1m-b | pass | 1230 pathways are "calm B" in both systems. 1203 have resolved path signs: 1201 incoherent, 2 coherent. One coherent pathway has an unstable part off its path (explained). The other is "unresolved" in step 5 (see the post-hoc check 1). No pathway is "unexplained" |
+| K1m-1 | **incoherent paths dominate** | 1201 of 1203 (99.8 %). 27 "calm B" pathways (2.2 %) have unresolved path signs |
+| K1m-2 | **incoherence is common, calm B is not** | 4299 coupled pathways are incoherent (91 % of the 4715 with labels that agree), and 27.9 % of them are "calm B". Of the 227 coherent pathways, 2 (0.9 %) are "calm B". 189 pathways are unresolved (4.0 %) |
+| K1m-3 | descriptive | Of the 1230 "calm B" pathways: 1052 "reversal" (86 %) and 178 "dip" (14 %). 79 are "adapter" (6.4 %), and 63 of these are also "reversal". Of the 3485 "calm A" pathways, 182 are "adapter" (5.2 %) |
+| K1m-4 | **fail** | 1277 of 1364 (93.6 %, the limit is 95 %) |
+
+**Sensitivity (step 8).** With the edges below 10⁻¹⁰ max |J| dropped, 1184 of the 1201 incoherent "calm B" pathways
+(98.6 %) stay incoherent.
+
+**The models.** 53 models have pathways with "calm B" in both systems. The 14 models with the most such pathways are
+all models of metabolism: glycolysis and the pentose phosphate pathway (Messiha 2013 with 339 pathways, Kerkhoven 2013,
+Teusink 2000, Pritchard 2002, Conant 2007), red blood cell metabolism (Holzhütter 2004), central carbon metabolism with
+AKT (Mosca 2012), glutathione (Reed 2008), the Calvin cycle (Arnold 2011) and carbohydrate rerouting (Ralser 2007).
+Together they hold 1013 of the 1230 pathways (82 %). The first signalling models are Nair 2015 (cAMP/PKA, 17 and 11
+pathways) and Kolodkin 2013 (cortisol, 12). The full table is `by_model` in the results file.
+
+**Against the expectations.** K1m-a and K1m-4 fail. We expected them to pass. K1m-b passes, as expected. K1m-1,
+K1m-2 and K1m-3 come out as expected. The pre-registered verdicts stay as they are.
+
+### Post-hoc checks (2026-12-13, NOT pre-registered rules)
+
+Code: `experiments/posthoc_k1m.py`. Output: `results/e51_k1m_posthoc.json`.
+
+1. **The unresolved coherent pathway.** It is GLCo → GLCi (glucose transport) in BIOMD0000000177 (Conant 2007). The
+   run skipped its off-path test because of a gap in the code: the test ran only when stage 1 of the path search was
+   complete, and here stage 2 resolved the signs. The same test now: one path, and J off this path has a real
+   eigenvalue of 0.32 (unstable alone). So it is "explained", as the other coherent pathway (GLCo → GLCi in
+   BIOMD0000000172, Pritchard 2002, real eigenvalue 0.37). With this check, all 1203 resolved "calm B" pathways agree
+   with the lemma.
+2. **The 63 differences of K1m-a** are in 9 models, and 45 of them in two models:
+   - BIOMD0000000574 (27) and 576 (18): the reduced K changes sign at the lowest end of the grid (x ≈ −4). The label
+     hangs on the first grid points.
+   - BIOMD0000000498 (8): the smaller sign is tiny, at most 2 × 10⁻⁴ of max |K|, and the two kernels differ by up
+     to 3 %.
+   - BIOMD0000000108 and 230 (4): the two kernels differ by 100 % of max |K|, so one of the two computations is not
+     accurate there.
+   - BIOMD0000000070 (2): the sign change is inside the grid (x ≈ −1). We did not look further.
+   - BIOMD0000000513, 600 and 635 (one or two each): the reduced K changes sign only across skipped small points.
+   So most differences come from weak or badly conditioned pathways, not from a real disagreement of the two forms.
+3. **K1m-4 and the grid end.** The agreement grows with the ratio of the grid end to the spectral radius: 93.6 %
+   (ratio ≥ 10, 1364 pathways), 94.0 % (≥ 100, 812), 94.1 % (≥ 300, 527) and 100 % (≥ 1000, 235). So the high-λ
+   form needs λ far above the spectral radius in these models (their J is far from normal). A factor 10 was too small.
+
+### What K1-m says
+
+1. **Almost every "calm B" pathway of BioModels comes from incoherent paths** (99.8 %): two paths from the input to
+   the output with opposite signs. In the language of the lemma, the slow path wins at steady state and the fast path
+   wins at the start. 86 % of the pathways are a "reversal": the response starts in one direction and ends in the
+   other.
+2. **Negative feedback alone never makes "calm B"**, as the lemma says, and the data show no exception. The only
+   coherent cases are two glucose transport pathways in yeast glycolysis, where the rest of glycolysis is unstable
+   when the transport step is cut. Our reading: this is the known positive ATP loop of glycolysis (ATP is used at the
+   start and made at the end).
+3. **Incoherence is not enough.** 91 % of all pathways have incoherent paths, but only 28 % of these are "calm B".
+   Most opposite paths are too weak to change the sign of K anywhere.
+4. **Adaptation is not the mark of "calm B".** Pathways that adapt (a small steady-state gain) are as rare among
+   "calm B" (6 %) as among "calm A" (5 %).
+5. **Where the wasted bits live: metabolism.** 82 % of the "calm B" pathways are in 14 metabolic models with branched
+   pathways and shared cofactors (ATP, NADPH, phosphate). Signalling models have few.
+
+### Limits
+
+- The signed graph comes from the numerical J of K1. A sign of a very small entry can be wrong. The sensitivity check
+  changes 17 of 1201 incoherent pathways.
+- 2.2 % of the "calm B" pathways have unresolved path signs (all in large metabolic models).
+- "Incoherent" counts any two opposite paths, also weak ones and paths through a shared cofactor. It is the broad
+  sense of an incoherent feed-forward loop, not the 3-node motif.
+- The models are curated BioModels models. Their topology is the topology the authors wrote, not a measured network.
