@@ -1,0 +1,289 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+
+% DRAFT 1, 2026-12-13. Every number comes from docs/K.md, docs/K1m.md, docs/K1r.md, docs/K2.md, docs/K3.md,
+% docs/K4.md, docs/K4c.md, docs/K4d.md, docs/K7.md, docs/K8.md and their results files. Plan: docs/KP_OUTLINE.md.
+% Compiles with Tectonic (tectonic main.tex) or pdfLaTeX + BibTeX.
+
+\title{Every bit counts, or not: a test for wasted information,\\ applied to 1075 models and seven data sets}
+\author{Alexander Beiro\\ \small Independent researcher}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A cell can sense more information than it needs. In the sense of Kolchinsky and Wolpert, the bits that a causal
+intervention can remove without a loss of viability are wasted. For a linear viability that reads a causal filter at
+a finite set of points, we prove a condition that is both necessary and sufficient: wasted bits exist if and only if a
+function $\Phi(t)$, built from the kernel of the pathway and the spectrum of the signal, takes a negative value. For a
+signal whose autocovariance is completely monotone, the condition reduces to a real zero of the transfer function in
+the right half plane. For one oscillating mode, it reduces to a phase limit. We then apply the test. In the curated
+models of BioModels, about one signal pathway in four (25.9\,\%, in 53 of 87 models) has a real zero and so can carry
+wasted bits. Almost all of these pathways (99.8\,\%) have two paths of opposite sign, and negative feedback alone never
+gives a real zero. In seven open data sets of single cells and walking flies, the tests find almost no wasted bits:
+the step responses of the \emph{E.~coli} kinase, of NF-$\kappa$B and of bacterial growth keep one sign (one group of
+19 in macrophages is the exception, with a weak, slow response), and the self-generated signals of flies in a smoke
+plume have a positive, decreasing autocovariance. Most of these data tests are weak, and
+we say why. All rules were fixed before the runs, and we report every rule that failed.
+\end{abstract}
+
+\section{Introduction}
+
+Kolchinsky and Wolpert defined the semantic information of a system as the smallest part of its information about the
+environment that keeps it viable \cite{KolchinskyWolpert18}. The definition uses interventions that scramble the
+information, and the answer depends on which interventions are allowed. In a companion paper we computed it for the
+chemotaxis pathway of \emph{Escherichia coli} \cite{BeiroE26}, with the linear Gaussian model of Mattingly et al.\
+\cite{MattinglyKaminoMachtaEmonet21}. Under causal interventions, every bit that the kinase receives counts: no causal
+filter can remove information without a loss of drift. The proof needs two conditions. The autocovariance of the
+signal must be a positive mixture of decaying exponentials (a completely monotone, or ``calm'', signal), and the
+Laplace transform of the response kernel must be positive.
+
+These two conditions are sufficient. They are not necessary, and they say nothing about other pathways. So we ask:
+is ``every bit counts'' a law of signalling pathways, or an exception of \emph{E.~coli}? Recent work suggests that
+cells discard much of the information that they could have \cite{Mattingly26,Endres26}. Here we give the condition
+that is both necessary and sufficient (Theorem~\ref{thm:4}), and we apply it to 1075 curated models and to seven open
+data sets.
+
+\section{When can a causal garbling keep the viability?}
+
+Let $h$ be the impulse response of a real, causal filter (a garbling) with $|H(i\omega)| \le 1$, and let $\hat H(s)$
+be its Laplace transform. The viability $V$ is linear in $H$ and reads $\hat H$ at a finite set of points $s_j$ of the
+open right half plane, closed under complex conjugation:
+\begin{equation}
+V(H) - V(1) = \mathrm{Re} \sum_j b_j \bigl(\hat H(s_j) - 1\bigr).
+\label{eq:V}
+\end{equation}
+Put
+\begin{equation}
+\Phi(t) = \mathrm{Re} \sum_j \frac{b_j s_j}{s_j^2 + t^2}, \quad t \in [0,\infty), \qquad \Psi = \mathrm{Re} \sum_j b_j s_j .
+\end{equation}
+
+\begin{theorem}\label{thm:4}
+(a) If $\Phi(t) \ge 0$ for all $t$, $\Phi \not\equiv 0$, and $\Psi \ge 0$, then $V(H) \ge V(1)$ implies $H \equiv 1$:
+every bit counts.
+(b) If $\Phi(t_0) < 0$ for some $t_0$, or $\Psi < 0$, then a causal garbling with $|H(i\omega)| < 1$ at all
+frequencies has $V(H) > V(1)$: the channel carries wasted bits.
+\end{theorem}
+
+\begin{proof}[Sketch]
+$g = 1 - \hat H$ is a positive-real function, so it has the Herglotz--Nevanlinna representation
+$g(s) = c s + \int_{[0,\infty)} 2s/(s^2+t^2)\,\rho(dt)$ with $c \ge 0$ and a positive measure $\rho$
+\cite{Akhiezer65}. Thus $V(1) - V(H) = c\Psi + 2\int \Phi(t)\,\rho(dt)$, which gives (a). For (b), the all-pass filter
+$H_\varepsilon(s) = (s^2 - \varepsilon s + t_0^2)/(s^2 + \varepsilon s + t_0^2)$ gives
+$V(H_\varepsilon) - V(1) = -2\varepsilon\Phi(t_0) + O(\varepsilon^2) > 0$, and $(1-\eta)H_\varepsilon$ with a small
+$\eta$ keeps the gain with $|H| < 1$. The full proof, with the case of zeros of $\Phi$, is in the repository with a
+check script (11 checks).
+\end{proof}
+
+The witness is an all-pass filter: it changes only the timing of the signal, not its content. If a pure change of
+timing raises the viability, the system reads the signal at the wrong time, and a small loss of content then costs
+nothing.
+
+Take the viability of the companion paper, $V(H) = \mathrm{Cov}\bigl((k * h * s)(t), s(t)\bigr)$, with a kernel $k$
+and a signal $s$.
+
+\begin{corollary}[calm signals]\label{cor:calm}
+There is a completely monotone signal for which the pathway $k$ carries wasted bits if and only if $\hat K(\lambda)$
+changes sign on $(0,\infty)$, that is, if $\hat K$ has a real zero in the right half plane.
+\end{corollary}
+
+\begin{corollary}[one oscillating mode]\label{cor:osc}
+For $C_s(\tau) = \sigma^2 e^{-\lambda|\tau|}\cos(\Omega\tau)$, put $\theta = \arctan(\Omega/\lambda)$ and let
+$\varphi$ be the phase of $\hat K(\lambda + i\Omega)$, with the sign chosen so that $V(1) > 0$. Every bit counts if
+and only if $|\varphi| < \pi/2 - \theta$.
+\end{corollary}
+
+Figure~\ref{fig:theory} shows both cases. For a pure delay $d$, $|\varphi| = \Omega d$, so every bit counts if and
+only if $d < (\pi/2 - \theta)/\Omega$: the pathway has a timing margin. For a linear system with simple poles, the
+residues of the frequency integral give the points $s_j$ and weights $b_j$ of Eq.~(\ref{eq:V}) in closed form.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_theory.pdf}
+\caption{(a) Corollary~\ref{cor:calm}. A kernel with no real zero (blue) uses every bit of every calm signal. A kernel
+with a real zero at $\lambda = 1$ (orange) wastes bits for some calm signal. (b) Corollary~\ref{cor:osc}. For one
+oscillating mode, every bit counts below the line $|\varphi| = 90^\circ - \theta$.}
+\label{fig:theory}
+\end{figure}
+
+\section{The sieve of BioModels}
+
+\textbf{Models and pathways.} We took the 1075 manually curated models of BioModels \cite{MalikSheriff20}, one fixed
+version of each, with SHA-256 checksums. A model enters if it loads in libroadrunner, has no events and no rate or
+algebraic rules, and has a stable steady state. We linearize it there: $A$ is the Jacobian, reduced by the
+conservation laws, and $b$ is the column of the input. Family~I (the main family) pairs each input signal species with each state species as the
+output. Family~II pairs each reaction, as an extra flux, with each state species. A pathway enters if it couples:
+$\max|\hat K| > 10^{-9}|c||b|/r$ on the real grid. Family~I has 4778 coupled pathways in 87 models. Family~II has
+459\,792 in 283 models.
+
+\textbf{The test.} $\hat K(\lambda) = c^\top(\lambda I - A)^{-1}b$ on the real grid $\lambda = r \cdot 10^x$,
+$x \in [-4,4]$ (2001 points), with $r$ the geometric mean of the eigenvalue moduli of $A$. We compute $\hat K$ in
+three ways (two linear solvers, and two difference steps for the Jacobian). A grid point counts if $|\hat K|$ is
+above a noise floor, $F = 10$ times the largest difference of the three. ``Calm~B'' if the counted points do not all
+have the same sign (Corollary~\ref{cor:calm}), ``calm~A'' otherwise.
+
+\textbf{Results.} In family~I, 25.9\,\% of the resolved pathways are calm~B, in 53 of 87 models
+(Fig.~\ref{fig:k1}). The number changes by at most one point with the noise floor ($F = 1$ to 100), without the
+flagged models, or with an exact Jacobian from the SBML file (11 of 4778 labels change, and the calm~B count goes
+from 1290 to 1293). In family~II, 13.9\,\% are calm~B, in 166 models. There the noise floor matters (29.8\,\% at
+$F = 1$), so we take family~II as secondary. About half of the pathways of family~I have a timing margin $M(1) < 1$:
+an oscillating signal slower than its decay rate already makes some bits useless (Corollary~\ref{cor:osc}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_k1.pdf}
+\caption{The fraction of calm~B pathways in each model of family~I with at least one resolved pathway (86 models,
+4730 resolved pathways, noise floor $F = 10$). Over all pathways, 25.9\,\% are calm~B.}
+\label{fig:k1}
+\end{figure}
+
+\textbf{What makes a pathway calm~B.} A real zero of $\hat K$ needs two contributions of opposite sign. In the graph
+of the Jacobian, 99.8\,\% of the resolved calm~B pathways of family~I have two paths of opposite sign from input to
+output: an incoherent feed-forward, in a wide sense. A lemma, from the Coates (Mason) formula, explains this.
+
+\begin{lemma}
+If all signed paths from the input to the output in the graph of the Jacobian have the same sign, and no part of the
+network off a path is unstable on its own, then $\hat K(\lambda)$ has one sign on $(0,\infty)$. In particular,
+negative feedback alone never gives calm~B.
+\end{lemma}
+
+No calm~B pathway in the data breaks the lemma. But incoherence is not enough: only 28\,\% of the incoherent
+pathways are calm~B. And 82\,\% of the calm~B pathways are in 14 models of metabolism, where many reactions share
+substrates. So the ``exception'' is common in models, but it sits mostly in metabolic networks, not in signalling
+cascades.
+
+\textbf{Linear systems.} In the linear systems of our companion paper on semantic information in linear Gaussian
+systems \cite{Beiro26b}, 1367 of the 1388 helpful systems are in case (a) and 21 in case (b). In the chemical networks
+of a second companion paper \cite{Beiro26c}, 397\,607 of the 428\,574 networks that enter are in case (a), 30\,876 in
+case (b), 73 at the boundary and 18 degenerate.
+
+\textbf{Swimmers (a model test).} For a run-reverse-flick swimmer the velocity autocovariance has a double pole and is
+not completely monotone. With the parameters of Taktikos et al.\ \cite{Taktikos13} and the kernel of \emph{E.~coli},
+\emph{Vibrio alginolyticus} uses every bit, with a margin of about 10\,\%. A pathway 1.84 times slower than that of
+\emph{E.~coli} (with a rotational diffusion of 0.2~rad$^2$/s) wastes bits: 18\,\% of them at 3 times, 80\,\% at 10
+times.
+
+\section{Seven data sets}
+
+A data test needs the sign structure of a measured response or of a measured signal. For a step input, the sign of
+$\hat K(\lambda)$ is the sign of the transform of the step response, $\hat R(\lambda) = \int_0^T e^{-\lambda t}
+r(t)\,dt$. We label a group of cells ``calm~B'' if $\hat R$ of the mean response changes sign on the grid in at least
+95\,\% of 200 bootstrap copies, ``calm~A'' if it has one sign in at least 95\,\%, and ``unresolved'' otherwise. Each
+test first ran on synthetic cells: the residuals of the real cells plus a known response with and without a sign
+change. Table~\ref{tab:data} gives the results.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth} Y Y Y@{}}
+\toprule
+Data (licence) & Test & Result & Why the test is weak \\
+\midrule
+\emph{E.~coli} kinase FRET, single cells \cite{MooreDryad} (CC0) & $\hat R(\lambda)$ of attractant steps, 6835 cells & 710 of 710 resolved groups calm~A. 0.52\,\% of the resolved cells calm~B & 4~s window, no slow adaptation \\
+ERK with light pulses at random times \cite{NaleczZenodo} (CC BY 4.0) & Real zeros of the fitted kernel & Calm~A in 5 of 6 files & The linear fit fails on held-out data \\
+Msn2 in yeast \cite{HansenZenodo} (CC BY 4.0) & Real zeros of the fitted kernel & No conclusion (artefacts in the kernels) & The linear fit fails \\
+NF-$\kappa$B after TNF, HeLa \cite{Ankers16,AnkersDryad} (CC0) & $\hat R(\lambda)$ & Mean calm~A in all phases of the cycle. 1 of 99 cells calm~B & Smoke test fails by one cell \\
+NF-$\kappa$B in macrophages, 5 ligands \cite{Guo25,GuoDryad} (CC0) & $\hat R(\lambda)$, 19 groups & 14 calm~A, 1 calm~B (a weak, slow response), 4 unresolved & No frames before the stimulus \\
+\emph{E.~coli} growth with ampicillin \cite{Kollerova24,KollerovaDryad} (CC0) & $\hat R(\lambda)$ of growth & 377 resolved cells calm~A, 8 calm~B. 79\,\% unresolved & Very noisy cells \\
+Walking flies in a smoke plume \cite{Demir20,DemirDryad} (CC0) & Is the signal completely monotone? & Upwind, crosswind and odor signals positive and decreasing (0.2 to 10~s) & Tests the signal only \\
+\bottomrule
+\end{tabularx}
+\caption{The seven data tests. ``Resolved'' means calm~A or calm~B. Each row has its own rules in the repository.}
+\label{tab:data}
+\end{table}
+
+\textbf{\emph{E.~coli} kinase.} The FRET signal of the kinase in single cells \cite{MooreDryad} gives 35 trials of
+10~s for each cell, with an attractant step after 5~s. The kinase falls in less than 1~s and stays below its baseline
+for the 4~s of the window, in every group. A false step in the 5~s before the true step, where the stimulus does not
+change, gives no calm~B group of 479. So the method does not make calm~B from noise or drift.
+
+\textbf{Flies.} Chen et al.\ predict navigation of bacteria, worms and flies from the flow of information between
+behaviour and environment \cite{ChenLeightonClarkEmonet26}. Flies cast across the wind, so we expected their signals
+to oscillate (Corollary~\ref{cor:osc}). They do not. In 12.3~h of 769 trajectories \cite{DemirDryad}, the
+autocovariance of the upwind velocity, of the crosswind velocity and of the odor signal stays positive and decreases
+from 0.2 to 10~s. Single flies do not hide an oscillation either: they have deep negative lobes less often than
+synthetic calm signals of the same lengths (33\,\% against 55\,\% below $-0.2$). The worm data of the same study have
+no licence, and we did not use them.
+
+\section{The rules that failed}
+
+We wrote the rules of each test, with a verdict, before its run, and we did not change a verdict after it. Some rules
+failed. Table~\ref{tab:fail} lists them with the reason that a check after the run found. Most failures come from the
+checks of the code (grids, tolerances, double precision), not from the labels. Two are different: a control of the
+kinase test was not a control, because the first value of the stimulus is wrong in two data files, and our guess for
+the flies was wrong.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth} Y Y@{}}
+\toprule
+Rule & What failed & Reason found after the run \\
+\midrule
+Jacobian check (K1) & 81\,\% of the models agree with roadrunner, the limit is 95\,\% & roadrunner stops in 29 models. Near-zero species and a difference step of $10^{-15}$ \\
+Integral check (K1) & 86\,\% of the points & Double precision. A log-scale integral repeats it \\
+Witness check (K1) & 5 points with label B & A coarse $\varepsilon$ grid \\
+Residue formula (K5) & Error $6.45\times10^{-4}$, limit $10^{-4}$ & The frequency grid of the reference \\
+Consequence in networks (K5) & 104 of 397\,607 networks of case (a) & The absolute tolerance of the reference solver \\
+Motif checks (K1-m) & 93.6\,\%, limit 95\,\% & Numerical \\
+Exact Jacobian (K1-r) & 91.4\,\%, limit 95\,\% & Species with $x \approx 0$ \\
+Integral identity (K1-r) & 16 points & 3 in a model with near-zero eigenvalues \\
+Closed form (swimmers) & One check & The grid of the check, not the labels \\
+SDP agreement (swimmers) & Did not agree & A memory window of 6~s is too short \\
+Linear fits (ERK, Msn2) & Held-out $R^2$ & The data are not linear enough \\
+Smoke tests (NF-$\kappa$B, growth) & By one cell, and by 0.07 points & Noise of single cells \\
+Kinase control (K2) & Not a control & A wrong stimulus value in two files \\
+\bottomrule
+\end{tabularx}
+\caption{The pre-registered rules that failed.}
+\label{tab:fail}
+\end{table}
+
+\section{Discussion}
+
+The theorem answers the question of the title in two parts. In models, ``every bit counts'' is not a law. One signal
+pathway in four of the curated models of BioModels has a real zero, and with some calm signal it carries bits that the
+viability does not use. The cause is almost always two paths of opposite sign, and most of these pathways are in
+models of metabolism. In data, we found almost no exception. Of the group means that we could test, only one (of
+19 in macrophages, at the lowest dose of one ligand) changes sign, and a few single cells do. The self-generated
+signals of walking flies are calm.
+
+The two parts do not contradict each other, for three reasons. First, the data tests are weak. A real zero can sit at
+a rate that the window does not see: the kinase test sees 4~s, and the adaptation of \emph{E.~coli} is slower. Second,
+single cells are noisy, and a small change of sign in a mean response needs many cells. Third, a real zero in a model
+of metabolism is not a statement about a signalling pathway of a living cell.
+
+A direct test is possible. It needs a step response long enough to see adaptation, or a white-noise input that gives
+the kernel at all rates. Then Corollary~\ref{cor:calm} gives a yes-or-no answer for each cell.
+
+\textbf{Limits.} Theorem~\ref{thm:4} is linear: a linear viability and a linear response around a steady state. The
+viability of the sieve is the covariance of the output with the signal, as in the companion paper. Another viability
+can give another answer. A model is a model, not a cell.
+
+\section*{Data and code}
+
+All code, the rules of each test with the date of their commit, the results and the checksums of all downloaded data
+are at \url{https://github.com/PepeDest/Beiro-Feat-Flutter-Big-ass-project}. The data sets are open, with the DOIs in
+the references.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

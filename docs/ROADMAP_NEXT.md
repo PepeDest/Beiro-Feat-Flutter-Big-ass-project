@@ -185,7 +185,7 @@ poi K7 se i dati sono aperti.
 | K1-e | Recuperare circa 100 dei modelli esclusi per eventi o regole di velocità, come famiglia nuova | giorni |
 | K1-o | Un setaccio per i modelli che oscillano (ritmo circadiano, ciclo cellulare, calcio) | settimane |
 | K1-p | **Il prezzo di un bit in ATP.** Con le energie libere di reazione di eQuilibrator, dare un costo in calore alle vie di K1 | settimane |
-| KP | **Un paper breve su K:** "una legge o un'eccezione". Teorema 4, K1n, K5, e le regole fallite dette chiaramente | settimane |
+| KP | **(bozza 1, `paper_k/`)** **Un paper breve su K:** "una legge o un'eccezione". Teorema 4, K1n, K5, e le regole fallite dette chiaramente | settimane |
 
 ## Fase 5. Continuare i paper J, D ed F
 
