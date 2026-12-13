@@ -127,6 +127,10 @@ K2 (chinasi di E. coli, Dryad nvx0k6dzz) fatto (`docs/K2.md`): nei 4 s dopo un g
 gruppi risolti sono "calm A", nessuno "calm B". Solo lo 0,52 % delle cellule risolte è "calm B". Il test è debole: la
 finestra di 4 s non vede l'adattamento lento. Post hoc: nei file 240202 il primo valore di `s` è sbagliato, quindi K2-0
 non è un vero controllo. Un falso gradino prima del gradino vero dà 0 gruppi "calm B" su 479.
+K7 (mosche nel fumo, Dryad 4j0zpc87z) fatto (`docs/K7.md`): la velocità controvento, quella trasversale e l'odore
+hanno un'autocovarianza positiva che scende con il ritardo (0,2-10 s). Quindi sono "calm-compatible", e K7-1 è
+"calm", contro la nostra previsione. Post hoc: anche le singole mosche non nascondono un'oscillazione. I dati dei
+vermi (figshare 21737303) non hanno licenza, e K7 non li usa.
 
 | # | Passo | Perché | Dimensione |
 |---|---|---|---|
@@ -153,7 +157,7 @@ aperti migliori che abbiamo trovato. Ho controllato titolo, licenza e dimensione
 | K4d | **(fatto)** **NF-κB nei macrofagi** | Dryad 8cz8w9h3d: 5 segnali a 3 dosi, ogni 5 minuti | CC0. Tutto è 11 GB, ma i file utili sono sotto 60 MB | Il confronto tra segnali diversi nella stessa via | medio |
 | K3 | **Batteri che vanno avanti e indietro** | Dryad 6t1g1jxfj: *Vibrio anguillarum* con impulsi di nutrienti ogni 3, 10, 33 o 100 s, e il nutriente che ogni cellula incontra | CC0, 426 MB | La previsione "E. coli usa ogni bit, un batterio che inverte può sprecarne". Le tracce sono corte (1,25 s): il test resta parziale | medio |
 | K2 | **(fatto)** **E. coli, chinasi** | Dryad nvx0k6dzz: FRET della chinasi in singole cellule dopo gradini noti | CC0, 251 MB | Il nucleo K̂(s) di ogni cellula. Non esistono dati aperti con chinasi e nuoto della stessa cellula: il test resta a metà | medio |
-| K7 | **Vermi e mosche (nuovo)** | I dati di Chen et al. 2026 (oltre 600 ore di vermi, 13 ore di mosche). Il loro GitHub (emonetlab/navigation-info-loop) dava 404 il 2026-12-13. I dati vengono da due paper: mosche, Demir et al. eLife 2020, Dryad 4j0zpc87z. Vermi, Chen et al. eLife 2023, figshare 21737303 | Controllato il 2026-12-13. Mosche: CC0, il file utile `ComplexPlumeNavigationPaperData.mat` è 1,75 GB (tutto il dataset 30,5 GB, quasi tutto video). Vermi: 1,29 GB (`Chen_flow_2022.zip`), e il record figshare non ha una licenza. Tutti e due sopra 1 GB: serve l'OK | La previsione: i batteri non sprecano bit, vermi e mosche possono. I loro segnali oscillano | alto, se i dati sono aperti |
+| K7 | **(fatto, solo mosche)** **Vermi e mosche (nuovo)** | I dati di Chen et al. 2026 (oltre 600 ore di vermi, 13 ore di mosche). Il loro GitHub (emonetlab/navigation-info-loop) dava 404 il 2026-12-13. I dati vengono da due paper: mosche, Demir et al. eLife 2020, Dryad 4j0zpc87z. Vermi, Chen et al. eLife 2023, figshare 21737303 | Controllato il 2026-12-13. Mosche: CC0, il file utile `ComplexPlumeNavigationPaperData.mat` è 1,75 GB (tutto il dataset 30,5 GB, quasi tutto video). Vermi: 1,29 GB (`Chen_flow_2022.zip`), e il record figshare non ha una licenza. Tutti e due sopra 1 GB: serve l'OK | La previsione: i batteri non sprecano bit, vermi e mosche possono. I loro segnali oscillano | alto, se i dati sono aperti |
 | K8 | **E. coli e antibiotico (nuovo)** | Dryad rr4xgxdbj: madre-macchina con ampicillina ripetuta e sopravvivenza di ogni cellula | CC0, 33 MB | Una sopravvivenza vera, misurata, per ogni cellula | medio |
 
 Dati che NON usiamo, o non ancora:
