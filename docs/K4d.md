@@ -79,3 +79,66 @@ that falls back below the start, so its mean is "calm B". LPS, Pam3CSK4 and CpG 
 is "calm A". poly(I:C) gives a slow, late response: "calm A". Most single cells are "unresolved".
 
 **Where it runs.** This PC, one process. The smoke test took less than a minute.
+
+## Results (run of 2026-12-13 on this PC)
+
+`python experiments/e52_k4d.py`. Output: `results/e52_k4d.json`.
+
+| Rule | Verdict | Numbers |
+|---|---|---|
+| K4d-s | pass | The mean label is right for kernel A ("calm A") and kernel B ("calm B"). Cells: A 86 right, 535 unresolved, 0 wrong. B 0 right, 593 unresolved, 28 wrong (the same as the smoke test) |
+| K4d-0 | pass | Both cross-fits give a mean label "calm A", not "calm B" (757: 76 cells, 783: 545 cells). No control cell is "calm B" |
+| K4d-2 | **unclear** | Top doses: TNF, LPS, Pam3CSK4 and CpG "calm A". poly(I:C) "unresolved" (the mean changes sign in 53 % of the copies) |
+
+**K4d-1, the mean label of each group (main grid; the wide grid gives the same labels).**
+
+| Ligand | Doses, low to high | Mean labels | Peak of the mean response |
+|---|---|---|---|
+| TNF | 0.1, 1, 10 ng/ml | A, A, A | 1.0 at 65 min (0.1 ng/ml), 2.7 to 2.8 at 20 min. At 8 h still 1.2 (1 and 10 ng/ml) |
+| LPS | 1, 3.3, 10, 33, 100 ng/ml | A, A, A, A, A | 2.4 to 4.5, at 25 to 105 min |
+| Pam3CSK4 | 10, 100, 1000 ng/ml | **B**, A, A | 0.85 at 180 min (10 ng/ml), 3.0 to 3.4 at 20 to 65 min |
+| CpG | 10, 33, 100, 333, 1000 nM | unresolved, A, A, A, A | no response at 10 nM (all values within ± 0.2), 2.1 to 4.1 at 55 to 105 min |
+| poly(I:C) | 10, 33, 100 µg/ml | unresolved, unresolved, unresolved | 1.6 to 2.3 at 95 to 110 min, a second rise after 6 h at 33 and 100 µg/ml |
+
+The cell labels: in each group 0 to 5 cells are "calm B". The fraction of "unresolved" cells goes from 9 %
+(LPS 100 ng/ml) to 98 % (Pam3CSK4 10 ng/ml).
+
+**K4d-3 (descriptive).** The label does not change with the dose for TNF and LPS. For Pam3CSK4 the lowest dose is
+"calm B" and the two higher doses are "calm A". For CpG the lowest dose has no response.
+
+**Sensitivity (descriptive).** With no drift correction, and with the baseline as the mean of the first two frames,
+the top-dose labels are the same: TNF, LPS, Pam3CSK4 and CpG "calm A", poly(I:C) "unresolved".
+
+**Against the expectations.** K4d-s and K4d-0 pass, as expected. K4d-2 is "unclear", not "ligands differ". We
+expected TNF to fall below the start and be "calm B". It does not: in these macrophages, TNF at 1 and 10 ng/ml gives
+a response that stays at about 1.2 for 8 h, and at 0.1 ng/ml the response falls back to about 0, not below it.
+
+### Post-hoc check (2026-12-13, NOT a pre-registered rule)
+
+Code: `experiments/posthoc_k4d.py`. Output: `results/e52_k4d_posthoc.json`.
+
+The only "calm B" mean (Pam3CSK4 10 ng/ml) and the "unresolved" poly(I:C) means start with a small dip below the first
+frame, then rise late. The raw mean of y(t) − y(0) for Pam3CSK4 10 ng/ml is −0.08 to −0.10 from 10 to 25 min. The
+controls also dip, but less: −0.02 to −0.04 in the same minutes. The label of Pam3CSK4 10 ng/ml stays "calm B" with no
+drift correction and with the two-frame baseline. So the sign change is in the raw data. It comes from an early dip
+before a slow, weak rise, not from a fall below the start after the peak.
+
+### What K4d says
+
+1. **In macrophages, the NF-κB step responses are "calm A"** for 14 of the 19 ligand-dose groups. The mean response
+   rises and stays above the start, or falls back to it. No group falls below the start after its peak.
+2. **The one "calm B" group is a weak, slow response** (Pam3CSK4 at the lowest dose): a small early dip, then a late
+   rise. poly(I:C), the slowest ligand (it signals through TRIF from the endosome), has the same shape, and its labels
+   are "unresolved".
+3. **So the ligands do not differ in the way we guessed.** The fast ligands (TNF, LPS, high-dose Pam3CSK4 and CpG)
+   are "calm A". The difference is between fast and slow responses, and it hangs on a dip of 0.1 or less.
+4. As in K4c and K8, one cell alone is too noisy for a label. The group means give the result.
+
+### Limits
+
+- There are no frames before the stimulus. The baseline is the first frame, so the early dip can also be a change in
+  the dish at the time of the stimulus. The controls show a smaller dip of the same kind.
+- Each group is its own experiment, and the controls come from two other experiments. The drift of a group can be
+  different from the drift of the controls.
+- The values are the authors' processed series (`time_series`), not the raw images.
+- No survival. K4d compares signals only.

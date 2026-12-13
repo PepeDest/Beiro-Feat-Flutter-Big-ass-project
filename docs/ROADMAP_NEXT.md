@@ -117,6 +117,9 @@ K1-m fatto (`docs/K1m.md`): il 99,8 % delle vie "calm B" risolte viene da due pe
 in avanti incoerente, in senso largo). La retroazione negativa da sola non dà mai "calm B": lo dice un lemma, e i
 dati non hanno eccezioni. Ma l'incoerenza non basta: solo il 28 % delle vie incoerenti è "calm B". L'82 % delle vie
 "calm B" è in 14 modelli del metabolismo. K1m-a e K1m-4 falliscono per motivi numerici (vedi i controlli post hoc).
+K4d (NF-κB nei macrofagi, Dryad 8cz8w9h3d) fatto (`docs/K4d.md`): 14 gruppi su 19 hanno la risposta media "calm A".
+Nessun gruppo scende sotto l'inizio dopo il picco. L'unico gruppo "calm B" è Pam3CSK4 alla dose più bassa: un piccolo calo
+all'inizio, poi una salita lenta. K4d-2 è "unclear": TNF, LPS, Pam3CSK4 e CpG "calm A", poly(I:C) "unresolved".
 
 | # | Passo | Perché | Dimensione |
 |---|---|---|---|
@@ -140,7 +143,7 @@ aperti migliori che abbiamo trovato. Ho controllato titolo, licenza e dimensione
 | K4a | **ERK con luce a caso** | Zenodo 7808385: impulsi di luce a tempi casuali su optoFGFR, risposta ERK in singole cellule | CC BY 4.0, 724 MB | Il nucleo K(t) di ogni cellula da un ingresso noto e casuale. Poi il test del Teorema 4 cellula per cellula | il più alto |
 | K4b | **Msn2 nel lievito** | Dryad 97vt8: impulsi di Msn2 con frequenza e ampiezza fissate, e l'espressione dei geni bersaglio. Più Zenodo 2755026 (ogni 2,5 minuti) | CC0, 37 MB, più CC BY 4.0, 311 MB | Ingresso controllato che pulsa: il caso B del teorema, su dati veri | alto |
 | K4c | **NF-κB e ciclo cellulare** | Dryad th18q: NF-κB ed E2F dopo TNF, con la durata del ciclo delle stesse cellule | CC0, 19 MB | Un esito della stessa cellula (quando si divide). È la cosa più vicina a una "sopravvivenza" | alto |
-| K4d | **NF-κB nei macrofagi** | Dryad 8cz8w9h3d: 5 segnali a 3 dosi, ogni 5 minuti | CC0. Tutto è 11 GB, ma i file utili sono sotto 60 MB | Il confronto tra segnali diversi nella stessa via | medio |
+| K4d | **(fatto)** **NF-κB nei macrofagi** | Dryad 8cz8w9h3d: 5 segnali a 3 dosi, ogni 5 minuti | CC0. Tutto è 11 GB, ma i file utili sono sotto 60 MB | Il confronto tra segnali diversi nella stessa via | medio |
 | K3 | **Batteri che vanno avanti e indietro** | Dryad 6t1g1jxfj: *Vibrio anguillarum* con impulsi di nutrienti ogni 3, 10, 33 o 100 s, e il nutriente che ogni cellula incontra | CC0, 426 MB | La previsione "E. coli usa ogni bit, un batterio che inverte può sprecarne". Le tracce sono corte (1,25 s): il test resta parziale | medio |
 | K2 | **E. coli, chinasi** | Dryad nvx0k6dzz: FRET della chinasi in singole cellule dopo gradini noti | CC0, 251 MB | Il nucleo K̂(s) di ogni cellula. Non esistono dati aperti con chinasi e nuoto della stessa cellula: il test resta a metà | medio |
 | K7 | **Vermi e mosche (nuovo)** | I dati di Chen et al. 2026 (oltre 600 ore di vermi, 13 ore di mosche) | da controllare | La previsione: i batteri non sprecano bit, vermi e mosche possono. I loro segnali oscillano | alto, se i dati sono aperti |

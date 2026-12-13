@@ -1,0 +1,167 @@
+{
+ "drift_0_60": [
+  0.0,
+  0.011,
+  -0.0155,
+  0.0047,
+  -0.0099,
+  0.0132,
+  -0.0342,
+  -0.0771,
+  -0.0676,
+  -0.0522,
+  -0.0588,
+  -0.0541,
+  -0.0794
+ ],
+ "Pam3CSK|x10": {
+  "n": 497,
+  "raw_0_60": [
+   0.0,
+   -0.0352,
+   -0.0835,
+   -0.0732,
+   -0.0962,
+   -0.076,
+   -0.0552,
+   0.0019,
+   -0.0056,
+   0.0572,
+   0.1113,
+   0.142,
+   0.1637
+  ],
+  "no_drift": {
+   "label": "calm B",
+   "frac_change": 1.0
+  },
+  "two_frames": {
+   "label": "calm B",
+   "frac_change": 1.0
+  },
+  "drift": {
+   "label": "calm B",
+   "frac_change": 1.0
+  }
+ },
+ "polyIC|x10": {
+  "n": 663,
+  "raw_0_60": [
+   0.0,
+   -0.0257,
+   -0.0239,
+   -0.0372,
+   -0.049,
+   -0.0641,
+   0.0385,
+   0.173,
+   0.2801,
+   0.401,
+   0.4918,
+   0.5557,
+   0.6139
+  ],
+  "no_drift": {
+   "label": "unresolved",
+   "frac_change": 0.745
+  },
+  "two_frames": {
+   "label": "unresolved",
+   "frac_change": 0.19
+  },
+  "drift": {
+   "label": "unresolved",
+   "frac_change": 0.635
+  }
+ },
+ "polyIC|x33": {
+  "n": 529,
+  "raw_0_60": [
+   0.0,
+   -0.0437,
+   -0.0225,
+   0.0099,
+   0.0186,
+   0.081,
+   0.1625,
+   0.2781,
+   0.3868,
+   0.5346,
+   0.6421,
+   0.7709,
+   1.0231
+  ],
+  "no_drift": {
+   "label": "unresolved",
+   "frac_change": 0.255
+  },
+  "two_frames": {
+   "label": "calm A",
+   "frac_change": 0.0
+  },
+  "drift": {
+   "label": "unresolved",
+   "frac_change": 0.175
+  }
+ },
+ "polyIC|x100": {
+  "n": 550,
+  "raw_0_60": [
+   0.0,
+   -0.0237,
+   -0.037,
+   -0.0582,
+   -0.056,
+   0.012,
+   0.1028,
+   0.263,
+   0.4177,
+   0.5315,
+   0.6283,
+   0.6844,
+   0.808
+  ],
+  "no_drift": {
+   "label": "unresolved",
+   "frac_change": 0.605
+  },
+  "two_frames": {
+   "label": "unresolved",
+   "frac_change": 0.105
+  },
+  "drift": {
+   "label": "unresolved",
+   "frac_change": 0.54
+  }
+ },
+ "none|x0": {
+  "n": 621,
+  "raw_0_60": [
+   0.0,
+   -0.0174,
+   -0.0354,
+   -0.0184,
+   -0.0402,
+   -0.0152,
+   -0.056,
+   -0.1066,
+   -0.1063,
+   -0.089,
+   -0.0782,
+   -0.09,
+   -0.0873
+  ],
+  "no_drift": {
+   "label": "unresolved",
+   "frac_change": 0.055
+  },
+  "two_frames": {
+   "label": "unresolved",
+   "frac_change": 0.295
+  },
+  "drift": {
+   "label": "unresolved",
+   "frac_change": 0.195
+  }
+ }
+}
