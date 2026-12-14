@@ -1,0 +1,94 @@
+{
+ "K1e_s": "pass",
+ "K1e_s2": "pass",
+ "K1e_c": {
+  "models": 32,
+  "passed": 30,
+  "verdict": "fail"
+ },
+ "K1e_1": {
+  "status": {
+   "ok": 75,
+   "rule4_unstable": 36,
+   "e_state_event": 42,
+   "rule3_negative": 8,
+   "rule2_steady_state": 107,
+   "rule1_load": 6,
+   "rule1_size": 3,
+   "e_compartment_rule": 4,
+   "timeout": 2
+  },
+  "by_type": {
+   "events": {
+    "status": {
+     "ok": 43,
+     "e_state_event": 26,
+     "rule2_steady_state": 39,
+     "rule4_unstable": 14,
+     "rule3_negative": 6,
+     "rule1_size": 1,
+     "rule1_load": 3
+    },
+    "famI_models": 6
+   },
+   "rates": {
+    "status": {
+     "rule4_unstable": 20,
+     "ok": 27,
+     "rule3_negative": 2,
+     "rule2_steady_state": 63,
+     "rule1_load": 1,
+     "e_compartment_rule": 2,
+     "rule1_size": 2
+    },
+    "famI_models": 6
+   },
+   "both": {
+    "status": {
+     "e_state_event": 16,
+     "rule4_unstable": 2,
+     "rule2_steady_state": 5,
+     "ok": 5,
+     "e_compartment_rule": 2,
+     "rule1_load": 2
+    },
+    "famI_models": 0
+   },
+   "null": {
+    "status": {
+     "timeout": 2
+    },
+    "famI_models": 0
+   }
+  },
+  "famI_models": 12,
+  "famI_pathways": 1556,
+  "famI_resolved": 1541,
+  "famI_noise": 15,
+  "famII": {
+   "pathways": 32587,
+   "noise": 373,
+   "frac_calm_B": 0.16691500589805675
+  },
+  "rhs_checks": 129
+ },
+ "K1e_2": {
+  "frac_K1e": 0.13562621674237507,
+  "frac_K1n": 0.25940803382663846,
+  "d": -0.12378181708426339,
+  "ci": [
+   -0.2534425557070701,
+   0.16420313077539825
+  ],
+  "models_K1e": 12,
+  "models_K1n": 86,
+  "verdict": "no difference"
+ },
+ "K1e_3": {
+  "frac_pooled": 0.22899059161218308,
+  "models": 98,
+  "models_with_calm_B": 62,
+  "resolved": 6271
+ },
+ "note": "a check failed: K1e-1 to K1e-3 are invalid"
+}

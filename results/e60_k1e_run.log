@@ -1,0 +1,316 @@
+K1-e models 283
+K1e-s pass K1e-s2 pass
+to do 283
+Error: CVODE Error: CV_CONV_FAILURE, Function: cvHandleFailure, Message: At t = 0 and h = 0, the corrector convergence test failed repeatedly or with |h| = hmin.
+Error: CVODE Error: CV_CONV_FAILURE, Function: cvHandleFailure, Message: At t = 0 and h = 0, the corrector convergence test failed repeatedly or with |h| = hmin.
+Error: CVODE Error: CV_CONV_FAILURE, Function: cvHandleFailure, Message: At t = 0 and h = 0, the corrector convergence test failed repeatedly or with |h| = hmin.
+BIOMD0000000006 rule4_unstable 2s
+BIOMD0000000007 e_state_event 2s
+BIOMD0000000001 ok 5s
+BIOMD0000000020 ok 1s
+BIOMD0000000047 rule3_negative 1s
+BIOMD0000000056 e_state_event 1s
+BIOMD0000000059 rule2_steady_state 1s
+BIOMD0000000077 ok 2s
+BIOMD0000000081 rule2_steady_state 2s
+BIOMD0000000087 e_state_event 1s
+BIOMD0000000088 rule2_steady_state 2s
+BIOMD0000000095 rule2_steady_state 2s
+BIOMD0000000096 rule4_unstable 2s
+BIOMD0000000097 rule4_unstable 1s
+BIOMD0000000104 rule2_steady_state 1s
+BIOMD0000000101 ok 2s
+BIOMD0000000109 rule3_negative 2s
+BIOMD0000000111 e_state_event 1s
+BIOMD0000000118 rule2_steady_state 1s
+BIOMD0000000117 ok 2s
+BIOMD0000000119 rule4_unstable 1s
+BIOMD0000000120 rule2_steady_state 1s
+BIOMD0000000121 ok 2s
+BIOMD0000000124 rule4_unstable 1s
+BIOMD0000000122 ok 3s
+BIOMD0000000125 ok 2s
+BIOMD0000000126 ok 2s
+BIOMD0000000127 e_state_event 1s
+BIOMD0000000128 rule2_steady_state 1s
+BIOMD0000000129 e_state_event 1s
+BIOMD0000000130 e_state_event 1s
+BIOMD0000000131 e_state_event 1s
+BIOMD0000000132 e_state_event 1s
+BIOMD0000000133 e_state_event 1s
+BIOMD0000000134 e_state_event 1s
+BIOMD0000000135 e_state_event 1s
+BIOMD0000000136 e_state_event 1s
+BIOMD0000000138 rule4_unstable 1s
+BIOMD0000000139 rule2_steady_state 2s
+BIOMD0000000140 rule2_steady_state 1s
+BIOMD0000000141 e_state_event 1s
+BIOMD0000000142 e_state_event 1s
+BIOMD0000000144 e_state_event 2s
+BIOMD0000000148 e_state_event 2s
+BIOMD0000000152 rule2_steady_state 2s
+BIOMD0000000149 ok 3s
+BIOMD0000000158 e_state_event 1s
+BIOMD0000000153 rule2_steady_state 3s
+BIOMD0000000186 rule3_negative 1s
+BIOMD0000000187 rule3_negative 1s
+BIOMD0000000188 rule2_steady_state 1s
+BIOMD0000000189 rule2_steady_state 1s
+BIOMD0000000190 ok 3s
+BIOMD0000000193 ok 2s
+BIOMD0000000195 e_state_event 1s
+BIOMD0000000194 ok 2s
+BIOMD0000000202 rule4_unstable 2s
+BIOMD0000000207 rule1_load 1s
+BIOMD0000000227 rule2_steady_state 2s
+BIOMD0000000232 ok 2s
+BIOMD0000000234 ok 1s
+BIOMD0000000238 ok 1s
+BIOMD0000000241 rule2_steady_state 1s
+BIOMD0000000235 rule1_size 4s
+BIOMD0000000244 rule2_steady_state 2s
+BIOMD0000000245 rule4_unstable 1s
+BIOMD0000000248 rule2_steady_state 1s
+BIOMD0000000252 ok 1s
+BIOMD0000000254 rule2_steady_state 1s
+BIOMD0000000256 e_state_event 1s
+BIOMD0000000265 e_state_event 1s
+BIOMD0000000274 rule2_steady_state 1s
+BIOMD0000000266 ok 2s
+BIOMD0000000276 rule2_steady_state 1s
+BIOMD0000000277 rule2_steady_state 1s
+BIOMD0000000278 rule2_steady_state 1s
+BIOMD0000000279 rule2_steady_state 1s
+BIOMD0000000280 rule4_unstable 1s
+BIOMD0000000281 rule2_steady_state 2s
+BIOMD0000000285 e_state_event 1s
+BIOMD0000000291 rule2_steady_state 1s
+BIOMD0000000297 e_state_event 1s
+BIOMD0000000287 ok 3s
+BIOMD0000000298 rule2_steady_state 1s
+BIOMD0000000299 rule2_steady_state 1s
+BIOMD0000000301 e_state_event 1s
+BIOMD0000000302 ok 1s
+BIOMD0000000304 rule2_steady_state 1s
+BIOMD0000000316 ok 2s
+BIOMD0000000317 ok 2s
+BIOMD0000000324 ok 1s
+BIOMD0000000318 ok 2s
+BIOMD0000000327 ok 2s
+BIOMD0000000330 rule2_steady_state 2s
+BIOMD0000000336 rule2_steady_state 1s
+BIOMD0000000331 rule2_steady_state 2s
+BIOMD0000000337 rule4_unstable 1s
+BIOMD0000000338 e_state_event 1s
+BIOMD0000000339 e_state_event 1s
+BIOMD0000000340 rule4_unstable 2s
+BIOMD0000000341 rule4_unstable 1s
+BIOMD0000000343 rule2_steady_state 1s
+BIOMD0000000344 e_state_event 1s
+BIOMD0000000342 ok 3s
+BIOMD0000000346 rule2_steady_state 1s
+BIOMD0000000345 ok 2s
+BIOMD0000000348 rule2_steady_state 1s
+BIOMD0000000349 rule2_steady_state 1s
+BIOMD0000000353 rule2_steady_state 2s
+BIOMD0000000367 ok 1s
+BIOMD0000000368 rule2_steady_state 1s
+BIOMD0000000356 ok 4s
+BIOMD0000000369 rule2_steady_state 1s
+BIOMD0000000371 rule2_steady_state 1s
+BIOMD0000000370 rule2_steady_state 2s
+BIOMD0000000372 rule2_steady_state 1s
+BIOMD0000000373 rule2_steady_state 2s
+BIOMD0000000374 rule2_steady_state 1s
+BIOMD0000000375 rule2_steady_state 1s
+BIOMD0000000376 rule2_steady_state 2s
+BIOMD0000000377 rule2_steady_state 1s
+BIOMD0000000379 rule2_steady_state 1s
+BIOMD0000000378 rule2_steady_state 3s
+BIOMD0000000381 ok 1s
+BIOMD0000000382 rule2_steady_state 1s
+BIOMD0000000400 rule2_steady_state 1s
+BIOMD0000000401 rule2_steady_state 1s
+BIOMD0000000402 rule2_steady_state 1s
+Error: CVODE Error: CV_CONV_FAILURE, Function: cvHandleFailure, Message: At t = 2639.53990536936 and h = 3.55196112692838e-06, the corrector convergence test failed repeatedly or with |h| = hmin.
+BIOMD0000000403 rule2_steady_state 1s
+BIOMD0000000408 rule2_steady_state 1s
+BIOMD0000000404 ok 3s
+BIOMD0000000422 rule2_steady_state 1s
+BIOMD0000000429 e_compartment_rule 1s
+BIOMD0000000436 e_state_event 1s
+BIOMD0000000437 e_state_event 1s
+BIOMD0000000439 rule2_steady_state 1s
+BIOMD0000000479 rule3_negative 2s
+BIOMD0000000480 rule2_steady_state 2s
+BIOMD0000000450 ok 6s
+BIOMD0000000481 rule2_steady_state 4s
+BIOMD0000000493 e_state_event 1s
+BIOMD0000000488 rule2_steady_state 2s
+BIOMD0000000494 rule2_steady_state 5s
+BIOMD0000000496 timeout 1801s
+BIOMD0000000499 rule2_steady_state 2s
+BIOMD0000000497 timeout 1800s
+BIOMD0000000508 rule2_steady_state 3s
+BIOMD0000000509 rule2_steady_state 2s
+BIOMD0000000521 rule2_steady_state 1s
+BIOMD0000000522 rule2_steady_state 1s
+BIOMD0000000527 rule1_size 1s
+BIOMD0000000533 rule2_steady_state 1s
+BIOMD0000000534 ok 5s
+BIOMD0000000535 ok 5s
+BIOMD0000000536 ok 5s
+BIOMD0000000538 ok 1s
+BIOMD0000000537 ok 5s
+Error: CVODE Error: CV_TOO_MUCH_WORK, Function: CVode, Message: At t = 15.1503104997796, mxstep steps taken before reaching tout.
+BIOMD0000000540 rule2_steady_state 1s
+Error: CVODE Error: CV_TOO_MUCH_WORK, Function: CVode, Message: At t = 15.1503104997796, mxstep steps taken before reaching tout.
+BIOMD0000000541 rule2_steady_state 2s
+BIOMD0000000542 rule2_steady_state 2s
+BIOMD0000000548 rule4_unstable 1s
+BIOMD0000000549 ok 1s
+BIOMD0000000550 ok 1s
+BIOMD0000000551 ok 1s
+Error: CVODE Error: CV_CONV_FAILURE, Function: cvHandleFailure, Message: At t = 0 and h = 0, the corrector convergence test failed repeatedly or with |h| = hmin.
+Error: CVODE Error: CV_CONV_FAILURE, Function: cvHandleFailure, Message: At t = 0 and h = 0, the corrector convergence test failed repeatedly or with |h| = hmin.
+Error: CVODE Error: CV_CONV_FAILURE, Function: cvHandleFailure, Message: At t = 0 and h = 0, the corrector convergence test failed repeatedly or with |h| = hmin.
+BIOMD0000000554 rule2_steady_state 2s
+BIOMD0000000556 rule2_steady_state 1s
+BIOMD0000000570 e_compartment_rule 1s
+BIOMD0000000563 ok 6s
+BIOMD0000000575 rule2_steady_state 3s
+BIOMD0000000571 ok 10s
+BIOMD0000000585 rule2_steady_state 1s
+Error: CVODE Error: CV_TOO_MUCH_WORK, Function: CVode, Message: At t = 0.00837835362705799, mxstep steps taken before reaching tout.
+BIOMD0000000578 rule2_steady_state 4s
+Error: CVODE Error: CV_TOO_MUCH_WORK, Function: CVode, Message: At t = 1296, mxstep steps taken before reaching tout.
+Error: CVODE Error: CV_ERR_FAILURE, Function: cvHandleFailure, Message: At t = 641.416138801802 and h = 4.72855131070376e-07, the error test failed repeatedly or with |h| = hmin.
+BIOMD0000000589 rule2_steady_state 2s
+BIOMD0000000597 ok 4s
+BIOMD0000000598 ok 4s
+BIOMD0000000601 ok 2s
+BIOMD0000000612 e_state_event 1s
+BIOMD0000000613 rule2_steady_state 2s
+BIOMD0000000618 rule2_steady_state 2s
+BIOMD0000000620 rule1_load 1s
+BIOMD0000000621 rule1_load 1s
+BIOMD0000000627 e_compartment_rule 1s
+BIOMD0000000628 e_state_event 2s
+BIOMD0000000632 ok 2s
+Error: CVODE Error: CV_CONV_FAILURE, Function: cvHandleFailure, Message: At t = 105.376630159749 and h = 6.77881710439019e-116, the corrector convergence test failed repeatedly or with |h| = hmin.
+BIOMD0000000634 rule2_steady_state 2s
+BIOMD0000000641 rule4_unstable 1s
+BIOMD0000000643 ok 1s
+BIOMD0000000642 ok 2s
+BIOMD0000000644 ok 1s
+BIOMD0000000645 ok 1s
+BIOMD0000000650 ok 1s
+BIOMD0000000659 e_state_event 1s
+BIOMD0000000665 rule2_steady_state 1s
+BIOMD0000000668 rule4_unstable 1s
+BIOMD0000000669 rule4_unstable 1s
+BIOMD0000000670 ok 1s
+BIOMD0000000671 rule2_steady_state 1s
+BIOMD0000000672 ok 1s
+BIOMD0000000675 e_state_event 1s
+BIOMD0000000674 rule3_negative 2s
+BIOMD0000000677 rule1_size 1s
+BIOMD0000000679 ok 1s
+BIOMD0000000680 ok 1s
+BIOMD0000000681 ok 1s
+BIOMD0000000682 rule2_steady_state 1s
+BIOMD0000000684 rule4_unstable 1s
+BIOMD0000000685 rule4_unstable 1s
+BIOMD0000000686 ok 1s
+BIOMD0000000693 ok 2s
+BIOMD0000000695 rule4_unstable 2s
+BIOMD0000000696 rule2_steady_state 2s
+BIOMD0000000699 ok 3s
+BIOMD0000000701 ok 4s
+BIOMD0000000702 ok 4s
+BIOMD0000000706 rule2_steady_state 2s
+BIOMD0000000711 e_state_event 1s
+BIOMD0000000718 e_state_event 1s
+BIOMD0000000727 e_state_event 1s
+BIOMD0000000734 ok 4s
+BIOMD0000000735 ok 4s
+BIOMD0000000740 rule2_steady_state 1s
+BIOMD0000000736 ok 3s
+BIOMD0000000789 rule2_steady_state 1s
+BIOMD0000000786 rule2_steady_state 2s
+BIOMD0000000791 rule4_unstable 1s
+BIOMD0000000806 rule4_unstable 1s
+BIOMD0000000794 rule2_steady_state 2s
+BIOMD0000000809 rule4_unstable 1s
+BIOMD0000000814 rule4_unstable 1s
+Error: CVODE Error: CV_CONV_FAILURE, Function: cvHandleFailure, Message: At t = 2204.56378275917 and h = 4.40931712649374e-12, the corrector convergence test failed repeatedly or with |h| = hmin.
+BIOMD0000000816 rule2_steady_state 1s
+BIOMD0000000817 rule4_unstable 1s
+Error: CVODE Error: CV_CONV_FAILURE, Function: cvHandleFailure, Message: At t = 709.698030719735 and h = 4.66557404587468e-07, the corrector convergence test failed repeatedly or with |h| = hmin.
+BIOMD0000000820 rule2_steady_state 1s
+BIOMD0000000818 ok 2s
+BIOMD0000000825 e_state_event 1s
+BIOMD0000000822 ok 2s
+BIOMD0000000828 ok 2s
+BIOMD0000000829 ok 3s
+BIOMD0000000836 rule4_unstable 1s
+BIOMD0000000856 e_compartment_rule 1s
+BIOMD0000000860 ok 2s
+BIOMD0000000862 ok 3s
+BIOMD0000000864 ok 2s
+BIOMD0000000834 ok 11s
+BIOMD0000000901 ok 1s
+BIOMD0000000918 rule3_negative 1s
+BIOMD0000000928 rule4_unstable 1s
+BIOMD0000000945 rule4_unstable 1s
+BIOMD0000000943 rule3_negative 2s
+BIOMD0000000946 rule2_steady_state 1s
+BIOMD0000000947 rule2_steady_state 1s
+BIOMD0000000950 rule4_unstable 1s
+BIOMD0000000955 rule2_steady_state 1s
+BIOMD0000000956 e_state_event 1s
+BIOMD0000000960 rule2_steady_state 2s
+BIOMD0000000963 rule4_unstable 1s
+BIOMD0000000965 rule2_steady_state 2s
+BIOMD0000000969 rule2_steady_state 2s
+Error: CVODE Error: CV_TOO_MUCH_WORK, Function: CVode, Message: At t = 0.810949158022134, mxstep steps taken before reaching tout.
+BIOMD0000000961 rule2_steady_state 6s
+BIOMD0000000971 rule2_steady_state 1s
+BIOMD0000000976 rule2_steady_state 1s
+BIOMD0000000975 rule4_unstable 2s
+BIOMD0000000978 rule4_unstable 1s
+BIOMD0000000981 rule2_steady_state 1s
+BIOMD0000000983 rule4_unstable 1s
+BIOMD0000000986 ok 2s
+BIOMD0000000994 rule1_load 2s
+BIOMD0000000995 rule1_load 2s
+BIOMD0000000996 rule1_load 2s
+BIOMD0000001019 rule4_unstable 1s
+BIOMD0000001006 ok 2s
+BIOMD0000001020 rule4_unstable 1s
+BIOMD0000001025 rule2_steady_state 1s
+BIOMD0000001027 rule2_steady_state 2s
+BIOMD0000001028 rule2_steady_state 2s
+BIOMD0000001029 rule2_steady_state 2s
+BIOMD0000001032 rule2_steady_state 1s
+BIOMD0000001039 rule2_steady_state 2s
+BIOMD0000001043 rule2_steady_state 1s
+BIOMD0000001044 e_state_event 1s
+BIOMD0000001059 e_state_event 1s
+BIOMD0000001072 e_state_event 1s
+BIOMD0000001079 rule4_unstable 1s
+BIOMD0000001080 rule4_unstable 1s
+Traceback (most recent call last):
+  File "C:\Users\Pietro Colombo\Desktop\frazbaro\variational_life\experiments\e60_k1e.py", line 466, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\Pietro Colombo\Desktop\frazbaro\variational_life\experiments\e60_k1e.py", line 462, in main
+    analyze()
+    ~~~~~~~^^
+  File "C:\Users\Pietro Colombo\Desktop\frazbaro\variational_life\experiments\e60_k1e.py", line 413, in analyze
+    famI_noise=sum(v[2] - v[0] for v in fe.values()), famII=famII_counts(OUT, "k1e_"),
+                                                            ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\Pietro Colombo\Desktop\frazbaro\variational_life\experiments\e59_k1x.py", line 61, in famII_counts
+    r = json.loads(p.read_text())["result"]
+        ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'result'

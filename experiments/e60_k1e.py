@@ -410,7 +410,7 @@ def analyze():
         s[r.get("status")] = s.get(r.get("status"), 0) + 1
     res["K1e_1"] = dict(status=st, by_type=by_type, famI_models=len(fe), famI_pathways=sum(v[2] for v in fe.values()),
                         famI_resolved=sum(v[0] for v in fe.values()),
-                        famI_noise=sum(v[2] - v[0] for v in fe.values()), famII=famII_counts(OUT, "k1e_"),
+                        famI_noise=sum(v[2] - v[0] for v in fe.values()), famII=famII_counts(OUT, "k1e_BIOMD"),
                         rhs_checks=len([c for c in rhs if c]))
     _, fn = per_model_k1n(K1N, "k1n_BIOMD")
     fn = {k: v for k, v in fn.items() if v[0] > 0}

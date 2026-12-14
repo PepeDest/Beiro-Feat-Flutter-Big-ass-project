@@ -182,7 +182,7 @@ poi K7 se i dati sono aperti.
 | K1-r | **(fatto)** Rifare K1b, K1c e K1d come regole scritte prima, con i metodi migliori dei controlli post hoc (un Jacobiano esatto dall'SBML, l'integrale in scala logaritmica, la griglia fine) | giorni |
 | K1-v | **(fatto, `docs/K1v.md`: con una spinta, 91 % "calm B")** Una seconda sopravvivenza (una varianza, come nel paper J) | giorni |
 | K1-x | Più modelli: i 1474 non curati di BioModels in SBML (vedi la sezione "Archivi di modelli") | giorni |
-| K1-e | Recuperare circa 100 dei modelli esclusi per eventi o regole di velocità, come famiglia nuova | giorni |
+| K1-e | **(fatto, `docs/K1e.md`: 75 modelli entrano, solo 12 con segnali; il controllo K1e-c fallisce, quindi i verdetti non valgono)** Recuperare circa 100 dei modelli esclusi per eventi o regole di velocità, come famiglia nuova | giorni |
 | K1-o | Un setaccio per i modelli che oscillano (ritmo circadiano, ciclo cellulare, calcio) | settimane |
 | K1-p | **Il prezzo di un bit in ATP.** Con le energie libere di reazione di eQuilibrator, dare un costo in calore alle vie di K1 | settimane |
 | KP | **(bozza 1, `paper_k/`)** **Un paper breve su K:** "una legge o un'eccezione". Teorema 4, K1n, K5, e le regole fallite dette chiaramente | settimane |

@@ -67,4 +67,68 @@ reactions (fixed: an empty stoichiometry).
 
 ## Results
 
-(After the run.)
+Run of 2026-12-14, 13:25 to 13:55, 2 workers. Code `experiments/e60_k1e.py`, output `cluster_out_k/k1e/` (not in
+git), verdicts `results/e60_k1e.json`, log `results/e60_k1e_run.log`. After the run, one code error in `analyze()`
+was fixed (it read the files of the checks as model files). The fix does not change a number.
+
+### Checks
+
+| # | Result | Verdict |
+|---|---|---|
+| K1e-s | The synthetic task of K1n | pass |
+| K1e-s2 | 20 of 20 models: the same A (difference 0) and the same input matrices | pass |
+| K1e-c | 30 of the 32 models with rate rules that enter pass (93.8 %, the rule asks for 95 %) | **fail** |
+
+**K1e-c fails, so K1e-1 to K1e-3 are "invalid".** The numbers below are descriptive only.
+
+**Post hoc (not a verdict):** the two models that fail are BIOMD0000000450 and BIOMD0000000550. In both, all
+compartments have the volume 1, so the unit error that K1e-c looks for cannot occur there. The failures come from the
+check itself:
+- BIOMD0000000450: the rate rule variables start close to a steady state, with rates of about 1e-3 and a fast
+  curvature. The three steps of the check are too long. A shorter step (1e-8 in time units) gives a ratio of 0.9994
+  between the simulation and the loader rates.
+- BIOMD0000000550: the rates at the initial state are about 1e-17, so they are rounding noise. The check compares
+  noise with noise.
+
+### K1e-1: what enters (descriptive, invalid)
+
+| Status | Events only (134) | Rates only (117) | Both (32) | All (283) |
+|---|---|---|---|---|
+| ok | 43 | 27 | 5 | **75** |
+| e_state_event | 26 | - | 16 | 42 |
+| e_compartment_rule | - | 2 | 2 | 4 |
+| rule1 (load, size) | 4 | 3 | 2 | 9 |
+| rule2_steady_state | 39 | 63 | 5 | 107 |
+| rule3_negative | 6 | 2 | - | 8 |
+| rule4_unstable | 14 | 20 | 2 | 36 |
+| timeout (1800 s) | | | | 2 |
+
+The 2 timeouts are BIOMD0000000496 and BIOMD0000000497. 75 models enter, close to the "about 100" of the quick test.
+Only 19 of them have family I (boundary species as inputs), and 12 of these have resolved pathways.
+
+- Family I: 1556 pathways, 1541 resolved, 15 "noise".
+- Family II: 32 587 pathways, 373 "noise", 16.7 % "calm B" among the resolved ones.
+
+### K1e-2: calm B in family I (descriptive, invalid)
+
+| | Fraction "calm B" | Models |
+|---|---|---|
+| K1-e | 13.6 % (209 of 1541) | 12 |
+| K1n | 25.9 % | 86 |
+| d | −12.4 points, 95 % CI [−25.3, +16.4] | |
+
+The rule gives "no difference", but the verdict is invalid. The CI is wide because one model has most of the
+pathways: BIOMD0000000571 has 1018 of the 1541 resolved pathways and 3.5 % "calm B". Without it, the fraction is
+33 % (173 of 523). Without BIOMD0000000450 (a K1e-c failure, 149 of its 322 pathways are "calm B"), the fraction is
+4.9 % (60 of 1219). With 12 models, K1-e cannot give a fraction of its own.
+
+### K1e-3: the two sets together (descriptive, invalid)
+
+98 models with family I, 6271 resolved pathways, 22.9 % "calm B". 62 of the 98 models have at least one "calm B"
+pathway.
+
+### What K1-e shows
+
+The new loader works: it gives the K1 numbers again on the K1 models (K1e-s2) and adds 75 models. But few of these
+models have signals in family I, so they cannot answer the question about "calm B". The check K1e-c, as written,
+was too strict for slow variables near a steady state and for rates at the rounding level.
