@@ -197,7 +197,7 @@ poi K7 se i dati sono aperti.
 | J13 | Un nuovo disegno per J4c (oggi non conclusivo) | settimane | cluster |
 | D3 | **(fatto, `docs/D3dt.md`: con Δt = 0,005 la soglia non sale, quindi il passo di tempo non è la causa)** Un calcolo mirato con v = 30 e Δt = 0,005, per provare la causa di D1c | ore | PC |
 | D2 | La variazione delle scelte aperte del modello di Rochester, dopo la loro risposta | settimane | cluster |
-| D8 | **(fatto in parte, `docs/D8.md`: Brand, Piñero, Exo-Daisy fatti; Ruzzante senza copia libera)** Controlli a informazione zero per altri lavori di informazione semantica (Brand 2024 e altri) | settimane | PC |
+| D8 | **(fatto, `docs/D8.md`: Brand, Ruzzante, Piñero, Exo-Daisy)** Controlli a informazione zero per altri lavori di informazione semantica (Brand 2024 e altri) | settimane | PC |
 | F1 | **(fatto, `docs/F1bias.md`: il controllo della copia fallisce, quindi i verdetti non valgono; tutti i numeri vanno nella direzione del paper F)** Il controllo dell'errore sistematico di CLD contro il numero di celle piene (i dati ci sono già) | ore | PC |
 
 ## Fase 6. Esperimenti di teoria su modelli (settimane)
