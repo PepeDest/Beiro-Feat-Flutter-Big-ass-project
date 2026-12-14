@@ -168,16 +168,20 @@ def analyze(res, E):
             for j, kk in enumerate((100, 200)):
                 V = {iv: float(d[str(iv)][1][:, j].mean()) for iv in INTERV}
                 # the smallest n with V_n >= 0.9 V_9 (the "receptors" of the paper)
-                n_min = min(n for n in range(10) if V[n] >= 0.9 * V[9])
+                n_min = min(n for n in range(10) if V[n] >= 0.9 * V[9])   # n = 9 always qualifies
                 boot = []
                 for _ in range(2000):
                     idx = rng.integers(0, E, E)
                     v9, vf, v0, vr = (d[str(iv)][1][idx, j].mean() for iv in (9, "f", 0, "replay"))
                     boot.append(((v0 - vf) / (v9 - vf) if v9 > vf else np.nan, (vr - vf) / (v9 - vf) if v9 > vf else np.nan))
                 boot = np.array(boot)
-                row[f"k{kk}"] = dict(V={str(a): b for a, b in V.items()}, n_min=n_min,
-                                     F_free_rw=[(V[0] - V["f"]) / (V[9] - V["f"])] + np.nanpercentile(boot[:, 0], [2.5, 97.5]).tolist(),
-                                     F_free_replay=[(V["replay"] - V["f"]) / (V[9] - V["f"])] + np.nanpercentile(boot[:, 1], [2.5, 97.5]).tolist(),
+                gain = V[9] - V["f"]
+                ff = lambda v: (v - V["f"]) / gain if gain > 0 else float("nan")   # no gain: F_free is not defined
+                pct = lambda col: (np.nanpercentile(boot[:, col], [2.5, 97.5]).tolist() if np.isfinite(boot[:, col]).any()
+                                   else [float("nan")] * 2)
+                row[f"k{kk}"] = dict(V={str(a): b for a, b in V.items()}, n_min=n_min, gain=gain,
+                                     F_free_rw=[ff(V[0])] + pct(0),
+                                     F_free_replay=[ff(V["replay"])] + pct(1),
                                      V9_largest=bool(all(V[9] + 2 * np.sqrt(V[9] * (1 - V[9]) / E) >= V[n] for n in range(9))),
                                      Vf_smallest=bool(all(V["f"] <= V[n] for n in range(10))))
             out[key] = row
@@ -203,6 +207,9 @@ def main():
             res[job] = (curve, A)
             print(job, f"V100 {curve[100]:.3f} V200 {curve[200]:.3f}" if not a.smoke else "", f"{time.time() - t0:.0f}s",
                   flush=True)
+    if not a.smoke:                                                  # the raw curves first, then the analysis
+        (OUT / "e66_d8_brand_curves.json").write_text(json.dumps(
+            {f"{r}_k{k}_{iv}": res[(r, k, iv)][0].tolist() for r, k, iv, _ in jobs}))
     out = analyze(res, E)
     out["curves"] = {f"{r}_k{k}_{iv}": res[(r, k, iv)][0].tolist() for r, k, iv, _ in jobs}
     out["seconds"] = time.time() - t0
