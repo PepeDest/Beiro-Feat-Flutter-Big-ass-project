@@ -192,7 +192,7 @@ poi K7 se i dati sono aperti.
 | # | Passo | Dimensione | Dove gira |
 |---|---|---|---|
 | J4 | Rendere relativa la tolleranza di `used_flow`, ricalcolare le 104 reti e le statistiche di J3. Poi controllare J4 e J4c | ore o giorni | PC |
-| J7 | L'esempio "S_Z/q_X = 500" con una tolleranza (tenere il 99 % del guadagno). Lo ha chiesto il referee | ore | PC |
+| J7 | **(fatto, `docs/J7.md`: con il 99 % del guadagno il rapporto resta 406, quindi il risultato non dipende dal vincolo esatto)** L'esempio "S_Z/q_X = 500" con una tolleranza (tenere il 99 % del guadagno). Lo ha chiesto il referee | ore | PC |
 | J8 | Il numero di condizione di S su tutte le reti di J3 (il referee: q_X può sbagliare del 15 %) | giorni | cluster |
 | J13 | Un nuovo disegno per J4c (oggi non conclusivo) | settimane | cluster |
 | D3 | Un calcolo mirato con v = 30 e Δt = 0,005, per provare la causa di D1c | ore | PC |

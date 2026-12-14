@@ -135,9 +135,12 @@ $[10^{-3},10^{3}]$) broke it from every start. The best system has a slow enviro
 fast sensor. There, $\SZ$ equals the full transfer entropy rate, 0.4995 nats per unit time, while
 $q_X=l_X=0.001$. So $\SZ/q_X = 500$, at the edge of the search box. The gain in viability at this point is only
 $2\times10^{-9}$ of the variance, but the definition asks for $V(H)\ge V(1)$ exactly, so even this small gain needs the
-whole channel. The ratio 500 therefore depends on the exact constraint: with a tolerance (for example, keep 99\,\% of
-the gain), a much weaker channel would do. We did not test the tolerance. The negative result needs only one thing:
-the definition as written has no general bound by the heat.
+whole channel. We tested a tolerance: $\SZ^{\alpha}$ is the smallest channel that keeps a part $\alpha$ of the gain,
+$V(H)-V(0)\ge\alpha\,(V(1)-V(0))$. At this point, $\SZ^{0.99}/q_X=28$ and $\SZ^{0.9}/q_X=2.4$. But the same
+search with the objective $\SZ^{0.99}/q_X$ again breaks the bound from every start, with a best ratio of 406 (the
+same system with a slower sensor, $q_X=10^{-5}$). Its gain is again $2\times10^{-9}$ of the variance. So a relative
+tolerance does not give a bound by the heat. Such a bound would need a lower limit on the absolute gain, which we did
+not test. In the 2400 random systems, no system has $\SZ^{0.99}>q_X$.
 
 \textbf{The mechanism.} A slow environment and a precise sensor make the transfer entropy large. But the dynamics of
 the agent make little new correlation with $h$, so the learning rate is small. The second law prices the learning
