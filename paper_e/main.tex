@@ -304,7 +304,11 @@ decay rate, and two rates with a slow part at 0.05\,s$^{-1}$), the check that we
 60 cases. The cause is the estimator: it subtracted the mean of $Y$ and $v$ in each run, which has a bias of order
 $1/T$. With the unbiased estimator $\overline{Yv}$ (the mean of $v$ is zero), a check after the data passes in all 60
 cases, at most 0.70 of the tolerance. With two decay rates the weights $\mathrm{Cov}(Y,s_j)$ stayed positive at all
-gradients, so every bit counts there too.
+gradients, so every bit counts there too. The exact information rate of this receptor, from path weight sampling \cite{Reinhardt23}
+with $2000$ particles (rules in \texttt{docs/E6.md}, E6b), is 0.91, 0.73 and 0.42 of the linear Gaussian rate at
+$g=2$, 4 and 8\,mm$^{-1}$, the same factors as the drift. The three checks fixed before the run passed (the linear
+limit, the linear model at $g=4$\,mm$^{-1}$, and four times more particles). By Corollary~\ref{cor:nonlinear} these
+rates are also the semantic information.
 
 \textbf{Where the information is lost.} Mattingly et al.\ found that internal noise loses about two orders of magnitude
 of information before the kinase \cite{Mattingly26}, and Endres asks whether cells squander information
@@ -393,7 +397,7 @@ that $\mathcal V(1)<0$ at $\Omega/\lambda=6.6$ and 10 is a check after the data.
 \texttt{e39\_e\_causal.py} and \texttt{e40\_e\_exact.py}. Results: \texttt{results/e30\_*}, \texttt{e39\_*},
 \texttt{e40\_*}, \texttt{e47\_*}. Section~\ref{sec:beyond}: rules in \texttt{docs/E6.md}, \texttt{E7.md} and
 \texttt{E8.md}, each committed before its run, code \texttt{experiments/e69\_e6\_nonlinear.py},
-\texttt{e70\_e7\_stages.py} and \texttt{e71\_e8\_prices.py}. The estimator check of E6 and the correction of the
+\texttt{e70\_e7\_stages.py}, \texttt{e71\_e8\_prices.py} and \texttt{e72\_e6b\_pws.py}. The estimator check of E6 and the correction of the
 bound of E7 are after the data (\texttt{experiments/e69b\_e6\_estimator\_posthoc.py}, \texttt{e70b\_e7\_bound\_fix.py}). A permanent archive with a DOI will follow before journal
 submission.
 

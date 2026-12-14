@@ -202,7 +202,7 @@ poi K7 se i dati sono aperti.
 
 ## Fase 6. Esperimenti di teoria su modelli (settimane)
 
-- **(fatto, `docs/E6.md`: con un segnale gaussiano ogni bit conta anche per un recettore non lineare, Proposizione 5; il controllo E6-s fallisce per uno stimatore distorto, il controllo post hoc passa)** **Ogni bit conta, oltre il caso lineare.** Il modello dettagliato del recettore di E. coli, con il metodo esatto PWS
+- **(fatto, `docs/E6.md`: con un segnale gaussiano ogni bit conta anche per un recettore non lineare, Proposizione 5; il controllo E6-s fallisce per uno stimatore distorto, il controllo post hoc passa; E6b con PWS: i bit calano come il moto, 0,42 del lineare a 8 mm⁻¹)** **Ogni bit conta, oltre il caso lineare.** Il modello dettagliato del recettore di E. coli, con il metodo esatto PWS
   (path weight sampling). Un filtro causale tiene il moto con meno informazione quando la non linearità conta?
 - **(fatto, `docs/E7.md`: CheY-P passa il 95 % dei bit della chinasi, un motore il 42 %; nessuno stadio spreca i suoi bit, ma ogni stadio arriva a circa 0,5 del limite, dopo la correzione del limite)** **Dove si perde l'informazione "sprecata".** Applicare il teorema a ogni stadio: recettore, chinasi, CheY-P, motore.
   Risponde al dibattito "E. coli è bravo nella chemiotassi?" (Mattingly 2026, Endres 2026).
