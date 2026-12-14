@@ -206,7 +206,7 @@ poi K7 se i dati sono aperti.
   (path weight sampling). Un filtro causale tiene il moto con meno informazione quando la non linearità conta?
 - **(fatto, `docs/E7.md`: CheY-P passa il 95 % dei bit della chinasi, un motore il 42 %; nessuno stadio spreca i suoi bit, ma ogni stadio arriva a circa 0,4 del limite)** **Dove si perde l'informazione "sprecata".** Applicare il teorema a ogni stadio: recettore, chinasi, CheY-P, motore.
   Risponde al dibattito "E. coli è bravo nella chemiotassi?" (Mattingly 2026, Endres 2026).
-- **Bit con prezzi diversi.** Ripetere l'ottimo con perdita δ, dove ogni bit costa la sua potenza chimica (come in
+- **(fatto, `docs/E8.md`: con prezzi diversi il filtro più economico risparmia fino al 56 % più di un guadagno semplice; con un prezzo piatto ogni bit vale circa lo stesso)** **Bit con prezzi diversi.** Ripetere l'ottimo con perdita δ, dove ogni bit costa la sua potenza chimica (come in
   Tjalma 2023).
 
 ## Archivi di modelli e di parametri
