@@ -47,7 +47,7 @@ paths of opposite sign) is a common motif. This is a guess.
 
 ## Results
 
-Run of 2026-12-14, 3 workers (from 13:30 on 4 cores), 972 of 974 models in about 1 h. Output `cluster_out_k/k1x/`
+Run of 2026-12-14, 3 workers: 972 of 974 models from 11:45 to 11:59. Output `cluster_out_k/k1x/`
 (not in git), verdicts `results/e59_k1x.json`, logs `results/e59_k1x_run.log` and `results/e59_k1x_rerun.log`.
 
 **Two models did not stop (post hoc).** MODEL1807190001 and MODEL1910020002 ran for more than 4 h (every other model
