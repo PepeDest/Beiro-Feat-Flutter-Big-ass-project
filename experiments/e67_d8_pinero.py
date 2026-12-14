@@ -28,6 +28,7 @@ def pi_joint(c):
     p = {("w", "w"): P_W * P_W + c, ("w", "s"): P_W * p_s - c, ("s", "w"): P_W * p_s - c, ("s", "s"): p_s * p_s + c}
     m = np.array([[p[("w", "w")] / ETA_6W, p[("w", "s")] / ETA_6W],      # r = 6 wins in w
                   [p[("s", "w")] / ETA_3S, p[("s", "s")] / ETA_3S]])     # r = 3 wins in s
+    m = np.where(np.abs(m) < 1e-15, 0.0, m)            # p_ss = 0 at c = -0.1225 (rounding gives -1e-17)
     return m / m.sum(), p
 
 
@@ -36,7 +37,8 @@ def quantities(c):
     pr = pi.sum(axis=1)                                 # pi_r
     py = pi.sum(axis=0)                                 # pi_y
     H = float(-(pr * np.log(pr)).sum())
-    I = float((pi * np.log(pi / (pr[:, None] * py[None, :]))).sum())
+    with np.errstate(divide="ignore", invalid="ignore"):
+        I = float(np.where(pi > 0, pi * np.log(pi / (pr[:, None] * py[None, :])), 0.0).sum())   # 0 ln 0 = 0
     pi_r_given_y = pi / py[None, :]
     F = (np.log(2) - H) / (np.log(2) - H + I)
     theta = PHI / (MU * ETA_3S)
