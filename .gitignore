@@ -31,3 +31,4 @@ cluster/data/biomodels_noncurated/
 # files that the work does not need any more (see DATA.md)
 archive/
 data_open/
+.venv_eq/
