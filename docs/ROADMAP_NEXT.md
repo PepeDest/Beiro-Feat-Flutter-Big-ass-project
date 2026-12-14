@@ -95,7 +95,7 @@ dalla tolleranza di `used_flow` (passo J4). J4 fatto il 2026-12-11 (`docs/J.md`,
 T3 fatto il 2026-12-12 (`docs/T3.md`): il programma SDP ritrova l'ottimo esatto del paper E entro l'1,7 % e il
 margine del Corollario 4.2. Sopra il margine misura quanti bit sono sprecati (22 % a 1,2 volte il margine). Per le
 oscillazioni veloci serve un passo fine: con Δ = 1/6 s e Δ = 0,1 s lo spreco a Ω/λ = 10 è 90 % e 91 % (T3e, N = 200).
-T4 e T5 non sono iniziati.
+T4 e T5 sono fatti (2026-12-14).
 
 **Fase 3, stato al 2026-12-12:** K4a (ERK) e K4b (Msn2) fatti (`docs/K4.md`). In tutti e due il controllo sintetico
 passa e il controllo del fit lineare fallisce. ERK: il nucleo medio non ha zeri reali ("calm A") in 5 file su 6.
@@ -137,8 +137,8 @@ vermi (figshare 21737303) non hanno licenza, e K7 non li usa.
 | T1 | Scrivere il Teorema 4 come `PROOFS.md` con uno script di controllo. Chiudere il caso al bordo (min Φ = 0 o Ψ = 0) | Il paper E, il paper J e tutto K ne dipendono | giorni |
 | T2 | **Test esatto con la matrice di Pick** al posto della griglia in K1 e K5 | Toglie gli errori di tolleranza di K5f e dà un certificato esatto per ogni via | giorni |
 | T3 | Scrivere il problema causale del paper E come il problema SDP di Tanaka, con la sopravvivenza come costo | È la risposta più forte al rischio di "già fatto" (vedi sotto). Dà risultati esatti per sistemi con più variabili | settimane |
-| T4 | Un prezzo più stretto per U_C (con la disuguaglianza di Matsumoto, Sasa e Dechant) | Oggi U_C è lo 0,2-3 % del calore: il limite è largo | settimane |
-| T5 | Dimostrare U_C ≤ σ_chem (vale in 381 778 reti su 381 778, ma non è dimostrato) | Rafforza il paper J | settimane |
+| T4 | **(fatto, `docs/T4.md`: verdetto "invalid" per 11 reti rigide; il prezzo scende di 4-5 volte in J1, di 1,7 in J3)** Un prezzo più stretto per U_C (con la disuguaglianza di Matsumoto, Sasa e Dechant) | Oggi U_C è lo 0,2-3 % del calore: il limite è largo | settimane |
+| T5 | **(fatto, `docs/T5.md`: è falso in generale, 65 controesempi su 2000 reti in equilibrio)** Dimostrare U_C ≤ σ_chem (vale in 381 778 reti su 381 778, ma non è dimostrato) | Rafforza il paper J | settimane |
 
 **Il rischio di "già fatto".** Il lavoro più vicino è la teoria del controllo "rate-cost" (Tanaka 2018, Kostina 2019).
 Un referee può dire che il nostro ottimo con perdita δ è un caso speciale. Le nostre differenze: un canale fisso, un tasso
@@ -180,7 +180,7 @@ poi K7 se i dati sono aperti.
 |---|---|---|
 | K1-m | **(fatto)** **Guardare le 1290 vie "calm B" della famiglia I.** Quali circuiti sono? Anticipo in avanti incoerente, adattamento, retroazione negativa? È il contenuto biologico di K1, e nessuno lo ha ancora guardato | giorni |
 | K1-r | **(fatto)** Rifare K1b, K1c e K1d come regole scritte prima, con i metodi migliori dei controlli post hoc (un Jacobiano esatto dall'SBML, l'integrale in scala logaritmica, la griglia fine) | giorni |
-| K1-v | Una seconda sopravvivenza (una varianza, come nel paper J) | giorni |
+| K1-v | **(fatto, `docs/K1v.md`: con una spinta, 91 % "calm B")** Una seconda sopravvivenza (una varianza, come nel paper J) | giorni |
 | K1-x | Più modelli: i 1474 non curati di BioModels in SBML (vedi la sezione "Archivi di modelli") | giorni |
 | K1-e | Recuperare circa 100 dei modelli esclusi per eventi o regole di velocità, come famiglia nuova | giorni |
 | K1-o | Un setaccio per i modelli che oscillano (ritmo circadiano, ciclo cellulare, calcio) | settimane |
