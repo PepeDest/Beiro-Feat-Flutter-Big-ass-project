@@ -39,4 +39,22 @@ the fall of η̂_c with the speed in D1 comes mostly from the time step.
 
 ## Results
 
-(After the run.)
+Run of 2026-12-14, 14:25 to 16:08, 2 workers. Output `cluster_out_k/d3dt/` (not in git), verdicts
+`results/e63_d3dt.json`, log `results/e63_d3dt_run.log`. No run reached the time limit.
+
+| # | Result | Verdict |
+|---|---|---|
+| D3dt-s | 30 of 30 times of life equal | pass |
+| D3dt-1 | η̂_c = **0.0637 [0.0621, 0.0654]** at Δt = 0.005, against 0.0663 [0.0654, 0.0669] at Δt = 0.02. The two CIs touch at one point of the fit grid (0.0654). 0.0804 is not in the new CI. v = 5 gave 0.090 | **dt is not the cause** |
+
+**Descriptive (not a rule):** the viability at η = 0 falls from 49.0 (Δt = 0.02) to 38.2 (Δt = 0.005). The time step
+changes the length of life by 22 %, but not the threshold.
+
+### What D3dt shows
+
+1. A time step 4 times smaller does not move the threshold up at v = 30. The new value is a little lower. So the fall
+   of η̂_c with the speed (D1c) does not come from the coarse step.
+2. The other possible causes stay open: the open choices of the model (the walls, the fuel cap) and the speed itself
+   (a fast agent reaches more resources after a wrong turn).
+3. The viability depends on the time step (22 % at η = 0). We did not test why. So the discrete model of Sowinski23
+   at Δt = 0.02 is not close to a continuous model, and the published viabilities depend on Δt.

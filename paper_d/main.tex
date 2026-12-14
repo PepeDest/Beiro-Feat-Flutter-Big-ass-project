@@ -184,12 +184,14 @@ $\eta_c$ it falls faster than Eq.~(9) allows (at $\eta=0.080$, $V$ has fallen by
 two-segment fit therefore puts the break below Eq.~(4). The peak of the smoothed derivative, a second descriptive
 estimator, gives 0.0915.
 
-\textbf{Possible causes (not tested).} (1) The open choices of Table~\ref{tab:choices}: the wall rule, the fuel cap,
+\textbf{Possible causes.} (1) The open choices of Table~\ref{tab:choices}: the wall rule, the fuel cap,
 the integration scheme, the jump rule and the degree law of the scale-free graph. (2) The discrete step of the forager:
-at $v=30$ one step moves $v\Delta t=0.6$, which is 60\,\% of the harvest radius $r$. A geometric threshold assumes a
-continuous path, so a coarse step can give a threshold that depends on the speed, as in rule D1c. Our rebuild has the
+at $v=30$ one step moves $v\Delta t=0.6$, which is 60\,\% of the harvest radius $r$. We tested this cause after the
+run: at $v=30$ with $\Delta t=0.005$ (2000 runs for each $\eta$ in $[0,0.15)$), $\hat\eta_c=0.0637$ $[0.0621,0.0654]$,
+against 0.0663 $[0.0654,0.0669]$ at $\Delta t=0.02$. So the step does not explain the fall of $\hat\eta_c$ with the
+speed. The smaller step lowers the viability at $\eta=0$ from 49.0 to 38.2. Our rebuild has the
 target lock of Ref.~\cite{Sowinski23} (Sec.~\ref{sec:models}), so the noise is not drawn again at each step. We did not
-run a sweep over these choices. We cannot separate their effects without the code of the authors, and we do not claim
+run a sweep over the choices of (1). We cannot separate their effects without the code of the authors, and we do not claim
 that the published numbers are wrong.
 
 \section{Discussion}

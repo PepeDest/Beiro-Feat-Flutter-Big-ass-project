@@ -195,7 +195,7 @@ poi K7 se i dati sono aperti.
 | J7 | **(fatto, `docs/J7.md`: con il 99 % del guadagno il rapporto resta 406, quindi il risultato non dipende dal vincolo esatto)** L'esempio "S_Z/q_X = 500" con una tolleranza (tenere il 99 % del guadagno). Lo ha chiesto il referee | ore | PC |
 | J8 | Il numero di condizione di S su tutte le reti di J3 (il referee: q_X può sbagliare del 15 %) | giorni | cluster |
 | J13 | Un nuovo disegno per J4c (oggi non conclusivo) | settimane | cluster |
-| D3 | Un calcolo mirato con v = 30 e Δt = 0,005, per provare la causa di D1c | ore | PC |
+| D3 | **(fatto, `docs/D3dt.md`: con Δt = 0,005 la soglia non sale, quindi il passo di tempo non è la causa)** Un calcolo mirato con v = 30 e Δt = 0,005, per provare la causa di D1c | ore | PC |
 | D2 | La variazione delle scelte aperte del modello di Rochester, dopo la loro risposta | settimane | cluster |
 | D8 | Controlli a informazione zero per altri lavori di informazione semantica (Brand 2024 e altri) | settimane | PC |
 | F1 | Il controllo dell'errore sistematico di CLD contro il numero di celle piene (i dati ci sono già) | ore | PC |

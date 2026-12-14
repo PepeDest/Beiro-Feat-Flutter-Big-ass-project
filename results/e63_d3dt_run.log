@@ -1,0 +1,133 @@
+check {'equal': True, 'n': 30, 'verdict': 'pass'}
+1 167s total 168s
+0 167s total 169s
+3 162s total 330s
+2 165s total 333s
+5 161s total 494s
+4 167s total 498s
+6 162s total 656s
+7 160s total 658s
+8 166s total 822s
+9 170s total 828s
+10 160s total 982s
+11 162s total 990s
+12 167s total 1149s
+13 162s total 1153s
+14 201s total 1349s
+15 210s total 1362s
+16 179s total 1528s
+17 180s total 1542s
+18 171s total 1699s
+19 173s total 1715s
+20 191s total 1890s
+21 186s total 1902s
+22 202s total 2092s
+23 204s total 2106s
+24 205s total 2297s
+25 202s total 2307s
+26 186s total 2483s
+27 177s total 2484s
+29 173s total 2657s
+28 176s total 2659s
+30 164s total 2821s
+31 166s total 2825s
+32 162s total 2983s
+33 158s total 2983s
+35 162s total 3145s
+34 164s total 3147s
+36 160s total 3306s
+37 169s total 3316s
+38 161s total 3466s
+39 161s total 3477s
+40 160s total 3626s
+41 164s total 3641s
+42 160s total 3786s
+43 156s total 3797s
+44 163s total 3949s
+45 160s total 3957s
+46 161s total 4110s
+47 158s total 4114s
+48 156s total 4266s
+49 156s total 4271s
+51 155s total 4426s
+50 162s total 4428s
+52 160s total 4586s
+53 160s total 4588s
+55 149s total 4736s
+54 158s total 4743s
+56 138s total 4874s
+57 132s total 4875s
+59 123s total 4998s
+58 129s total 5003s
+60 113s total 5111s
+61 108s total 5111s
+63 101s total 5212s
+62 104s total 5215s
+65 89s total 5304s
+64 96s total 5308s
+66 85s total 5389s
+67 85s total 5392s
+68 83s total 5472s
+69 80s total 5472s
+71 76s total 5548s
+70 78s total 5550s
+72 73s total 5621s
+73 72s total 5623s
+75 67s total 5690s
+74 69s total 5691s
+76 66s total 5756s
+77 66s total 5757s
+79 61s total 5818s
+78 62s total 5818s
+81 57s total 5875s
+80 57s total 5875s
+82 56s total 5931s
+83 56s total 5932s
+85 53s total 5985s
+84 54s total 5986s
+87 51s total 6036s
+86 52s total 6037s
+89 49s total 6085s
+88 50s total 6086s
+90 47s total 6132s
+91 48s total 6134s
+93 44s total 6178s
+92 46s total 6178s
+95 42s total 6221s
+94 44s total 6222s
+96 42s total 6263s
+97 43s total 6264s
+98 41s total 6304s
+99 40s total 6304s
+{
+ "D3dt_s": "pass",
+ "D3dt_1": {
+  "eta_c_hat": 0.0636636060100167,
+  "ci": [
+   0.06209698996655518,
+   0.06543311036789297
+  ],
+  "n_eta": 100,
+  "runs": 2000,
+  "V_eta0": 38.23190499999948,
+  "censored": 0,
+  "old_dt002": {
+   "eta_c_hat": 0.0662804674457429,
+   "ci": [
+    0.06543311036789297,
+    0.0668628762541806
+   ],
+   "V_eta0": 49.021796000000776
+  },
+  "v5_dt002": {
+   "eta_c_hat": 0.09007011686143572,
+   "ci": [
+    0.0816371237458194,
+    0.10165384615384615
+   ]
+  },
+  "eq4": 0.08043062325516624,
+  "contains_eq4": false,
+  "verdict": "dt is not the cause"
+ }
+}
