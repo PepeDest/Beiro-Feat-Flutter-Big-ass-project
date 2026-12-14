@@ -204,7 +204,7 @@ poi K7 se i dati sono aperti.
 
 - **(fatto, `docs/E6.md`: con un segnale gaussiano ogni bit conta anche per un recettore non lineare, Proposizione 5; il controllo E6-s fallisce per uno stimatore distorto, il controllo post hoc passa)** **Ogni bit conta, oltre il caso lineare.** Il modello dettagliato del recettore di E. coli, con il metodo esatto PWS
   (path weight sampling). Un filtro causale tiene il moto con meno informazione quando la non linearità conta?
-- **Dove si perde l'informazione "sprecata".** Applicare il teorema a ogni stadio: recettore, chinasi, CheY-P, motore.
+- **(fatto, `docs/E7.md`: CheY-P passa il 95 % dei bit della chinasi, un motore il 42 %; nessuno stadio spreca i suoi bit, ma ogni stadio arriva a circa 0,4 del limite)** **Dove si perde l'informazione "sprecata".** Applicare il teorema a ogni stadio: recettore, chinasi, CheY-P, motore.
   Risponde al dibattito "E. coli è bravo nella chemiotassi?" (Mattingly 2026, Endres 2026).
 - **Bit con prezzi diversi.** Ripetere l'ottimo con perdita δ, dove ogni bit costa la sua potenza chimica (come in
   Tjalma 2023).
