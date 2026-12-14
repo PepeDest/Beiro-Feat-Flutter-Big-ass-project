@@ -70,3 +70,33 @@ Run of 2026-12-14, 16:09 to 16:56, 2 workers, 840 units. Output `cluster_out_k/f
 
 The direction of every number agrees with paper F. A clean test needs the same grid as the run of niche F, so the
 next step is to simulate both groups (160 000 walkers) for each unit. This needs about 8 times more computation.
+
+## Second run, F1bias-g, with the grid of niche F (written 2026-12-14, before the run)
+
+The user asked for the test again with the same grid as the run of niche F. The first run stays as it is, with its
+verdicts "invalid".
+
+**Method.** Code: `experiments/e75_f1bias_grid.py`. For each of the 840 units, replay `e28.run_task` exactly: the
+seeds [seed, i, 41], all 160 000 walkers, the burn-in, the mirror, the range of the grid from both groups, the scrambled
+bit, and the same steps up to τ*. Then compute K (the filled cells of the 80 × 80 histogram of the first 20 000
+walkers of the scrambled group, the group of the stored bias), the JS of this group, and the same for 40 × 40 and for
+the known group. 4 workers (the user asked for 4 cores). The run of J8 stops during this run and starts again after it.
+
+A test before this text ran one unit (the longest τ*) into a scratch folder, for the time and for the replay: 244 s,
+and the JS of both groups matched the stored values to the 7 digits that are stored. No other value was looked at.
+
+**Rules (fixed before the run).** Same as F1b-1 to F1b-3 above, with the same bootstrap and seeds, and with K and the
+stored bias on the grid of niche F:
+
+| # | Question | Rule |
+|---|---|---|
+| F1g-s | Is the replay the same run? | "pass" if the Spearman ρ between the new and the stored JS of the scrambled group (80 × 80) is 0.99 or more, and the median relative difference is 1 % or less. We also report the share of units that match to 10⁻⁶ |
+| F1g-1 | Does the bias grow with the filled cells? | As F1b-1 |
+| F1g-2 | Do the oscillators fill more cells at τ*? | As F1b-2 |
+| F1g-3 | Is the bias larger for the oscillators? | As F1b-3 |
+
+If F1g-s fails, F1g-1 to F1g-3 are "invalid". The reading of paper F needs "grows", "oscillators higher" and
+"oscillators higher".
+
+**Expectation.** The same as for the first run. F1g-3 uses the same stored bias as F1b-3, so only its CI can change
+(none: the data are the same). F1g-3 repeats F1b-3 and is kept for a full set of verdicts.
