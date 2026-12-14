@@ -43,4 +43,30 @@ The plug-in bias of JS for two samples of n walkers is about (K − 1)/(4 n ln 2
 
 ## Results
 
-(After the run.)
+Run of 2026-12-14, 16:09 to 16:56, 2 workers, 840 units. Output `cluster_out_k/f1bias/` (not in git), verdicts
+`results/e65_f1bias.json`, log `results/e65_f1bias_run.log`.
+
+| # | Result | Verdict |
+|---|---|---|
+| F1b-s | Spearman ρ between the stored bias and the new JS of the scrambled group: **0.50** (the rule asks for 0.9) | **fail** |
+| F1b-1 | mean ρ(K, stored bias) over the draws: 0.70 [0.66, 0.72] | invalid ("grows" without the failed check) |
+| F1b-2 | AUC of K: 0.029 [0.022, 0.036]. Median K: 2611 cells (rocks), 3025 cells (oscillators) | invalid ("oscillators higher" without the failed check) |
+| F1b-3 | AUC of the stored bias: 0.097 [0.082, 0.113]. Median bias: 0.0158 bits (rocks), 0.0180 bits (oscillators) | invalid ("oscillators higher" without the failed check) |
+
+**F1b-s fails, so F1b-1 to F1b-3 are "invalid".**
+
+**Post hoc (not a verdict):**
+- The medians of the stored and the new bias agree (0.0158 and 0.0179 bits for the rocks), but the order of the units
+  does not agree well. A likely cause: the run of niche F took the range of the grid from both groups (160 000
+  walkers), and F1bias from the scrambled group only (20 000 walkers). The cells then have other sizes, and K and the
+  bias change with them. We did not test this cause.
+- Inside the new data alone (the same walkers for K and for the bias): mean ρ(K, new bias) = 0.81 over the draws, and
+  the AUC of the new bias is 0.25 (oscillators higher).
+- So all the numbers go in the direction of the reading of paper F: the bias grows with the filled cells, the
+  oscillators fill more cells at τ*, and their bias is larger. But the check that we fixed before the run failed, so
+  the reading stays "not tested" in paper F.
+
+### What F1bias shows
+
+The direction of every number agrees with paper F. A clean test needs the same grid as the run of niche F, so the
+next step is to simulate both groups (160 000 walkers) for each unit. This needs about 8 times more computation.
