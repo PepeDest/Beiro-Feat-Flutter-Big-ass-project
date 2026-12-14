@@ -19,12 +19,26 @@ FILES = (["cluster/run_cluster.py", "cluster/requirements.txt", "cluster/run_lin
                   if p.is_file() and p.suffix in (".py", ".json")))
 
 
+# J8 and J13 (docs/J8.md, docs/J13.md): python cluster/make_bundle.py --j
+FILES_J = (["cluster/run_cluster.py", "cluster/requirements.txt", "cluster/run_linux_j.sh", "cluster/pbs_job_j.sh",
+            "cluster/LEGGIMI_J.md", "cluster/data/j4c_genomes.json", "cluster/data/j4c_genomes.sha256",
+            "experiments/e35_j3_crn.py", "experiments/e36_j4_evolve.py", "experiments/e37_j4c_chem.py",
+            "experiments/e38_j_posthoc.py", "experiments/e73_j8_cond.py", "experiments/e74_j13_chem.py",
+            "experiments/common.py", "docs/J.md", "docs/J8.md", "docs/J13.md"]
+           + sorted(_rel(p) for p in (ROOT / "src" / "vlife").glob("*.py"))
+           + sorted(_rel(p) for p in (ROOT / "semcontrols" / "src" / "semcontrols").rglob("*")
+                    if p.is_file() and p.suffix in (".py", ".json")))
+
+
 def main():
-    name = f"cluster_bundle_{time.strftime('%Y%m%d')}"
+    import sys
+    j = "--j" in sys.argv
+    files = FILES_J if j else FILES
+    name = f"cluster_bundle_{'j_' if j else ''}{time.strftime('%Y%m%d')}"
     z = ROOT / f"{name}.zip"
     sums = []
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
-        for f in FILES:
+        for f in files:
             data = (ROOT / f).read_bytes()
             if f.endswith(".sh"):
                 data = data.replace(b"\r\n", b"\n")          # bash needs LF line ends
@@ -35,7 +49,7 @@ def main():
             zf.writestr(info, data)
         zf.writestr(f"{name}/SHA256SUMS.txt", "\n".join(sums) + "\n")
     h = hashlib.sha256(z.read_bytes()).hexdigest()
-    print(f"wrote {z} ({z.stat().st_size / 1e6:.2f} MB), {len(FILES)} files, sha256 {h}")
+    print(f"wrote {z} ({z.stat().st_size / 1e6:.2f} MB), {len(files)} files, sha256 {h}")
 
 
 if __name__ == "__main__":

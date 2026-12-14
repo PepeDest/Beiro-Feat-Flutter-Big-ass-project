@@ -10,6 +10,7 @@
     python cluster/run_cluster.py --jobs j4            # only some jobs
     python cluster/run_cluster.py --pack               # make the zip of the results
     python cluster/run_cluster.py --jobs d1,d2,f,g3 --out cluster_out    # the jobs of niches D, F, G (done)
+    python cluster/run_cluster.py --jobs j8,j13a,j13b --out cluster_out_j13   # J8 and J13 (docs/J8.md, docs/J13.md)
 
 Each finished task is saved at once in <out>/<job>/<task>.json. If the run stops, start the same command again:
 the runner skips the finished tasks. The progress is in <out>/progress.log.
@@ -28,7 +29,7 @@ sys.path.insert(0, str(ROOT / "semcontrols" / "src"))
 JOBS = {"d1": "e27_d_rochester", "d2": "e27_d_rochester", "f": "e28_f_cld_map", "g3": "e29_g_te_dt",
         "j3n": "e35_j3_crn", "j3s": "e35_j3_crn", "j4": "e36_j4_evolve", "j4c": "e37_j4c_chem",
         "k1": "e42_k1_biomodels", "k5j1": "e41_k5_criterion", "k5j3": "e41_k5_criterion",
-        "k1n": "e43_k1_noise_floor"}
+        "k1n": "e43_k1_noise_floor", "j8": "e73_j8_cond", "j13a": "e74_j13_chem", "j13b": "e74_j13_chem"}
 
 
 def module(job):
