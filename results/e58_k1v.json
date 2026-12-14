@@ -1,0 +1,49 @@
+{
+ "n_models": 57,
+ "models_status": {
+  "ok": 57
+ },
+ "n_degenerate_models": 2,
+ "n_triples": 40724,
+ "counts": {
+  "N": 16268,
+  "B": 22142,
+  "A": 2214,
+  "unresolved": 62,
+  "degenerate": 38
+ },
+ "K1v_c": {
+  "n": 660,
+  "n_ok": 656,
+  "frac": 0.9939393939393939,
+  "max_rel": 0.21500290174554246,
+  "verdict": "pass"
+ },
+ "K1v_1": {
+  "n_helpful": 24356,
+  "frac_B_pooled": 0.9090983741172607,
+  "n_models_helpful": 46,
+  "frac_B_median_over_models": 0.8004056795131846,
+  "n_models_with_B": 46.0
+ },
+ "K1v_2": {
+  "n": 24327,
+  "agree": 9789,
+  "frac": 0.4023924035022814,
+  "table": {
+   "A->A": 1373,
+   "A->B": 13714,
+   "B->A": 824,
+   "B->B": 8416
+  },
+  "verdict": "different answer"
+ },
+ "K1v_3_channel_A": {
+  "n": 15087,
+  "frac_B": 0.9089944985749321
+ },
+ "K1v_3_channel_B": {
+  "n": 9240,
+  "frac_B": 0.9108225108225109
+ }
+}

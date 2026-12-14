@@ -61,6 +61,31 @@ If K1v-c fails, the K1v-1 to K1v-3 results are "invalid", and we look for the er
 The push adds the relaxation rates of the model as new points s_k, and their weights can have any sign. So we expect
 more calm B than in K1, and K1v-2 "different answer". This is a guess, not a prediction from a theorem.
 
-## Results
+## Results (run 2026-12-14, `experiments/e58_k1v.py`, `results/e58_k1v.json`, `cluster_out_k/k1v/`)
 
-(After the run.)
+57 models enter (all load). 2 models are degenerate (38 triples). 40 724 triples in total.
+
+| Rule | Result | Verdict |
+|---|---|---|
+| K1v-c | 656 of 660 cases (99.4 %) agree to 10⁻⁶ of Var(y) | pass |
+| K1v-1 | 22 142 calm B, 2214 calm A, 16 268 not helpful, 62 unresolved, 38 degenerate. Calm B among the helpful triples: 90.9 % pooled, median over the 46 models 80 %. All 46 models with a helpful triple have calm B | descriptive |
+| K1v-2 | The label agrees with the K1n label of the channel pathway in 9789 of 24 327 triples (40 %). K1n A → K1-v B: 13 714. K1n B → K1-v A: 824 | **different answer** |
+| K1v-3 | Calm B: 90.9 % where the channel pathway is calm A in K1n, 91.1 % where it is calm B | descriptive |
+
+**Post hoc (not rules).**
+- The 4 failed cases of K1v-c are all in BIOMD0000000576, where Var(y) is 3 × 10⁻²⁴ to 2 × 10⁻²¹. The absolute
+  differences (10⁻²⁸ to 2 × 10⁻²²) are rounding at that scale.
+- One model, BIOMD0000000503, gives 15 528 of the 24 356 helpful triples. Without it, calm B is 86 % pooled.
+
+**Against the expectation.** We expected more calm B than in K1, and K1v-2 "different answer". Both are true, but the
+size is larger than we thought: with a push, calm B is the rule (80 % to 91 %), not the exception (26 % in K1n). The
+K1n label of the channel does not predict the K1-v label (K1v-3: 91 % in both groups).
+
+**What this means.**
+- The answer of K depends on the viability. With "follow the signal" (Cov), most pathways use every bit in a calm
+  world. With "cancel a push of the same signal" (−Var), almost every helpful triple has wasted bits in some calm
+  world.
+- The reason is in the residue form. The push adds the relaxation rates of the model as points s_k, and their weights
+  have both signs. A mixture of calm signals can then make Φ negative at some t while the channel still helps.
+- The two-input setting is ours. A real cell does not always get the same signal at two boundary species. So K1-v is a
+  statement about these models under this viability, as `docs/K.md` says for K1.
