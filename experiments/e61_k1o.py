@@ -379,8 +379,21 @@ def k1_unstable_ids():
 
 
 # ---------------------------------------------------------------- the verdicts
+def famII_lc():
+    """Family II counts of the "limit_cycle" models (e59.famII_counts reads only the status "ok")."""
+    n = nz = b = mods = 0
+    for p in sorted(OUT.glob("k1o_BIOMD*.json")):
+        r = json.loads(p.read_text())["result"]
+        f2 = r.get("famII") if r.get("status") == "limit_cycle" else None
+        if f2:
+            mods += 1
+            noise = np.array(f2["noise_10"], bool)
+            n += len(noise); nz += int(noise.sum()); b += int((np.array(f2["calm_10"], bool) & ~noise).sum())
+    return dict(models=mods, pathways=n, noise=nz, frac_calm_B=b / max(n - nz, 1))
+
+
 def analyze():
-    from e59_k1x import pooled, famII_counts, per_model as per_model_k1n
+    from e59_k1x import pooled, per_model as per_model_k1n
     syn = json.loads((OUT / "k1o_synthetic.json").read_text())
     res = dict(K1o_s=syn["verdict"])
     st, fo = {}, {}
@@ -394,7 +407,7 @@ def analyze():
             fo[r["id"]] = (int((~noise).sum()), int((calm & ~noise).sum()), len(noise))
     fo = {k: v for k, v in fo.items() if v[0] > 0}
     res["K1o_1"] = dict(status=st, famI_models=len(fo), famI_pathways=sum(v[2] for v in fo.values()),
-                        famI_resolved=sum(v[0] for v in fo.values()), famII=famII_counts(OUT, "k1o_BIOMD"))
+                        famI_resolved=sum(v[0] for v in fo.values()), famII=famII_lc())
     _, fn = per_model_k1n(K1N, "k1n_BIOMD")
     fn = {k: v for k, v in fn.items() if v[0] > 0}
     po, pn = pooled(fo, list(fo)), pooled(fn, list(fn))

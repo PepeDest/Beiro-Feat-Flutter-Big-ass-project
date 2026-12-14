@@ -1,0 +1,34 @@
+{
+ "K1o_s": "pass",
+ "K1o_1": {
+  "status": {
+   "limit_cycle": 67,
+   "other": 33,
+   "other_not_closed": 8,
+   "other_steady": 65,
+   "sim_error": 10,
+   "diverges": 2
+  },
+  "famI_models": 9,
+  "famI_pathways": 183,
+  "famI_resolved": 183,
+  "famII": {
+   "models": 67,
+   "pathways": 9542,
+   "noise": 6,
+   "frac_calm_B": 0.26268875838926176
+  }
+ },
+ "K1o_2": {
+  "frac_K1o": 0.22950819672131148,
+  "frac_K1n": 0.25940803382663846,
+  "d": -0.029899837105326982,
+  "ci": [
+   -0.14593257287069208,
+   0.1408167498711835
+  ],
+  "models_K1o": 9,
+  "models_K1n": 86,
+  "verdict": "no difference"
+ }
+}

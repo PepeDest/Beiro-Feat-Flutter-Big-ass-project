@@ -95,4 +95,55 @@ of the 185 models are limit cycles. Most of these models have no boundary specie
 
 ## Results
 
-(After the run.)
+Run of 2026-12-14, 14:05 to 14:12, 2 workers. Output `cluster_out_k/k1o/` (not in git), verdicts
+`results/e61_k1o.json`, log `results/e61_k1o_run.log`. After the run, one error in `analyze()` was fixed: the family
+II count used a function of K1-x that reads only the status "ok", so it gave 0 pathways. The fix changes only that
+descriptive count.
+
+### K1o-s: pass
+
+(a) Stuart–Landau: maximum relative error 2.6e-4. (b) Periodic input: error 2.6e-4, the sign change is at s = 1.
+(c) 5 of 5 K1n models: error 2.6e-4 in each.
+
+### K1o-1: how many oscillate (descriptive)
+
+| Class | Models |
+|---|---|
+| limit_cycle | **67** |
+| other_steady (a stable point) | 65 |
+| other (no cycle found in 3 parts) | 33 |
+| other_not_closed | 8 |
+| sim_error (roadrunner stops) | 10 |
+| diverges | 2 |
+| timeout | 0 |
+
+36 % of the "unstable" models of K1 are limit cycles. 35 % go from their initial state to a stable point: the
+unstable steady state of K1 is then not the state that the model reaches. The limit cycles are small (median 5
+states, maximum 24). The longest model took 103 s.
+
+- Family I: 16 of the 67 limit cycles have boundary species. 10 have coupled pathways (185 pathways), 9 have resolved
+  pathways (183 resolved, 2 "noise").
+- Family II: 67 models, 9542 pathways, 6 "noise", **26.3 % "calm B"** among the resolved ones.
+
+### K1o-2: calm B in family I
+
+| | Fraction "calm B" | Models |
+|---|---|---|
+| K1-o | 23.0 % (42 of 183) | 9 |
+| K1n | 25.9 % | 86 |
+| d | −3.0 points, 95 % CI [−14.6, +14.1] | |
+
+**Verdict: "no difference".** The CI is wide, because only 9 models have resolved family I pathways.
+
+### What K1-o shows
+
+1. About one third of the "unstable" models of K1 are oscillators with a closed orbit. A second third goes to
+   another stable point.
+2. For the mean response of an oscillator, wasted bits are as common as in the stable models: 23 % in family I
+   (9 models) and 26 % in family II (67 models), against 25.9 % in K1n. The phase average does not remove the sign
+   changes.
+3. The answer for family I comes from 9 models only.
+
+**Post hoc (not a verdict):** 3 of the 10 "sim_error" models stop with "mxstep 20000". The code sets `max_steps` to
+1e6, but roadrunner did not use this value. A second run with the right setting could move some of these models to
+another class.
