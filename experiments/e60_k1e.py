@@ -86,9 +86,10 @@ def prepare(path):
 
 
 # ---------------------------------------------------------------- the loader of K1 with rate rules
-def load_model(sbml, fd_step):
+def load_model(sbml, fd_step, keep_unstable=False):
     """e42.load_model with the rate rule variables as states. For a model without rate rules the code path and the
-    numbers are those of e42 (check K1e-s2)."""
+    numbers are those of e42 (check K1e-s2). keep_unstable=True (K1-o only) returns an unstable model too, with the
+    status "unstable"."""
     import roadrunner
     roadrunner.Logger.setLevel(roadrunner.Logger.LOG_ERROR)
     info = {}
@@ -195,15 +196,19 @@ def load_model(sbml, fd_step):
     ev = np.linalg.eigvals(A)
     r = float(np.exp(np.mean(np.log(np.abs(ev)))))
     info.update(rank=rank + nr, r=r, max_re=float(np.max(ev.real)))
+    status = "ok"
     if not np.max(ev.real) < -e42.STAB_TOL * r:
-        return info, "rule4_unstable"
+        if not keep_unstable:
+            return info, "rule4_unstable"
+        status = "unstable"
     fam = {}
     if Bin:
         BI = np.array(Bin).T
         fam["I"] = (Q.T @ BI, bnames)
     if Nc.shape[1]:
         fam["II"] = (Q.T @ Nc, cn)
-    return dict(info=info, A=A, Q=Q, fam=fam, r=r, rr=rr, f=f, setx=setx, x=x, ns=ns, rsym=rsym), "ok"
+    return dict(info=info, A=A, Q=Q, fam=fam, r=r, rr=rr, f=f, setx=setx, x=x, ns=ns, rsym=rsym, ids=ids, ev=ev,
+                bidx=bidx, bnames=bnames, xb=xb, m=m), status
 
 
 def rhs_check(sbml):
