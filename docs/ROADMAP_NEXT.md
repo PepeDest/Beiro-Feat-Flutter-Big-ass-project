@@ -181,7 +181,7 @@ poi K7 se i dati sono aperti.
 | K1-m | **(fatto)** **Guardare le 1290 vie "calm B" della famiglia I.** Quali circuiti sono? Anticipo in avanti incoerente, adattamento, retroazione negativa? È il contenuto biologico di K1, e nessuno lo ha ancora guardato | giorni |
 | K1-r | **(fatto)** Rifare K1b, K1c e K1d come regole scritte prima, con i metodi migliori dei controlli post hoc (un Jacobiano esatto dall'SBML, l'integrale in scala logaritmica, la griglia fine) | giorni |
 | K1-v | **(fatto, `docs/K1v.md`: con una spinta, 91 % "calm B")** Una seconda sopravvivenza (una varianza, come nel paper J) | giorni |
-| K1-x | Più modelli: i 1474 non curati di BioModels in SBML (vedi la sezione "Archivi di modelli") | giorni |
+| K1-x | **(fatto, `docs/K1x.md`: 166 modelli entrano, 37 % "calm B" contro il 26 %, verdetto "higher")** Più modelli: i 1474 non curati di BioModels in SBML (vedi la sezione "Archivi di modelli") | giorni |
 | K1-e | **(fatto, `docs/K1e.md`: 75 modelli entrano, solo 12 con segnali; il controllo K1e-c fallisce, quindi i verdetti non valgono)** Recuperare circa 100 dei modelli esclusi per eventi o regole di velocità, come famiglia nuova | giorni |
 | K1-o | **(fatto, `docs/K1o.md`: 67 dei 185 modelli instabili sono cicli limite, 23 % "calm B" nella famiglia I, nessuna differenza)** Un setaccio per i modelli che oscillano (ritmo circadiano, ciclo cellulare, calcio) | settimane |
 | K1-p | **(fatto, `docs/K1p.md`: 198 reazioni con un prezzo in 29 modelli, 1 ATP = 27 bit; il confronto calm B / calm A non è possibile con 9 modelli)** **Il prezzo di un bit in ATP.** Con le energie libere di reazione di eQuilibrator, dare un costo in calore alle vie di K1 | settimane |

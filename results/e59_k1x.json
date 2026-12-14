@@ -1,0 +1,43 @@
+{
+ "K1x_s": "pass",
+ "K1x_1": {
+  "status": {
+   "rule2_steady_state": 210,
+   "rule1_load": 164,
+   "rule1_events_or_rate_rules": 250,
+   "rule1_size": 121,
+   "rule3_negative": 15,
+   "ok": 166,
+   "rule4_unstable": 45,
+   "timeout": 2,
+   "second_load_rule4_unstable": 1
+  },
+  "famI_models": 68,
+  "famI_pathways": 8485,
+  "famI_resolved": 8297,
+  "famI_noise": 188,
+  "famII": {
+   "pathways": 94980,
+   "noise": 1370,
+   "frac_calm_B": 0.23168464907595343
+  }
+ },
+ "K1x_2": {
+  "frac_K1x": 0.37037483427744966,
+  "frac_K1n": 0.25940803382663846,
+  "d": 0.1109668004508112,
+  "ci": [
+   0.03795857825931324,
+   0.18908486565094018
+  ],
+  "models_K1x": 68,
+  "models_K1n": 86,
+  "verdict": "higher"
+ },
+ "K1x_3": {
+  "frac_pooled": 0.33008367237276426,
+  "models": 154,
+  "models_with_calm_B": 106,
+  "resolved": 13027
+ }
+}

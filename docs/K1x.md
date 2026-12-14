@@ -47,4 +47,32 @@ paths of opposite sign) is a common motif. This is a guess.
 
 ## Results
 
-(After the run.)
+Run of 2026-12-14, 3 workers (from 13:30 on 4 cores), 972 of 974 models in about 1 h. Output `cluster_out_k/k1x/`
+(not in git), verdicts `results/e59_k1x.json`, logs `results/e59_k1x_run.log` and `results/e59_k1x_rerun.log`.
+
+**Two models did not stop (post hoc).** MODEL1807190001 and MODEL1910020002 ran for more than 4 h (every other model
+took at most 124 s). The rules had no time limit. On the request of the user we stopped them after 4 h and ran them
+again from the start, each in its own process, with a limit of 1 h (`e59_k1x.py --rerun`). Both reached the limit
+again, so they have the status "timeout". The analysis counts them with this status. They cannot change K1x-2,
+because a model without a result has no pathways.
+
+| # | Result | Verdict |
+|---|---|---|
+| K1x-s | the synthetic task of K1n | pass |
+| K1x-1 | of 974 models: **166 ok**, 250 with events or rate rules, 210 without a steady state, 164 that roadrunner cannot load, 121 too small or too large, 45 unstable (and 1 unstable at the second step), 15 negative, 2 timeout. Family I: 68 models, 8485 pathways, 8297 resolved, 188 "noise". Family II: 94 980 pathways, 1370 "noise", 23.2 % "calm B" | descriptive |
+| K1x-2 | "calm B" in family I: **37.0 % (3073 of 8297)** in K1-x against 25.9 % in K1n. d = +11.1 points, 95 % CI [+3.8, +18.9] | **higher** |
+| K1x-3 | the two sets: 154 models, 13 027 resolved pathways, **33.0 % "calm B"**. 106 of the 154 models have at least one "calm B" pathway | descriptive |
+
+**Post hoc (not a verdict):**
+- The largest model (MODEL1505110000, 533 resolved pathways, 45 % "calm B") does not make the difference: without it
+  the fraction is 36.5 %.
+- Four models of one series (MODEL1303260015 to MODEL1303260018) give 1649 resolved pathways and 797 "calm B"
+  pathways. They are versions of one model, so the 68 models are not 68 independent systems.
+- The median over the models is 26.0 %, the same as K1n. 53 of the 68 models have at least one "calm B" pathway.
+
+### What K1-x shows
+
+1. The non-curated models give more "calm B" in family I than the curated ones (37 % against 26 %), and the rule
+   says "higher". The pooled fraction of the two sets is 33 %.
+2. The difference comes from the large models with many inputs. The median model has the same fraction as K1n.
+3. This was against the expectation ("no difference"). The expectation was a guess.
