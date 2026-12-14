@@ -20,7 +20,7 @@ feed "calm B" pathways (family II) more or less dissipative than the others?
   MD5 9b66b85a886926d09755a66a3b452b6b, checked by the library and by us), in `data_open/equilibrator/` (not in git,
   `experiments/eq_env.py` sets the folder). The mini database for KEGG and BiGG comes with the package.
 - Conditions: the defaults of eQuilibrator (pH 7.5, ionic strength 0.25 M, pMg 3, 298.15 K).
-- A test: ATP hydrolysis gives ΔG'° = −27.4 ± 0.3 kJ/mol.
+- A test (at pH 7.0, not the run conditions): ATP hydrolysis gives ΔG'° = −27.4 ± 0.3 kJ/mol.
 
 ## Method
 
@@ -60,4 +60,28 @@ use thermodynamic data. K1p-4: about 28 bits for one ATP at 1 mM (the roadmap va
 
 ## Results
 
-(After the run.)
+Run of 2026-12-14, 15:00 to 15:03, one process. Output `cluster_out_k/k1p/` (not in git), verdicts
+`results/e64_k1p.json`, log `results/e64_k1p_run.log`. All 283 models reach the steady state of K1.
+
+| # | Result | Verdict |
+|---|---|---|
+| K1p-1 | **198 priced reactions in 29 models** (of 7741 reactions). The others: 6674 not mapped, 422 not balanced, 254 with a compound twice, 97 with unknown units, 74 too uncertain, 21 with a zero concentration, 1 empty | descriptive |
+| K1p-2 | **23 of 198 priced reactions (11.6 %) run against their Gibbs energy**, in 14 of the 29 models (at most 3 in one model) | descriptive |
+| K1p-3 | 9 models with priced "A" and "B" reactions | **not testable** (the rule asks for 10) |
+| K1p-4 | ATP hydrolysis: ΔG'° = −29.6 kJ/mol, ΔG' = −46.8 kJ/mol at 1 mM. **One ATP pays for 27.2 bits** (−ΔG'/(RT ln 2)) | descriptive |
+
+**Post hoc (not a verdict):**
+- 180 of the 198 priced reactions feed at least one resolved calm B pathway of family II, and only 18 feed calm A
+  pathways only. So most reactions with a price can carry wasted bits.
+- The statistic of K1p-3 on the 9 models: S = +0.17 (29 "B" and 15 "A" reactions), permutation p = 0.057. This is
+  close to the limit, but the rule does not give a verdict with 9 models.
+
+### What K1-p shows
+
+1. eQuilibrator can price only 2.6 % of the reactions of K1 (198 of 7741), in 29 of 283 models. Most K1 models are
+   signalling models with proteins, and the metabolic models often leave out cofactors or use lumped reactions.
+2. In about one priced reaction of 9, the model runs a flux against its Gibbs energy at the steady state. These
+   models do not use thermodynamic data for their rate constants.
+3. The price of one bit, from ATP: 1 ATP at 1 mM pays for 27 bits at the Landauer limit (the roadmap value is 28).
+4. The question of K1p-3 needs more priced models. A model set with a full mapping (for example the metabolic models
+   with BiGG identifiers) is a possible next step.

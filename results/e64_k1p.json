@@ -1,0 +1,33 @@
+{
+ "K1p_1": {
+  "models": {
+   "ok": 283
+  },
+  "reactions": {
+   "not_mapped": 6674,
+   "not_balanced": 422,
+   "priced": 198,
+   "same_compound_twice": 254,
+   "uncertain": 74,
+   "units_unknown": 97,
+   "zero_concentration": 21,
+   "empty": 1
+  },
+  "priced": 198,
+  "models_with_priced": 29
+ },
+ "K1p_2": {
+  "priced": 198,
+  "against_second_law": 23,
+  "fraction": 0.11616161616161616
+ },
+ "K1p_3": {
+  "models": 9,
+  "verdict": "not testable"
+ },
+ "ATP": {
+  "dg0_prime": -29.64175327394397,
+  "dg_prime_1mM": -46.756590808665,
+  "bits_per_ATP": 27.211242826826343
+ }
+}
