@@ -200,9 +200,21 @@ that the published numbers are wrong.
 the viability needs information. In the fast forager almost all of it does, which supports the semantic reading of the
 model. In the slow forager, 30\,\% of the gain survives without information. We suggest reporting $\Ffree$ with every
 viability curve. The controls are cheap: one extra agent per setting. $\Ffree$ compares two agents in the same rebuilt
-model, so an open choice that moves both agents moves $\Ffree$ less than it moves a published number. Other
-applications of semantic information, to bacterial chemotaxis on a lattice \cite{Brand24} and to synthetic cells
-\cite{Ruzzante23}, could get the same control. Whether a good regulator needs a model of its environment is an old
+model, so an open choice that moves both agents moves $\Ffree$ less than it moves a published number.
+
+\textbf{The same control in three other models} (rules in \texttt{docs/D8.md}, each fixed before its run). (i) We
+rebuilt the lattice chemotaxis agent of Ref.~\cite{Brand24} (no code or viability values are published, so many
+details are our choices). Our rebuild does not give the receptor counts of the paper (4, 4, 5 against 3, 4, 4). In our
+rebuild, a random walker keeps 23 to 44\,\% of the gain of the full agent over the fixed agent at step 100, and 1 to
+12\,\% at step 200. So the share of the viability that needs no information depends strongly on the time at which it
+is read. (ii) In the replicator model of Ref.~\cite{Pinero26}, the best strategy that ignores the side information
+reaches the bound $\mathcal P_0$ of the paper. It gets 66\,\% of the gain over a uniform strategy when the
+environments are correlated, and 79\,\% when they are anticorrelated. Our numbers reproduce the optima of the paper
+(0.878 and 0.917 against 0.88 and 0.92). That paper already contains the right control. (iii) In our rebuild of
+Exo-Daisy World \cite{SowinskiExoDaisy25}, a planet with its albedo frozen at the mean of the full model keeps all the
+viability, and a planet where the daisies do not change the climate keeps 94\,\% (median over the grid). There, almost
+none of the viability needs the response of the daisies. We found no open copy of the synthetic-cell study
+\cite{Ruzzante23}. Whether a good regulator needs a model of its environment is an old
 question with a recent formal answer \cite{Virgo25}. Our controls ask a narrower one: how much of the viability needs
 no information at all.
 
@@ -250,11 +262,14 @@ Synchronized range & $K\in[2.5,4]$ (fully connected) \\
 \section*{Pre-registration and deviations}
 The rules (D1--D3) are in \texttt{docs/D.md}, committed before the runs. One test before any run (40 runs per speed at
 $\eta=0$) showed that most fast foragers without a fuel cap reach the time limit. We added the cap and wrote the reason
-before the run.
+before the run. The rules of the three other models are in \texttt{docs/D8.md}, each committed before its run. Two
+fixes after a run are written there: a division by zero in the analysis of the chemotaxis model (the data were the same
+in the second run), and the rule $0\ln0=0$ in one case of the replicator model.
 
 \section*{Code and data}
 Repository: \url{https://github.com/PepeDest/Beiro-Feat-Flutter-Big-ass-project}. Files:
-\texttt{experiments/e27\_d\_rochester.py} (both models and the controls), the rules in \texttt{docs/D.md}, and the
+\texttt{experiments/e27\_d\_rochester.py} (both models and the controls), \texttt{e66\_d8\_brand.py},
+\texttt{e67\_d8\_pinero.py} and \texttt{e68\_d8\_daisy.py} (the three other models), the rules in \texttt{docs/D.md}, and the
 result files \texttt{results/e27\_*}. The runs took 22 hours on each of two 8-core machines. A permanent archive with a
 DOI will follow before journal submission.
 
