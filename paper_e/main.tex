@@ -13,10 +13,12 @@
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
 \newcommand{\Idot}{\dot I}
 
 % DRAFT 2, 2026-12-09. Rewritten after a referee report. Every number comes from docs/E.md, docs/E2.md and
-% results/e30_*, e39_*, e40_*, and docs/T3.md, results/e47_* for the SDP (added 2026-12-12). Compiles with pdfLaTeX or Tectonic (main.pdf).
+% results/e30_*, e39_*, e40_*, and docs/T3.md, results/e47_* for the SDP (added 2026-12-12). Section 5 (added
+% 2026-12-14) comes from docs/E6.md, E7.md, E8.md and results/e69_*, e69b_*, e70_*, e71_*. Compiles with pdfLaTeX or Tectonic (main.pdf).
 
 \title{Under causal interventions, every bit counts:\\ semantic information of the \emph{E.~coli} chemotaxis pathway}
 \author{Alexander Beiro\\ \small Independent researcher}
@@ -42,7 +44,11 @@ the drift is allowed. For \emph{E.~coli} it is within 2.5\,\% of $(1-\delta)^2$:
 is almost the best way to save information, so all bits are worth about the same. A control signal with an
 oscillating autocovariance breaks the condition, and there a causal garbling can remove information. A semidefinite
 program over causal delay lines finds the exact optimum within 1.7\,\%. It shows that no information can be removed
-below a timing margin. The rules of each
+below a timing margin. Beyond the linear model, we prove that for a Gaussian signal a nonlinear pathway enters the
+drift only through its Wiener kernel, so every bit also counts for a saturating receptor and at each later stage
+(CheY-P, motor). Bits are lost to noise between the stages, not left unused, and each stage reaches about half of
+the drift that its bits allow. If bits have different chemical prices,
+the cheapest causal garbling can save up to 56\,\% more cost than a plain gain. The rules of each
 numerical test were fixed before its run.
 \end{abstract}
 
@@ -264,6 +270,65 @@ information, and at twice the margin more than half. The two larger values of th
 have $\mathcal V(1)<0$, the degenerate case above. The step $\Delta$ matters for fast oscillations: at
 $\Omega/\lambda=10$, $e_N(0)$ is 0.35, 0.100 and 0.094 for the three $(N,\Delta)$ above.
 
+\section{Beyond the linear model: nonlinear stages and priced bits}\label{sec:beyond}
+
+\begin{proposition}[a nonlinear pathway enters only through its Wiener kernel]\label{prop:wiener}
+Let the signal $s$ be a stationary Gaussian process, and let the output be $Y(t)=F(s|_{(-\infty,t]},\eta)$, any
+square-integrable function of the past signal and of a noise $\eta$ independent of $s$. Let $\mathcal V=\mathrm{Cov}(Y(t),
+s(t))$, and garble $s$ as in Section~2 (a Gaussian $\xi$ independent of $s$ and $\eta$, and $\hat s$ with the law of
+$s$). Let $k_{\rm eff}$ be the causal Wiener kernel of the pathway, the kernel of the best linear estimate of $Y(t)$
+from the past of $s$. Then $\mathcal V(H)$ equals the viability of the linear pathway $k_{\rm eff}$ under the same
+garbling.
+\end{proposition}
+\begin{proof}
+$\eta$ is independent of $(s,\hat s)$, so $\mathcal V(H)=\mathrm{Cov}(Y,E[s(t)|\hat s])$. As $(s,\hat s)$ is jointly
+Gaussian, $E[s(t)|\hat s]$ is in the closed linear span of $\hat s$, and conditioning on the past of $\hat s$ (on which
+$Y$ depends) keeps it linear. Write $Y=Y_{\rm lin}+R$ with $Y_{\rm lin}$ the projection on the linear span of the past
+of $\hat s$. $R$ is orthogonal to that span, so only $Y_{\rm lin}=(k_{\rm eff}*\hat s)(t)$ contributes. $(\hat s,Y)$ has
+the law of $(s,Y)$ at $H\equiv1$, so $k_{\rm eff}$ is the kernel of the actual pathway, and reversing the first step
+gives the linear viability of $k_{\rm eff}$.
+\end{proof}
+
+\begin{corollary}\label{cor:nonlinear}
+If the velocity has one decay rate, $\mathcal V(H)=\mathcal V(1)\hat H(\lambda)$ for every pathway, linear or not. So if
+$\mathcal V(1)>0$, no causal garbling removes information without a loss of drift, at any gradient and at every stage
+whose output depends only on the past signal and on independent noise (receptor, kinase, CheY-P, motor).
+\end{corollary}
+
+\textbf{A saturating receptor.} We checked Proposition~\ref{prop:wiener} by simulation (rules in \texttt{docs/E6.md}).
+A receptor cluster of the Monod--Wyman--Changeux form with log sensing, $a(u)=1/(1+\frac{1-a_0}{a_0}e^{Nu})$, $a_0=1/3$,
+$N=G/(a_0(1-a_0))$, and the adaptation $\dot u=s-(a_0-a(u))/(G\tau_2)$, has the linear limit of Section~2 (without
+$\tau_1$). The saturation lowers $\mathcal V(1)$ to 0.92, 0.74, 0.42 and 0.15 of the linear value at $g=2$, 4, 8 and
+16\,mm$^{-1}$. For six garblings (a mixing, two first-order and two second-order all-pass filters) and two signals (one
+decay rate, and two rates with a slow part at 0.05\,s$^{-1}$), the check that we fixed before the run failed in 26 of
+60 cases. The cause is the estimator: it subtracted the mean of $Y$ and $v$ in each run, which has a bias of order
+$1/T$. With the unbiased estimator $\overline{Yv}$ (the mean of $v$ is zero), a check after the data passes in all 60
+cases, at most 0.70 of the tolerance. With two decay rates the weights $\mathrm{Cov}(Y,s_j)$ stayed positive at all
+gradients, so every bit counts there too.
+
+\textbf{Where the information is lost.} Mattingly et al.\ found that internal noise loses about two orders of magnitude
+of information before the kinase \cite{Mattingly26}, and Endres asks whether cells squander information
+\cite{Endres26}. We added two linear stages after the kinase (rules in \texttt{docs/E7.md}): CheY-P (a lag $\tau_Y$
+and the binomial noise of about 8200 molecules) and the motor (a Hill gain $H=10.3$ \cite{Cluzel00}, a switching lag and
+the telegraph noise of the motor), with broad ranges for the values that we did not take from Table~S1. CheY-P passes
+0.95 [0.88, 0.97] of the kinase information, one motor 0.42 [0.28, 0.48], and four independent motors 0.60
+[0.45, 0.66]. By Corollary~\ref{cor:nonlinear} every remaining bit counts at each stage. But no stage uses its bits as
+well as possible. The causal rate distortion of an Ornstein--Uhlenbeck process (the stationary Kalman--Bucy filter
+with Duncan's theorem) is $R(D)=\lambda(\sigma^2/D-1)$ nats per second, so the best correlation of an output with the
+velocity at a rate $R$ is $\rho_{\max}^2=R/(\lambda+R)\approx R/\lambda$ in a shallow gradient. The actual correlation is
+0.56 of this value at the kinase, 0.53 [0.47, 0.54] at CheY-P and 0.49 [0.41, 0.50] at one motor. So the bits are lost
+to noise, not left unused, and the drift falls short of the bound because of the shape of the response. (The run fixed
+before the data used $\rho_{\max}^2=2R/\lambda$, a factor 2 too large; \texttt{docs/E7.md} gives the correction. The
+efficiency of 0.66 in Ref.~\cite{MattinglyKaminoMachtaEmonet21} uses a bound that we did not derive, so we do not
+compare it with 0.56.)
+
+\textbf{Bits with different prices.} Theorem~\ref{thm:exact} holds with a price $p(\omega)>0$ per bit: replace $w$ by
+$wp$, so the cheapest garbling has $u=\min(1,\sqrt{\nu P/(2wp)})$. A plain gain costs $(1-\delta)^2$ for every price
+(rules in \texttt{docs/E8.md}). With a price that changes by a factor $R$ between slow and fast bits, the cost ratio
+$c_{\rm opt}/(1-\delta)^2$ at $\delta=0.2$ is 0.96 to 0.99 for $R=2$, down to 0.83 for $R=10$, and down to 0.44 for
+$R=100$. The saving is large only if the price changes inside the band that carries the information (80\,\% of it
+between 0.16 and 4.2\,rad/s).
+
 \section{Discussion}
 
 \textbf{The unused information was an artifact.} With interventions that see the future of the signal, about half of
@@ -277,7 +342,9 @@ cannot do (a causal filter that removes high frequencies must also delay the low
 $e_C(\delta)$ is at most 2.5\,\% below $(1-\delta)^2$ for $\delta\le0.5$. So in this pathway no part of the signal, slow
 or fast, can be dropped more cheaply than the rest. This is a statement about the drift per bit. The chemical cost per
 bit can differ between bits: in prediction, the most informative bits of the past signal are also the most costly
-\cite{Tjalma23}.
+\cite{Tjalma23}. Section~\ref{sec:beyond} shows that such prices matter: with a large price ratio inside the band of the
+signal, the cheapest garbling saves much more than a plain gain. So ``all bits are worth the same'' holds for bits
+counted in bits, not for bits counted in chemical power.
 
 \textbf{The behavioural estimate.} Mattingly et al.\ find that cells climb at $0.66\pm0.05$ of the speed that the
 information rate allows, so that about $0.66^2=0.44$ of the kinase information acts as information about the current
@@ -302,8 +369,10 @@ BioModels (\texttt{docs/K.md}, step K1), about one signal pathway in four (26\,\
 change. Three numerical checks of that sieve failed as written, and the 26\,\% rests on checks after the data. So
 ``every bit counts'' is a property of this pathway, not a law of cell signalling.
 
-\textbf{Limits.} The viability is the covariance of the kinase output and the velocity, not the measured drift speed,
-and it assumes a linear motor response. The information rate is the shallow-gradient form. We use one median cell. The
+\textbf{Limits.} The viability is the covariance of the kinase output and the velocity, not the measured drift speed.
+Proposition~\ref{prop:wiener} removes the need for a linear motor, but it needs a Gaussian signal and a viability that
+is linear in the present signal. The downstream stages of Section~\ref{sec:beyond} are simple forms with broad ranges
+of values, and their information rates are Gaussian approximations. The information rate is the shallow-gradient form. We use one median cell. The
 theorems need a linear garbling with $|H|\le1$ that keeps the law of the signal. A signal with an oscillating or
 partly negative autocovariance, or a response with $\hat K(\lambda)\le0$, is outside Theorem~\ref{thm:causal}.
 
@@ -322,7 +391,11 @@ that $\mathcal V(1)<0$ at $\Omega/\lambda=6.6$ and 10 is a check after the data.
 \texttt{experiments/e47\_t3\_sdp.py} and \texttt{e47b\_t3e.py}. Code:
 \url{https://github.com/PepeDest/Beiro-Feat-Flutter-Big-ass-project}, \texttt{experiments/e30\_e\_coli.py},
 \texttt{e39\_e\_causal.py} and \texttt{e40\_e\_exact.py}. Results: \texttt{results/e30\_*}, \texttt{e39\_*},
-\texttt{e40\_*}, \texttt{e47\_*}. A permanent archive with a DOI will follow before journal submission.
+\texttt{e40\_*}, \texttt{e47\_*}. Section~\ref{sec:beyond}: rules in \texttt{docs/E6.md}, \texttt{E7.md} and
+\texttt{E8.md}, each committed before its run, code \texttt{experiments/e69\_e6\_nonlinear.py},
+\texttt{e70\_e7\_stages.py} and \texttt{e71\_e8\_prices.py}. The estimator check of E6 and the correction of the
+bound of E7 are after the data (\texttt{experiments/e69b\_e6\_estimator\_posthoc.py}, \texttt{e70b\_e7\_bound\_fix.py}). A permanent archive with a DOI will follow before journal
+submission.
 
 \section*{Use of generative AI}
 The code, the analyses, the proofs and a first draft of this text were produced with substantial help from Claude
