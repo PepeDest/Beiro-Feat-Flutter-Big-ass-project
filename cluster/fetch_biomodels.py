@@ -10,6 +10,8 @@
 
 The models go to cluster/data/biomodels_curated/<id>.xml. A file that is already there with the right SHA-256 is not
 downloaded again, so you can start the script again after a stop.
+
+    python cluster/fetch_biomodels.py --set noncurated --max-size 2000000    # step K1-x (docs/K1x.md)
 """
 import hashlib, pathlib, sys, time, urllib.parse, urllib.request
 
@@ -37,13 +39,26 @@ def download(url, tries=4):
             time.sleep(5 * (k + 1))
 
 
+SETS = {"curated": ("biomodels_curated", MANIFEST_SHA256),
+        "noncurated": ("biomodels_noncurated", "7045d8eef5926e8e5a3682982b1e5831669b701bb34697f05e88a29231d1833b")}
+
+
 def main():
+    global MANIFEST, MANIFEST_SHA256, DEST
+    which = sys.argv[sys.argv.index("--set") + 1] if "--set" in sys.argv else "curated"
+    max_size = int(sys.argv[sys.argv.index("--max-size") + 1]) if "--max-size" in sys.argv else None
+    stem, MANIFEST_SHA256 = SETS[which]
+    MANIFEST = HERE / "data" / f"{stem}_manifest.tsv"
+    DEST = HERE / "data" / stem
     raw = MANIFEST.read_bytes()
     h = sha256_bytes(raw)
     if h != MANIFEST_SHA256:
         sys.exit(f"ERROR: the list {MANIFEST.name} has sha256 {h}, expected {MANIFEST_SHA256}. Use the list of the zip.")
     print(f"list OK ({MANIFEST.name}, sha256 {h})")
     rows = [line.split("\t") for line in raw.decode("utf-8").splitlines()[1:] if line.strip()]
+    if max_size is not None:
+        rows = [r for r in rows if int(r[3]) <= max_size]
+        print(f"{len(rows)} files of {max_size} bytes or less")
     DEST.mkdir(parents=True, exist_ok=True)
     bad, n_new = [], 0
     for j, (mid, ver, fname, size, sha) in enumerate(rows):

@@ -6,6 +6,7 @@ does not change, so the list fixes the data. cluster/fetch_biomodels.py download
 each SHA-256.
 
 This script runs once, before the rules are committed. It asks the API one model at a time, with a short pause.
+With --set noncurated it writes the list of the non-curated models for step K1-x (docs/K1x.md).
 """
 import json, pathlib, sys, time, urllib.parse, urllib.request
 
@@ -30,10 +31,14 @@ def get_json(url, tries=4):
             time.sleep(5 * (k + 1))
 
 
-def curated_ids():
+SETS = {"curated": ('*:* AND curationstatus:"Manually curated"', "biomodels_curated"),
+        "noncurated": ('*:* AND curationstatus:"Non-curated"', "biomodels_noncurated")}
+
+
+def curated_ids(query=QUERY):
     ids, off = [], 0
     while True:
-        q = urllib.parse.quote(QUERY)
+        q = urllib.parse.quote(query)
         d = get_json(f"{API}/search?query={q}&numResults=100&offset={off}&format=json")
         ids += [m["id"] for m in d["models"]]
         off += 100
@@ -42,8 +47,13 @@ def curated_ids():
 
 
 def main():
-    ids, n = curated_ids()
-    print(f"{len(ids)} curated ids (the API says {n})")
+    global OUT, LOG
+    which = sys.argv[sys.argv.index("--set") + 1] if "--set" in sys.argv else "curated"
+    query, stem = SETS[which]
+    OUT = HERE / "data" / f"{stem}_manifest.tsv"
+    LOG = HERE / "data" / f"{stem}_manifest_excluded.tsv"
+    ids, n = curated_ids(query)
+    print(f"{len(ids)} {which} ids (the API says {n})")
     rows, excl = [], []
     for j, mid in enumerate(ids):
         d = get_json(f"{API}/{mid}?format=json")
