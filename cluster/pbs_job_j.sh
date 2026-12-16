@@ -1,5 +1,5 @@
 #!/bin/bash
-# The PBS job for J8 and J13 (docs/J8.md, docs/J13.md). One job uses one full node of 72 cores.
+# The PBS job for J13 (docs/J13.md). J8 ran on the home PC. One job uses one full node of 72 cores.
 #
 # 1. Once, on the login node, in the folder of the zip:   bash cluster/run_linux_j.sh --setup
 # 2. From the same folder, one job for each slice:        for k in 1 2 3 4 5 6 7 8; do qsub -v PART=$k/8 cluster/pbs_job_j.sh; done
@@ -17,4 +17,4 @@ set -e
 cd "$PBS_O_WORKDIR"
 # module load python
 . .venv/bin/activate
-python cluster/run_cluster.py --jobs j8,j13a,j13b --out cluster_out_j13 --part "$PART" --workers "${NCPUS:-${PBS_NUM_PPN:-72}}"
+python cluster/run_cluster.py --jobs j13a,j13b --out cluster_out_j13 --part "$PART" --workers "${NCPUS:-${PBS_NUM_PPN:-72}}"

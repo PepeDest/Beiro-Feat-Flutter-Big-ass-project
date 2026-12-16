@@ -1,4 +1,4 @@
-# Calcoli J8 e J13: cosa fare
+# Calcolo J13: cosa fare
 
 Lo zip contiene tutto il codice e i dati (il file `cluster/data/j4c_genomes.json`, 11 MB, con il suo SHA-256).
 Non serve scaricare dati. Ogni compito finito viene salvato subito. Se il calcolo si ferma, fai ripartire lo stesso
@@ -27,11 +27,10 @@ Tutti i comandi vanno scritti sul nodo di login, nella stessa cartella.
 Per vedere a che punto è, scrivi: `tail cluster_out_j13/progress.log`
 
 ## Quanto dura
-Circa 470 ore di un core del PC di casa:
+Circa 460 ore di un core del PC di casa (J8 è già fatto sul PC di casa):
 
 | Lavoro | Compiti | Ore di un core |
 |---|---|---|
-| j8: 1 000 000 reti chimiche di J3 | 2000 | circa 7 |
 | j13a: 10 000 reti evolute, simulate di nuovo | 2000 | circa 420 (un compito: circa 15 minuti) |
 | j13b: 2000 evoluzioni con un limite di velocità più alto | 400 | circa 42 |
 
