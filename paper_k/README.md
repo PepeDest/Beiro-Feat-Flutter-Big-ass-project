@@ -1,8 +1,13 @@
-# Paper K (short paper): draft 2
+# Paper K (short paper): draft 3
 
-Every bit counts, or not: a test for wasted information, applied to 1075 models and seven data sets. The plan is
+Every bit counts, or not: a test for wasted information in biochemical models and in seven data sets. The plan is
 `docs/KP_OUTLINE.md`. The numbers come from `docs/K.md`, `docs/K1m.md`, `docs/K1r.md`, `docs/K2.md`, `docs/K3.md`,
-`docs/K4.md`, `docs/K4c.md`, `docs/K4d.md`, `docs/K7.md`, `docs/K8.md` and their files in `results/`.
+`docs/K4.md`, `docs/K4c.md`, `docs/K4d.md`, `docs/K7.md`, `docs/K8.md`, `docs/K1x.md`, `docs/K1e.md`, `docs/K1o.md`,
+`docs/K1v.md`, `docs/K1p.md` and their files in `results/`.
+
+Draft 3 (2026-12-16) adds the non-curated models (K1-x), the oscillating models (K1-o), the models with events or
+rate rules (K1-e, no verdict), a second viability (K1-v), the price in ATP (K1-p), *P. putida* (K3p) and the exact
+labels of K5.
 
 | File | What |
 |---|---|
@@ -10,7 +15,7 @@ Every bit counts, or not: a test for wasted information, applied to 1075 models 
 | `refs.bib` | The bibliography. The data set entries come from the Crossref and DataCite records of their DOIs |
 | `figures/` | The figures (PDF) |
 | `make_figures.py` | Makes the figures. Run it from the repository root |
-| `main.pdf` | The compiled draft (9 pages, with the proof appendix from `docs/proofs_k/PROOFS.md`) |
+| `main.pdf` | The compiled draft (10 pages, with the proof appendix from `docs/proofs_k/PROOFS.md`) |
 
 ## Build the PDF
 

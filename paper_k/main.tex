@@ -17,11 +17,12 @@
 \newtheorem{corollary}{Corollary}
 \newtheorem{lemma}{Lemma}
 
-% DRAFT 2, 2026-12-13 (draft 1 plus the proof appendix, from docs/proofs_k/PROOFS.md). Every number comes from docs/K.md, docs/K1m.md, docs/K1r.md, docs/K2.md, docs/K3.md,
-% docs/K4.md, docs/K4c.md, docs/K4d.md, docs/K7.md, docs/K8.md and their results files. Plan: docs/KP_OUTLINE.md.
+% DRAFT 3, 2026-12-16 (draft 2 plus K1-x, K1-o, K1-e, K1-v, K1-p, K3p and the exact labels of K5). Every number comes
+% from docs/K.md, docs/K1m.md, docs/K1r.md, docs/K1x.md, docs/K1e.md, docs/K1o.md, docs/K1v.md, docs/K1p.md, docs/K2.md,
+% docs/K3.md, docs/K4.md, docs/K4c.md, docs/K4d.md, docs/K7.md, docs/K8.md and their results files. Plan: docs/KP_OUTLINE.md.
 % Compiles with Tectonic (tectonic main.tex) or pdfLaTeX + BibTeX.
 
-\title{Every bit counts, or not: a test for wasted information,\\ applied to 1075 models and seven data sets}
+\title{Every bit counts, or not: a test for wasted information\\ in biochemical models and in seven data sets}
 \author{Alexander Beiro\\ \small Independent researcher}
 \date{}
 
@@ -36,8 +37,10 @@ function $\Phi(t)$, built from the kernel of the pathway and the spectrum of the
 signal whose autocovariance is completely monotone, the condition reduces to a real zero of the transfer function in
 the right half plane. For one oscillating mode, it reduces to a phase limit. We then apply the test. In the curated
 models of BioModels, about one signal pathway in four (25.9\,\%, in 53 of 87 models) has a real zero and so can carry
-wasted bits. Almost all of these pathways (99.8\,\%) have two paths of opposite sign, and negative feedback alone never
-gives a real zero. In seven open data sets of single cells and walking flies, the tests find almost no wasted bits:
+wasted bits, and in the non-curated models the fraction is higher (37\,\%). Almost all of these pathways (99.8\,\%)
+have two paths of opposite sign, and negative feedback alone never gives a real zero. The answer depends on the
+viability: when the pathway must cancel a push of the same signal, 91\,\% of the helpful cases can carry wasted
+bits. In seven open data sets of single cells and walking flies, the tests find almost no wasted bits:
 the step responses of the \emph{E.~coli} kinase, of NF-$\kappa$B and of bacterial growth keep one sign (one group of
 19 in macrophages is the exception, with a weak, slow response), and the self-generated signals of flies in a smoke
 plume have a positive, decreasing autocovariance. Most of these data tests are weak, and
@@ -58,8 +61,8 @@ Laplace transform of the response kernel must be positive.
 These two conditions are sufficient. They are not necessary, and they say nothing about other pathways. So we ask:
 is ``every bit counts'' a law of signalling pathways, or an exception of \emph{E.~coli}? Recent work suggests that
 cells discard much of the information that they could have \cite{Mattingly26,Endres26}. Here we give the condition
-that is both necessary and sufficient (Theorem~\ref{thm:4}), and we apply it to 1075 curated models and to seven open
-data sets.
+that is both necessary and sufficient (Theorem~\ref{thm:4}), and we apply it to the 1075 curated and 974 non-curated
+models of BioModels and to seven open data sets.
 
 \section{When can a causal garbling keep the viability?}
 
@@ -170,16 +173,42 @@ pathways are calm~B. And 82\,\% of the calm~B pathways are in 14 models of metab
 substrates. So the ``exception'' is common in models, but it sits mostly in metabolic networks, not in signalling
 cascades.
 
+\textbf{More models (checks after K1, each with its own rules).} The 974 non-curated models of BioModels that are in
+SBML give 166 models that enter. In family~I, 37.0\,\% of 8297 resolved pathways are calm~B, more than the 25.9\,\%
+of the curated models (difference $+11.1$ points, 95\,\% CI [$+3.8$, $+18.9$]). The difference comes from a few large
+models with many inputs: the median model has 26\,\%, as in the curated set. Of the 185 curated models with an
+unstable steady state, 67 have a limit cycle. For the mean response over the cycle, 23\,\% of the family~I pathways
+are calm~B (in 9 models only) and 26\,\% of family~II, as in the stable models. We also tried to recover the 283
+models with events or rate rules: 75 enter, but a check of the loader failed (30 of 32 models, the limit was 95\,\%),
+so we give no verdict for them.
+
+\textbf{A second viability.} The covariance asks the output to follow the signal. A second viability asks it to cancel
+a push of the same signal, $V = -\mathrm{Var}(y)$, with the signal entering at two boundary species (57 models,
+40\,724 triples). Then 90.9\,\% of the helpful triples are calm~B (median over the 46 models: 80\,\%), and all 46
+models with a helpful triple have one. The label of the channel under the covariance does not predict this label
+(91\,\% calm~B in both groups). The push adds the relaxation rates of the model as points $s_j$, with weights of both
+signs, and a mixture of calm signals can then make $\Phi$ negative.
+
+\textbf{A price in ATP.} With the Gibbs energies of eQuilibrator \cite{Beber22}, we could price 198 of the 7741
+reactions of the curated models, in 29 models. One ATP at 1~mM pays for 27 bits at the Landauer limit. Too few models
+have priced reactions to compare calm~A and calm~B pathways (9, the rule asked for 10).
+
 \textbf{Linear systems.} In the linear systems of our companion paper on semantic information in linear Gaussian
 systems \cite{Beiro26b}, 1367 of the 1388 helpful systems are in case (a) and 21 in case (b). In the chemical networks
 of a second companion paper \cite{Beiro26c}, 397\,607 of the 428\,574 networks that enter are in case (a), 30\,876 in
-case (b), 73 at the boundary and 18 degenerate.
+case (b), 73 at the boundary and 18 degenerate. An exact test, the sign of a polynomial in $t^2$ with 60 digits, gives
+the same labels as the grid in all 1388 linear systems and in 4000 networks, and puts all 73 boundary networks in
+case (a).
 
 \textbf{Swimmers (a model test).} For a run-reverse-flick swimmer the velocity autocovariance has a double pole and is
 not completely monotone. With the parameters of Taktikos et al.\ \cite{Taktikos13} and the kernel of \emph{E.~coli},
 \emph{Vibrio alginolyticus} uses every bit, with a margin of about 10\,\%. A pathway 1.84 times slower than that of
 \emph{E.~coli} (with a rotational diffusion of 0.2~rad$^2$/s) wastes bits: 18\,\% of them at 3 times, 80\,\% at 10
-times.
+times. For \emph{Pseudomonas putida}, with the parameters of Theves et al.\ \cite{Theves15}, a reversal alone wastes
+no bits: with exponential run times the signal is calm. With peaked run times and cells in a channel, the theorem
+says ``wasted'' even with the kernel of \emph{E.~coli}, but the margin is small ($\min\Phi = -0.5\,\%$ of
+$\Phi(0)$, in a narrow band of $t$). The pre-registered check with a causal filter of 6~s memory did not find the waste. After
+the data, a memory of 12~s found 4.7\,\%.
 
 \section{Seven data sets}
 
@@ -247,7 +276,8 @@ Motif checks (K1-m) & 93.6\,\%, limit 95\,\% & Numerical \\
 Exact Jacobian (K1-r) & 91.4\,\%, limit 95\,\% & Species with $x \approx 0$ \\
 Integral identity (K1-r) & 16 points & 3 in a model with near-zero eigenvalues \\
 Closed form (swimmers) & One check & The grid of the check, not the labels \\
-SDP agreement (swimmers) & Did not agree & A memory window of 6~s is too short \\
+SDP agreement (swimmers, \emph{P.~putida}) & Did not agree & A memory window of 6~s is too short \\
+Loader check (models with rate rules) & 30 of 32 models, limit 95\,\% & The check itself: a long step, and rates at rounding level \\
 Linear fits (ERK, Msn2) & Held-out $R^2$ & The data are not linear enough \\
 Smoke tests (NF-$\kappa$B, growth) & By one cell, and by 0.07 points & Noise of single cells \\
 Kinase control (K2) & Not a control & A wrong stimulus value in two files \\
@@ -266,7 +296,11 @@ models of metabolism. In data, we found almost no exception. Of the group means 
 19 in macrophages, at the lowest dose of one ligand) changes sign, and a few single cells do. The self-generated
 signals of walking flies are calm.
 
-The two parts do not contradict each other, for three reasons. First, the data tests are weak. A real zero can sit at
+The answer also depends on the viability. With the covariance, three pathways in four use every bit of every calm
+signal. With a viability that asks the output to cancel a push, nine in ten can carry wasted bits. So ``every bit
+counts'' is a property of a pathway and of what the cell needs from it, not of the pathway alone.
+
+The models and the data do not contradict each other, for three reasons. First, the data tests are weak. A real zero can sit at
 a rate that the window does not see: the kinase test sees 4~s, and the adaptation of \emph{E.~coli} is slower. Second,
 single cells are noisy, and a small change of sign in a mean response needs many cells. Third, a real zero in a model
 of metabolism is not a statement about a signalling pathway of a living cell.
@@ -275,8 +309,9 @@ A direct test is possible. It needs a step response long enough to see adaptatio
 the kernel at all rates. Then Corollary~\ref{cor:calm} gives a yes-or-no answer for each cell.
 
 \textbf{Limits.} Theorem~\ref{thm:4} is linear: a linear viability and a linear response around a steady state. The
-viability of the sieve is the covariance of the output with the signal, as in the companion paper. Another viability
-can give another answer. A model is a model, not a cell.
+viability of the sieve is the covariance of the output with the signal, as in the companion paper. The second
+viability shows that another choice can give another answer. A model is a model, not a cell, and the non-curated
+models are not independent systems (four of them are versions of one model).
 
 \section*{Data and code}
 

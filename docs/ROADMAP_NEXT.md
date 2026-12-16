@@ -23,7 +23,7 @@ sempre.
 
 ## Cosa manca (controllo del 2026-12-16, dopo J13)
 
-Ho controllato di nuovo ogni passo delle fasi 0-6. Le fasi 2, 3, 4 e 6 sono finite. Della fase 5 resta D2. Delle
+Ho controllato di nuovo ogni passo delle fasi 0-6. Le fasi 2, 3, 4 e 6 sono finite (KP è alla bozza 3). Della fase 5 resta D2. Delle
 fasi 0 e 1 restano solo i passi che aspettano te o altre persone.
 
 **Passi aperti:**
@@ -31,7 +31,7 @@ fasi 0 e 1 restano solo i passi che aspettano te o altre persone.
 | Passo | Fase | Stato | Da cosa dipende |
 |---|---|---|---|
 | D2 | 5 | Non cominciato | La risposta del gruppo di Rochester (email 3), poi il cluster |
-| KP | 4 | Bozza 1 (`paper_k/`) | Una revisione. La posso fare io sul PC, senza calcoli |
+| KP | 4 | Bozza 3 (`paper_k/`, 2026-12-16): ha tutti i risultati di K | Una lettura di un'altra persona, poi le decisioni A e D |
 | 0.1 | 0 | La PR di `niche-k` verso `main` | Decisione A |
 | 0.7 | 0 | L'archivio Zenodo | Decisione E |
 | Email 1 e 3 | 1 | Bozze in `docs/EMAIL_BOZZE.md` | Decisione C |
@@ -48,7 +48,7 @@ licenze, passo 0.3). F vale caso per caso.
 | D | Pronto, con D8 in quattro modelli | La risposta di Rochester (email 3), oppure 3 settimane di attesa |
 | J | Pronto, con T4, il prezzo in ATP, J8 e J13 | Il controllo delle dimostrazioni (email 1) |
 | E | Pronto, con la sezione 5 (E6, E6b, E7, E8) | Il controllo dei due teoremi (email 1 o 2) |
-| KP | Bozza 1 | La revisione, poi le stesse decisioni A e D |
+| KP | Bozza 3, con tutti i risultati di K | Una lettura di un'altra persona, poi le decisioni A e D |
 
 **Idee fuori dalla roadmap (nessun passo, solo se vuoi):** la sezione "Archivi" cita dati che nessun passo usa.
 Per esempio PEtab (35 modelli con parametri stimati e la loro incertezza: quanto cambia "calm B" dentro
@@ -219,7 +219,7 @@ poi K7 se i dati sono aperti.
 | K1-e | **(fatto, `docs/K1e.md`: 75 modelli entrano, solo 12 con segnali; il controllo K1e-c fallisce, quindi i verdetti non valgono)** Recuperare circa 100 dei modelli esclusi per eventi o regole di velocità, come famiglia nuova | giorni |
 | K1-o | **(fatto, `docs/K1o.md`: 67 dei 185 modelli instabili sono cicli limite, 23 % "calm B" nella famiglia I, nessuna differenza)** Un setaccio per i modelli che oscillano (ritmo circadiano, ciclo cellulare, calcio) | settimane |
 | K1-p | **(fatto, `docs/K1p.md`: 198 reazioni con un prezzo in 29 modelli, 1 ATP = 27 bit; il confronto calm B / calm A non è possibile con 9 modelli)** **Il prezzo di un bit in ATP.** Con le energie libere di reazione di eQuilibrator, dare un costo in calore alle vie di K1 | settimane |
-| KP | **(bozza 1, `paper_k/`)** **Un paper breve su K:** "una legge o un'eccezione". Teorema 4, K1n, K5, e le regole fallite dette chiaramente | settimane |
+| KP | **(bozza 3, `paper_k/`, 2026-12-16)** **Un paper breve su K:** "una legge o un'eccezione". Teorema 4, K1n, K5, e le regole fallite dette chiaramente | settimane |
 
 ## Fase 5. Continuare i paper J, D ed F
 
