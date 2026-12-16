@@ -23,13 +23,12 @@ sempre.
 
 ## Cosa manca (controllo del 2026-12-16)
 
-Le fasi 2, 3, 4 e 6 sono finite. Della fase 5 restano due passi. Il resto aspetta te o altre persone.
+Le fasi 2, 3, 4 e 6 sono finite. Della fase 5 resta un passo (D2). Il resto aspetta te o altre persone.
 
 **Calcoli che restano (fase 5):**
 
 | Passo | Stato | Cosa serve |
 |---|---|---|
-| J13 | Regole, codice e zip pronti (`cluster_bundle_j_20261216.zip`, guida `cluster/LEGGIMI_J.md`). Circa 460 ore di un core | Il cluster: 8 lavori da 72 core, circa 1 ora |
 | D2 | Non cominciato | La risposta del gruppo di Rochester (email 3), poi il cluster |
 
 **Cose che aspettano te (vedi "Le decisioni che servono da te"):**
@@ -44,7 +43,7 @@ Le fasi 2, 3, 4 e 6 sono finite. Della fase 5 restano due passi. Il resto aspett
 |---|---|---|
 | F | Pronto, con il test di F1bias-g | La decisione A |
 | D | Pronto, con D8 in quattro modelli | La risposta di Rochester (email 3), oppure 3 settimane di attesa |
-| J | Pronto, con T4, il prezzo in ATP e J8 | Il controllo delle dimostrazioni (email 1). J13 può aggiungere una sezione, ma non è necessario |
+| J | Pronto, con T4, il prezzo in ATP, J8 e J13 | Il controllo delle dimostrazioni (email 1) |
 | E | Pronto, con la sezione 5 (E6, E6b, E7, E8) | Il controllo dei due teoremi (email 1 o 2) |
 | KP | Bozza 1 | Una revisione |
 
@@ -221,7 +220,7 @@ poi K7 se i dati sono aperti.
 | J4 | **(fatto, `docs/J.md`, J3-tol: nessun verdetto cambia)** Rendere relativa la tolleranza di `used_flow`, ricalcolare le 104 reti e le statistiche di J3. Poi controllare J4 e J4c | ore o giorni | PC |
 | J7 | **(fatto, `docs/J7.md`: con il 99 % del guadagno il rapporto resta 406, quindi il risultato non dipende dal vincolo esatto)** L'esempio "S_Z/q_X = 500" con una tolleranza (tenere il 99 % del guadagno). Lo ha chiesto il referee | ore | PC |
 | J8 | **(fatto, `docs/J8.md`: q_X sbaglia di più dell'1 % in 1 rete su un milione; con le coordinate scalate è esatto e nessun risultato di J3 cambia)** Il numero di condizione di S su tutte le reti di J3 (il referee: q_X può sbagliare del 15 %) | giorni | PC |
-| J13 | **(pronto per il cluster, `docs/J13.md`, `cluster_bundle_j_20261216.zip`)** Un nuovo disegno per J4c (oggi non conclusivo) | settimane | cluster |
+| J13 | **(fatto 2026-12-16, `docs/J13.md`: J13-a fallisce, J13-1 sì ma debole, J13-3 non deciso)** Un nuovo disegno per J4c (oggi non conclusivo) | settimane | cluster |
 | D3 | **(fatto, `docs/D3dt.md`: con Δt = 0,005 la soglia non sale, quindi il passo di tempo non è la causa)** Un calcolo mirato con v = 30 e Δt = 0,005, per provare la causa di D1c | ore | PC |
 | D2 | La variazione delle scelte aperte del modello di Rochester, dopo la loro risposta | settimane | cluster |
 | D8 | **(fatto, `docs/D8.md`: Brand, Ruzzante, Piñero, Exo-Daisy)** Controlli a informazione zero per altri lavori di informazione semantica (Brand 2024 e altri) | settimane | PC |

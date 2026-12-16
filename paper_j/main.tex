@@ -414,7 +414,7 @@ The rest is still negative: with the same training gain and the same price, more
 fitness in new environments.
 
 A second evolution experiment, with chemical networks (J4c), is in Appendix~\ref{app:j4c}. Its simulation test was too
-weak to give a result, and we report it as an inconclusive attempt.
+weak to give a result, and a new design (J13) did not settle it. We report it as an inconclusive attempt.
 
 \begin{figure}[t]
 \centering
@@ -479,7 +479,7 @@ while the stored $q_X$ is wrong by up to 15\,\% in one of them. With the scaled 
 in 1 network of $10^6$, and no result of Section~\ref{sec:crn} changes (the Spearman $\rho$ of the main test changes by
 $4\times10^{-6}$).
 (vi) 19\,\% of the networks were too stiff to simulate. (vii) The J4c simulation test is weak, and the speed limit
-binds.
+binds, also when we make it 10 times higher (J13).
 
 \textbf{Related work.} The learning rate and its thermodynamics are in
 Refs.~\cite{HorowitzEsposito14,BaratoHartichSeifert14,HartichBaratoSeifert14,HartichBaratoSeifert16}. Prediction and
@@ -544,8 +544,19 @@ pre-registered comparisons of the simulated survival (``no agreement'' with the 
 $\rho(U_C,\VoI)=0.29$ [0.27, 0.31]) rest on the 5\,\% of lineages with a nonzero $\VoI$. We do not draw conclusions from
 them. A new design would need a band relative to the final network and no speed limit.
 
+\textbf{A new design (J13).} With rules written before the run (\texttt{docs/J13.md}), we simulated the start and final
+genomes again, each with a band of its own (2 standard deviations of $\ln x_n$ with the sensor fully scrambled), and
+we ran the first 2000 lineages again with a speed limit of 25\,000. The check that the stored final genome gives the
+stored fitness failed: 2.4\,\% of the final genomes have no steady state from the default start, and 3.4\,\% of the
+others go to a second, worse steady state (after the data: all these differences are larger than 10\,\%). We left them
+out, as the rule says. In the other 9423 final networks, $\rho(U_C,\VoI)=0.25$ [0.22, 0.27], so $U_C$ predicts the
+simulated survival gain, but weakly (0.70 in J3), and $\VoI$ is larger than 2 standard errors in only 9.8\,\% of them.
+With the higher speed limit, the partial $\rho$ of $U_C$ with the fitness in new environments is $-0.04$
+[$-0.13$, $0.04$], so the negative value of J4c ($-0.18$) depends on the limit. But 73\,\% of the final networks are
+again at 90\,\% of the new limit or more. So J13 does not decide the question either.
+
 \section*{Pre-registration, deviations and checks after the data}
-Each step (H1--H3, J1, J1-r, J2, J3, J4, J4c) has its rules in \texttt{docs/H.md} and \texttt{docs/J.md}, committed
+Each step (H1--H3, J1, J1-r, J2, J3, J4, J4c, J8, J13) has its rules in \texttt{docs/H.md}, \texttt{docs/J.md}, \texttt{docs/J8.md} and \texttt{docs/J13.md}, committed
 before its runs. Changes made before a run are recorded there with their reason (for example, the frequency grid of J1
 after a smoke test, and the size of J3 and the addition of J4c before the cluster run). Checks after the data:
 the exact-arithmetic checks of J3a and J4c-a, the NaN count of J3d, and the band and speed analysis of J4c
@@ -568,8 +579,8 @@ because the search found a better local minimum, so $U_C$ is an upper bound on t
 All code, rules, result files and logs: \url{https://github.com/PepeDest/Beiro-Feat-Flutter-Big-ass-project}. The used
 flow is \texttt{semcontrols.scores.used\_flow}. The experiments are \texttt{experiments/e31} (niche H), \texttt{e33},
 \texttt{e33b}, \texttt{e34} (J1, J2), \texttt{e35}--\texttt{e38} (J3, J4, J4c), \texttt{e56} (the tighter price,
-\texttt{docs/T4.md}), \texttt{e64} (the prices of BioModels reactions, \texttt{docs/K1p.md}) and \texttt{e73} (the condition numbers,
-\texttt{docs/J8.md}). The raw cluster output (1.3\,GB) is
+\texttt{docs/T4.md}), \texttt{e64} (the prices of BioModels reactions, \texttt{docs/K1p.md}), \texttt{e73} (the condition numbers,
+\texttt{docs/J8.md}) and \texttt{e74} (J13, \texttt{docs/J13.md}). The raw cluster output (1.3\,GB) is
 available from the author.
 
 \section*{Use of generative AI}
