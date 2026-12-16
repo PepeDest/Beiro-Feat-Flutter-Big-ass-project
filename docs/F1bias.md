@@ -100,3 +100,26 @@ If F1g-s fails, F1g-1 to F1g-3 are "invalid". The reading of paper F needs "grow
 
 **Expectation.** The same as for the first run. F1g-3 uses the same stored bias as F1b-3, so only its CI can change
 (none: the data are the same). F1g-3 repeats F1b-3 and is kept for a full set of verdicts.
+
+### Results of F1bias-g (run 2026-12-14 to 2026-12-16)
+
+`results/e75_f1bias_grid.json`. The run stopped and started again three times, to change the number of cores (4, 3,
+4, 3, 4). The runner skips the finished units, and a unit that stopped half way runs again from its start, so the
+data do not change. All 840 units are in.
+
+| Rule | Result | Verdict |
+|---|---|---|
+| F1g-s | Spearman ρ = 1.0000 (0.99999993). Median relative difference 1.5 × 10⁻⁶, largest 3.4 × 10⁻⁶ (the stored values have 7 digits). All 840 units match to 10⁻⁶ | **pass** |
+| F1g-1 | Mean ρ(K, stored bias) over the 7 draws = 0.88 [0.87, 0.89] | **grows** |
+| F1g-2 | AUC P(K_rock > K_osc) = 0.0005 [0, 0.0012] | **oscillators higher** |
+| F1g-3 | AUC for the stored bias = 0.097 [0.082, 0.113] | **oscillators higher** |
+
+Medians at τ*: filled cells of the scrambled group 2337 (rocks) against 2827 (oscillators). Stored bias 0.0158
+against 0.0180 bits.
+
+The replay is exact, so the failure of F1b-s in the first run came from the grid, as we thought. With the grid of the
+run of niche F, the reading of paper F passes all three tests: the bias grows with the filled cells, the oscillators
+fill more cells at τ* in almost every pair of the same viability tertile, and their bias is larger. This is the
+first-run verdict "invalid" made good by a second set of rules, not a change of the first verdicts.
+
+**Against the expectation.** None. F1g-2 is stronger than we expected (AUC near 0).

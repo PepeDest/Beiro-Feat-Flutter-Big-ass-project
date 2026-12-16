@@ -120,22 +120,23 @@ $\tau^*$, $80^2$ cells, 20\,000 walkers and no bias correction (AUC 0.403 to 0.4
 give 0.64 to 0.66 and rate the rocks higher.
 \end{itemize}
 
-\textbf{Why the bias helps the oscillators (a reading, not tested).} With 20\,000 walkers in 6400 cells, there are
+\textbf{Why the bias helps the oscillators.} With 20\,000 walkers in 6400 cells, there are
 about 3 walkers per cell. The plug-in divergence between two finite samples is then positive even when the two laws
 are equal, and the bias grows with the number of cells that the law fills. At $\tau^*$ an oscillator has lost much of
 its phase, so its law fills a ring of cells around the cycle. A rock fills two small regions near the bottoms of its
 wells. So the bias adds more to the oscillators, and at $\tau^*$ the true CLD is small (median $\chi_1(\tau^*)$: 0.0019
 to 0.0028 bits for rocks, 0.0003 to 0.0014 bits for oscillators), so the bias can change the order.
 
-\textbf{A test of this reading, with a failed check.} After the main run we fixed a test (rules in
-\texttt{docs/F1bias.md}): simulate the scrambled group of each unit again up to $\tau^*$, count the filled cells $K$,
-and compare $K$ and the bias of the scrambled group between rocks and oscillators. Its first check asked that the new
-bias of the scrambled group agree with the stored one (Spearman $\rho\ge0.9$). It gave $\rho=0.50$, so all verdicts
-of the test are invalid. A likely cause, not tested: the main run set the range of the grid from both groups (160\,000
-walkers), and the test from the scrambled group only (20\,000 walkers), so the cells differ. All the numbers point the
-way of the reading: the bias grows with $K$ (mean $\rho=0.70$ over the draws), the oscillators fill more cells at
-$\tau^*$ (median $K$ 3025 against 2611, AUC 0.03), and their bias is larger (median 0.0180 against 0.0158 bits). A
-clean test needs the grid of the main run.
+\textbf{A test of this reading.} After the main run we fixed a test (rules in \texttt{docs/F1bias.md}): count the
+cells $K$ that the scrambled group fills at $\tau^*$, and compare $K$ and the bias of the scrambled group between rocks
+and oscillators. A first run simulated new walkers with a grid of its own, and its check of the copy failed (Spearman
+$\rho=0.50$ against the stored bias), so its verdicts are invalid. A second run, with rules written before it, replays
+the main run exactly (the same seeds, all 160\,000 walkers, the same grid). Its check passes: all 840 stored values
+are reproduced to $10^{-6}$. Then the bias grows with $K$ (mean Spearman $\rho=0.88$ over the draws, 95\,\% CI 0.87 to
+0.89), the oscillators fill more cells at $\tau^*$ (median $K$ 2827 against 2337, stratified AUC 0.0005), and their
+bias is larger (median 0.0180 against 0.0158 bits, AUC 0.097, CI 0.082 to 0.113). So the reading passes its test: the
+4 passing choices rate the oscillators higher partly because the plug-in bias is larger for laws that fill more
+cells.
 
 \begin{figure}[t]
 \centering
@@ -166,14 +167,14 @@ such as the units here. Our tests of other semantic measures on controls of this
 Refs.~\cite{Beiro26b,Beiro26c}, and controls for agent models are in Ref.~\cite{Beiro26d}.
 
 \textbf{Limits.} One family of units and one scrambled bit. The control is in two dimensions, where a histogram is
-still possible. The bias mechanism above is a reading: its test failed its first check, so it stays untested,
-although all its numbers point the same way.
+still possible. The bias mechanism above passed one test with fixed rules, on this family of units only.
 
 \section*{Pre-registration and deviations}
 The rules (F1) are in \texttt{docs/F.md}, and the rules of the control (C2) are in \texttt{docs/C.md}, both committed
 before the runs. The analysis of the 4 passes with the bias correction is a check after the data. The test of the bias
 reading has its rules in \texttt{docs/F1bias.md}, committed before its run, and its code in
-\texttt{experiments/e65\_f1bias.py}.
+\texttt{experiments/e65\_f1bias.py} (first run) and
+\texttt{experiments/e75\_f1bias\_grid.py} (second run).
 
 \section*{Code and data}
 Repository: \url{https://github.com/PepeDest/Beiro-Feat-Flutter-Big-ass-project}. Files:
