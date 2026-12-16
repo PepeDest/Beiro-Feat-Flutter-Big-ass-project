@@ -21,21 +21,24 @@ sempre.
 4. K5: nel 99 % dei sistemi del paper J nessun filtro causale, di nessuna classe, toglie bit senza danno.
 5. La letteratura recente non anticipa i nostri risultati principali, ma due filoni sono vicini (vedi la fase 2).
 
-## Cosa manca (controllo del 2026-12-16)
+## Cosa manca (controllo del 2026-12-16, dopo J13)
 
-Le fasi 2, 3, 4 e 6 sono finite. Della fase 5 resta un passo (D2). Il resto aspetta te o altre persone.
+Ho controllato di nuovo ogni passo delle fasi 0-6. Le fasi 2, 3, 4 e 6 sono finite. Della fase 5 resta D2. Delle
+fasi 0 e 1 restano solo i passi che aspettano te o altre persone.
 
-**Calcoli che restano (fase 5):**
+**Passi aperti:**
 
-| Passo | Stato | Cosa serve |
-|---|---|---|
-| D2 | Non cominciato | La risposta del gruppo di Rochester (email 3), poi il cluster |
+| Passo | Fase | Stato | Da cosa dipende |
+|---|---|---|---|
+| D2 | 5 | Non cominciato | La risposta del gruppo di Rochester (email 3), poi il cluster |
+| KP | 4 | Bozza 1 (`paper_k/`) | Una revisione. La posso fare io sul PC, senza calcoli |
+| 0.1 | 0 | La PR di `niche-k` verso `main` | Decisione A |
+| 0.7 | 0 | L'archivio Zenodo | Decisione E |
+| Email 1 e 3 | 1 | Bozze in `docs/EMAIL_BOZZE.md` | Decisione C |
+| Garante arXiv | 1 | Nessuno | Decisione D |
 
-**Cose che aspettano te (vedi "Le decisioni che servono da te"):**
-- A: la PR di `niche-k` verso `main`. I paper citano file che oggi sono solo su `niche-k`.
-- C: le email 1 e 3 (`docs/EMAIL_BOZZE.md`).
-- D: un garante per arXiv.
-- E: Zenodo, per un DOI del codice e dei dati (lo chiedono i referee, serve per le riviste).
+**Le decisioni che aspettano te:** A (la PR), C (le email 1 e 3), D (il garante), E (Zenodo). B è fatta (le
+licenze, passo 0.3). F vale caso per caso.
 
 **I paper:**
 
@@ -45,7 +48,12 @@ Le fasi 2, 3, 4 e 6 sono finite. Della fase 5 resta un passo (D2). Il resto aspe
 | D | Pronto, con D8 in quattro modelli | La risposta di Rochester (email 3), oppure 3 settimane di attesa |
 | J | Pronto, con T4, il prezzo in ATP, J8 e J13 | Il controllo delle dimostrazioni (email 1) |
 | E | Pronto, con la sezione 5 (E6, E6b, E7, E8) | Il controllo dei due teoremi (email 1 o 2) |
-| KP | Bozza 1 | Una revisione |
+| KP | Bozza 1 | La revisione, poi le stesse decisioni A e D |
+
+**Idee fuori dalla roadmap (nessun passo, solo se vuoi):** la sezione "Archivi" cita dati che nessun passo usa.
+Per esempio PEtab (35 modelli con parametri stimati e la loro incertezza: quanto cambia "calm B" dentro
+l'incertezza), SABIO-RK e BRENDA (costanti vere per le reti del paper J), e il calore misurato di cellule intere
+(un tetto ai bit che una cellula può pagare). I dati dei vermi di K7 non hanno licenza.
 
 ## Le decisioni che servono da te
 
@@ -109,7 +117,7 @@ Proposizione 2 e uno script che la controlla). Restano le email 1 e 3, il garant
 |---|---|---|
 | F | Niente di suo. Le correzioni comuni e la decisione A | ore |
 | D | La risposta del gruppo di Rochester (email 3), oppure 3 settimane di attesa | attesa |
-| J | `PROOFS.md` non ha la nuova Proposizione 2 e ha una numerazione diversa dal paper. Va aggiornato prima dell'email 1 | ore, poi attesa |
+| J | **(fatto: `paper_j/proofs/PROOFS.md` ha la Proposizione 2 e la numerazione del paper)** Il controllo delle dimostrazioni (email 1) | attesa |
 | E | Il controllo dei due teoremi (email 1 o 2) | attesa |
 
 ## Fase 2. Teoria (giorni o settimane)
@@ -276,7 +284,8 @@ prova non sono nel repository.
 | Fase 0, fase 1, T1, T2 | sì | no |
 | K4a, K4b, K4c, K3, K2, K8 | sì (dati sotto 1 GB) | no |
 | K1-r, K1-x, K1-m | sì (K1 intero dura circa 2,4 ore) | se i modelli diventano molti di più |
-| J8, J13, D2 | no | sì |
+| J8 | sì (fatto sul PC, 2,8 ore su 4 core) | no |
+| J13, D2 | no | sì (J13 fatto, 8 lavori da 72 core) |
 
 ## Regole di lavoro (le stesse di prima)
 
