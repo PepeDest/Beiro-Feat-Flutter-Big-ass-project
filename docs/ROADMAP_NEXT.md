@@ -134,9 +134,9 @@ vermi (figshare 21737303) non hanno licenza, e K7 non li usa.
 
 | # | Passo | Perché | Dimensione |
 |---|---|---|---|
-| T1 | Scrivere il Teorema 4 come `PROOFS.md` con uno script di controllo. Chiudere il caso al bordo (min Φ = 0 o Ψ = 0) | Il paper E, il paper J e tutto K ne dipendono | giorni |
-| T2 | **Test esatto con la matrice di Pick** al posto della griglia in K1 e K5 | Toglie gli errori di tolleranza di K5f e dà un certificato esatto per ogni via | giorni |
-| T3 | Scrivere il problema causale del paper E come il problema SDP di Tanaka, con la sopravvivenza come costo | È la risposta più forte al rischio di "già fatto" (vedi sotto). Dà risultati esatti per sistemi con più variabili | settimane |
+| T1 | **(fatto, `docs/proofs_k/`: dimostrazione completa, 11 controlli passano)** Scrivere il Teorema 4 come `PROOFS.md` con uno script di controllo. Chiudere il caso al bordo (min Φ = 0 o Ψ = 0) | Il paper E, il paper J e tutto K ne dipendono | giorni |
+| T2 | **(fatto come controllo dopo i dati: etichette esatte uguali a quelle della griglia)** **Test esatto con la matrice di Pick** al posto della griglia in K1 e K5 | Toglie gli errori di tolleranza di K5f e dà un certificato esatto per ogni via | giorni |
+| T3 | **(fatto, `docs/T3.md`: l'SDP ritrova l'ottimo del paper E entro l'1,7 %)** Scrivere il problema causale del paper E come il problema SDP di Tanaka, con la sopravvivenza come costo | È la risposta più forte al rischio di "già fatto" (vedi sotto). Dà risultati esatti per sistemi con più variabili | settimane |
 | T4 | **(fatto, `docs/T4.md`: verdetto "invalid" per 11 reti rigide; il prezzo scende di 4-5 volte in J1, di 1,7 in J3)** Un prezzo più stretto per U_C (con la disuguaglianza di Matsumoto, Sasa e Dechant) | Oggi U_C è lo 0,2-3 % del calore: il limite è largo | settimane |
 | T5 | **(fatto, `docs/T5.md`: è falso in generale, 65 controesempi su 2000 reti in equilibrio)** Dimostrare U_C ≤ σ_chem (vale in 381 778 reti su 381 778, ma non è dimostrato) | Rafforza il paper J | settimane |
 
@@ -151,14 +151,14 @@ aperti migliori che abbiamo trovato. Ho controllato titolo, licenza e dimensione
 
 | # | Passo | Dati aperti | Licenza, dimensione | Cosa possiamo calcolare | Valore |
 |---|---|---|---|---|---|
-| K4a | **ERK con luce a caso** | Zenodo 7808385: impulsi di luce a tempi casuali su optoFGFR, risposta ERK in singole cellule | CC BY 4.0, 724 MB | Il nucleo K(t) di ogni cellula da un ingresso noto e casuale. Poi il test del Teorema 4 cellula per cellula | il più alto |
-| K4b | **Msn2 nel lievito** | Dryad 97vt8: impulsi di Msn2 con frequenza e ampiezza fissate, e l'espressione dei geni bersaglio. Più Zenodo 2755026 (ogni 2,5 minuti) | CC0, 37 MB, più CC BY 4.0, 311 MB | Ingresso controllato che pulsa: il caso B del teorema, su dati veri | alto |
-| K4c | **NF-κB e ciclo cellulare** | Dryad th18q: NF-κB ed E2F dopo TNF, con la durata del ciclo delle stesse cellule | CC0, 19 MB | Un esito della stessa cellula (quando si divide). È la cosa più vicina a una "sopravvivenza" | alto |
+| K4a | **(fatto, `docs/K4.md`: il controllo del fit fallisce, quindi le etichette valgono solo per la parte lineare)** **ERK con luce a caso** | Zenodo 7808385: impulsi di luce a tempi casuali su optoFGFR, risposta ERK in singole cellule | CC BY 4.0, 724 MB | Il nucleo K(t) di ogni cellula da un ingresso noto e casuale. Poi il test del Teorema 4 cellula per cellula | il più alto |
+| K4b | **(fatto, `docs/K4.md`: il controllo del fit fallisce in 6 promotori su 9)** **Msn2 nel lievito** | Dryad 97vt8: impulsi di Msn2 con frequenza e ampiezza fissate, e l'espressione dei geni bersaglio. Più Zenodo 2755026 (ogni 2,5 minuti) | CC0, 37 MB, più CC BY 4.0, 311 MB | Ingresso controllato che pulsa: il caso B del teorema, su dati veri | alto |
+| K4c | **(fatto, `docs/K4c.md`: il controllo K4c-s fallisce; la risposta media è "calm A", 1 sola cellula "calm B")** **NF-κB e ciclo cellulare** | Dryad th18q: NF-κB ed E2F dopo TNF, con la durata del ciclo delle stesse cellule | CC0, 19 MB | Un esito della stessa cellula (quando si divide). È la cosa più vicina a una "sopravvivenza" | alto |
 | K4d | **(fatto)** **NF-κB nei macrofagi** | Dryad 8cz8w9h3d: 5 segnali a 3 dosi, ogni 5 minuti | CC0. Tutto è 11 GB, ma i file utili sono sotto 60 MB | Il confronto tra segnali diversi nella stessa via | medio |
-| K3 | **Batteri che vanno avanti e indietro** | Dryad 6t1g1jxfj: *Vibrio anguillarum* con impulsi di nutrienti ogni 3, 10, 33 o 100 s, e il nutriente che ogni cellula incontra | CC0, 426 MB | La previsione "E. coli usa ogni bit, un batterio che inverte può sprecarne". Le tracce sono corte (1,25 s): il test resta parziale | medio |
+| K3 | **(fatto, `docs/K3.md`: "ogni bit conta" a f = 1; bit sprecati solo a f ≥ 3)** **Batteri che vanno avanti e indietro** | Dryad 6t1g1jxfj: *Vibrio anguillarum* con impulsi di nutrienti ogni 3, 10, 33 o 100 s, e il nutriente che ogni cellula incontra | CC0, 426 MB | La previsione "E. coli usa ogni bit, un batterio che inverte può sprecarne". Le tracce sono corte (1,25 s): il test resta parziale | medio |
 | K2 | **(fatto)** **E. coli, chinasi** | Dryad nvx0k6dzz: FRET della chinasi in singole cellule dopo gradini noti | CC0, 251 MB | Il nucleo K̂(s) di ogni cellula. Non esistono dati aperti con chinasi e nuoto della stessa cellula: il test resta a metà | medio |
 | K7 | **(fatto, solo mosche)** **Vermi e mosche (nuovo)** | I dati di Chen et al. 2026 (oltre 600 ore di vermi, 13 ore di mosche). Il loro GitHub (emonetlab/navigation-info-loop) dava 404 il 2026-12-13. I dati vengono da due paper: mosche, Demir et al. eLife 2020, Dryad 4j0zpc87z. Vermi, Chen et al. eLife 2023, figshare 21737303 | Controllato il 2026-12-13. Mosche: CC0, il file utile `ComplexPlumeNavigationPaperData.mat` è 1,75 GB (tutto il dataset 30,5 GB, quasi tutto video). Vermi: 1,29 GB (`Chen_flow_2022.zip`), e il record figshare non ha una licenza. Tutti e due sopra 1 GB: serve l'OK | La previsione: i batteri non sprecano bit, vermi e mosche possono. I loro segnali oscillano | alto, se i dati sono aperti |
-| K8 | **E. coli e antibiotico (nuovo)** | Dryad rr4xgxdbj: madre-macchina con ampicillina ripetuta e sopravvivenza di ogni cellula | CC0, 33 MB | Una sopravvivenza vera, misurata, per ogni cellula | medio |
+| K8 | **(fatto, `docs/K8.md`: il controllo K8-s fallisce; solo 8 cellule "calm B", troppo poche per il test)** **E. coli e antibiotico (nuovo)** | Dryad rr4xgxdbj: madre-macchina con ampicillina ripetuta e sopravvivenza di ogni cellula | CC0, 33 MB | Una sopravvivenza vera, misurata, per ogni cellula | medio |
 
 Dati che NON usiamo, o non ancora:
 - HMS LINCS 20300 (ERK in MCF 10A): il 2026-12-10 il server dava errore (HTTP 500), e i termini d'uso non sono una
@@ -191,9 +191,9 @@ poi K7 se i dati sono aperti.
 
 | # | Passo | Dimensione | Dove gira |
 |---|---|---|---|
-| J4 | Rendere relativa la tolleranza di `used_flow`, ricalcolare le 104 reti e le statistiche di J3. Poi controllare J4 e J4c | ore o giorni | PC |
+| J4 | **(fatto, `docs/J.md`, J3-tol: nessun verdetto cambia)** Rendere relativa la tolleranza di `used_flow`, ricalcolare le 104 reti e le statistiche di J3. Poi controllare J4 e J4c | ore o giorni | PC |
 | J7 | **(fatto, `docs/J7.md`: con il 99 % del guadagno il rapporto resta 406, quindi il risultato non dipende dal vincolo esatto)** L'esempio "S_Z/q_X = 500" con una tolleranza (tenere il 99 % del guadagno). Lo ha chiesto il referee | ore | PC |
-| J8 | Il numero di condizione di S su tutte le reti di J3 (il referee: q_X può sbagliare del 15 %) | giorni | cluster |
+| J8 | **(fatto, `docs/J8.md`: q_X sbaglia di più dell'1 % in 1 rete su un milione; con le coordinate scalate è esatto e nessun risultato di J3 cambia)** Il numero di condizione di S su tutte le reti di J3 (il referee: q_X può sbagliare del 15 %) | giorni | PC |
 | J13 | Un nuovo disegno per J4c (oggi non conclusivo) | settimane | cluster |
 | D3 | **(fatto, `docs/D3dt.md`: con Δt = 0,005 la soglia non sale, quindi il passo di tempo non è la causa)** Un calcolo mirato con v = 30 e Δt = 0,005, per provare la causa di D1c | ore | PC |
 | D2 | La variazione delle scelte aperte del modello di Rochester, dopo la loro risposta | settimane | cluster |
