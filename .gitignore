@@ -32,3 +32,4 @@ cluster/data/biomodels_noncurated/
 archive/
 data_open/
 .venv_eq/
+data_s1/

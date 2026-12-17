@@ -1,0 +1,94 @@
+# S1R (step S1 of phase 7): do retinal ganglion cells waste bits with natural movies?
+
+Written 2026-12-17, before the run. Step S1 of phase 7 of `docs/ROADMAP_NEXT.md`.
+
+## Why
+
+Theorem 4 (`docs/K.md`, paper KP) gives a yes-or-no test for each cell, but only if we know the kernel of the cell at
+all rates and the statistics of the signal that the cell sees. The data tests of K (K2, K4, K7, K8) were weak because
+they had neither. White noise gives the kernel at all rates. A natural movie, projected on the receptive field of the
+same cell, gives the signal. This data set has both, for many cells.
+
+## Data
+
+Karamanlis D, Khani MH, Schreyer HM, Zapp SJ, Mietsch M, Gollisch T, "Natural stimuli drive concerted nonlinear
+responses in populations of retinal ganglion cells". Data: G-Node, DOI 10.12751/g-node.ejk8kx, licence CC BY-SA 4.0.
+18 recordings (12 mouse, 6 marmoset), 7.77 GB of .rar files. The SHA-256 sums go to `data_s1/SHA256SUMS.txt` (the
+folder `data_s1/` is not in git). The white noise is recreated with the ran1 generator of
+https://github.com/gollischlab/RecreateWhiteNoiseStimuliWithMatlab (MIT licence), ported to Python in
+`experiments/s1_whitenoise.py`. The authors ask to be told if the data go into a publication.
+
+**What we looked at before this text (code checks only).** One recording (20220329_60MEA_marmoset_right_i1, which has
+no natural movie). With the recreated stream, the spike-weighted stimulus at lags 2 to 6 frames shows a peak with
+|z| > 8 in 52 of 194 cells (first 5 trials) and 47 (last 5 trials). A wrong seed gives 0. So the running stream is one
+continuous ran1 sequence from `stimPara.seed`. We computed no temporal kernel, no signal statistic and no label.
+
+## The test in discrete time
+
+The stimulus updates every Δ = Nblinks / fps seconds. All quantities are sampled at Δ.
+
+- k_u (u = 0 … N_k − 1): the temporal kernel of the cell. C(m): the autocovariance of the signal s(t) that the cell
+  sees in the natural movie. The output is y = k * s.
+- Viability (as in paper E and K1): V(H) = Cov((h * k * s)(t), s(t)) for a causal garbling h with |H(e^{iω})| ≤ 1.
+  Then V(H) = Σ_{v≥0} h_v w_v with w_v = Σ_u k_u C(u + v).
+- **Theorem 4d (the discrete form).** Put Φ_d(θ) = w_0 + 2 Σ_{v≥1} w_v cos(vθ), θ ∈ [0, π]. Then 1 − H(z) has the
+  Herglotz form ∫ (z + e^{iθ})/(z − e^{iθ}) μ(dθ) with μ ≥ 0, so V(1) − V(H) = ∫ Φ_d dμ. If Φ_d ≥ 0, no causal
+  garbling raises V ("every bit counts"). If Φ_d(θ₀) < 0, the all-pass filter H_ε(z) = (1 − ε g₀)/(1 + ε g₀), with
+  g₀ the Herglotz kernel at ±θ₀, raises V for a small ε ("wasted bits"). This is the proof of Theorem 4 with the disc
+  in place of the half plane. Check S1R-t below tests it numerically. The sign of k is chosen so that V(1) = w_0 > 0.
+- **Calm signals (Corollary 4.1d).** For C(m) = Σ_j c_j r_j^{|m|} with c_j > 0 and r_j ∈ (0, 1), Φ_d(θ) =
+  Σ_j c_j K̃(r_j) P_{r_j}(θ), with K̃(r) = Σ_u k_u r^u and P_r the Poisson kernel (positive). So the kernel uses every
+  bit of every calm signal if and only if K̃(r) has one sign on (0, 1).
+
+## Method (`experiments/e77_s1_retina.py`)
+
+1. **Cells.** All sorted units of the 18 recordings. Running white-noise trials only (the frozen repeats are not used).
+2. **Receptive field location.** For each cell, the spike-weighted sum of the stimulus over lags 1 to round(0.15 s/Δ)
+   frames. The peak stixel is the stixel with the largest |value|.
+3. **Spatio-temporal STA in a window.** The window is the square of stixels within 200 µm of the peak (stixel size =
+   `stixelwidth` × `projector.pixelsize`). STA at lags −10 … N_k − 1, with N_k = round(0.6 s/Δ). The lags −10 … −1
+   (stimulus after the spike) give the noise: σ = the standard deviation of the STA values at these lags.
+4. **Inclusion.** A cell enters if the peak |STA| at lags ≥ 0 is at least 8 σ.
+5. **Kernel and spatial weights.** The rank-1 SVD of the window STA (lags 0 … N_k − 1 × stixels): STA ≈ k ⊗ w, with
+   the sign fixed so that Σ w > 0. We record the fraction of variance of the first component.
+6. **Kernel label (calm A / calm B).** K̃(r) = Σ_u k_u r^u on 400 points r = 1 − 10^{−x}, x from 0.01 to 3 (so r from
+   0.023 to 0.999), plus r = 10^{−x}, x from 2 down to 0.01. 200 bootstrap copies: the running trials are drawn with
+   replacement and steps 3 and 5 are repeated (the window and the peak stay fixed). A grid point counts if |K̃| is
+   above 3 times its bootstrap standard deviation. "calm B" if the counted points change sign in ≥ 95 % of the
+   copies, "calm A" if they have one sign in ≥ 95 %, else "unresolved".
+7. **The natural signal.** Only recordings with `fixationmovie_data.mat`. The running movie frames are rebuilt as in
+   `returnFixMovie.m` (screen pixel (X, Y) shows image pixel (trX − 400 + X, trY − 300 + Y), 0 outside the image). The
+   signal of a cell is s(t) = Σ_p w_p ⟨frame⟩_p, where ⟨frame⟩_p is the mean of the screen pixels of stixel p (stixel
+   centres from `spaceVecX`, `spaceVecY` of the white noise file). If Nblinks > 1, s is averaged over blocks of
+   Nblinks frames. C(m) is the autocovariance of s within each running trial (the mean of all running frames is
+   removed), averaged over trials, for m = 0 … N_k + N_w, with N_w = round(1.0 s/Δ).
+8. **Natural label.** w_v for v = 0 … N_w, Φ_d(θ) on 2001 points of [0, π]. m_Φ = min Φ_d / w_0. 200 bootstrap copies
+   (white-noise trials and movie trials drawn with replacement, independently). "wasted" if m_Φ < 0 in ≥ 95 % of the
+   copies, "every bit counts" if m_Φ > 0 in ≥ 95 %, else "unresolved". "unusable" if w_0 ≤ 0 in more than 5 % of the
+   copies (the sign of V(1) is not clear).
+9. **Witness.** For each "wasted" cell, with the point estimates: the discrete all-pass witness at the θ₀ of min Φ_d,
+   scaled by (1 − η), on a grid of ε and η. We record the largest relative gain (V(H) − V(1))/V(1).
+
+## Rules
+
+| Rule | Question | Verdict |
+|---|---|---|
+| S1R-t | Is Theorem 4d right in numbers? | 2000 random pairs (k of length 30, C a positive mixture of 1 to 4 AR(1) terms and 0 to 2 damped cosines): (a) if min Φ_d < −10⁻⁹ w_0, the witness raises V for some ε in a grid. (b) if min Φ_d > 10⁻⁹ w_0, 200 random causal filters with |H| ≤ 1 (random Blaschke products times random Schur polynomials) never raise V by more than 10⁻⁹ w_0. "pass" if (a) and (b) hold in all cases |
+| S1R-s | Does the pipeline find the right labels? | Synthetic cells on the white noise of one recording (20220329_60MEA_marmoset_right_i1): an LN model (the real spatial window of 20 real cells, a kernel, an exponential nonlinearity, Poisson spikes with the mean rate of the real cell). Kernel A: a monophasic kernel (K̃ has one sign). Kernel B: a biphasic kernel with a real zero of K̃ at r = 0.8. "pass" if ≥ 90 % of the resolved synthetic cells get the right kernel label, and at most 5 % the wrong one |
+| S1R-c | Is the RF placed right in the movie? | For each recording with a movie and for each included cell: the correlation between the LN prediction (k * s, through a rectifier fitted on the running movie trials) and the mean response to the frozen movie, for the mapping of step 7 and for the mapping with Y flipped. "pass" if the median correlation of step 7 is higher. If it fails, the flipped mapping is used and S1R-c says so |
+| S1R-1 (main) | How many cells waste bits with a natural movie? | The counts of "wasted", "every bit counts", "unresolved" and "unusable", by species and by cell type (`typelabels`). Descriptive. A **discovery claim** needs: S1R-t, S1R-s and S1R-c pass, at least 100 resolved cells, and "wasted" in at least 20 % of the resolved cells with the witness check of step 9 giving a gain above 0 |
+| S1R-2 | How many kernels are calm B? | The kernel labels, by species and type. Descriptive |
+| S1R-3 | Does the kernel label predict the natural label? | Among the resolved cells with both labels: the fraction "wasted" in calm B against calm A, difference with a 95 % bootstrap CI over cells. "higher" if the CI is above 0, "no difference" if it contains 0, "lower" if below |
+
+**Expectations (written before the run).** S1R-t, S1R-s and S1R-c pass. S1R-2: most kernels are biphasic, so calm B in
+more than half of the cells, more in "transient" types. S1R-1: "wasted" in 10 % to 40 % of the resolved cells. Natural
+movies with saccades have long, positive correlations, and Φ_d is dominated by small θ, where K̃ near r = 1 (the sum of
+the kernel) matters. S1R-3 "higher". Low confidence for S1R-1.
+
+## Limits (known before the run)
+
+- The theorem is linear. A ganglion cell has a threshold. S1 tests the linear part of an LN model.
+- The kernel comes from white noise. Under natural movies the kernel can adapt.
+- The viability (follow the signal of the own receptive field) is our choice, as in K1. It is not a measured fitness.
+- The signal s is the movie seen through the spatial weights w. A space-time inseparable cell is not rank 1 (step 5
+  records how much of the STA the rank-1 part keeps).
