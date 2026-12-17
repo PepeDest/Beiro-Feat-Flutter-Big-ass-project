@@ -90,3 +90,50 @@ S2-1. We report both.
   replication file, S2-n "pass", and the condition part of S2-s "pass".
 - The cell counts stay descriptive. With 2 % to 10 % of kernel B cells read as A, the fraction of "calm B" cells is
   a lower bound.
+
+## Results (main analysis, 2026-12-17)
+
+Run on 1 core in about 12 min. Log: `results/e78_s2_run.log`. Results: `results/e78_s2_yeast.json`.
+
+| Rule | Result | Verdict |
+|---|---|---|
+| S2-s | see the run log above | fail (the condition part passes, 20 of 20) |
+| S2-n | Control (rich to rich): the condition label of Hog1 is "calm B" (98.9 % of the copies, sign change at λ ≈ 1/7.1 min⁻¹). "calm B" cells: 0 % to 2.5 % per TF | **fail** |
+| S2-1 | 30 conditions: 13 "calm A", 5 "calm B" (Msn2 H₂O₂, Sfp1 H₂O₂, Mig1 NaCl, Mig2 H₂O₂, Yap1 NaCl), 12 "unresolved" | descriptive. No discovery claim (S2-s and S2-n fail) |
+| S2-1r | Sfp1 H₂O₂ and Mig1 NaCl are "calm B" in the main set and in both replicates | no claim, because S2-n fails |
+| S2-2 | Both replicates resolved in 18 conditions: 16 agree (13 "calm A", 3 "calm B": Sfp1 H₂O₂, Maf1 H₂O₂, Mig1 NaCl), 1 disagrees (Yap1 NaCl: B and A) | descriptive |
+| S2-3 | 15 groups: in all 15 the resolved labels agree across levels (0 groups change). Many levels are "unresolved". Msn2 H₂O₂: "calm B" at 0.22 and 0.50 mM | descriptive |
+
+**Against the expectations.** S2-s and S2-n: expected pass, both fail. S2-1: 5 of 30 "calm B", at the top of the
+expected 0 to 5. S2-2: most labels agree, as expected. S2-3: we expected some groups to change label. None does.
+
+### Post hoc checks (not rules)
+
+Script `experiments/e78_s2_posthoc.py`, output `results/e78_s2_posthoc.json`.
+
+1. **The medium switch has its own response.** In the control set, the mean nuclear localisation of 9 of 10 TFs
+   falls in the first 10 min after the switch (z from −2.4 to −9.2 at the 4th frame). Hog1 first rises a little
+   (z = 2.6), then falls. This is why S2-n fails. A response to the switch can add a small part of the other sign
+   to a stress response.
+2. **Replicate 1 is the main set.** The README of the data says that the main set is replicate 1 with more
+   measures. So the main set and replicate 1 of S2-2 are one experiment, not two. The independent experiments are
+   replicate 1, replicate 2 and the 0.5 mM level of the levels file (for the TFs in it).
+3. **Sfp1 in H₂O₂ (0.5 mM).** The mean response goes up for the first 8 min (+0.12 at 2.5 min) and then far down
+   (Sfp1 leaves the nucleus). The control Sfp1 does not go up (+0.005, then −0.015). "calm B" stays after we
+   subtract the control mean (100 % of the copies) and after we drop the first 5 min (99.5 %). It holds in
+   replicate 2. It does **not** hold in the 0.5 mM set of the levels file ("unresolved", 9 % of the copies "calm B",
+   no early rise). So: 2 of 3 independent experiments.
+4. **Mig1 in NaCl.** The mean falls at 5 to 10 min (−0.21 at 7.9 min) and then rises far above the baseline. The
+   control Mig1 also falls a little (−0.04). After we subtract the control mean the label is "unresolved" (85.5 %).
+   After we drop the first 5 min it stays "calm B". The levels file has no Mig1 in NaCl.
+5. **The other "calm B" conditions** (Msn2 H₂O₂, Mig2 H₂O₂, Yap1 NaCl) do not hold in replicate 2, or they
+   become "unresolved" after we subtract the control.
+
+### What S2Y shows
+
+- Most yeast TF responses to a stress step have one sign ("calm A") or cannot be resolved. A sign change appears
+  in 5 of 30 conditions, but the control switch alone also gives one (Hog1). So the rules allow no discovery claim.
+- One candidate stays after the post hoc checks: Sfp1 under 0.5 mM H₂O₂ enters the nucleus for about 8 min before
+  it leaves. If this is real, Theorem 4 says that the linear part of this response wastes bits of some calm H₂O₂
+  signals. It holds in 2 of 3 independent experiments. A test needs new data, with a control switch made in the
+  same experiment.

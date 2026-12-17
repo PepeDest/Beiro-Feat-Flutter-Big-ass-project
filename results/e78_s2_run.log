@@ -1,0 +1,86 @@
+S2-n msn2 calm A {'calm A': 13, 'calm B': 4, 'unresolved': 145}
+S2-n msn4 calm A {'calm A': 18, 'calm B': 1, 'unresolved': 149}
+S2-n dot6 calm A {'calm A': 19, 'calm B': 2, 'unresolved': 135}
+S2-n tod6 calm A {'calm A': 31, 'calm B': 4, 'unresolved': 149}
+S2-n sfp1 unresolved {'calm A': 32, 'calm B': 1, 'unresolved': 154}
+S2-n maf1 calm A {'calm A': 24, 'calm B': 0, 'unresolved': 129}
+S2-n mig1 unresolved {'calm A': 19, 'calm B': 0, 'unresolved': 143}
+S2-n mig2 unresolved {'calm A': 27, 'calm B': 1, 'unresolved': 63}
+S2-n hog1 calm B {'calm A': 13, 'calm B': 0, 'unresolved': 120}
+S2-n yap1 unresolved {'calm A': 13, 'calm B': 0, 'unresolved': 68}
+S2-1 msn2 oxid calm B {'calm A': 23, 'calm B': 6, 'unresolved': 126}
+S2-1 msn2 gluc calm A {'calm A': 85, 'calm B': 0, 'unresolved': 104}
+S2-1 msn2 nacl calm A {'calm A': 158, 'calm B': 0, 'unresolved': 72}
+S2-1 msn4 oxid calm A {'calm A': 23, 'calm B': 12, 'unresolved': 142}
+S2-1 msn4 gluc calm A {'calm A': 52, 'calm B': 7, 'unresolved': 142}
+S2-1 msn4 nacl calm A {'calm A': 117, 'calm B': 1, 'unresolved': 90}
+S2-1 dot6 oxid unresolved {'calm A': 19, 'calm B': 16, 'unresolved': 133}
+S2-1 dot6 gluc unresolved {'calm A': 38, 'calm B': 4, 'unresolved': 146}
+S2-1 dot6 nacl calm A {'calm A': 112, 'calm B': 1, 'unresolved': 103}
+S2-1 tod6 oxid unresolved {'calm A': 32, 'calm B': 6, 'unresolved': 129}
+S2-1 tod6 gluc calm A {'calm A': 30, 'calm B': 1, 'unresolved': 101}
+S2-1 tod6 nacl calm A {'calm A': 37, 'calm B': 0, 'unresolved': 164}
+S2-1 sfp1 oxid calm B {'calm A': 15, 'calm B': 11, 'unresolved': 131}
+S2-1 sfp1 gluc unresolved {'calm A': 24, 'calm B': 6, 'unresolved': 128}
+S2-1 sfp1 nacl calm A {'calm A': 29, 'calm B': 7, 'unresolved': 161}
+S2-1 maf1 oxid unresolved {'calm A': 13, 'calm B': 15, 'unresolved': 115}
+S2-1 maf1 gluc unresolved {'calm A': 32, 'calm B': 18, 'unresolved': 165}
+S2-1 maf1 nacl unresolved {'calm A': 34, 'calm B': 7, 'unresolved': 101}
+S2-1 mig1 oxid unresolved {'calm A': 23, 'calm B': 2, 'unresolved': 178}
+S2-1 mig1 gluc calm A {'calm A': 77, 'calm B': 5, 'unresolved': 115}
+S2-1 mig1 nacl calm B {'calm A': 35, 'calm B': 1, 'unresolved': 171}
+S2-1 mig2 oxid calm B {'calm A': 36, 'calm B': 2, 'unresolved': 178}
+S2-1 mig2 gluc calm A {'calm A': 47, 'calm B': 11, 'unresolved': 133}
+S2-1 mig2 nacl unresolved {'calm A': 43, 'calm B': 5, 'unresolved': 140}
+S2-1 hog1 oxid unresolved {'calm A': 23, 'calm B': 0, 'unresolved': 179}
+S2-1 hog1 gluc unresolved {'calm A': 23, 'calm B': 0, 'unresolved': 167}
+S2-1 hog1 nacl calm A {'calm A': 187, 'calm B': 1, 'unresolved': 22}
+S2-1 yap1 oxid calm A {'calm A': 123, 'calm B': 1, 'unresolved': 139}
+S2-1 yap1 gluc unresolved {'calm A': 21, 'calm B': 0, 'unresolved': 194}
+S2-1 yap1 nacl calm B {'calm A': 16, 'calm B': 0, 'unresolved': 183}
+S2-2 msn2 oxid {'rep1': 'unresolved', 'rep2': 'unresolved'}
+S2-2 msn2 gluc {'rep1': 'calm A', 'rep2': 'calm A'}
+S2-2 msn2 nacl {'rep1': 'calm A', 'rep2': 'calm A'}
+S2-2 msn4 oxid {'rep1': 'unresolved', 'rep2': 'calm A'}
+S2-2 msn4 gluc {'rep1': 'calm A', 'rep2': 'calm A'}
+S2-2 msn4 nacl {'rep1': 'calm A', 'rep2': 'calm A'}
+S2-2 dot6 oxid {'rep1': 'unresolved', 'rep2': 'unresolved'}
+S2-2 dot6 gluc {'rep1': 'calm A', 'rep2': 'calm A'}
+S2-2 dot6 nacl {'rep1': 'calm A', 'rep2': 'calm A'}
+S2-2 tod6 oxid {'rep1': 'unresolved', 'rep2': 'unresolved'}
+S2-2 tod6 gluc {'rep1': 'calm A', 'rep2': 'unresolved'}
+S2-2 tod6 nacl {'rep1': 'calm A', 'rep2': 'unresolved'}
+S2-2 sfp1 oxid {'rep1': 'calm B', 'rep2': 'calm B'}
+S2-2 sfp1 gluc {'rep1': 'calm A', 'rep2': 'calm A'}
+S2-2 sfp1 nacl {'rep1': 'calm A', 'rep2': 'calm A'}
+S2-2 maf1 oxid {'rep1': 'calm B', 'rep2': 'calm B'}
+S2-2 maf1 gluc {'rep1': 'unresolved', 'rep2': 'unresolved'}
+S2-2 maf1 nacl {'rep1': 'unresolved', 'rep2': 'calm A'}
+S2-2 mig1 oxid {'rep1': 'unresolved', 'rep2': 'unresolved'}
+S2-2 mig1 gluc {'rep1': 'calm A', 'rep2': 'calm A'}
+S2-2 mig1 nacl {'rep1': 'calm B', 'rep2': 'calm B'}
+S2-2 mig2 oxid {'rep1': 'calm B', 'rep2': 'unresolved'}
+S2-2 mig2 gluc {'rep1': 'calm A', 'rep2': 'calm A'}
+S2-2 mig2 nacl {'rep1': 'calm A', 'rep2': 'unresolved'}
+S2-2 hog1 oxid {'rep1': 'unresolved', 'rep2': 'unresolved'}
+S2-2 hog1 gluc {'rep1': 'unresolved', 'rep2': 'unresolved'}
+S2-2 hog1 nacl {'rep1': 'calm A', 'rep2': 'calm A'}
+S2-2 yap1 oxid {'rep1': 'calm A', 'rep2': 'calm A'}
+S2-2 yap1 gluc {'rep1': 'calm A', 'rep2': 'calm A'}
+S2-2 yap1 nacl {'rep1': 'calm B', 'rep2': 'calm A'}
+S2-3 mig1 gluc {'gluc_0_8': 'calm A', 'gluc_0_4': 'calm A', 'gluc_0_2': 'calm A', 'gluc_0_1': 'calm A'}
+S2-3 msn2 gluc {'gluc_0_8': 'calm A', 'gluc_0_4': 'calm A', 'gluc_0_2': 'calm A', 'gluc_0_1': 'calm A'}
+S2-3 dot6 gluc {'gluc_0_8': 'unresolved', 'gluc_0_4': 'calm A', 'gluc_0_2': 'unresolved', 'gluc_0_1': 'unresolved'}
+S2-3 sfp1 gluc {'gluc_0_8': 'unresolved', 'gluc_0_4': 'calm A', 'gluc_0_2': 'unresolved', 'gluc_0_1': 'calm A'}
+S2-3 maf1 gluc {'gluc_0_8': 'unresolved', 'gluc_0_4': 'unresolved', 'gluc_0_2': 'unresolved', 'gluc_0_1': 'unresolved'}
+S2-3 hog1 nacl {'nacl_0_1M': 'calm A', 'nacl_0_2M': 'calm A', 'nacl_0_3M': 'calm A', 'nacl_0_4M': 'calm A'}
+S2-3 msn2 nacl {'nacl_0_1M': 'calm A', 'nacl_0_2M': 'calm A', 'nacl_0_3M': 'calm A', 'nacl_0_4M': 'calm A'}
+S2-3 dot6 nacl {'nacl_0_1M': 'unresolved', 'nacl_0_2M': 'calm A', 'nacl_0_3M': 'calm A', 'nacl_0_4M': 'calm A'}
+S2-3 sfp1 nacl {'nacl_0_1M': 'calm A', 'nacl_0_2M': 'calm A', 'nacl_0_3M': 'unresolved', 'nacl_0_4M': 'calm A'}
+S2-3 maf1 nacl {'nacl_0_1M': 'unresolved', 'nacl_0_2M': 'unresolved', 'nacl_0_3M': 'calm A', 'nacl_0_4M': 'unresolved'}
+S2-3 yap1 oxid {'oxid_0_22mM': 'calm A', 'oxid_0_28mM': 'calm A', 'oxid_0_36mM': 'calm A', 'oxid_0_50mM': 'calm A'}
+S2-3 msn2 oxid {'oxid_0_22mM': 'calm B', 'oxid_0_28mM': 'unresolved', 'oxid_0_36mM': 'unresolved', 'oxid_0_50mM': 'calm B'}
+S2-3 dot6 oxid {'oxid_0_22mM': 'calm B', 'oxid_0_28mM': 'unresolved', 'oxid_0_36mM': 'unresolved', 'oxid_0_50mM': 'unresolved'}
+S2-3 sfp1 oxid {'oxid_0_22mM': 'unresolved', 'oxid_0_28mM': 'unresolved', 'oxid_0_36mM': 'unresolved', 'oxid_0_50mM': 'unresolved'}
+S2-3 maf1 oxid {'oxid_0_22mM': 'calm A', 'oxid_0_28mM': 'unresolved', 'oxid_0_36mM': 'unresolved', 'oxid_0_50mM': 'unresolved'}
+S2-n verdict fail | discovery {"conditions_calm_B_in_all_three": ["sfp1|oxid", "mig1|nacl"], "rules_s_and_n_pass": false, "claim_S2_1": false, "S2_s_condition_part_pass": true, "claim_S2_1r": false}
