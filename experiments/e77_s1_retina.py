@@ -518,6 +518,60 @@ def synthetic(rec="20220329_60MEA_marmoset_right_i1", n_cells=20, version=1):
     return out
 
 
+# --------------------------------------------------------------------------------------------- analysis
+def analyze():
+    recs = [json.loads(f.read_text()) for f in sorted(OUT.glob("*.json"))]
+    rows = []
+    for r in recs:
+        for d in r["cells"]:
+            tp = r["types"][d["type"] - 1] if d["type"] > 0 else "unclassified"
+            rows.append(dict(rec=r["recording"], animal=r["animal"], type=tp, included=d["included"],
+                             klab=d.get("kernel_label"), klab1=d.get("kernel_label_rule1"),
+                             nlab=d.get("natural", {}).get("label"), m_phi=d.get("natural", {}).get("m_phi"),
+                             gain=d.get("natural", {}).get("witness_gain"), corr=d.get("corr_frozen"),
+                             rank1=d.get("rank1")))
+    def counts(sel, key, labels):
+        out = {}
+        for grp in sorted(set((x["animal"], x["type"]) for x in sel)):
+            g = [x for x in sel if (x["animal"], x["type"]) == grp]
+            out[f"{grp[0]} | {grp[1]}"] = {l: sum(x[key] == l for x in g) for l in labels}
+        out["all"] = {l: sum(x[key] == l for x in sel) for l in labels}
+        return out
+    inc = [x for x in rows if x["included"]]
+    nat = [x for x in inc if x["nlab"] is not None]
+    NL = ["wasted", "every bit counts", "unresolved", "unusable"]
+    KL = ["calm A", "calm B", "unresolved"]
+    res = dict(n_recordings=len(recs), n_cells=len(rows), n_included=len(inc), n_with_movie=len(nat),
+               S1R_c={r["recording"]: r.get("S1R_c") for r in recs if r.get("S1R_c")})
+    res["S1R_1"] = counts(nat, "nlab", NL)
+    resolved = [x for x in nat if x["nlab"] in ("wasted", "every bit counts")]
+    fw = np.mean([x["nlab"] == "wasted" for x in resolved]) if resolved else None
+    res["S1R_1"]["resolved"] = len(resolved)
+    res["S1R_1"]["frac_wasted_of_resolved"] = float(fw) if fw is not None else None
+    res["S1R_1"]["witness_gain_pos"] = int(sum((x["gain"] or 0) > 0 for x in nat if x["nlab"] == "wasted"))
+    res["S1R_2"] = counts(inc, "klab", KL)
+    res["S1R_2_rule1"] = counts(inc, "klab1", KL)
+    both = [x for x in resolved if x["klab"] in ("calm A", "calm B")]
+    A = np.array([x["nlab"] == "wasted" for x in both if x["klab"] == "calm A"], float)
+    B = np.array([x["nlab"] == "wasted" for x in both if x["klab"] == "calm B"], float)
+    s3 = dict(n_A=len(A), n_B=len(B))
+    if len(A) and len(B):
+        rng = np.random.default_rng(SEED + 3)
+        d0 = B.mean() - A.mean()
+        bs = [rng.choice(B, len(B)).mean() - rng.choice(A, len(A)).mean() for _ in range(2000)]
+        lo, hi = np.percentile(bs, [2.5, 97.5])
+        s3.update(frac_wasted_A=float(A.mean()), frac_wasted_B=float(B.mean()), diff=float(d0), ci=[float(lo), float(hi)],
+                  verdict="higher" if lo > 0 else ("lower" if hi < 0 else "no difference"))
+    else:
+        s3["verdict"] = "no data"
+    res["S1R_3"] = s3
+    res["median_rank1"] = float(np.median([x["rank1"] for x in inc])) if inc else None
+    res["median_corr_frozen"] = float(np.nanmedian([x["corr"] for x in nat if x["corr"] is not None])) if nat else None
+    (ROOT / "results" / "e77_s1_retina.json").write_text(json.dumps(res, indent=1, default=float))
+    print(json.dumps(res, indent=1, default=float))
+    return res
+
+
 # --------------------------------------------------------------------------------------------- main
 def recordings():
     return sorted(p.name for p in DATA.iterdir() if (p / "expdata.mat").exists())
@@ -551,6 +605,8 @@ if __name__ == "__main__":
         print(json.dumps({k: v for k, v in r.items() if k not in ("labels", "truth")}))
         name = "e77_s1r_synthetic.json" if ver == 1 and LABEL_RULE == 1 else f"e77_s1r_synthetic_v{ver}_rule{LABEL_RULE}.json"
         (ROOT / "results" / name).write_text(json.dumps(r, indent=1))
+    elif "--analyze" in sys.argv:
+        analyze()
     elif "--run" in sys.argv:
         from multiprocessing import Pool
         nw = int(sys.argv[sys.argv.index("--workers") + 1]) if "--workers" in sys.argv else 3

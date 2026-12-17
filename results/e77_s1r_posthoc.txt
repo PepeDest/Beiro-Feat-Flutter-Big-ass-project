@@ -1,0 +1,73 @@
+witness keys? ['cell', 'type', 'z', 'rank1', 'n_spikes', 'included', 'k', 'w', 'kernel_label', 'kernel_label_rule1', 'kernel_fB']
+resolved 190 wasted 56
+per rec:
+  20210115_252MEA_mouse_left_half_ventral 0 1
+  20210115_252MEA_mouse_right_half_ventral 2 0
+  20210203_252MEA_mouse_left_half_dorsal 1 29
+  20210203_252MEA_mouse_left_half_ventral 4 9
+  20210803_252MEA_mouse_left_half_dorsal 2 1
+  20210813_252MEA_mouse_left_half_dorsal 1 13
+  20210813_252MEA_mouse_left_half_ventral 1 4
+  20210916_252MEA_mouse_right_half_ventral 18 7
+  20220208_60MEA_marmoset_right_i1 0 69
+  20220208_60MEA_marmoset_right_n1 15 0
+  20220301_60MEA_marmoset_left_s1 12 1
+gain [2.44590805e-05 5.61956755e-04 1.51215241e-03 4.94092778e-03
+ 1.25241531e-01]
+theta_min wasted (rad): [0.06754424 0.1692533  0.30709068 0.3852378  1.68546446]
+theta_min wasted / dt -> freq Hz median 4.154375
+m_phi wasted [-1.33054380e+01 -3.09019827e-01 -1.14849202e-02] ebc [0.02059326 0.04885116 0.09484157]
+DC ratio (sum k / |main lobe|): wasted [-0.80542588 -0.12742871 -0.03282439  0.04919263  0.79322567]
+                               ebc    [4.90050632e-04 2.72652921e-01 3.98747477e-01 5.68719739e-01
+ 1.71268413e+00]
+wasted with ksum<0: 33 / 56  ebc with ksum<0: 0 / 134
+corr> 0.5 resolved 108 wasted 39
+corr> 0.7 resolved 42 wasted 15
+wasted 56 ksum<0 33
+every bit counts 134 ksum<0 0
+unresolved 1100 ksum<0 140
+unusable 62 ksum<0 43
+mouse resolved 93 wasted 29
+marmoset resolved 97 wasted 27
+--- type x rec (wasted/ebc)
+  ('20210115half_ventral', 'Sustained OFFalpha') 0 1
+  ('20210115half_ventral', 'Transient ONalpha') 1 0
+  ('20210115half_ventral', 'unclassified') 1 0
+  ('20210203_half_dorsal', 'Sustained OFFalpha') 0 2
+  ('20210203_half_dorsal', 'Transient ONalpha') 1 0
+  ('20210203_half_dorsal', 'unclassified') 0 27
+  ('20210203half_ventral', 'Sustained ONalpha') 0 1
+  ('20210203half_ventral', 'unclassified') 4 8
+  ('20210803_half_dorsal', 'unclassified') 2 1
+  ('20210813_half_dorsal', 'Sustained OFFalpha') 0 4
+  ('20210813_half_dorsal', 'Sustained ONalpha') 0 4
+  ('20210813_half_dorsal', 'Transient OFFalpha') 1 0
+  ('20210813_half_dorsal', 'unclassified') 0 5
+  ('20210813half_ventral', 'unclassified') 1 4
+  ('20210916half_ventral', 'Sustained OFFalpha') 1 2
+  ('20210916half_ventral', 'Transient OFFalpha') 5 0
+  ('20210916half_ventral', 'Transient ONalpha') 4 0
+  ('20210916half_ventral', 'unclassified') 8 5
+  ('20220208set_right_i1', 'OFF midget') 0 25
+  ('20220208set_right_i1', 'ON midget') 0 35
+  ('20220208set_right_i1', 'ON parasol') 0 1
+  ('20220208set_right_i1', 'unclassified') 0 8
+  ('20220208set_right_n1', 'OFF parasol') 5 0
+  ('20220208set_right_n1', 'ON midget') 3 0
+  ('20220208set_right_n1', 'ON parasol') 2 0
+  ('20220208set_right_n1', 'unclassified') 5 0
+  ('20220301oset_left_s1', 'OFF midget') 0 1
+  ('20220301oset_left_s1', 'OFF parasol') 2 0
+  ('20220301oset_left_s1', 'ON midget') 4 0
+  ('20220301oset_left_s1', 'ON parasol') 3 0
+  ('20220301oset_left_s1', 'unclassified') 3 0
+--- type pooled, DC ratio median all movie cells
+  OFF midget 83 median DC 0.671
+  OFF parasol 29 median DC 0.088
+  ON midget 62 median DC 0.265
+  ON parasol 13 median DC 0.078
+  Sustained OFFalpha 118 median DC 0.356
+  Sustained ONalpha 199 median DC 0.426
+  Transient OFFalpha 96 median DC 0.103
+  Transient ONalpha 56 median DC -0.025
+  unclassified 696 median DC 0.314

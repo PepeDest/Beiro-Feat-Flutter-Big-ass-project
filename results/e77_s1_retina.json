@@ -1,0 +1,262 @@
+{
+ "n_recordings": 18,
+ "n_cells": 3700,
+ "n_included": 2178,
+ "n_with_movie": 1352,
+ "S1R_c": {
+  "20210115_252MEA_mouse_left_half_ventral": {
+   "median_corr_step7": 0.0664147890916935,
+   "median_corr_flipped": 0.723771401830142,
+   "use_flip": true
+  },
+  "20210115_252MEA_mouse_right_half_ventral": {
+   "median_corr_step7": 0.1729845660495855,
+   "median_corr_flipped": 0.5864352571513043,
+   "use_flip": true
+  },
+  "20210203_252MEA_mouse_left_half_dorsal": {
+   "median_corr_step7": 0.12949221079623413,
+   "median_corr_flipped": 0.48967580138122113,
+   "use_flip": true
+  },
+  "20210203_252MEA_mouse_left_half_ventral": {
+   "median_corr_step7": 0.08427992958761238,
+   "median_corr_flipped": 0.5381368616172975,
+   "use_flip": true
+  },
+  "20210803_252MEA_mouse_left_half_dorsal": {
+   "median_corr_step7": 0.17121615312701668,
+   "median_corr_flipped": 0.6008038522318891,
+   "use_flip": true
+  },
+  "20210813_252MEA_mouse_left_half_dorsal": {
+   "median_corr_step7": 0.13234958663174282,
+   "median_corr_flipped": 0.6516104735990718,
+   "use_flip": true
+  },
+  "20210813_252MEA_mouse_left_half_ventral": {
+   "median_corr_step7": 0.3050470712753319,
+   "median_corr_flipped": 0.618977536543023,
+   "use_flip": true
+  },
+  "20210916_252MEA_mouse_right_half_ventral": {
+   "median_corr_step7": 0.13213679338883155,
+   "median_corr_flipped": 0.5806671702427086,
+   "use_flip": true
+  },
+  "20220208_60MEA_marmoset_right_i1": {
+   "median_corr_step7": 0.12193587722625557,
+   "median_corr_flipped": 0.5551425135026956,
+   "use_flip": true
+  },
+  "20220208_60MEA_marmoset_right_n1": {
+   "median_corr_step7": 0.20509072803055145,
+   "median_corr_flipped": 0.5588328814824187,
+   "use_flip": true
+  },
+  "20220301_60MEA_marmoset_left_s1": {
+   "median_corr_step7": 0.15627675625850185,
+   "median_corr_flipped": 0.5881585594326262,
+   "use_flip": true
+  }
+ },
+ "S1R_1": {
+  "marmoset | OFF midget": {
+   "wasted": 0,
+   "every bit counts": 26,
+   "unresolved": 57,
+   "unusable": 0
+  },
+  "marmoset | OFF parasol": {
+   "wasted": 7,
+   "every bit counts": 0,
+   "unresolved": 19,
+   "unusable": 3
+  },
+  "marmoset | ON midget": {
+   "wasted": 7,
+   "every bit counts": 35,
+   "unresolved": 20,
+   "unusable": 0
+  },
+  "marmoset | ON parasol": {
+   "wasted": 5,
+   "every bit counts": 1,
+   "unresolved": 5,
+   "unusable": 2
+  },
+  "marmoset | unclassified": {
+   "wasted": 8,
+   "every bit counts": 8,
+   "unresolved": 50,
+   "unusable": 8
+  },
+  "mouse | Sustained OFFalpha": {
+   "wasted": 1,
+   "every bit counts": 9,
+   "unresolved": 103,
+   "unusable": 5
+  },
+  "mouse | Sustained ONalpha": {
+   "wasted": 0,
+   "every bit counts": 5,
+   "unresolved": 189,
+   "unusable": 5
+  },
+  "mouse | Transient OFFalpha": {
+   "wasted": 6,
+   "every bit counts": 0,
+   "unresolved": 83,
+   "unusable": 7
+  },
+  "mouse | Transient ONalpha": {
+   "wasted": 6,
+   "every bit counts": 0,
+   "unresolved": 50,
+   "unusable": 0
+  },
+  "mouse | unclassified": {
+   "wasted": 16,
+   "every bit counts": 50,
+   "unresolved": 524,
+   "unusable": 32
+  },
+  "all": {
+   "wasted": 56,
+   "every bit counts": 134,
+   "unresolved": 1100,
+   "unusable": 62
+  },
+  "resolved": 190,
+  "frac_wasted_of_resolved": 0.29473684210526313,
+  "witness_gain_pos": 56
+ },
+ "S1R_2": {
+  "marmoset | OFF midget": {
+   "calm A": 170,
+   "calm B": 0,
+   "unresolved": 18
+  },
+  "marmoset | OFF parasol": {
+   "calm A": 29,
+   "calm B": 0,
+   "unresolved": 62
+  },
+  "marmoset | ON midget": {
+   "calm A": 33,
+   "calm B": 0,
+   "unresolved": 42
+  },
+  "marmoset | ON parasol": {
+   "calm A": 2,
+   "calm B": 0,
+   "unresolved": 25
+  },
+  "marmoset | unclassified": {
+   "calm A": 39,
+   "calm B": 0,
+   "unresolved": 115
+  },
+  "mouse | Sustained OFFalpha": {
+   "calm A": 122,
+   "calm B": 4,
+   "unresolved": 140
+  },
+  "mouse | Sustained ONalpha": {
+   "calm A": 240,
+   "calm B": 7,
+   "unresolved": 115
+  },
+  "mouse | Transient OFFalpha": {
+   "calm A": 11,
+   "calm B": 0,
+   "unresolved": 149
+  },
+  "mouse | Transient ONalpha": {
+   "calm A": 3,
+   "calm B": 7,
+   "unresolved": 73
+  },
+  "mouse | unclassified": {
+   "calm A": 235,
+   "calm B": 34,
+   "unresolved": 503
+  },
+  "all": {
+   "calm A": 884,
+   "calm B": 52,
+   "unresolved": 1242
+  }
+ },
+ "S1R_2_rule1": {
+  "marmoset | OFF midget": {
+   "calm A": 186,
+   "calm B": 0,
+   "unresolved": 2
+  },
+  "marmoset | OFF parasol": {
+   "calm A": 89,
+   "calm B": 0,
+   "unresolved": 2
+  },
+  "marmoset | ON midget": {
+   "calm A": 75,
+   "calm B": 0,
+   "unresolved": 0
+  },
+  "marmoset | ON parasol": {
+   "calm A": 25,
+   "calm B": 0,
+   "unresolved": 2
+  },
+  "marmoset | unclassified": {
+   "calm A": 148,
+   "calm B": 0,
+   "unresolved": 6
+  },
+  "mouse | Sustained OFFalpha": {
+   "calm A": 256,
+   "calm B": 4,
+   "unresolved": 6
+  },
+  "mouse | Sustained ONalpha": {
+   "calm A": 353,
+   "calm B": 7,
+   "unresolved": 2
+  },
+  "mouse | Transient OFFalpha": {
+   "calm A": 159,
+   "calm B": 0,
+   "unresolved": 1
+  },
+  "mouse | Transient ONalpha": {
+   "calm A": 76,
+   "calm B": 7,
+   "unresolved": 0
+  },
+  "mouse | unclassified": {
+   "calm A": 724,
+   "calm B": 34,
+   "unresolved": 14
+  },
+  "all": {
+   "calm A": 2091,
+   "calm B": 52,
+   "unresolved": 35
+  }
+ },
+ "S1R_3": {
+  "n_A": 70,
+  "n_B": 13,
+  "frac_wasted_A": 0.0,
+  "frac_wasted_B": 1.0,
+  "diff": 1.0,
+  "ci": [
+   1.0,
+   1.0
+  ],
+  "verdict": "higher"
+ },
+ "median_rank1": 0.5931916023655757,
+ "median_corr_frozen": 0.5909544705988612
+}

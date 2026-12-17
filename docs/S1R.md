@@ -143,3 +143,76 @@ real cell. It replaces step 6 for S1R-2 and S1R-3. The file also keeps the label
 **Status of the rules before the main run.** S1R-t fails (a grid that is too coarse, see above). S1R-s fails. So the
 discovery claim of S1R-1, as written, cannot be made, whatever the main run gives. We report S1R-1 as descriptive, and
 we say which parts the post hoc checks support. The natural label (steps 7 and 8) does not use step 6.
+
+## Results (main run, 2026-12-17)
+
+The main run used 2 workers and took 3 h 05 min (10:47 to 13:52). All 18 recordings ran without an error. Log:
+`results/e77_s1r_run.log`. Per-recording files: `cluster_out_s1/` (not in git). Summary: `results/e77_s1_retina.json`.
+
+- 3700 sorted cells. 2178 enter (step 4). 1352 of them are in the 11 recordings with a natural movie.
+- Median rank-1 fraction of the window STA: 0.59. Median correlation with the frozen movie response: 0.59.
+
+| Rule | Result | Verdict |
+|---|---|---|
+| S1R-t | see the run log above | fail |
+| S1R-s | see the run log above | fail |
+| S1R-c | In all 11 recordings, the flipped mapping gives a higher median correlation: 0.49 to 0.72, against 0.07 to 0.31 for step 7 | fail. The flipped mapping is used, as the rule says |
+| S1R-1 | 56 "wasted", 134 "every bit counts", 1100 "unresolved", 62 "unusable". 190 resolved, 29.5 % "wasted". The witness gives a gain above 0 in 56 of 56 | descriptive. The size part of the discovery gate is met (≥ 100 resolved, ≥ 20 % "wasted"). The gate also needs S1R-t, S1R-s and S1R-c to pass, and they fail. So **no discovery claim** |
+| S1R-2 | S1R-r: 884 "calm A", 52 "calm B", 1242 "unresolved" of 2178. Step 6: 2091, 52, 35 | descriptive |
+| S1R-3 | 83 cells with both labels resolved. "calm A": 0 of 70 "wasted". "calm B": 13 of 13. Difference 1.0, CI [1.0, 1.0] | higher |
+
+**S1R-1 by species and type (resolved cells only).**
+
+| Species, type | wasted | every bit counts | unresolved | unusable |
+|---|---|---|---|---|
+| mouse, Transient ON alpha | 6 | 0 | 50 | 0 |
+| mouse, Transient OFF alpha | 6 | 0 | 83 | 7 |
+| mouse, Sustained ON alpha | 0 | 5 | 189 | 5 |
+| mouse, Sustained OFF alpha | 1 | 9 | 103 | 5 |
+| mouse, unclassified | 16 | 50 | 524 | 32 |
+| marmoset, ON parasol | 5 | 1 | 5 | 2 |
+| marmoset, OFF parasol | 7 | 0 | 19 | 3 |
+| marmoset, ON midget | 7 | 35 | 20 | 0 |
+| marmoset, OFF midget | 0 | 26 | 57 | 0 |
+| marmoset, unclassified | 8 | 8 | 50 | 8 |
+
+**Against the expectations.** S1R-t, S1R-s and S1R-c: expected pass, all fail. S1R-1: 29.5 % is inside the expected
+10 % to 40 %. S1R-2: wrong. We expected "calm B" in more than half of the cells. It is 2 % (most labels are
+"unresolved"). S1R-3: "higher", as expected.
+
+### Post hoc checks (not rules)
+
+Script `experiments/e77_s1r_posthoc.py`, output `results/e77_s1r_posthoc.txt`.
+
+1. **The gain is small.** The witness gain (V(H) − V(1))/V(1) of the 56 "wasted" cells has a median of 0.15 %
+   (quartiles 0.06 % and 0.49 %, largest 12.5 %).
+2. **Where Φ_d is negative.** θ at min Φ_d has a median of 0.31 rad, about 4 Hz. So the bits are lost in the slow
+   part of the signal.
+3. **The sum of the kernel decides.** Take the ratio Σk / |sum of the main lobe|. "Every bit counts" cells: median
+   0.40, and Σk > 0 in 134 of 134. "Wasted" cells: median −0.03, and Σk < 0 in 33 of 56. A kernel that removes
+   the mean of the signal loses the slow part of a natural movie, and natural movies have most power there.
+4. **Types, within recordings.** Mouse transient alpha cells: 13 "wasted", 0 "every bit counts", in 4 recordings.
+   Mouse sustained alpha cells: 1 and 15. Marmoset parasol cells: 12 and 1. These agree with the median kernel
+   ratio by type (transient and parasol −0.03 to 0.10, sustained and midget 0.27 to 0.67).
+5. **Marmoset midget cells depend on the recording.** In 20220208_60MEA_marmoset_right_i1 (Nblinks = 4, Δ = 47 ms)
+   60 of 60 resolved midget cells are "every bit counts". In the two other marmoset recordings with a movie, 7 of 8
+   are "wasted". We cannot separate the effect of the cell, the retina and the time step here.
+6. **Cells with a good movie prediction.** With correlation above 0.5: 39 "wasted" of 108 resolved (36 %). Above
+   0.7: 15 of 42 (36 %).
+7. **S1R-3 is close to a consequence of the theorem.** If the movie signal is calm (a positive mixture of decays),
+   Corollary 4.1d forces "calm A" to give "every bit counts". The 0 of 70 says that the movie signals act as calm
+   signals. It is not an independent fact about the cells.
+
+### What S1R shows
+
+- With the viability "follow the signal of the own receptive field", the linear part of transient and parasol
+  cells wastes bits of a natural movie, and the linear part of sustained cells does not. This holds in mouse and
+  in marmoset.
+- The best garbling gains little (median 0.15 %), and the cause is a known property: transient cells are band-pass
+  filters and drop the mean of the signal. The test puts this known fact in a new form. It does not find a new
+  property of the retina.
+- The rules of the discovery claim fail (S1R-t, S1R-s, S1R-c). The post hoc checks of S1R-t and S1R-s (run log
+  above) show that the theorem holds and that rule S1R-r gives right labels on synthetic cells. These checks are
+  after the rules, so they do not change the verdicts.
+- Next, if wanted: a viability that a band-pass cell can have (for example, follow the change of the signal), so
+  that the test can say something that is not known.
