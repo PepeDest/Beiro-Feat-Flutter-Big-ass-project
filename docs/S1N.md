@@ -66,3 +66,12 @@ near α = 0.
 - The target d_α is our choice. L = 50 ms is our choice, fixed before the run.
 - The data were analysed before for α = 0. The α = 0 part of the claim is not a new test.
 - 20220208_60MEA_marmoset_right_i1 has Δ = 47 ms, so L = 1 frame there.
+
+## Run log (2026-12-17)
+
+**S1N-s: pass, with a limit.** 40 synthetic cells: 34 enter, 22 resolved, 22 right, 0 wrong. But the true label
+at α = 1 is "wasted" for both kernels, so the check covers only one class. It does not test whether the method
+finds "every bit counts". 12 of the 20 kernel B cells are "unusable" (w_0 changes sign in more than 5 % of the
+copies). `results/e80_s1n_synthetic.json`.
+
+The main run started at 16:16 on 2 workers.

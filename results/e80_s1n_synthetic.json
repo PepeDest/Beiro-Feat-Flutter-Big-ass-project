@@ -1,0 +1,246 @@
+{
+ "n": 40,
+ "resolved": 22,
+ "right": 22,
+ "wrong": 0,
+ "truths": [
+  "wasted"
+ ],
+ "verdict": "pass",
+ "rows": [
+  {
+   "kernel": "A",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -0.0829831572802521
+  },
+  {
+   "kernel": "B",
+   "truth": "wasted",
+   "label": "unusable",
+   "m_phi": -27.626212885946696
+  },
+  {
+   "kernel": "A",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -0.08280707657632622
+  },
+  {
+   "kernel": "B",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -9.497720549710948
+  },
+  {
+   "kernel": "A",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -0.08861615010390993
+  },
+  {
+   "kernel": "B",
+   "truth": "wasted",
+   "label": "not included"
+  },
+  {
+   "kernel": "A",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -0.09601691284654829
+  },
+  {
+   "kernel": "B",
+   "truth": "wasted",
+   "label": "unusable",
+   "m_phi": -25.935450628286997
+  },
+  {
+   "kernel": "A",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -0.05487681593248761
+  },
+  {
+   "kernel": "B",
+   "truth": "wasted",
+   "label": "not included"
+  },
+  {
+   "kernel": "A",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -0.05925382055865651
+  },
+  {
+   "kernel": "B",
+   "truth": "wasted",
+   "label": "unusable",
+   "m_phi": -14.686278445332745
+  },
+  {
+   "kernel": "A",
+   "truth": "wasted",
+   "label": "not included"
+  },
+  {
+   "kernel": "B",
+   "truth": "wasted",
+   "label": "not included"
+  },
+  {
+   "kernel": "A",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -0.0501638027715955
+  },
+  {
+   "kernel": "B",
+   "truth": "wasted",
+   "label": "unusable",
+   "m_phi": -685.655407185289
+  },
+  {
+   "kernel": "A",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -0.045586738197847636
+  },
+  {
+   "kernel": "B",
+   "truth": "wasted",
+   "label": "unusable",
+   "m_phi": -13.755778117544097
+  },
+  {
+   "kernel": "A",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -0.04982044352662748
+  },
+  {
+   "kernel": "B",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -6.680494315012407
+  },
+  {
+   "kernel": "A",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -0.05749929311061284
+  },
+  {
+   "kernel": "B",
+   "truth": "wasted",
+   "label": "unusable",
+   "m_phi": -14.853305675531303
+  },
+  {
+   "kernel": "A",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -0.06497767572387188
+  },
+  {
+   "kernel": "B",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -11.590593227754288
+  },
+  {
+   "kernel": "A",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -0.07318637425387664
+  },
+  {
+   "kernel": "B",
+   "truth": "wasted",
+   "label": "unusable",
+   "m_phi": -26.035791429971095
+  },
+  {
+   "kernel": "A",
+   "truth": "wasted",
+   "label": "not included"
+  },
+  {
+   "kernel": "B",
+   "truth": "wasted",
+   "label": "not included"
+  },
+  {
+   "kernel": "A",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -0.07803887889426765
+  },
+  {
+   "kernel": "B",
+   "truth": "wasted",
+   "label": "unusable",
+   "m_phi": -9.63887637441818
+  },
+  {
+   "kernel": "A",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -0.07794442923788301
+  },
+  {
+   "kernel": "B",
+   "truth": "wasted",
+   "label": "unusable",
+   "m_phi": -12.657574252657763
+  },
+  {
+   "kernel": "A",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -0.07339485888304567
+  },
+  {
+   "kernel": "B",
+   "truth": "wasted",
+   "label": "unusable",
+   "m_phi": -27.684360448155452
+  },
+  {
+   "kernel": "A",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -0.048766367983131845
+  },
+  {
+   "kernel": "B",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -9.283501641808758
+  },
+  {
+   "kernel": "A",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -0.043601857711134076
+  },
+  {
+   "kernel": "B",
+   "truth": "wasted",
+   "label": "unusable",
+   "m_phi": -30.03466709594154
+  },
+  {
+   "kernel": "A",
+   "truth": "wasted",
+   "label": "wasted",
+   "m_phi": -0.06606267715725989
+  },
+  {
+   "kernel": "B",
+   "truth": "wasted",
+   "label": "unusable",
+   "m_phi": -13.385216617170926
+  }
+ ]
+}
