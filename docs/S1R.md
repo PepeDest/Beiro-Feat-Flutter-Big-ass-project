@@ -113,3 +113,33 @@ that enter are "calm A" (3 do not enter). No kernel B cell is "calm B": 11 are "
 goes from +0.24 to −14.3, so the positive part is lost in the noise. Real ganglion cells have a large first lobe. A
 second synthetic kernel with a large first lobe (the sum of the kernel is −0.25 times the sum of the first lobe, K̃
 from −2.6 to +2.6, real zero at r = 0.98) is under test as a check after the data.
+
+**Post hoc synthetic runs (not rules), all on the same 20 windows.**
+
+| Run | Kernel B | Label rule | Resolved | Right | Wrong |
+|---|---|---|---|---|---|
+| S1R-s (the rule) | of the rule | step 6 | 28 | 17 | 11 (all B → A) |
+| check 1 | large first lobe | step 6 | 34 | 27 | 7 (all B → A) |
+| check 2 | of the rule | S1R-r | 9 | 9 | 0 (11 B and 8 A unresolved) |
+| check 3 | large first lobe | S1R-r | 20 | 20 | 0 (9 of 16 B right, 7 unresolved) |
+
+Files: `results/e77_s1r_synthetic_v2_rule1.json`, `..._v1_rule2.json`, `..._v2_rule2.json`.
+
+**Why step 6 fails.** Step 6 says "calm A" if the counted points (|K̃| above 3 bootstrap SD) have one sign. A sign
+change near r = 1, where the noise of K̃ is largest (K̃(1) is the sum of all lags), falls among the points that are
+not counted. Then a kernel with a real zero gets "calm A". The same rule was used in K2, K4c, K4d and K8. Their
+"calm A" labels can hide a sign change near λ = 0 in the same way. This is a check after the data for those steps.
+
+## S1R-r: the kernel label for the main run (fixed 2026-12-17, before any real-cell result)
+
+We chose this rule after the synthetic runs above. We fixed it before we computed any label, kernel or signal of a
+real cell. It replaces step 6 for S1R-2 and S1R-3. The file also keeps the label of step 6 (`kernel_label_rule1`).
+
+- "calm B": as in step 6.
+- "calm A": as in step 6, and every grid point with r in [e⁻¹, 0.999] is counted. r < e⁻¹ is a correlation time
+  shorter than one frame, which the sampling cannot resolve.
+- Else "unresolved".
+
+**Status of the rules before the main run.** S1R-t fails (a grid that is too coarse, see above). S1R-s fails. So the
+discovery claim of S1R-1, as written, cannot be made, whatever the main run gives. We report S1R-1 as descriptive, and
+we say which parts the post hoc checks support. The natural label (steps 7 and 8) does not use step 6.

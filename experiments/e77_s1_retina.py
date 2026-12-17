@@ -221,8 +221,13 @@ def ktilde(k, r=R_GRID):
     return np.vander(r, len(k), increasing=True) @ k
 
 
-def kernel_label(boot_kt):
+LABEL_RULE = 2                     # 1: step 6 of docs/S1R.md. 2: the rule S1R-r (calm A needs all points of RANGE_A)
+RANGE_A = (np.exp(-1.0), 0.999)
+
+
+def kernel_label(boot_kt, rule=None):
     """Step 6. boot_kt: (NBOOT, len(R_GRID))."""
+    rule = LABEL_RULE if rule is None else rule
     sd = boot_kt.std(0)
     mean = boot_kt.mean(0)
     cnt = np.abs(mean) > 3 * sd
@@ -231,8 +236,15 @@ def kernel_label(boot_kt):
     sub = boot_kt[:, cnt]
     change = (sub.max(1) > 0) & (sub.min(1) < 0)
     fB = float(change.mean())
-    lab = "calm B" if fB >= 0.95 else ("calm A" if fB <= 0.05 else "unresolved")
-    return lab, fB
+    if fB >= 0.95:
+        return "calm B", fB
+    if fB <= 0.05:
+        if rule == 2:
+            inr = (R_GRID >= RANGE_A[0]) & (R_GRID <= RANGE_A[1])
+            if not cnt[inr].all():
+                return "unresolved", fB
+        return "calm A", fB
+    return "unresolved", fB
 
 
 # --------------------------------------------------------------------------------------------- movie part
@@ -337,8 +349,9 @@ def run_recording(rec, spikes_override=None, movie=True):
                     kk = -kk
                 kb.append(kk)
                 bkt.append(ktilde(kk))
-            lab, fB = kernel_label(np.array(bkt))
-            d.update(k=k.tolist(), w=w.tolist(), kernel_label=lab, kernel_fB=fB)
+            lab, fB = kernel_label(np.array(bkt), rule=2)
+            lab1, _ = kernel_label(np.array(bkt), rule=1)
+            d.update(k=k.tolist(), w=w.tolist(), kernel_label=lab, kernel_label_rule1=lab1, kernel_fB=fB)
             d["_kb"] = kb
         cells.append(d)
     out = dict(recording=rec, animal=ex["animal"], types=ex["types"], fps=ex["fps"], dt=wn["dt"], n_k=wn["n_k"],
@@ -531,9 +544,12 @@ if __name__ == "__main__":
         (ROOT / "results" / "e77_s1r_theorem.json").write_text(json.dumps(r, indent=1))
     elif "--synthetic" in sys.argv:
         ver = int(sys.argv[sys.argv.index("--version") + 1]) if "--version" in sys.argv else 1
+        if "--rule" in sys.argv:
+            LABEL_RULE = int(sys.argv[sys.argv.index("--rule") + 1])
         r = synthetic(version=ver)
+        r["label_rule"] = LABEL_RULE
         print(json.dumps({k: v for k, v in r.items() if k not in ("labels", "truth")}))
-        name = "e77_s1r_synthetic.json" if ver == 1 else f"e77_s1r_synthetic_v{ver}.json"
+        name = "e77_s1r_synthetic.json" if ver == 1 and LABEL_RULE == 1 else f"e77_s1r_synthetic_v{ver}_rule{LABEL_RULE}.json"
         (ROOT / "results" / name).write_text(json.dumps(r, indent=1))
     elif "--run" in sys.argv:
         from multiprocessing import Pool
