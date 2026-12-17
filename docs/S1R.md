@@ -92,3 +92,24 @@ the kernel) matters. S1R-3 "higher". Low confidence for S1R-1.
 - The viability (follow the signal of the own receptive field) is our choice, as in K1. It is not a measured fitness.
 - The signal s is the movie seen through the spatial weights w. A space-time inseparable cell is not rank 1 (step 5
   records how much of the STA the rank-1 part keeps).
+
+## Run log (2026-12-17)
+
+**Code fixes before the main run (no real result seen).**
+- The movie code first assumed stixels of 5 pixels. Four recordings use 4, 6 or 12 pixels. The code now uses
+  `spaceVecX`, `spaceVecY` and `stixelwidth` of each recording. A test against a direct build of the screen gives a
+  largest difference of 3 × 10⁻⁸.
+- One recording (20220208_60MEA_marmoset_right_i1) has Nblinks = 4, so Δ = 47 ms and N_k = 13 there.
+- 11 of the 18 recordings have a natural movie.
+
+**S1R-t: fail.** 2000 pairs: 604 with min Φ_d < 0, 1396 with min Φ_d > 0. In 1 of the 604, no point of the witness
+grid raises V. No case of (b) fails. Post hoc (not a rule): in that pair min Φ_d = −2.2 × 10⁻⁴ w_0, and the witness
+with ε = 10⁻⁵, 10⁻⁶ or 10⁻⁷ raises V (by 3.4 × 10⁻⁹, 4.3 × 10⁻¹⁰ and 4.4 × 10⁻¹¹ of V(1)). The grid of ε starts at
+10⁻⁴, which is too coarse when |min Φ_d| is small. The theorem holds in this case. `results/e77_s1r_theorem.json`.
+
+**S1R-s: fail.** 40 synthetic cells (20 windows × 2 kernels). 28 resolved: 17 right, 11 wrong. All 17 kernel A cells
+that enter are "calm A" (3 do not enter). No kernel B cell is "calm B": 11 are "calm A" and 9 do not enter.
+`results/e77_s1r_synthetic.json`. Post hoc (not a rule): the kernel B of the rule has a very small first lobe. K̃
+goes from +0.24 to −14.3, so the positive part is lost in the noise. Real ganglion cells have a large first lobe. A
+second synthetic kernel with a large first lobe (the sum of the kernel is −0.25 times the sum of the first lobe, K̃
+from −2.6 to +2.6, real zero at r = 0.98) is under test as a check after the data.

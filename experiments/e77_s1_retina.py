@@ -198,6 +198,7 @@ def wn_sta(rec, ex, spikes_override=None):
                     sh[i, -L:] = sp[:R + L, c]
             sta[c][tr] = sh @ sw
     return dict(sta=sta, nsp=nsp, lags=lags, n_k=n_k, dt=dt, win=win, nx=nx, ny=ny, nbl=nbl, T=T,
+                sw=_s(f, "stimPara/stixelwidth"),
                 px=px, py=py, spaceX=f["spaceVecX"][()].ravel(), spaceY=f["spaceVecY"][()].ravel(), stix_um=stix_um)
 
 
@@ -235,33 +236,61 @@ def kernel_label(boot_kt):
 
 
 # --------------------------------------------------------------------------------------------- movie part
-def movie_frames(images, fix, flip):
-    """Stixel frames (n, 120, 160) of a movie: 5 x 5 screen-pixel blocks, screen 600 x 800, 0 outside the image.
+def stixel_index(wn):
+    """For each stixel (index x * ny + y): its screen rows and columns (0-based, clipped to 600 x 800)."""
+    sw = int(wn["sw"])
+    def rng_of(c, n):
+        first = int(round(c - (sw - 1) / 2.0)) - 1
+        return max(0, first), min(n, first + sw)
+    xr = [rng_of(c, 800) for c in wn["spaceX"]]
+    yr = [rng_of(c, 600) for c in wn["spaceY"]]
+    return xr, yr
 
-    images: (N, Nx_im, Ny_im) uint8 as stored by h5py (MATLAB rows = y). fix: (n, 3) = (id, trX, trY), 1-based."""
+
+def _integral(im):
+    """Integral image of im[x, y] (uint8, Nx_im x Ny_im) as I[row, col], rows = y. Shape (Ny_im + 1, Nx_im + 1)."""
+    I = np.zeros((im.shape[1] + 1, im.shape[0] + 1))
+    I[1:, 1:] = (im.T / 255.0).cumsum(0).cumsum(1)
+    return I
+
+
+def movie_frames(images, fix, wn):
+    """Stixel values (n, nx * ny) of a movie, for the mapping of step 7 and for the vertical flip.
+
+    The screen is 600 x 800 and shows image pixel (trX - 400 + X, trY - 300 + Y) at screen pixel (X, Y), 0 outside
+    the image (as returnFixMovie.m). A stixel value is the mean of its screen pixels. The flip shows screen row
+    601 - Y at row Y. images: (N, Nx_im, Ny_im) uint8 as stored by h5py. fix: (n, 3) = (id, trX, trY), 1-based."""
     n = len(fix)
-    out = np.zeros((n, 120, 160), np.float32)
+    nx, ny = wn["nx"], wn["ny"]
+    xr, yr = stixel_index(wn)
+    x0 = np.array([a for a, _ in xr]); x1 = np.array([b for _, b in xr])
+    y0 = np.array([a for a, _ in yr]); y1 = np.array([b for _, b in yr])
+    area = np.outer(x1 - x0, y1 - y0).astype(np.float64)
+    area[area == 0] = np.nan
     Nxi, Nyi = images.shape[1], images.shape[2]
-    X = np.arange(1, 801)
-    Y = np.arange(1, 601)
+    out = {False: np.zeros((n, nx * ny), np.float32), True: np.zeros((n, nx * ny), np.float32)}
+    cache = {}
     for i in range(n):
-        im = images[int(fix[i, 0]) - 1]                       # (Nx_im, Ny_im): im[x, y]
-        xo = int(fix[i, 1]) - 400 + X                          # image column (1-based) for each screen X
-        yo = int(fix[i, 2]) - 300 + Y
-        okx = (xo >= 1) & (xo <= Nxi)
-        oky = (yo >= 1) & (yo <= Nyi)
-        scr = np.zeros((600, 800), np.float32)
-        scr[np.ix_(oky, okx)] = im[np.ix_(xo[okx] - 1, yo[oky] - 1)].T / 255.0
-        out[i] = scr.reshape(120, 5, 160, 5).mean((1, 3))
-    if flip:
-        out = out[:, ::-1, :]
+        iid = int(fix[i, 0]) - 1
+        if iid not in cache:
+            if len(cache) > 40:
+                cache.pop(next(iter(cache)))
+            cache[iid] = _integral(images[iid])
+        I = cache[iid]
+        ox = int(fix[i, 1]) - 400                               # screen column j (0-based) -> image column ox + j
+        oy = int(fix[i, 2]) - 300
+        cx0 = np.clip(ox + x0, 0, Nxi); cx1 = np.clip(ox + x1, 0, Nxi)
+        for flip in (False, True):
+            r0, r1 = (600 - y1, 600 - y0) if flip else (y0, y1)
+            cy0 = np.clip(oy + r0, 0, Nyi); cy1 = np.clip(oy + r1, 0, Nyi)
+            s = I[np.ix_(cy1, cx1)] - I[np.ix_(cy0, cx1)] - I[np.ix_(cy1, cx0)] + I[np.ix_(cy0, cx0)]
+            out[flip][i] = (s.T / area).ravel()
     return out
 
 
-def cell_signals(frames, wn, cells, wts):
-    """s_c(t) = sum_p w_p frame_p for the cells. frames (n, 120, 160) -> (n, len(cells))."""
-    flat = frames.transpose(0, 2, 1).reshape(len(frames), -1)    # index x * ny + y, as the white noise
-    return np.stack([flat[:, wn["win"][c]] @ wts[c] for c in cells], 1)
+def cell_signals(flat, wn, cells, wts):
+    """s_c(t) = sum_p w_p stixel_p for the cells. flat (n, nx * ny) -> (n, len(cells))."""
+    return np.stack([np.nan_to_num(flat[:, wn["win"][c]]) @ wts[c] for c in cells], 1)
 
 
 def autocov_parts(s_trials, mean, n_m):
@@ -343,12 +372,12 @@ def _movie_part(rec, wn, cells, out, rng):
     fbin = m["frozenbin"][()]
     res = {False: ([], None), True: ([], None)}
     for t in range(len(rfix)):
-        fr = movie_frames(rimg, rfix[t], False)
+        fr = movie_frames(rimg, rfix[t], wn)
         for flip in (False, True):
-            res[flip][0].append(block(cell_signals(fr[:, ::-1, :] if flip else fr, wn, inc, wts), nbl))
-    fr = movie_frames(fimg, ffix, False)
+            res[flip][0].append(block(cell_signals(fr[flip], wn, inc, wts), nbl))
+    fr = movie_frames(fimg, ffix, wn)
     for flip in (False, True):
-        res[flip] = (res[flip][0], block(cell_signals(fr[:, ::-1, :] if flip else fr, wn, inc, wts), nbl))
+        res[flip] = (res[flip][0], block(cell_signals(fr[flip], wn, inc, wts), nbl))
     del fr
     # S1R-c: LN prediction of the frozen movie, mapping of step 7 against the flipped mapping
     corr = {False: [], True: []}
@@ -415,19 +444,26 @@ def _movie_part(rec, wn, cells, out, rng):
 
 
 # --------------------------------------------------------------------------------------------- S1R-s
-def synthetic_kernels(dt):
+def synthetic_kernels(dt, version=1):
+    """version 1: the kernels of docs/S1R.md (S1R-s). version 2: the kernel B of S1R-s2 (a large first lobe, the sum
+    of the kernel = -0.25 times the sum of the first gamma)."""
     u = np.arange(int(round(0.6 / dt)))
     def gam(tau):
         x = u / tau
         return x ** 3 * np.exp(-x)
     kA = gam(2.0)
-    k1, k2 = gam(2.0), gam(4.0)
-    c = ktilde(k1, np.array([0.8]))[0] / ktilde(k2, np.array([0.8]))[0]
+    k1 = gam(2.0)
+    if version == 1:
+        k2 = gam(4.0)
+        c = ktilde(k1, np.array([0.8]))[0] / ktilde(k2, np.array([0.8]))[0]
+    else:
+        k2 = gam(5.0)
+        c = 1.25 * k1.sum() / k2.sum()
     kB = k1 - c * k2
     return kA / np.abs(kA).max(), kB / np.abs(kB).max()
 
 
-def synthetic(rec="20220329_60MEA_marmoset_right_i1", n_cells=20):
+def synthetic(rec="20220329_60MEA_marmoset_right_i1", n_cells=20, version=1):
     ex = load_exp(rec)
     real = run_recording(rec, movie=False)
     inc = [d for d in real["cells"] if d["included"]][:n_cells]
@@ -436,7 +472,7 @@ def synthetic(rec="20220329_60MEA_marmoset_right_i1", n_cells=20):
     rb = f["runningbin"][()]
     T, R, Creal = rb.shape
     nx, ny, seed = wn0["nx"], wn0["ny"], int(_s(f, "stimPara/seed"))
-    kA, kB = synthetic_kernels(wn0["dt"])
+    kA, kB = synthetic_kernels(wn0["dt"], version)
     rng = np.random.default_rng(SEED + 1)
     syn = np.zeros((T, R, 2 * len(inc)), np.float32)
     g = Ran1(seed)
@@ -494,9 +530,11 @@ if __name__ == "__main__":
         (ROOT / "results").mkdir(exist_ok=True)
         (ROOT / "results" / "e77_s1r_theorem.json").write_text(json.dumps(r, indent=1))
     elif "--synthetic" in sys.argv:
-        r = synthetic()
+        ver = int(sys.argv[sys.argv.index("--version") + 1]) if "--version" in sys.argv else 1
+        r = synthetic(version=ver)
         print(json.dumps({k: v for k, v in r.items() if k not in ("labels", "truth")}))
-        (ROOT / "results" / "e77_s1r_synthetic.json").write_text(json.dumps(r, indent=1))
+        name = "e77_s1r_synthetic.json" if ver == 1 else f"e77_s1r_synthetic_v{ver}.json"
+        (ROOT / "results" / name).write_text(json.dumps(r, indent=1))
     elif "--run" in sys.argv:
         from multiprocessing import Pool
         nw = int(sys.argv[sys.argv.index("--workers") + 1]) if "--workers" in sys.argv else 3
