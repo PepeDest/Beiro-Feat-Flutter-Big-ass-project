@@ -1,0 +1,36 @@
+white
+  tau1 1 b 0.0  a=0: m_phi +nan  a=1: m_phi -0.859 theta_min 1.63
+  tau1 1 b 0.3  a=0: m_phi +nan  a=1: m_phi -1.297 theta_min 1.59
+  tau1 1 b 0.6  a=0: m_phi +nan  a=1: m_phi -2.302 theta_min 1.55
+  tau1 1 b 0.9  a=0: m_phi +nan  a=1: m_phi -6.686 theta_min 1.50
+  tau1 2 b 0.0  a=0: m_phi +nan  a=1: m_phi +0.104 theta_min 2.13
+  tau1 2 b 0.3  a=0: m_phi +nan  a=1: m_phi +0.080 theta_min 2.10
+  tau1 2 b 0.6  a=0: m_phi +nan  a=1: m_phi +0.050 theta_min 2.07
+  tau1 2 b 0.9  a=0: m_phi +nan  a=1: m_phi +0.009 theta_min 2.03
+  tau1 3 b 0.0  a=0: m_phi +nan  a=1: m_phi +0.224 theta_min 2.62
+  tau1 3 b 0.3  a=0: m_phi +nan  a=1: m_phi +0.217 theta_min 2.55
+  tau1 3 b 0.6  a=0: m_phi +nan  a=1: m_phi +0.208 theta_min 2.49
+  tau1 3 b 0.9  a=0: m_phi +nan  a=1: m_phi +0.198 theta_min 2.44
+  tau1 5 b 0.0  a=0: m_phi +nan  a=1: m_phi +0.285 theta_min 3.14
+  tau1 5 b 0.3  a=0: m_phi +nan  a=1: m_phi +0.283 theta_min 3.14
+  tau1 5 b 0.6  a=0: m_phi +nan  a=1: m_phi +0.280 theta_min 3.14
+  tau1 5 b 0.9  a=0: m_phi +nan  a=1: m_phi +0.276 theta_min 3.14
+  negative min: a=0 0/16, a=1 4/16
+marmoset_s1
+  tau1 1 b 0.0  a=0: m_phi +0.019  a=1: m_phi -1.677 theta_min 0.28
+  tau1 1 b 0.3  a=0: m_phi +0.018  a=1: m_phi -9.584 theta_min 0.28
+  tau1 1 b 0.6  a=0: m_phi -123.018  a=1: m_phi +0.280 theta_min 3.11
+  tau1 1 b 0.9  a=0: m_phi +0.021  a=1: m_phi +0.108 theta_min 3.11
+  tau1 2 b 0.0  a=0: m_phi +0.020  a=1: m_phi -0.053 theta_min 1.45
+  tau1 2 b 0.3  a=0: m_phi +0.020  a=1: m_phi -0.974 theta_min 0.29
+  tau1 2 b 0.6  a=0: m_phi +0.007  a=1: m_phi -62.702 theta_min 0.21
+  tau1 2 b 0.9  a=0: m_phi +0.017  a=1: m_phi +0.095 theta_min 3.11
+  tau1 3 b 0.0  a=0: m_phi +0.020  a=1: m_phi +0.001 theta_min 3.14
+  tau1 3 b 0.3  a=0: m_phi +0.022  a=1: m_phi -0.016 theta_min 1.75
+  tau1 3 b 0.6  a=0: m_phi +0.021  a=1: m_phi -1.451 theta_min 0.30
+  tau1 3 b 0.9  a=0: m_phi -4.310  a=1: m_phi -6.622 theta_min 0.08
+  tau1 5 b 0.0  a=0: m_phi +0.018  a=1: m_phi +0.017 theta_min 3.14
+  tau1 5 b 0.3  a=0: m_phi +0.020  a=1: m_phi +0.014 theta_min 3.14
+  tau1 5 b 0.6  a=0: m_phi +0.023  a=1: m_phi +0.007 theta_min 3.14
+  tau1 5 b 0.9  a=0: m_phi +0.023  a=1: m_phi -0.026 theta_min 1.16
+  negative min: a=0 2/16, a=1 9/16

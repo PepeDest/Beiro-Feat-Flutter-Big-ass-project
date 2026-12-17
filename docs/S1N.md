@@ -75,3 +75,75 @@ finds "every bit counts". 12 of the 20 kernel B cells are "unusable" (w_0 change
 copies). `results/e80_s1n_synthetic.json`.
 
 The main run started at 16:16 on 2 workers.
+The main run ended at 18:56. All 11 recordings: "ok". `results/e80_s1n_run.log`.
+
+## Results
+
+1352 cells in 11 recordings. `results/e80_s1n_retina.json`.
+
+**Consistency check.** At α = 0 the labels are the same as in S1R: 56 "wasted", 134 "every bit counts",
+1100 "unresolved", 62 "unusable". The run uses the same random draws, so this match is expected.
+
+| Rule | Verdict |
+|---|---|
+| S1N-s | pass (one class only, see the run log) |
+| S1N-1 | at α = 1: 1082 "wasted", 2 "every bit counts", 106 "unresolved", 162 "unusable" |
+| S1N-2 (main) | **no difference**. Transient group: 0 of 138 resolved cells "every bit counts". Sustained group: 0 of 402. CI [0, 0] |
+| S1N-2 at α = 0 | lower: 0.04 against 0.90, CI [−0.95, −0.75] (the S1R pattern) |
+| S1N-3 | see the table below |
+| Witness at α = 1 | gain above 0 in 1080 of 1082 "wasted" cells. Median gain 10 % |
+
+**The claim: not met.** S1N-2 is "no difference" and the witness gain is not above 0 in 2 cells. We do not claim a
+double dissociation.
+
+**Labels by α, all cells.**
+
+| α | wasted | every bit counts | unresolved | unusable |
+|---|---|---|---|---|
+| 0 | 56 | 134 | 1100 | 62 |
+| 0.25 | 95 | 237 | 957 | 63 |
+| 0.5 | 420 | 193 | 671 | 68 |
+| 0.75 | 885 | 156 | 158 | 153 |
+| 1 | 1082 | 2 | 106 | 162 |
+
+At α = 0.75 the marmoset midgets and parasols are still mostly "every bit counts" (OFF midget 78, ON midget 37,
+OFF parasol 20, ON parasol 4), and all mouse alpha cells are "wasted" or "unresolved". At α = 1 almost all cells of
+all types are "wasted".
+
+**S1N-3.** The median of the mean α of the "every bit counts" set, by type.
+
+| Type | Cells with a set | Median mean α |
+|---|---|---|
+| marmoset OFF parasol | 20 | 0.625 |
+| marmoset ON parasol | 4 | 0.5 |
+| marmoset OFF midget | 80 | 0.5 |
+| marmoset ON midget | 37 | 0.375 |
+| mouse Sustained OFF alpha | 42 | 0.25 |
+| mouse Sustained ON alpha | 43 | 0.25 |
+| mouse Transient OFF alpha | 1 | 0.25 |
+| mouse Transient ON alpha | 0 | — |
+
+**Expectations against results.** S1N-s pass: as expected, with the one-class limit. S1N-1 "most sustained cells
+wasted at α = 1": yes, but the transient cells are also "wasted", so this is not a type effect. S1N-2 "higher": no.
+S1N-3 "transient near 1, sustained near 0": no. In marmoset the parasols have a slightly higher α than the midgets
+(0.5–0.625 against 0.375–0.5). The mouse transient cells have almost no "every bit counts" set.
+
+### Post hoc checks (not pre-registered)
+
+1. **The 2 witness failures.** Both cells are "wasted" by the bootstrap rule (≥ 95 % of the copies have min Φ_d < 0),
+   but the point estimate has min Φ_d > 0 (m_phi 0.12 and 0.58). The witness uses the point estimate, so it finds no
+   gain (−2·10⁻⁹ and −1·10⁻⁸, zero to numerical precision). This is a mismatch between the point estimate and the
+   bootstrap label, not a failure of the theorem.
+2. **Is "wasted" at α = 1 a property of the target alone?** `experiments/e80_s1n_posthoc.py`, model kernels
+   g(τ₁) − b g(2τ₁) with g(u) = (u/τ)³ e^(−u/τ), τ₁ from 1 to 5 frames, b from 0 to 0.9, L = 4 frames.
+   With the marmoset C, 9 of 16 kernels are "wasted" at α = 1: 8 of the 12 kernels with the peak at 3 to 9
+   frames, and 1 of the 4 kernels with the peak at 15 frames. With a white C, only the 4 kernels with the peak at
+   3 frames are "wasted". So the label depends on the kernel speed against L, not only on the target. The real
+   kernels (Δ ≈ 12–13 ms) peak at 4 frames (median, the middle half 3 to 5), near L = 4, where most shapes are
+   "wasted" at α = 1.
+   This can explain why the test at α = 1 with L = 50 ms does not separate the two groups. A different L can give
+   a different result, but a new L is a new test and needs new rules. `results/e80_s1n_posthoc.txt`.
+
+**Summary.** No discovery. The pre-registered test gives "no difference". The target "follow the change over
+50 ms" makes almost every retina cell waste bits, transient or sustained. In marmoset the parasols fit a slightly
+larger α than the midgets, but this is descriptive and small.

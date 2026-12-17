@@ -1,0 +1,429 @@
+{
+ "n_recordings": 11,
+ "n_cells": 1352,
+ "S1N_1_by_alpha": {
+  "0": {
+   "marmoset | OFF midget": {
+    "wasted": 0,
+    "every bit counts": 26,
+    "unresolved": 57,
+    "unusable": 0
+   },
+   "marmoset | OFF parasol": {
+    "wasted": 7,
+    "every bit counts": 0,
+    "unresolved": 19,
+    "unusable": 3
+   },
+   "marmoset | ON midget": {
+    "wasted": 7,
+    "every bit counts": 35,
+    "unresolved": 20,
+    "unusable": 0
+   },
+   "marmoset | ON parasol": {
+    "wasted": 5,
+    "every bit counts": 1,
+    "unresolved": 5,
+    "unusable": 2
+   },
+   "marmoset | unclassified": {
+    "wasted": 8,
+    "every bit counts": 8,
+    "unresolved": 50,
+    "unusable": 8
+   },
+   "mouse | Sustained OFFalpha": {
+    "wasted": 1,
+    "every bit counts": 9,
+    "unresolved": 103,
+    "unusable": 5
+   },
+   "mouse | Sustained ONalpha": {
+    "wasted": 0,
+    "every bit counts": 5,
+    "unresolved": 189,
+    "unusable": 5
+   },
+   "mouse | Transient OFFalpha": {
+    "wasted": 6,
+    "every bit counts": 0,
+    "unresolved": 83,
+    "unusable": 7
+   },
+   "mouse | Transient ONalpha": {
+    "wasted": 6,
+    "every bit counts": 0,
+    "unresolved": 50,
+    "unusable": 0
+   },
+   "mouse | unclassified": {
+    "wasted": 16,
+    "every bit counts": 50,
+    "unresolved": 524,
+    "unusable": 32
+   },
+   "all": {
+    "wasted": 56,
+    "every bit counts": 134,
+    "unresolved": 1100,
+    "unusable": 62
+   },
+   "witness_gain_pos": 56,
+   "n_wasted": 56
+  },
+  "0.25": {
+   "marmoset | OFF midget": {
+    "wasted": 0,
+    "every bit counts": 53,
+    "unresolved": 30,
+    "unusable": 0
+   },
+   "marmoset | OFF parasol": {
+    "wasted": 1,
+    "every bit counts": 9,
+    "unresolved": 15,
+    "unusable": 4
+   },
+   "marmoset | ON midget": {
+    "wasted": 3,
+    "every bit counts": 37,
+    "unresolved": 22,
+    "unusable": 0
+   },
+   "marmoset | ON parasol": {
+    "wasted": 3,
+    "every bit counts": 3,
+    "unresolved": 5,
+    "unusable": 2
+   },
+   "marmoset | unclassified": {
+    "wasted": 1,
+    "every bit counts": 13,
+    "unresolved": 54,
+    "unusable": 6
+   },
+   "mouse | Sustained OFFalpha": {
+    "wasted": 7,
+    "every bit counts": 33,
+    "unresolved": 73,
+    "unusable": 5
+   },
+   "mouse | Sustained ONalpha": {
+    "wasted": 1,
+    "every bit counts": 37,
+    "unresolved": 156,
+    "unusable": 5
+   },
+   "mouse | Transient OFFalpha": {
+    "wasted": 24,
+    "every bit counts": 1,
+    "unresolved": 64,
+    "unusable": 7
+   },
+   "mouse | Transient ONalpha": {
+    "wasted": 8,
+    "every bit counts": 0,
+    "unresolved": 48,
+    "unusable": 0
+   },
+   "mouse | unclassified": {
+    "wasted": 47,
+    "every bit counts": 51,
+    "unresolved": 490,
+    "unusable": 34
+   },
+   "all": {
+    "wasted": 95,
+    "every bit counts": 237,
+    "unresolved": 957,
+    "unusable": 63
+   },
+   "witness_gain_pos": 95,
+   "n_wasted": 95
+  },
+  "0.5": {
+   "marmoset | OFF midget": {
+    "wasted": 0,
+    "every bit counts": 79,
+    "unresolved": 4,
+    "unusable": 0
+   },
+   "marmoset | OFF parasol": {
+    "wasted": 1,
+    "every bit counts": 17,
+    "unresolved": 7,
+    "unusable": 4
+   },
+   "marmoset | ON midget": {
+    "wasted": 4,
+    "every bit counts": 37,
+    "unresolved": 21,
+    "unusable": 0
+   },
+   "marmoset | ON parasol": {
+    "wasted": 1,
+    "every bit counts": 3,
+    "unresolved": 7,
+    "unusable": 2
+   },
+   "marmoset | unclassified": {
+    "wasted": 3,
+    "every bit counts": 21,
+    "unresolved": 44,
+    "unusable": 6
+   },
+   "mouse | Sustained OFFalpha": {
+    "wasted": 27,
+    "every bit counts": 18,
+    "unresolved": 67,
+    "unusable": 6
+   },
+   "mouse | Sustained ONalpha": {
+    "wasted": 38,
+    "every bit counts": 10,
+    "unresolved": 146,
+    "unusable": 5
+   },
+   "mouse | Transient OFFalpha": {
+    "wasted": 47,
+    "every bit counts": 0,
+    "unresolved": 44,
+    "unusable": 5
+   },
+   "mouse | Transient ONalpha": {
+    "wasted": 42,
+    "every bit counts": 0,
+    "unresolved": 13,
+    "unusable": 1
+   },
+   "mouse | unclassified": {
+    "wasted": 257,
+    "every bit counts": 8,
+    "unresolved": 318,
+    "unusable": 39
+   },
+   "all": {
+    "wasted": 420,
+    "every bit counts": 193,
+    "unresolved": 671,
+    "unusable": 68
+   },
+   "witness_gain_pos": 420,
+   "n_wasted": 420
+  },
+  "0.75": {
+   "marmoset | OFF midget": {
+    "wasted": 0,
+    "every bit counts": 78,
+    "unresolved": 5,
+    "unusable": 0
+   },
+   "marmoset | OFF parasol": {
+    "wasted": 1,
+    "every bit counts": 20,
+    "unresolved": 5,
+    "unusable": 3
+   },
+   "marmoset | ON midget": {
+    "wasted": 4,
+    "every bit counts": 37,
+    "unresolved": 21,
+    "unusable": 0
+   },
+   "marmoset | ON parasol": {
+    "wasted": 0,
+    "every bit counts": 4,
+    "unresolved": 8,
+    "unusable": 1
+   },
+   "marmoset | unclassified": {
+    "wasted": 10,
+    "every bit counts": 17,
+    "unresolved": 42,
+    "unusable": 5
+   },
+   "mouse | Sustained OFFalpha": {
+    "wasted": 76,
+    "every bit counts": 0,
+    "unresolved": 29,
+    "unusable": 13
+   },
+   "mouse | Sustained ONalpha": {
+    "wasted": 173,
+    "every bit counts": 0,
+    "unresolved": 19,
+    "unusable": 7
+   },
+   "mouse | Transient OFFalpha": {
+    "wasted": 89,
+    "every bit counts": 0,
+    "unresolved": 5,
+    "unusable": 2
+   },
+   "mouse | Transient ONalpha": {
+    "wasted": 48,
+    "every bit counts": 0,
+    "unresolved": 0,
+    "unusable": 8
+   },
+   "mouse | unclassified": {
+    "wasted": 484,
+    "every bit counts": 0,
+    "unresolved": 24,
+    "unusable": 114
+   },
+   "all": {
+    "wasted": 885,
+    "every bit counts": 156,
+    "unresolved": 158,
+    "unusable": 153
+   },
+   "witness_gain_pos": 885,
+   "n_wasted": 885
+  },
+  "1": {
+   "marmoset | OFF midget": {
+    "wasted": 73,
+    "every bit counts": 0,
+    "unresolved": 0,
+    "unusable": 10
+   },
+   "marmoset | OFF parasol": {
+    "wasted": 21,
+    "every bit counts": 0,
+    "unresolved": 1,
+    "unusable": 7
+   },
+   "marmoset | ON midget": {
+    "wasted": 41,
+    "every bit counts": 0,
+    "unresolved": 0,
+    "unusable": 21
+   },
+   "marmoset | ON parasol": {
+    "wasted": 9,
+    "every bit counts": 0,
+    "unresolved": 1,
+    "unusable": 3
+   },
+   "marmoset | unclassified": {
+    "wasted": 51,
+    "every bit counts": 0,
+    "unresolved": 0,
+    "unusable": 23
+   },
+   "mouse | Sustained OFFalpha": {
+    "wasted": 100,
+    "every bit counts": 0,
+    "unresolved": 5,
+    "unusable": 13
+   },
+   "mouse | Sustained ONalpha": {
+    "wasted": 188,
+    "every bit counts": 0,
+    "unresolved": 0,
+    "unusable": 11
+   },
+   "mouse | Transient OFFalpha": {
+    "wasted": 56,
+    "every bit counts": 0,
+    "unresolved": 0,
+    "unusable": 40
+   },
+   "mouse | Transient ONalpha": {
+    "wasted": 52,
+    "every bit counts": 0,
+    "unresolved": 0,
+    "unusable": 4
+   },
+   "mouse | unclassified": {
+    "wasted": 491,
+    "every bit counts": 2,
+    "unresolved": 99,
+    "unusable": 30
+   },
+   "all": {
+    "wasted": 1082,
+    "every bit counts": 2,
+    "unresolved": 106,
+    "unusable": 162
+   },
+   "witness_gain_pos": 1080,
+   "n_wasted": 1082
+  }
+ },
+ "S1N_2": {
+  "n_transient": 138,
+  "n_sustained": 402,
+  "ebc_transient": 0.0,
+  "ebc_sustained": 0.0,
+  "diff": 0.0,
+  "ci": [
+   0.0,
+   0.0
+  ],
+  "verdict": "no difference"
+ },
+ "S1N_2_alpha0": {
+  "n_transient": 25,
+  "n_sustained": 83,
+  "ebc_transient": 0.04,
+  "ebc_sustained": 0.9036144578313253,
+  "diff": -0.8636144578313253,
+  "ci": [
+   -0.9518072289156626,
+   -0.7474698795180723
+  ],
+  "verdict": "lower"
+ },
+ "S1N_3": {
+  "marmoset | OFF midget": {
+   "n": 80,
+   "median_mean_alpha": 0.5
+  },
+  "marmoset | OFF parasol": {
+   "n": 20,
+   "median_mean_alpha": 0.625
+  },
+  "marmoset | ON midget": {
+   "n": 37,
+   "median_mean_alpha": 0.375
+  },
+  "marmoset | ON parasol": {
+   "n": 4,
+   "median_mean_alpha": 0.5
+  },
+  "marmoset | unclassified": {
+   "n": 22,
+   "median_mean_alpha": 0.5
+  },
+  "mouse | Sustained OFFalpha": {
+   "n": 42,
+   "median_mean_alpha": 0.25
+  },
+  "mouse | Sustained ONalpha": {
+   "n": 43,
+   "median_mean_alpha": 0.25
+  },
+  "mouse | Transient OFFalpha": {
+   "n": 1,
+   "median_mean_alpha": 0.25
+  },
+  "mouse | Transient ONalpha": {
+   "n": 0,
+   "median_mean_alpha": null
+  },
+  "mouse | unclassified": {
+   "n": 91,
+   "median_mean_alpha": 0.125
+  }
+ },
+ "claim": {
+  "S1N_s": "pass",
+  "S1N_2": "no difference",
+  "alpha0": "lower",
+  "witness_all_pos": false,
+  "double_dissociation": false
+ }
+}
