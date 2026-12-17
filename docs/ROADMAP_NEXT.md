@@ -38,7 +38,7 @@ fasi 0 e 1 restano solo i passi che aspettano te o altre persone.
 | Garante arXiv | 1 | Nessuno | Decisione D |
 
 **Fase 7 (nuova):** quattro passi per cercare una scoperta nei dati (S1 retina, S2 lievito, S3 E. coli, S4
-cervello). S1 è fatto (2026-12-17, `docs/S1R.md`): nessuna scoperta. S2 è fatto (2026-12-17, `docs/S2Y.md`): nessuna scoperta, un candidato (Sfp1 con H₂O₂). S3 e S4 non sono cominciati. Vedi la sezione "Fase 7".
+cervello). S1 è fatto (2026-12-17, `docs/S1R.md`): nessuna scoperta. S2 è fatto (2026-12-17, `docs/S2Y.md`): nessuna scoperta, un candidato (Sfp1 con H₂O₂). S3 è fatto (2026-12-17, `docs/S3E.md`): conferma del paper E, nessuna scoperta. S4 non è cominciato. Vedi la sezione "Fase 7".
 
 **Le decisioni che aspettano te:** A (la PR), C (le email 1 e 3), D (il garante), E (Zenodo). B è fatta (le
 licenze, passo 0.3). F vale caso per caso.
@@ -76,6 +76,8 @@ già che questo è il test che manca. La fase 7 cerca questi dati e fa il test s
 **Stato di S1 (2026-12-17).** Fatto. 1352 cellule con un film naturale, 190 risolte, 56 "sprecano bit" (29,5 %). Sprecano bit le cellule transitorie (topo) e parasol (marmoset), non le sostenute. Il guadagno è piccolo (mediana 0,15 %) e la causa è nota: queste cellule tolgono la media del segnale. Le regole S1R-t, S1R-s e S1R-c falliscono, quindi non c'è una scoperta.
 
 **Stato di S2 (2026-12-17).** Fatto. 30 condizioni (10 fattori × 3 stress): 13 "calm A", 5 "calm B", 12 non risolte. Anche il controllo senza stress dà un "calm B" (Hog1), quindi le regole non permettono una scoperta. Un candidato resta dopo i controlli: Sfp1 con 0,5 mM di H₂O₂ entra nel nucleo per circa 8 minuti e poi esce. Vale in 2 esperimenti indipendenti su 3.
+
+**Stato di S3 (2026-12-17).** Fatto. 54 cellule di E. coli, 15 minuti dopo il gradino, con l'adattamento completo. La risposta media è "calm A", come dice il paper E: 49 cellule "calm A", 0 "calm B", 5 non risolte. Anche le 8 cellule che superano la linea di base durante l'adattamento restano "calm A" o non risolte. È una conferma, non una scoperta.
 
 **Ordine proposto:** S1 e S2 per primi (dati piccoli e aperti, il test è diretto), poi S3, poi S4.
 

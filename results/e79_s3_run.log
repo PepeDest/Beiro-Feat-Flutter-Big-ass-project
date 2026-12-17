@@ -1,0 +1,9 @@
+S3-s exp1 {"A": {"truth": "calm A", "label": "calm A", "frac_B_boot": 0.0, "n": 17, "right": 17, "unresolved": 0, "wrong": 0}, "B": {"truth": "calm B", "label": "calm B", "frac_B_boot": 1.0, "n": 17, "right": 16, "unresolved": 1, "wrong": 0}}
+S3-s exp2 {"A": {"truth": "calm A", "label": "calm A", "frac_B_boot": 0.0, "n": 16, "right": 16, "unresolved": 0, "wrong": 0}, "B": {"truth": "calm B", "label": "calm B", "frac_B_boot": 1.0, "n": 16, "right": 16, "unresolved": 0, "wrong": 0}}
+S3-n exp1 300.0 unresolved {'calm A': 1, 'calm B': 0, 'unresolved': 16}
+S3-n exp1 2000.0 unresolved {'calm A': 2, 'calm B': 1, 'unresolved': 14}
+S3-n exp2 300.0 unresolved {'calm A': 2, 'calm B': 0, 'unresolved': 14}
+S3-n exp2 2000.0 unresolved {'calm A': 0, 'calm B': 1, 'unresolved': 15}
+S3-1 calm A {'calm A': 49, 'calm B': 0, 'unresolved': 5} | S3-2 calm A {'calm A': 51, 'calm B': 0, 'unresolved': 3}
+{"steps": {"t_add": 627.3047711781888, "t_rem": 1563.7604673807205}, "S3_3": {"n_A": 49, "n_B": 0, "median_A": 0.8407272301975367, "median_B": null, "verdict": "not testable"}, "claim_against_E": false, "claim_at_cell_level_allowed": false}
+S3-s pass pass | S3-n fail

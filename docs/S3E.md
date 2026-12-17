@@ -68,3 +68,39 @@ above 1), many "unresolved". S3-2: "calm A". S3-3: "calm B" cells have a higher 
 - The theorem is linear. A saturating step (500 µM MeAsp drives the activity near 0) is not in the linear range.
 - The pre-step noise has slow parts (minutes) in wild-type cells. Blocks of 30 s do not capture all of it. S3-n
   tests the effect of this with real slow noise.
+
+## Results (2026-12-17)
+
+Run on 1 core in 31 s. Log: `results/e79_s3_run.log`. Results: `results/e79_s3_ecoli.json`. Step times found:
+t_add = 627.3 s, t_rem = 1563.8 s (inside the 10 s limits).
+
+| Rule | Result | Verdict |
+|---|---|---|
+| S3-s | Condition labels right for both kernels in both experiments (4 of 4). Cells: kernel A 33 of 33 right, kernel B 32 of 33 right and 1 "unresolved", 0 wrong | **pass** (both parts) |
+| S3-n | All 4 condition labels "unresolved". "calm B" cells: 0 of 17, 1 of 17 (5.9 %), 0 of 16, 1 of 16 (6.3 %) | **fail** (two sets above 5 %, by one cell each) |
+| S3-1 | Addition: condition label "calm A" (0 % of the copies "calm B"). R̂ of the mean is negative on the whole grid. Cells: 49 "calm A", 0 "calm B", 5 "unresolved" | "calm A", as paper E predicts. No claim against paper E |
+| S3-2 | Removal: condition label "calm A". Cells: 51 "calm A", 0 "calm B", 3 "unresolved" | descriptive |
+| S3-3 | 0 cells "calm B" | not testable |
+
+**Claims.** The claim against paper E needs a "calm B" condition label. It is "calm A", so there is no claim. The
+claim at the level of cells needs S3-n "pass", and S3-n fails. So the cell counts are descriptive.
+
+**Against the expectations.** S3-s pass, as expected. S3-n: expected pass, it fails. S3-1 and S3-2: "calm A", as
+expected. Cells: we expected a few "calm B" cells. There are none.
+
+### Post hoc checks (not rules)
+
+1. **What the S3-n failure means here.** S3-n counts false "calm B" cells. The main run has 0 "calm B" cells, so a
+   false "calm B" rate cannot have made the result. The 49 "calm A" cells rest on S3-s, which passes with 0 wrong
+   labels.
+2. **Overshoot is not a sign change.** 8 of the 54 cells have an adaptation precision above 1 in the analysis of
+   the authors (1.05 to 1.87), so their activity returns past the baseline. 6 of them are "calm A" and 2
+   "unresolved". The negative area of the first minutes is larger than the overshoot at every λ of the grid, so R̂
+   keeps one sign.
+
+### What S3E shows
+
+- With the full adaptation in the window (15 min after the step), the kinase response of wild-type *E. coli* is
+  "calm A" for the mean and for 49 of 54 cells, and "calm B" for none. This is the prediction of paper E, now with
+  the slow adaptation that K2 could not see.
+- It is a confirmation, not a new fact. It holds for one experiment, one strain and one step size.
