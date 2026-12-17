@@ -1,0 +1,225 @@
+{
+ "verdict": "fail",
+ "per_tf": {
+  "msn2": {
+   "A": {
+    "truth": "calm A",
+    "label": "calm A",
+    "n": 162,
+    "right": 105,
+    "unresolved": 57,
+    "wrong": 0,
+    "frac_ok": 1.0,
+    "frac_wrong": 0.0
+   },
+   "B": {
+    "truth": "calm B",
+    "label": "calm B",
+    "n": 162,
+    "right": 41,
+    "unresolved": 111,
+    "wrong": 10,
+    "frac_ok": 0.9382716049382716,
+    "frac_wrong": 0.06172839506172839
+   }
+  },
+  "msn4": {
+   "A": {
+    "truth": "calm A",
+    "label": "calm A",
+    "n": 168,
+    "right": 86,
+    "unresolved": 81,
+    "wrong": 1,
+    "frac_ok": 0.9940476190476191,
+    "frac_wrong": 0.005952380952380952
+   },
+   "B": {
+    "truth": "calm B",
+    "label": "calm B",
+    "n": 168,
+    "right": 47,
+    "unresolved": 119,
+    "wrong": 2,
+    "frac_ok": 0.9880952380952381,
+    "frac_wrong": 0.011904761904761904
+   }
+  },
+  "dot6": {
+   "A": {
+    "truth": "calm A",
+    "label": "calm A",
+    "n": 156,
+    "right": 80,
+    "unresolved": 76,
+    "wrong": 0,
+    "frac_ok": 1.0,
+    "frac_wrong": 0.0
+   },
+   "B": {
+    "truth": "calm B",
+    "label": "calm B",
+    "n": 156,
+    "right": 60,
+    "unresolved": 90,
+    "wrong": 6,
+    "frac_ok": 0.9615384615384616,
+    "frac_wrong": 0.038461538461538464
+   }
+  },
+  "tod6": {
+   "A": {
+    "truth": "calm A",
+    "label": "calm A",
+    "n": 184,
+    "right": 83,
+    "unresolved": 99,
+    "wrong": 2,
+    "frac_ok": 0.9891304347826086,
+    "frac_wrong": 0.010869565217391304
+   },
+   "B": {
+    "truth": "calm B",
+    "label": "calm B",
+    "n": 184,
+    "right": 54,
+    "unresolved": 122,
+    "wrong": 8,
+    "frac_ok": 0.9565217391304348,
+    "frac_wrong": 0.043478260869565216
+   }
+  },
+  "sfp1": {
+   "A": {
+    "truth": "calm A",
+    "label": "calm A",
+    "n": 187,
+    "right": 83,
+    "unresolved": 99,
+    "wrong": 5,
+    "frac_ok": 0.9732620320855615,
+    "frac_wrong": 0.026737967914438502
+   },
+   "B": {
+    "truth": "calm B",
+    "label": "calm B",
+    "n": 187,
+    "right": 59,
+    "unresolved": 118,
+    "wrong": 10,
+    "frac_ok": 0.946524064171123,
+    "frac_wrong": 0.053475935828877004
+   }
+  },
+  "maf1": {
+   "A": {
+    "truth": "calm A",
+    "label": "calm A",
+    "n": 153,
+    "right": 62,
+    "unresolved": 88,
+    "wrong": 3,
+    "frac_ok": 0.9803921568627451,
+    "frac_wrong": 0.0196078431372549
+   },
+   "B": {
+    "truth": "calm B",
+    "label": "calm B",
+    "n": 153,
+    "right": 66,
+    "unresolved": 82,
+    "wrong": 5,
+    "frac_ok": 0.9673202614379085,
+    "frac_wrong": 0.032679738562091505
+   }
+  },
+  "mig1": {
+   "A": {
+    "truth": "calm A",
+    "label": "calm A",
+    "n": 162,
+    "right": 75,
+    "unresolved": 86,
+    "wrong": 1,
+    "frac_ok": 0.9938271604938271,
+    "frac_wrong": 0.006172839506172839
+   },
+   "B": {
+    "truth": "calm B",
+    "label": "calm B",
+    "n": 162,
+    "right": 24,
+    "unresolved": 126,
+    "wrong": 12,
+    "frac_ok": 0.9259259259259259,
+    "frac_wrong": 0.07407407407407407
+   }
+  },
+  "mig2": {
+   "A": {
+    "truth": "calm A",
+    "label": "calm A",
+    "n": 91,
+    "right": 41,
+    "unresolved": 48,
+    "wrong": 2,
+    "frac_ok": 0.978021978021978,
+    "frac_wrong": 0.02197802197802198
+   },
+   "B": {
+    "truth": "calm B",
+    "label": "calm B",
+    "n": 91,
+    "right": 8,
+    "unresolved": 74,
+    "wrong": 9,
+    "frac_ok": 0.9010989010989011,
+    "frac_wrong": 0.0989010989010989
+   }
+  },
+  "hog1": {
+   "A": {
+    "truth": "calm A",
+    "label": "calm A",
+    "n": 133,
+    "right": 79,
+    "unresolved": 54,
+    "wrong": 0,
+    "frac_ok": 1.0,
+    "frac_wrong": 0.0
+   },
+   "B": {
+    "truth": "calm B",
+    "label": "calm B",
+    "n": 133,
+    "right": 41,
+    "unresolved": 87,
+    "wrong": 5,
+    "frac_ok": 0.9624060150375939,
+    "frac_wrong": 0.03759398496240601
+   }
+  },
+  "yap1": {
+   "A": {
+    "truth": "calm A",
+    "label": "calm A",
+    "n": 81,
+    "right": 49,
+    "unresolved": 29,
+    "wrong": 3,
+    "frac_ok": 0.9629629629629629,
+    "frac_wrong": 0.037037037037037035
+   },
+   "B": {
+    "truth": "calm B",
+    "label": "calm B",
+    "n": 81,
+    "right": 35,
+    "unresolved": 42,
+    "wrong": 4,
+    "frac_ok": 0.9506172839506173,
+    "frac_wrong": 0.04938271604938271
+   }
+  }
+ }
+}

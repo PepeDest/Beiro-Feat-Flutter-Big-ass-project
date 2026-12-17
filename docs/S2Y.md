@@ -72,3 +72,21 @@ change label (the paper reports that the dynamics change with the level). Low co
 - The viability is the covariance of the output with the input, as in K4. It is not a measured fitness.
 - The nuclear localisation is a proxy of TF activity.
 - The authors of the data used other measures. We do not repeat their analysis of information.
+
+## Run log (2026-12-17)
+
+**S2-s: fail.** The condition label is right for both kernels in all 10 TFs (20 of 20). The cell labels fail the
+limit of 2 % "wrong": kernel A 0 % to 3.7 % wrong (by TF), kernel B 1.2 % to 9.9 % wrong (most often B read as A).
+Right cells: kernel A 41 to 105 per TF, kernel B 8 to 66, the rest "unresolved". `results/e78_s2_synthetic.json`.
+So the discovery claim of S2-1, as written, cannot be made, whatever the main analysis gives.
+
+## S2-1r: a second claim at the level of conditions (fixed 2026-12-17, after S2-s, before the main analysis)
+
+We chose this after S2-s. We fixed it before we computed any R̂ or label of a stress condition. It does not replace
+S2-1. We report both.
+
+- The discovery gate of S2-1 uses only condition labels. The part of S2-s that tests condition labels passed (20
+  of 20). So S2-1r asks for: the condition label "calm B" in the main set and in both replicates of the
+  replication file, S2-n "pass", and the condition part of S2-s "pass".
+- The cell counts stay descriptive. With 2 % to 10 % of kernel B cells read as A, the fraction of "calm B" cells is
+  a lower bound.
