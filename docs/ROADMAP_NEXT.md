@@ -37,6 +37,9 @@ fasi 0 e 1 restano solo i passi che aspettano te o altre persone.
 | Email 1 e 3 | 1 | Bozze in `docs/EMAIL_BOZZE.md` | Decisione C |
 | Garante arXiv | 1 | Nessuno | Decisione D |
 
+**Fase 7 (nuova):** quattro passi per cercare una scoperta nei dati (S1 retina, S2 lievito, S3 E. coli, S4
+cervello). Nessuno è cominciato. Vedi la sezione "Fase 7".
+
 **Le decisioni che aspettano te:** A (la PR), C (le email 1 e 3), D (il garante), E (Zenodo). B è fatta (le
 licenze, passo 0.3). F vale caso per caso.
 
@@ -54,6 +57,29 @@ licenze, passo 0.3). F vale caso per caso.
 Per esempio PEtab (35 modelli con parametri stimati e la loro incertezza: quanto cambia "calm B" dentro
 l'incertezza), SABIO-RK e BRENDA (costanti vere per le reti del paper J), e il calore misurato di cellule intere
 (un tetto ai bit che una cellula può pagare). I dati dei vermi di K7 non hanno licenza.
+
+## Fase 7. Cercare una scoperta nei dati (nuova, 2026-12-17)
+
+**Perché.** Fino a oggi abbiamo soprattutto controllato teorie e modelli. I test su dati veri (K2, K4, K7, K8) erano
+deboli: finestre corte, fit lineari che falliscono, cellule rumorose. Una scoperta è un fatto nuovo e misurato, che
+altre persone possono controllare con gli stessi dati aperti. Il Teorema 4 dà un test sì/no per ogni cellula, ma solo
+se conosciamo il nucleo a tutte le velocità. Un ingresso a rumore bianco dà proprio questo. La discussione di KP dice
+già che questo è il test che manca. La fase 7 cerca questi dati e fa il test su migliaia di cellule.
+
+| # | Passo | Dati aperti (controllati il 2026-12-17) | La domanda nuova | Dimensione |
+|---|---|---|---|---|
+| S1 | **Le cellule della retina sprecano bit?** | Karamanlis e Gollisch 2023, G-Node, DOI 10.12751/g-node.ejk8kx, licenza CC BY-SA 4.0. Cellule gangliari di topo e di marmoset (19 registrazioni), con rumore bianco e con film naturali per le stesse cellule. Gli autori chiedono di avvisarli se usiamo i dati in un paper. La dimensione dei file .rar è da controllare. Seconda fonte: Ruda et al. 2020 (ratto, G-Node "RGC-population-failure", licenza CC0 in alcune versioni e CC BY-NC-ND in una: da controllare) | Per ogni cellula: il nucleo temporale dal rumore bianco, lo spettro dei film naturali, poi Φ(t) del Teorema 4. Quante cellule, e di quale tipo (ON, OFF, transitorie, sostenute), lasciano bit inutili con un segnale naturale? I filtri bifasici sono la previsione classica della "codifica efficiente". Il legame tra codifica efficiente e bit inutili è nuovo | giorni, PC |
+| S2 | **Quale via di segnale del lievito cambia segno?** | Granados et al. 2018 (PNAS), Edinburgh DataShare, DOI 10.7488/ds/2214, licenza CC BY 4.0, circa 100 MB. 10 fattori di trascrizione (Msn2, Msn4, Dot6, Tod6, Sfp1, Maf1, Mig1, Mig2, Hog1, Yap1), 3 stress, più livelli, singole cellule | Il test di K4 (segno di R̂(λ)) su 10 vie e 3 stress. Il primo "calm B" misurato in una via di segnale vera, oppure 30 risposte "calm A" con finestre lunghe. Il confronto con i modelli di queste vie in BioModels (K1) | ore o giorni, PC |
+| S3 | **E. coli con una finestra lunga** | Keegstra et al. 2017 (eLife 6:e27455), i file "source data" .mat della figura 1 (gradini e adattamento in singole cellule). Licenza dei file da controllare (eLife usa CC BY 4.0) | Il punto debole di K2 era la finestra di 4 s. Con l'adattamento completo il test dice sì o no per ogni cellula. È il test diretto della frase centrale del paper E | giorni, PC |
+| S4 | **Dove nel cervello crescono i bit inutili?** | Allen OpenScope "Barcoding", DANDI 000563, licenza CC BY 4.0, 186 GiB (14 topi, Neuropixels). Flicker a rumore bianco su tutto lo schermo, neuroni in molte aree visive | I nuclei temporali di migliaia di neuroni. La frazione con bit inutili cresce dalla retina al talamo alla corteccia? | settimane, sopra 1 GB: serve l'OK |
+
+**Ordine proposto:** S1 e S2 per primi (dati piccoli e aperti, il test è diretto), poi S3, poi S4.
+
+**Regole, le stesse di sempre.** Ogni passo scrive le sue regole prima dei calcoli. Prima di guardare i dati scriviamo
+anche quale risultato sarebbe una scoperta e quale no. Un risultato nullo, con un test forte, resta un risultato.
+
+**Un limite onesto.** Il teorema è lineare. Un neurone ha una parte non lineare (la soglia degli spike). S1 e S4
+testano la parte lineare (il nucleo del modello lineare-non lineare), e lo devono dire.
 
 ## Le decisioni che servono da te
 
