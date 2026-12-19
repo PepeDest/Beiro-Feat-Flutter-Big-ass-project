@@ -98,3 +98,23 @@ uses every bit, and how often an incoherent pair actually wastes bits.
   model leaves out) can hide an incoherent pair.
 - Condition (iii) needs eigenvalues of subnetworks, so it needs the signs of the self-loops and of the cycles, not only
   of the paths. In a network with decay on every node and no positive cycle, it holds.
+
+## Results of SG-t (2026-12-19)
+
+Script `experiments/e84_sg_wiring.py --theorem`, output `results/e84_sg_theorem.json` (5 min).
+
+| Part | Result | Verdict |
+|---|---|---|
+| (a) Lemma SG | largest relative error 1.0 | **fail** |
+| (b) SG1 | 2000 coherent networks (from 3696 tries), K(σ) has one sign in all 2000 | pass |
+| (c) incoherent networks | 438 of 2000 (21.9 %) have a sign change of K on the grid | descriptive |
+
+**SG-t: fail**, by the letter of part (a). Post hoc (not a rule, `--theorem-posthoc`, output
+`results/e84_sg_theorem_posthoc.json`): the same 1000 networks, split. 150 networks have no path from an entry node to
+the output. There K ≡ 0 and the path sum is exactly 0, but the left side is a round-off of about 10⁻¹⁵, so the relative
+error is 1. Relative to |b| |det(sI − J)| that error is at most 1.5 × 10⁻¹⁶. In the 850 networks with a path, the
+largest relative error is 1.8 × 10⁻¹². So Lemma SG holds in numbers, and the rule failed because a relative error has
+no meaning when both sides are 0. The verdict stays "fail".
+
+Part (c) shows that an incoherent pair is far from enough: in these random networks only about one in five incoherent
+networks wastes bits of some calm signal.

@@ -1,0 +1,11 @@
+{
+ "a_n_networks": 1000,
+ "a_max_rel_error": 1.0,
+ "b_n_networks": 2000,
+ "b_tries": 3696,
+ "b_fails": 0,
+ "c_n_incoherent": 2000,
+ "c_with_sign_change": 438,
+ "c_fraction": 0.219,
+ "verdict": "fail"
+}

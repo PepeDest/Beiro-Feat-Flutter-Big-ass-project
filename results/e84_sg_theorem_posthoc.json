@@ -1,0 +1,6 @@
+{
+ "n_networks": 1000,
+ "n_no_path": 150,
+ "max_rel_error_with_path": 1.812947616638993e-12,
+ "max_error_no_path_relative_to_b_det": 1.5116845533017439e-16
+}
