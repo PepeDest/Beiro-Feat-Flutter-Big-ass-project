@@ -1,0 +1,11 @@
+{
+ "forager": true,
+ "kuramoto_fc": true,
+ "kuramoto_sf": true,
+ "verdict": "pass",
+ "t_f_alt_10runs": 10.244023084640503,
+ "t_k_euler": 0.11424016952514648,
+ "t_k_ba": 0.8894772529602051,
+ "n_ba": 1000,
+ "kmean_ba": 3.992
+}

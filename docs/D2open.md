@@ -60,6 +60,12 @@ bootstrap copies of the runs at each η. F_free (forager) = (V(η = 1) − s0) /
 r = A √(K − K_c) on the points with 0.25 < r < 0.7. E_sync = the mean efficacy on K in [2.5, 4]. F_free (Kuramoto)
 = V(η = 1) / V(η = 0) with a uniform ρ over the sweep.
 
+**Cost test (2026-12-19, before the run, not a result).** 100 runs of each forager variant at v = 20, η = 0.05,
+to set the run counts. The periodic wall with no cap gives long lives: a mean of 110 time units with the lock and
+1011 with the re-aim rule (8 of 100 runs censored). These two variants cost 0.08 and 0.74 s for each run, against
+0.01 to 0.02 s for the others. So the two "periodic, no cap" variants get 500 runs for each η and 2000 runs at η = 0
+and η = 1. The other variants keep the counts above. Their CIs are wider.
+
 The run uses 3 cores on the PC.
 
 ## Rules
