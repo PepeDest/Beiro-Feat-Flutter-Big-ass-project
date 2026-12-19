@@ -1,0 +1,100 @@
+# SG: the wiring diagram decides (a structural test for wasted bits)
+
+Written 2026-12-19, before any code or check. Step 3 of the plan "a general test in place of a catalogue of systems".
+The user chose this step on 2026-12-19, after the literature check of `docs/SR.md` showed that the step-response rule
+is classical control theory.
+
+## Why
+
+`docs/SR.md` reads the answer from one curve. This file reads it from the wiring diagram alone: who activates whom,
+who inhibits whom, with no rate constant. If the rule holds, one look at a network diagram says whether the network can
+waste bits of a calm environment.
+
+## Setting
+
+A linear (or linearized) network ẋ = J x + b u, output y = x_o. J is the Jacobian at a stable steady state. Nodes are
+the species. There is an edge v ← w (w ≠ v) if J_vw ≠ 0, with the sign of J_vw. Self-loops (the diagonal) are not
+edges. The input enters the nodes e with b_e ≠ 0, with the sign of b_e. The transfer function is
+K(s) = e_oᵀ (s I − J)⁻¹ b. "Calm A" means that K(σ) has one sign for all real σ > 0, and then the network uses every bit
+of every calm signal (Corollary 4.1 of `docs/K.md`). "Calm B" means that K changes sign on (0, ∞).
+
+- A **path** P is a simple directed path from an entry node e to the output o (no node twice). The path of length 0
+  (e = o) counts. Its **sign** is sign(b_e) × the product of the signs of its edges.
+- The **rest** of a path is the set of nodes not on it. J[rest] is the principal submatrix of J on these nodes.
+
+## The results
+
+**Lemma SG (path expansion, Coates 1959, the determinant form of Mason's gain formula).** For every s that is not an
+eigenvalue of J:
+
+  e_oᵀ adj(s I − J) b = Σ_P b_e w(P) det(s I − J[rest(P)]),
+
+where w(P) is the product of the edge weights J_vw along P, and det of an empty matrix is 1. So
+K(s) = Σ_P b_e w(P) det(s I − J[rest(P)]) / det(s I − J).
+
+**Theorem SG1 (coherent paths, no waste).** Assume (i) all paths from the entry nodes to o have the same sign, (ii) at
+least one path exists, and (iii) for every path, J[rest(P)] has no real eigenvalue in (0, ∞). Then K(σ) has one sign
+for all σ > 0, so the network uses every bit of every calm signal, at every time scale, whatever the rate constants.
+
+*Proof.* det(σI − M) is a monic polynomial in σ whose real roots are the real eigenvalues of M. If M has no real
+eigenvalue in (0, ∞), the polynomial is positive at large σ and has no root on (0, ∞), so it is positive on (0, ∞).
+By (iii) every det(σI − J[rest(P)]) is positive. J is stable (or has eigenvalue 0 from conserved sums, and no positive
+real eigenvalue), so det(σI − J) > 0 on (0, ∞). By (i) and (ii) every term b_e w(P) of Lemma SG has the same sign and at
+least one is not zero. So K(σ) has that sign on (0, ∞). ∎
+
+**Corollary SG2 (what waste needs).** A network that wastes bits of some calm signal ("calm B") has either two paths of
+opposite sign from the input to the output (an incoherent pair, as in the incoherent feed-forward loop), or a path whose
+rest has a positive real eigenvalue (a part that is unstable on its own and is stabilized only through the path).
+
+**Remarks.**
+- **Feedback loops do not count.** A negative feedback loop is a cycle, not a path. It enters only through the
+  determinants. So negative feedback alone (for example integral feedback, which gives perfect adaptation) cannot
+  make a network waste bits of a calm signal, as long as condition (iii) holds. This fits S3E: E. coli
+  chemotaxis has one input path and integral feedback, and its cells are "calm A".
+- **Sign-balanced networks** (a monotone system: the nodes can be split in two groups so that every edge inside a
+  group is positive and every edge between the groups is negative) have all paths of one sign. For them SG1 is the
+  known positivity of monotone linear systems. SG1 also covers networks with negative feedback, which are not
+  monotone.
+- **Condition (iii)** holds when every node has its own decay and no part of the network is self-exciting without
+  the path. It is a condition on subnetworks, and it must be checked.
+
+## What is new and what is not (literature check of 2026-12-19, to be extended)
+
+- Lemma SG is classical (Coates 1959, Mason 1953, and the graph theory of determinants, for example Maybee,
+  Olesky, van den Driessche and Wiener 1989).
+- At s = 0 the same sum gives the sign of a steady-state response to a "press" perturbation. Ecology studies when
+  that sign is fixed by the structure ("loop analysis", Levins 1974, and its "sign determinacy", Dambacher, Li and
+  Rossignol 2002). SG1 is the same argument at every s > 0. The extra condition (iii) makes the sign hold for all s,
+  not only at s = 0.
+- Graph-theoretic results on the zeros of networks exist for diffusive networks with nonnegative links
+  (Koorehdavoudi, Roy, Abad Torres and Xue, CDC 2017, "Interactions among control channels in dynamical networks", and
+  Koorehdavoudi and Roy, "Graph-theoretic analyses of MIMO channels in diffusive networks"). They do not treat signed
+  links.
+- We did not find SG1 for signed networks with feedback, nor its reading for information. A deeper search is part of
+  the report of this step.
+
+## Rules
+
+| Rule | Question | Verdict |
+|---|---|---|
+| SG-t (numbers) | Are Lemma SG and SG1 right in numbers? | (a) 1000 random signed networks (4 to 12 nodes, edge probability 0.15 to 0.5, weights of both signs, diagonal −0.5 to −3, random entry vector with 1 to 3 entries, random output), only those with J stable: Lemma SG at 5 random s in (0.01, 100), relative error below 10⁻⁹. (b) 2000 random networks of the same kind built to satisfy (i) to (iii): K(σ) on 2001 log-spaced σ in [10⁻⁴, 10⁴] has one sign. "pass" if (a) and (b) hold in all cases. (c) Descriptive: among 2000 random stable networks with an incoherent pair, the fraction with a sign change of K on the grid |
+| SG-1 (main, on data) | Does SG1 hold on the curated BioModels models of K1? | Family I of K1 (4778 signal pathways in 87 models, the K1 labels from `cluster_out_k/k1/`). For each model, J and the raw input columns come from `load_model` of `experiments/e42_k1_biomodels.py` (the same steady state and the same Jacobian as K1). Edge if |J_vw| > 10⁻⁹ max|J|. Entry node if |b_e| > 10⁻⁹ max|b|. A model is skipped if the input column is not in the range of the stoichiometry (relative residual above 10⁻⁶, as `fam1_proj_residual` of K1). Each pathway gets a class: "coherent" ((i) to (iii) hold), "coherent, rest unstable" ((i), (ii) hold, (iii) fails for some path: a real eigenvalue above 10⁻⁹ r, with r the geometric mean of |eig| of K1, and imaginary part at most 10⁻⁹ r), "incoherent" (two paths of opposite sign), "no path", or "undecided" (more than 20 000 paths, or more than 2000 rest matrices to check, or more than 30 s). The verdict: "agree" if no "coherent" pathway has the K1 label "calm B". Else the number of violations, each reported |
+| SG-2 | How much does the wiring decide? | Family I: the counts of the five classes, and the K1 labels in each class. In particular: the fraction of pathways that the wiring certifies ("coherent"), and the fraction "calm B" among "incoherent" pathways. Descriptive |
+| SG-3 | The same for flux inputs | Family II of K1: a random sample of 5000 pathways (seed 20261222, pathways drawn uniformly from all 459 800). The same classes and verdict as SG-1 and SG-2 |
+
+**Expectations (written before the code).** SG-t passes. SG-1: "agree", unless the threshold of the edges drops a real
+small edge (then a violation, which a lower threshold must remove). SG-2: "coherent" in 20 % to 60 % of family I.
+"calm B" in 30 % to 60 % of "incoherent" pathways. "Coherent, rest unstable" is rare (below 2 %).
+
+**What would count as a finding.** SG-1 is a theorem, so "agree" checks the code and the Jacobians, not the theorem. The
+finding is SG-2: how often a diagram with no rate constants is enough to certify that a curated biological network
+uses every bit, and how often an incoherent pair actually wastes bits.
+
+## Limits
+
+- Linear: the result holds for the linearization at one steady state.
+- Calm signals only. Signals with an oscillation need the full test of `docs/K.md`.
+- The diagram must be complete. A missing edge (a small rate that the threshold drops, or an interaction that the
+  model leaves out) can hide an incoherent pair.
+- Condition (iii) needs eigenvalues of subnetworks, so it needs the signs of the self-loops and of the cycles, not only
+  of the paths. In a network with decay on every node and no positive cycle, it holds.
