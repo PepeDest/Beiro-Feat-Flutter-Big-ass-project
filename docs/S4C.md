@@ -97,6 +97,15 @@ sustained in HVA and fewer drop the mean of the signal. Many units will be "unre
 on the chosen signal and is not a discovery. A trend that comes only from the count of "unresolved" units (for
 example, fewer resolved units in HVA) is reported as such.
 
+**Three details fixed with the code, before any code ran (2026-12-19).**
+- S4C-0 (b) uses w_v up to v = 6000, not 3000. With 3000 terms the cut tail of the slowest term is about 2 × 10⁻⁶
+  w_0, above the tolerance of the rule. With 6000 terms it is below 10⁻¹².
+- S4C-s: each of the 40 real rates gets both kernels, so there are 80 synthetic units. The linear drive is scaled to
+  a standard deviation of 0.5 before the exponential, as in S1R-s. The 40 units are drawn at random (seed 20261220)
+  from the units that enter step 5. To pick them, the code computes only step 5 for the real units of sub-681446,
+  not their labels.
+- The rule S4C-s is judged with C₁. The result with C₂ is also reported.
+
 ## Limits (known before the run)
 
 - The theorem is linear. A neuron has a threshold. S4C tests the best linear filter from the flicker to the spike
