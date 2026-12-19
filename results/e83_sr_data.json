@@ -1,0 +1,328 @@
+{
+ "rule": {
+  "S1R": {
+   "n": 2178,
+   "cases": {
+    "one-signed": 1343,
+    "opposite ends": 601,
+    "cross and back": 234,
+    "ends unclear": 0,
+    "zero": 0
+   },
+   "by_natural": {
+    "one-signed": {
+     "every bit counts": 115,
+     "unresolved": 581,
+     "unusable": 3,
+     "wasted": 9
+    },
+    "opposite ends": {
+     "every bit counts": 16,
+     "unresolved": 384,
+     "unusable": 28,
+     "wasted": 23
+    },
+    "cross and back": {
+     "every bit counts": 3,
+     "unresolved": 135,
+     "unusable": 31,
+     "wasted": 24
+    }
+   },
+   "by_kernel": {
+    "one-signed": {
+     "calm A": 742,
+     "unresolved": 601
+    },
+    "opposite ends": {
+     "calm A": 137,
+     "calm B": 26,
+     "unresolved": 438
+    },
+    "cross and back": {
+     "calm A": 5,
+     "calm B": 26,
+     "unresolved": 203
+    }
+   }
+  },
+  "S4C": {
+   "n": 646,
+   "cases": {
+    "one-signed": 88,
+    "opposite ends": 308,
+    "cross and back": 250,
+    "ends unclear": 0,
+    "zero": 0
+   },
+   "by_C1": {
+    "one-signed": {
+     "every bit counts": 83,
+     "unresolved": 4,
+     "unusable": 1
+    },
+    "opposite ends": {
+     "every bit counts": 108,
+     "unresolved": 100,
+     "unusable": 93,
+     "wasted": 7
+    },
+    "cross and back": {
+     "every bit counts": 110,
+     "unresolved": 68,
+     "unusable": 70,
+     "wasted": 2
+    }
+   },
+   "by_C2": {
+    "one-signed": {
+     "every bit counts": 83,
+     "unresolved": 1,
+     "unusable": 4
+    },
+    "opposite ends": {
+     "every bit counts": 174,
+     "unresolved": 39,
+     "unusable": 95
+    },
+    "cross and back": {
+     "every bit counts": 152,
+     "unresolved": 25,
+     "unusable": 73
+    }
+   },
+   "by_kernel": {
+    "one-signed": {
+     "calm A": 24,
+     "unresolved": 64
+    },
+    "opposite ends": {
+     "calm A": 1,
+     "calm B": 44,
+     "unresolved": 263
+    },
+    "cross and back": {
+     "calm A": 17,
+     "calm B": 21,
+     "unresolved": 212
+    }
+   },
+   "by_group": {
+    "LGd": {
+     "one-signed": 23,
+     "opposite ends": 77,
+     "cross and back": 55,
+     "ends unclear": 0,
+     "zero": 0
+    },
+    "VISp": {
+     "one-signed": 16,
+     "opposite ends": 45,
+     "cross and back": 50,
+     "ends unclear": 0,
+     "zero": 0
+    },
+    "HVA": {
+     "one-signed": 37,
+     "opposite ends": 152,
+     "cross and back": 114,
+     "ends unclear": 0,
+     "zero": 0
+    },
+    "LP": {
+     "one-signed": 7,
+     "opposite ends": 17,
+     "cross and back": 18,
+     "ends unclear": 0,
+     "zero": 0
+    },
+    "SC": {
+     "one-signed": 5,
+     "opposite ends": 17,
+     "cross and back": 13,
+     "ends unclear": 0,
+     "zero": 0
+    }
+   },
+   "SR1_point_violations": {
+    "C1": 0,
+    "C2": 0
+   }
+  }
+ },
+ "posthoc_tol3": {
+  "S1R": {
+   "n": 2178,
+   "cases": {
+    "one-signed": 2079,
+    "opposite ends": 56,
+    "cross and back": 2,
+    "ends unclear": 41,
+    "zero": 0
+   },
+   "by_natural": {
+    "one-signed": {
+     "every bit counts": 134,
+     "unresolved": 1046,
+     "unusable": 49,
+     "wasted": 36
+    },
+    "opposite ends": {
+     "unresolved": 39,
+     "unusable": 1,
+     "wasted": 12
+    },
+    "cross and back": {
+     "unusable": 1
+    },
+    "ends unclear": {
+     "unresolved": 15,
+     "unusable": 11,
+     "wasted": 8
+    }
+   },
+   "by_kernel": {
+    "one-signed": {
+     "calm A": 882,
+     "calm B": 6,
+     "unresolved": 1191
+    },
+    "opposite ends": {
+     "calm A": 1,
+     "calm B": 37,
+     "unresolved": 18
+    },
+    "cross and back": {
+     "calm A": 1,
+     "unresolved": 1
+    },
+    "ends unclear": {
+     "calm B": 9,
+     "unresolved": 32
+    }
+   }
+  },
+  "S4C": {
+   "n": 646,
+   "cases": {
+    "one-signed": 524,
+    "opposite ends": 22,
+    "cross and back": 3,
+    "ends unclear": 70,
+    "zero": 27
+   },
+   "by_C1": {
+    "one-signed": {
+     "every bit counts": 282,
+     "unresolved": 116,
+     "unusable": 121,
+     "wasted": 5
+    },
+    "opposite ends": {
+     "every bit counts": 7,
+     "unresolved": 11,
+     "unusable": 2,
+     "wasted": 2
+    },
+    "cross and back": {
+     "every bit counts": 1,
+     "unresolved": 2
+    },
+    "ends unclear": {
+     "every bit counts": 9,
+     "unresolved": 32,
+     "unusable": 27,
+     "wasted": 2
+    },
+    "zero": {
+     "every bit counts": 2,
+     "unresolved": 11,
+     "unusable": 14
+    }
+   },
+   "by_C2": {
+    "one-signed": {
+     "every bit counts": 335,
+     "unresolved": 47,
+     "unusable": 142
+    },
+    "opposite ends": {
+     "every bit counts": 20,
+     "unresolved": 2
+    },
+    "cross and back": {
+     "every bit counts": 3
+    },
+    "ends unclear": {
+     "every bit counts": 40,
+     "unresolved": 14,
+     "unusable": 16
+    },
+    "zero": {
+     "every bit counts": 11,
+     "unresolved": 2,
+     "unusable": 14
+    }
+   },
+   "by_kernel": {
+    "one-signed": {
+     "calm A": 41,
+     "calm B": 43,
+     "unresolved": 440
+    },
+    "opposite ends": {
+     "calm B": 8,
+     "unresolved": 14
+    },
+    "cross and back": {
+     "unresolved": 3
+    },
+    "ends unclear": {
+     "calm A": 1,
+     "calm B": 14,
+     "unresolved": 55
+    },
+    "zero": {
+     "unresolved": 27
+    }
+   },
+   "by_group": {
+    "LGd": {
+     "one-signed": 125,
+     "opposite ends": 4,
+     "cross and back": 1,
+     "ends unclear": 20,
+     "zero": 5
+    },
+    "VISp": {
+     "one-signed": 96,
+     "opposite ends": 3,
+     "cross and back": 0,
+     "ends unclear": 8,
+     "zero": 4
+    },
+    "HVA": {
+     "one-signed": 240,
+     "opposite ends": 14,
+     "cross and back": 1,
+     "ends unclear": 32,
+     "zero": 16
+    },
+    "LP": {
+     "one-signed": 36,
+     "opposite ends": 0,
+     "cross and back": 1,
+     "ends unclear": 5,
+     "zero": 0
+    },
+    "SC": {
+     "one-signed": 27,
+     "opposite ends": 1,
+     "cross and back": 0,
+     "ends unclear": 5,
+     "zero": 2
+    }
+   }
+  }
+ }
+}

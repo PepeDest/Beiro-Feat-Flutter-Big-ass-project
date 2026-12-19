@@ -2,6 +2,7 @@
 
 Usage:
   python experiments/e83_sr_step.py --theorem      # SR-t  -> results/e83_sr_theorem.json
+  python experiments/e83_sr_step.py --data         # SR-1  -> results/e83_sr_data.json
 """
 import json
 import pathlib
@@ -137,6 +138,84 @@ def theorem(n=2000):
     return out
 
 
+def step_case(k, tol=0.0, sigma=None):
+    """The three cases of the table in docs/SR.md. tol > 0 (post hoc): |S_n| < tol * sigma * sqrt(n + 1) counts as 0."""
+    S = np.cumsum(k)
+    if tol > 0:
+        S = np.where(np.abs(S) < tol * sigma * np.sqrt(np.arange(len(S)) + 1), 0.0, S)
+    nz = np.nonzero(S)[0]
+    if len(nz) == 0:
+        return "zero"
+    if (S >= 0).all() or (S <= 0).all():
+        return "one-signed"
+    Sd = S[nz[0]]
+    Sinf = S[nz[-1]] if S[-1] == 0 else S[-1]
+    if tol > 0 and S[-1] == 0:
+        return "ends unclear"
+    return "opposite ends" if Sd * Sinf < 0 else "cross and back"
+
+
+CASES = ("one-signed", "opposite ends", "cross and back", "ends unclear", "zero")
+
+
+def tab(rows, key):
+    out = {}
+    for c in CASES:
+        sub = [r for r in rows if r["case"] == c]
+        if sub:
+            labs = sorted({r[key] for r in sub})
+            out[c] = {l: sum(r[key] == l for r in sub) for l in labs}
+    return out
+
+
+def data():
+    root = HERE.parent
+    out = {}
+    for tol, tag in ((0.0, "rule"), (3.0, "posthoc_tol3")):
+        s1 = []
+        for fp in sorted((root / "cluster_out_s1").glob("*.json")):
+            r = json.loads(fp.read_text())
+            for d in r["cells"]:
+                if not d.get("included"):
+                    continue
+                k = np.array(d["k"])
+                sig = np.abs(k).max() / d["z"]
+                row = dict(case=step_case(k, tol, sig), kernel=d.get("kernel_label", "none"),
+                           natural=d["natural"]["label"] if "natural" in d else "no movie",
+                           animal=r["animal"])
+                s1.append(row)
+        s4 = []
+        viol = {"C1": 0, "C2": 0}
+        for fp in sorted((root / "cluster_out_s4").glob("*.json")):
+            r = json.loads(fp.read_text())
+            for d in r["units"]:
+                if not d["included"]:
+                    continue
+                k = np.array(d["k"])
+                row = dict(case=step_case(k, tol, d["sigma"]), kernel=d["kernel_label"],
+                           C1=d["C1"]["label"], C2=d["C2"]["label"], group=d["group"])
+                if tol == 0 and row["case"] == "one-signed":
+                    for c in ("C1", "C2"):
+                        if not d[c]["m_phi"] > 0:
+                            viol[c] += 1
+                s4.append(row)
+        out[tag] = dict(
+            S1R=dict(n=len(s1), cases={c: sum(r["case"] == c for r in s1) for c in CASES},
+                     by_natural=tab([r for r in s1 if r["natural"] != "no movie"], "natural"),
+                     by_kernel=tab(s1, "kernel")),
+            S4C=dict(n=len(s4), cases={c: sum(r["case"] == c for r in s4) for c in CASES},
+                     by_C1=tab(s4, "C1"), by_C2=tab(s4, "C2"), by_kernel=tab(s4, "kernel"),
+                     by_group={g: {c: sum(r["case"] == c and r["group"] == g for r in s4) for c in CASES}
+                               for g in ("LGd", "VISp", "HVA", "LP", "SC")}))
+        if tol == 0:
+            out[tag]["S4C"]["SR1_point_violations"] = viol
+    (RES / "e83_sr_data.json").write_text(json.dumps(out, indent=1))
+    print(json.dumps(out, indent=1))
+    return out
+
+
 if __name__ == "__main__":
     if "--theorem" in sys.argv:
         theorem()
+    if "--data" in sys.argv:
+        data()

@@ -116,3 +116,52 @@ Script `experiments/e83_sr_step.py --theorem`, output `results/e83_sr_theorem.js
 **SR-t: pass.** The count shows that a crossing alone does not decide: in this family of kernels, a step response
 that crosses zero and comes back keeps every bit of every calm signal in about half of the cases. The two ends of the
 curve (SR2) decide in all 990 cases with opposite ends.
+
+## Results of SR-1 (2026-12-19)
+
+Script `experiments/e83_sr_step.py --data`, output `results/e83_sr_data.json`. The cases come from the point kernels,
+as the rule says (a step response value counts as non-zero if it is not exactly 0).
+
+**S4C (646 units).** 88 one-signed, 308 opposite ends, 250 cross and back.
+
+| Case | Natural label C₁: wasted / every bit counts / unresolved / unusable | Kernel label: calm A / calm B / unresolved |
+|---|---|---|
+| one-signed | 0 / 83 / 4 / 1 | 24 / 0 / 64 |
+| opposite ends | 7 / 108 / 100 / 93 | 1 / 44 / 263 |
+| cross and back | 2 / 110 / 68 / 70 | 17 / 21 / 212 |
+
+- SR1 for point estimates: 0 of 88 one-signed units have m_Φ ≤ 0, with C₁ and with C₂. The code and the data path
+  agree with the theorem.
+- All 9 "wasted" units are in the two crossing cases, 7 of them with opposite ends. With C₂ no unit is "wasted".
+
+**S1R (2178 cells, 1352 with a movie).** 1343 one-signed, 601 opposite ends, 234 cross and back.
+
+| Case | Natural label: wasted / every bit counts / unresolved / unusable | Kernel label: calm A / calm B / unresolved |
+|---|---|---|
+| one-signed | 9 / 115 / 581 / 3 | 742 / 0 / 601 |
+| opposite ends | 23 / 16 / 384 / 28 | 137 / 26 / 438 |
+| cross and back | 24 / 3 / 135 / 31 | 5 / 26 / 203 |
+
+- No one-signed kernel is "calm B", in S1R (0 of 1343) or S4C (0 of 88), as SR1 requires.
+- 9 one-signed cells are "wasted". SR1 does not cover them, because the movie signal of S1R is measured and need not be
+  calm. Post hoc (not a rule): all 9 have m_Φ < 0 already at the point estimate, and in all 9 the measured C(m) goes
+  below 0 at long lags (lowest value −0.011 to −0.026 of C(0)). A calm signal has C(m) > 0 at all lags. So these 9 are
+  cases outside the theorem, not failures of it.
+
+**SR-1 verdict: descriptive. The data agree with SR1 in every case that SR1 covers.**
+
+### Post hoc check (not a rule): noise at the ends of the curve
+
+The rule reads the step response of a point kernel with no tolerance. The first value S_d is often a noisy lag before
+the response starts, so "opposite ends" is often a sign of noise. Example: 137 S1R kernels with opposite ends are
+"calm A" in the bootstrap. We repeated the cases with a tolerance: |S_n| < 3 σ √(n + 1) counts as 0 (σ = the noise of
+one lag). Then S1R has 2079 one-signed, 56 opposite ends, 2 cross and back and 41 with unclear ends. Of the 56 with
+opposite ends, 37 are "calm B", 18 "unresolved" and 1 "calm A". S4C has 524 one-signed, 22 opposite ends, 3 cross and
+back, 70 unclear and 27 zero. But this tolerance is crude: 6 S1R and 43 S4C kernels that it calls one-signed are "calm
+B" in the bootstrap. The errors of the lags are correlated (the stimulus of S4C is not white), so √(n + 1) is the wrong
+noise model for the sum.
+
+**Lesson for step 3.** A published step response must be read with its noise. The first response must be read after
+the latency, where the curve is clearly away from 0. The final value must be clearly away from 0, or else the case is
+"ends unclear" and needs the area under the curve (perfect adaptation). The rules of step 3 must fix these readings
+before any curve is read.
