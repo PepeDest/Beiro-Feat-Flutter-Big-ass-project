@@ -117,3 +117,65 @@ example, fewer resolved units in HVA) is reported as such.
 - The retina is not in this data set. S1R gives the retinal stage with a different stimulus and a different frame
   rate. A comparison with S1R is descriptive only.
 - Areas come from the location of the peak channel, as given in the files. We do not check them.
+
+## Run log (2026-12-19)
+
+- S4C-0: pass. (a) largest relative error 1.3 × 10⁻¹³. (b) largest error 5.6 × 10⁻⁹ w_0. `results/e82_s4c_check.json`.
+- S4C-s: pass with C₁ and with C₂. Only 15 LGd units of sub-681446 enter step 5, so 35 real rates (15 LGd, 20 VISp
+  or HVA) and 70 synthetic units. 16 synthetic units enter step 5. Kernel A: 12 "every bit counts", 23 do not enter.
+  Kernel B: 3 "wasted", 1 "unusable" (with C₂: 1 "unresolved"), 31 do not enter. 15 resolved, 15 right, 0 wrong.
+  The test is weak: few synthetic units enter, and only 3 are "wasted". `results/e82_s4c_synthetic.json`.
+- Main run: 14 sessions, 3 workers, 21:32 to 21:34. 4199 units pass the filters of step 1, 646 enter step 5.
+  Log `results/e82_s4c_run.log`. Per-session files `cluster_out_s4/` (not in git). Summary `results/e82_s4_brain.json`.
+
+## Results (main run, 2026-12-19)
+
+**Natural labels with C₁ (S4C-1 and S4C-3).**
+
+| Group | Units that enter | wasted | every bit counts | unresolved | unusable | p_wasted (of resolved) |
+|---|---|---|---|---|---|---|
+| LGd (10 mice) | 155 | 3 | 92 | 33 | 27 | 0.032 |
+| VISp (9 mice) | 111 | 2 | 61 | 24 | 24 | 0.032 |
+| HVA (12 mice) | 303 | 4 | 111 | 92 | 96 | 0.035 |
+| LP | 42 | 0 | 21 | 9 | 12 | 0 |
+| SC | 35 | 0 | 16 | 14 | 5 | 0 |
+
+With C₂ no unit is "wasted": LGd 115 "every bit counts", VISp 75, HVA 169, LP 26, SC 24.
+
+| Rule | Result | Verdict |
+|---|---|---|
+| S4C-0 | see the run log | pass |
+| S4C-s | see the run log | pass |
+| S4C-1 (C₁) | D₁ = +0.000, CI [−0.088, +0.089]. D₂ = +0.003, CI [−0.104, +0.099] | **no trend** |
+| S4C-1 (C₂) | no unit "wasted", D₁ = D₂ = 0, CI [0, 0] | no trend |
+| Discovery gate | S4C-0 and S4C-s pass, at least 63 resolved units in each group, witness gain above 0 in 9 of 9 "wasted" units. The trend is "no trend" | **no discovery claim** |
+| S4C-2 | calm A / calm B / unresolved: LGd 26 / 25 / 104, VISp 5 / 10 / 96, HVA 5 / 24 / 274, LP 4 / 2 / 36, SC 2 / 4 / 29 | descriptive |
+| S4C-3 | By layer (C₁, wasted / every bit counts / unresolved / unusable): VISp 2/3: 0/8/1/5, 4: 0/9/8/4, 5: 1/27/8/12, 6: 1/17/7/2. HVA 2/3: 2/10/6/10, 4: 1/16/18/9, 5: 1/64/59/59, 6: 0/21/9/18 | descriptive |
+
+**Against the expectations.** S4C-0 and S4C-s pass, as expected. S4C-1: we expected "falls". The result is "no
+trend": about 3 % of the resolved units waste bits in each of LGd, VISp and HVA.
+
+### Post hoc checks (not rules)
+
+Script `experiments/e82_s4c_posthoc.py`, output `results/e82_s4c_posthoc.txt`.
+
+1. **The fraction "unusable" grows along the path.** LGd 0.17, VISp 0.22, HVA 0.32 (C₁). With the bootstrap of
+   S4C-1: D₁ CI [−0.11, +0.18], D₂ CI [−0.02, +0.21], HVA − LGd CI [+0.01, +0.25]. Only the difference between the
+   two ends is clear of 0. This comparison was not in the rules, so it is not a result of the step. An "unusable"
+   unit has a small V(1): median w_0 / Σ_j c_j |K̃(r_j)| = 0.59, against 1.00 for "every bit counts". Its kernel
+   sum is near 0 (median ratio Σk / max|k| = −0.16). It follows the change of the luminance, not the luminance.
+2. **Kernel shape by group.** Median peak lag: LGd 4 frames (67 ms), VISp 5, HVA 6. Median Σk / max|k|: LGd 0.15,
+   VISp 0.14, HVA 0.07. The later peak along the path is the known growth of response latency.
+3. **The "wasted" units.** 9 units (3 LGd, 2 VISp, 4 HVA). Median Σk / max|k| = −0.95: the kernel sum has the sign
+   opposite to the peak. The witness gain is 1.8 % to 33 % (median 5.4 %), larger than in S1R (median 0.15 %).
+
+### What S4C shows
+
+- With a calm signal near 1/f (C₁), the linear part of almost all resolved units in LGd, VISp and the higher visual
+  areas uses every bit. About 3 % waste bits, the same in the three stages. With a slower signal (C₂) no unit wastes
+  bits. The main rule gives "no trend", so there is no discovery.
+- The units that drop the mean of the luminance mostly become "unusable", not "wasted". For them the viability
+  "follow the luminance" is close to 0, and the test cannot give a sign. A post hoc check suggests that this group
+  grows from LGd to HVA. A test of this needs its own rule and a new data set.
+- Limits: only 646 of 4199 units enter step 5 (the stimulus is short and cortical units fire little). The synthetic
+  test passes but is weak. The signal is our choice.

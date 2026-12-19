@@ -1,0 +1,291 @@
+{
+ "n_sessions": 14,
+ "n_units_after_filters": 4199,
+ "n_included": 646,
+ "natural_C1": {
+  "LGd": {
+   "wasted": 3,
+   "every bit counts": 92,
+   "unresolved": 33,
+   "unusable": 27
+  },
+  "VISp": {
+   "wasted": 2,
+   "every bit counts": 61,
+   "unresolved": 24,
+   "unusable": 24
+  },
+  "HVA": {
+   "wasted": 4,
+   "every bit counts": 111,
+   "unresolved": 92,
+   "unusable": 96
+  },
+  "LP": {
+   "wasted": 0,
+   "every bit counts": 21,
+   "unresolved": 9,
+   "unusable": 12
+  },
+  "SC": {
+   "wasted": 0,
+   "every bit counts": 16,
+   "unresolved": 14,
+   "unusable": 5
+  }
+ },
+ "resolved_C1": {
+  "LGd": 95,
+  "VISp": 63,
+  "HVA": 115,
+  "LP": 21,
+  "SC": 16
+ },
+ "p_wasted_C1": {
+  "LGd": 0.031578947368421054,
+  "VISp": 0.031746031746031744,
+  "HVA": 0.034782608695652174,
+  "LP": 0.0,
+  "SC": 0.0
+ },
+ "S4C_1_C1": {
+  "D1": 0.00016708437761069062,
+  "D2": 0.00303657694962043,
+  "CI_D1": [
+   -0.08822665046167351,
+   0.08910816108339269
+  ],
+  "CI_D2": [
+   -0.1043094308306758,
+   0.09890147115756871
+  ],
+  "verdict": "no trend",
+  "n_boot_nan": 0
+ },
+ "by_layer_C1": {
+  "VISp": {
+   "2/3": {
+    "wasted": 0,
+    "every bit counts": 8,
+    "unresolved": 1,
+    "unusable": 5
+   },
+   "4": {
+    "wasted": 0,
+    "every bit counts": 9,
+    "unresolved": 8,
+    "unusable": 4
+   },
+   "5": {
+    "wasted": 1,
+    "every bit counts": 27,
+    "unresolved": 8,
+    "unusable": 12
+   },
+   "6": {
+    "wasted": 1,
+    "every bit counts": 17,
+    "unresolved": 7,
+    "unusable": 2
+   }
+  },
+  "HVA": {
+   "2/3": {
+    "wasted": 2,
+    "every bit counts": 10,
+    "unresolved": 6,
+    "unusable": 10
+   },
+   "4": {
+    "wasted": 1,
+    "every bit counts": 16,
+    "unresolved": 18,
+    "unusable": 9
+   },
+   "5": {
+    "wasted": 1,
+    "every bit counts": 64,
+    "unresolved": 59,
+    "unusable": 59
+   },
+   "6": {
+    "wasted": 0,
+    "every bit counts": 21,
+    "unresolved": 9,
+    "unusable": 18
+   }
+  }
+ },
+ "witness_C1": {
+  "n": 9,
+  "n_pos": 9,
+  "median": 0.05362014508944948
+ },
+ "natural_C2": {
+  "LGd": {
+   "wasted": 0,
+   "every bit counts": 115,
+   "unresolved": 13,
+   "unusable": 27
+  },
+  "VISp": {
+   "wasted": 0,
+   "every bit counts": 75,
+   "unresolved": 9,
+   "unusable": 27
+  },
+  "HVA": {
+   "wasted": 0,
+   "every bit counts": 169,
+   "unresolved": 38,
+   "unusable": 96
+  },
+  "LP": {
+   "wasted": 0,
+   "every bit counts": 26,
+   "unresolved": 4,
+   "unusable": 12
+  },
+  "SC": {
+   "wasted": 0,
+   "every bit counts": 24,
+   "unresolved": 1,
+   "unusable": 10
+  }
+ },
+ "resolved_C2": {
+  "LGd": 115,
+  "VISp": 75,
+  "HVA": 169,
+  "LP": 26,
+  "SC": 24
+ },
+ "p_wasted_C2": {
+  "LGd": 0.0,
+  "VISp": 0.0,
+  "HVA": 0.0,
+  "LP": 0.0,
+  "SC": 0.0
+ },
+ "S4C_1_C2": {
+  "D1": 0.0,
+  "D2": 0.0,
+  "CI_D1": [
+   0.0,
+   0.0
+  ],
+  "CI_D2": [
+   0.0,
+   0.0
+  ],
+  "verdict": "no trend",
+  "n_boot_nan": 0
+ },
+ "by_layer_C2": {
+  "VISp": {
+   "2/3": {
+    "wasted": 0,
+    "every bit counts": 8,
+    "unresolved": 1,
+    "unusable": 5
+   },
+   "4": {
+    "wasted": 0,
+    "every bit counts": 14,
+    "unresolved": 2,
+    "unusable": 5
+   },
+   "5": {
+    "wasted": 0,
+    "every bit counts": 32,
+    "unresolved": 6,
+    "unusable": 10
+   },
+   "6": {
+    "wasted": 0,
+    "every bit counts": 21,
+    "unresolved": 0,
+    "unusable": 6
+   }
+  },
+  "HVA": {
+   "2/3": {
+    "wasted": 0,
+    "every bit counts": 15,
+    "unresolved": 4,
+    "unusable": 9
+   },
+   "4": {
+    "wasted": 0,
+    "every bit counts": 25,
+    "unresolved": 6,
+    "unusable": 13
+   },
+   "5": {
+    "wasted": 0,
+    "every bit counts": 101,
+    "unresolved": 25,
+    "unusable": 57
+   },
+   "6": {
+    "wasted": 0,
+    "every bit counts": 28,
+    "unresolved": 3,
+    "unusable": 17
+   }
+  }
+ },
+ "witness_C2": {
+  "n": 0,
+  "n_pos": 0,
+  "median": null
+ },
+ "kernel_labels": {
+  "LGd": {
+   "calm A": 26,
+   "calm B": 25,
+   "unresolved": 104
+  },
+  "VISp": {
+   "calm A": 5,
+   "calm B": 10,
+   "unresolved": 96
+  },
+  "HVA": {
+   "calm A": 5,
+   "calm B": 24,
+   "unresolved": 274
+  },
+  "LP": {
+   "calm A": 4,
+   "calm B": 2,
+   "unresolved": 36
+  },
+  "SC": {
+   "calm A": 2,
+   "calm B": 4,
+   "unresolved": 29
+  }
+ },
+ "included_by_group": {
+  "LGd": 155,
+  "VISp": 111,
+  "HVA": 303,
+  "LP": 42,
+  "SC": 35
+ },
+ "mice_by_group": {
+  "LGd": 10,
+  "VISp": 9,
+  "HVA": 12
+ },
+ "discovery_gate": {
+  "S4C_0": "pass",
+  "S4C_s": "pass",
+  "min_resolved": 63,
+  "trend_C1": "no trend",
+  "trend_C2": "no trend",
+  "witness_frac": 1.0,
+  "discovery": false
+ }
+}
