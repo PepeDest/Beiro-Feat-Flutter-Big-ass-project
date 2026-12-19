@@ -30,7 +30,7 @@ fasi 0 e 1 restano solo i passi che aspettano te o altre persone.
 
 | Passo | Fase | Stato | Da cosa dipende |
 |---|---|---|---|
-| D2 | 5 | Non cominciato | La risposta del gruppo di Rochester (email 3), poi il cluster |
+| D2 | 5 | **Fatto 2026-12-19** (`docs/D2open.md`): i controlli a informazione zero restano uguali in 14 varianti. L'integratore di Euler spiega l'efficacia del modello di Kuramoto. La soglia del forager resta non spiegata | — |
 | KP | 4 | Bozza 3 (`paper_k/`, 2026-12-16): ha tutti i risultati di K | Una lettura di un'altra persona, poi le decisioni A e D |
 | 0.1 | 0 | La PR di `niche-k` verso `main` | Decisione A |
 | 0.7 | 0 | L'archivio Zenodo | Decisione E |
@@ -264,7 +264,7 @@ poi K7 se i dati sono aperti.
 | J8 | **(fatto, `docs/J8.md`: q_X sbaglia di più dell'1 % in 1 rete su un milione; con le coordinate scalate è esatto e nessun risultato di J3 cambia)** Il numero di condizione di S su tutte le reti di J3 (il referee: q_X può sbagliare del 15 %) | giorni | PC |
 | J13 | **(fatto 2026-12-16, `docs/J13.md`: J13-a fallisce, J13-1 sì ma debole, J13-3 non deciso)** Un nuovo disegno per J4c (oggi non conclusivo) | settimane | cluster |
 | D3 | **(fatto, `docs/D3dt.md`: con Δt = 0,005 la soglia non sale, quindi il passo di tempo non è la causa)** Un calcolo mirato con v = 30 e Δt = 0,005, per provare la causa di D1c | ore | PC |
-| D2 | La variazione delle scelte aperte del modello di Rochester, dopo la loro risposta | settimane | cluster |
+| D2 | **(fatto 2026-12-19 sul PC, `docs/D2open.md`: i controlli restano uguali; Euler spiega l'efficacia di Kuramoto; la soglia del forager no)** La variazione delle scelte aperte del modello di Rochester | settimane | cluster |
 | D8 | **(fatto, `docs/D8.md`: Brand, Ruzzante, Piñero, Exo-Daisy)** Controlli a informazione zero per altri lavori di informazione semantica (Brand 2024 e altri) | settimane | PC |
 | F1 | **(fatto, `docs/F1bias.md`: con la stessa griglia la copia è esatta e la spiegazione del paper F passa tutti e tre i test)** Il controllo dell'errore sistematico di CLD contro il numero di celle piene (i dati ci sono già) | ore | PC |
 
