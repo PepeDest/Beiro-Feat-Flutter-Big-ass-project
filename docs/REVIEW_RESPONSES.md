@@ -33,7 +33,7 @@ file lists each point, our check, and the change. Checks after the data are mark
 |---|---|---|---|
 | structure | Split into two notes | Agreed | `paper_d` (controls and replication) and `paper_f` (CLD map) |
 | 1a | The target lock of the forager is missing | Our code has the lock (flag τ in docs/D.md and `e27_d_rochester.py`). The text did not say so | Paper D now lists the five steps of the forager with the lock, and Table A1 has a row for it |
-| 1b | No sweep over the open choices | Done on 2026-12-19 (docs/D2open.md): the controls stay the same in 14 variants, and an Euler integrator explains the Kuramoto efficacy | Paper D still lists it as a limit. The text needs an update |
+| 1b | No sweep over the open choices | Done on 2026-12-19 (docs/D2open.md): the controls stay the same in 14 variants, and an Euler integrator explains the Kuramoto efficacy | Paper D updated on 2026-12-19: new paragraph and Table 3 (the sweep), abstract, discussion and limits |
 | 1c | Ask the original authors | Agreed | Email 3 in docs/EMAIL_BOZZE.md, now with a sixth question on the lock. Not sent yet |
 | 2 | The pass criterion is not a semantic test | Agreed | Paper F reads the result in two ways: as a sign of driven organization (the AUC test) and as a semantic measure (CLD should be zero for both classes, and it is positive) |
 | 3 | No equations for the rocks and oscillators | Correct | Paper F Sec. 2 gives the SDEs, the parameter laws, the start states and the death rules |

@@ -14,8 +14,8 @@
 
 \newcommand{\Ffree}{F_{\mathrm{free}}}
 
-% DRAFT 2, 2026-12-09. Split from paper_df after a referee report. Every number comes from docs/D.md and the files
-% results/e27_*. Compiles with pdfLaTeX or Tectonic (main.pdf).
+% DRAFT 3, 2026-12-19 (adds the sweep over the open choices, docs/D2open.md). Split from paper_df after a referee
+% report. Every number comes from docs/D.md, docs/D2open.md and the files results/e27_* and results/e81_*. Compiles with pdfLaTeX or Tectonic (main.pdf).
 
 \title{How much viability needs no information?\\
 Zero-information controls for two agent models of semantic information}
@@ -38,8 +38,9 @@ information; (ii) the blind Kuramoto agent keeps 4\,\% of the effect in the full
 graphs, so the effect at full noise is small; (iii) the still agent gives zero, as it must. Our rebuild does not match
 several published numbers to the precision of our rules: the forager threshold is 11\,\% below the geometric
 prediction, and the shift of the critical coupling is twice the published value. We list every detail that the papers
-do not state and our choice for it. $\Ffree$ compares two agents in the same rebuilt model, so it depends less on these
-choices than the published numbers do.
+do not state, and we sweep 14 variants of six of these choices. The controls stay small in all variants ($\Ffree\le0.03$
+for the fast forager, $\le0.17$ for the Kuramoto agent). An Euler integrator in place of Runge--Kutta gives the
+published Kuramoto efficacy and critical coupling. No choice in the sweep explains the forager threshold.
 \end{abstract}
 
 \section{Introduction}
@@ -190,9 +191,64 @@ at $v=30$ one step moves $v\Delta t=0.6$, which is 60\,\% of the harvest radius 
 run: at $v=30$ with $\Delta t=0.005$ (2000 runs for each $\eta$ in $[0,0.15)$), $\hat\eta_c=0.0637$ $[0.0621,0.0654]$,
 against 0.0663 $[0.0654,0.0669]$ at $\Delta t=0.02$. So the step does not explain the fall of $\hat\eta_c$ with the
 speed. The smaller step lowers the viability at $\eta=0$ from 49.0 to 38.2. Our rebuild has the
-target lock of Ref.~\cite{Sowinski23} (Sec.~\ref{sec:models}), so the noise is not drawn again at each step. We did not
-run a sweep over the choices of (1). We cannot separate their effects without the code of the authors, and we do not claim
-that the published numbers are wrong.
+target lock of Ref.~\cite{Sowinski23} (Sec.~\ref{sec:models}), so the noise is not drawn again at each step. The sweep
+below tests cause (1). We do not claim that the published numbers are wrong.
+
+\textbf{A sweep over the open choices.} Rules in \texttt{docs/D2open.md}, fixed before the run. We give two options to
+each of six choices. Forager: the wall (reflection or periodic), the fuel cap ($S=1$ or none) and the aim (the target
+lock, or a new noise draw at each step), $R=4$, all 8 combinations. Kuramoto agent: the integrator (Runge--Kutta or
+Euler) and the jumps (Poisson or an even counter), all 4 combinations. Scale-free graph: a configuration model with
+$P(k)\propto k^{-2.5}$ or a Barab\'asi--Albert graph with $m=2$. Table~\ref{tab:sweep} gives the results.
+\begin{itemize}
+\item \textbf{The controls do not depend on the choices.} $\Ffree$ of the blind forager at $v=20$ is 0.000 to 0.030
+in the 8 variants (rule: below 0.1), and 0.17 to 0.30 at $v=5$. $\Ffree$ of the blind Kuramoto agent is 0.032 to
+0.172 in the 6 variants (rule: below 0.3).
+\item \textbf{The integrator explains the Kuramoto efficacy.} With the Euler scheme, the efficacy in the synchronized
+range is 0.194 [0.174, 0.212] (Poisson jumps) and 0.204 [0.184, 0.225] (even jumps), inside the published 15--25\,\%.
+With Runge--Kutta it is 0.091 and 0.094. The Euler scheme also gives $K_c=1.591$ without the agent (published 1.595,
+Runge--Kutta 1.564). The shift of $K_c$ by the agent is too noisy in this run to judge: only 2 to 4 couplings fall in
+the fit window, and the 95\,\% CI of the shift is $[-2.43, 1.06]$ for the Euler scheme with Poisson jumps.
+\item \textbf{No choice explains the forager threshold.} With the target lock, $\hat\eta_c$ is 0.067 to 0.110 and no
+CI contains 0.0804. The two variants with a new draw at each step and a fuel cap have CIs that contain 0.0804, but the
+CIs are wide (0.017 to 0.128 and 0.050 to 0.108), and the new draw gives $V(\eta=1)$ at 0.78 of Eq.~(11), where the
+lock gives 1.04 to 1.06. Eq.~(11) is a result of the paper, so the lock is the better reading.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\multicolumn{5}{@{}l}{\emph{Forager}, $R=4$: wall, fuel, aim} \\
+Variant & $\hat\eta_c$ [95\,\% CI] & $V(\eta=1)$/Eq.~(11) & $\Ffree$, $v=20$ & $\Ffree$, $v=5$ \\
+\midrule
+reflect, cap, lock (base) & 0.0723 [0.0710, 0.0737] & 1.052 & 0.030 & 0.297 \\
+reflect, cap, new draw & 0.0391 [0.0166, 0.1284] & 0.782 & 0.011 & 0.175 \\
+reflect, no cap, lock & 0.0673 [0.0647, 0.0688] & 1.053 & 0.017 & 0.295 \\
+reflect, no cap, new draw & 0.0425 [0.0299, 0.0704] & 0.781 & 0.006 & 0.172 \\
+periodic, cap, lock & 0.0673 [0.0651, 0.0692] & 1.055 & 0.022 & 0.288 \\
+periodic, cap, new draw & 0.0765 [0.0500, 0.1076] & 0.781 & 0.007 & 0.170 \\
+periodic, no cap, lock & 0.1097 [0.1044, 0.1135] & 1.044 & 0.002 & 0.294 \\
+periodic, no cap, new draw$^*$ & 0.0939 [0.0904, 0.0995] & 0.775 & 0.000 & 0.168 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Kuramoto agent}, fully connected: integrator, jumps} \\
+Variant & $K_c$ & Efficacy, $\eta=0$ & $\Ffree$ [95\,\% CI] & \\
+\midrule
+Runge--Kutta, Poisson (base) & 1.564 & 0.091 & 0.046 [0.034, 0.056] & \\
+Runge--Kutta, even & 1.564 & 0.094 & 0.037 [0.026, 0.048] & \\
+Euler, Poisson & 1.591 & 0.194 & 0.032 [0.021, 0.042] & \\
+Euler, even & 1.591 & 0.204 & 0.042 [0.031, 0.052] & \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Scale-free graph}} \\
+configuration model (base) & & & 0.149 [0.092, 0.196] & \\
+Barab\'asi--Albert, $m=2$ & & & 0.172 [0.135, 0.212] & \\
+\bottomrule
+\end{tabular}
+\caption{The sweep over the open choices. Published values: $\eta_c=0.0804$, $K_c=1.595$, efficacy 0.15 to 0.25.
+$^*$1452 runs reach the limit of $10^4$ time units, so $V$ and $\hat\eta_c$ of this variant are bounds.}
+\label{tab:sweep}
+\end{table}
 
 \section{Discussion}
 
@@ -224,10 +280,12 @@ question with a recent formal answer \cite{Virgo25}. Our controls ask a narrower
 no information at all.
 
 \textbf{For the published numbers.} Our rebuild differs from several published values, by 10\,\% (forager threshold)
-to a factor 2 (Kuramoto shift). We do not know whether the differences come from our open choices or from the original
-code. Code or the missing details from the authors would settle this.
+to a factor 2 (Kuramoto shift). The sweep finds one likely cause: an Euler integrator gives the published Kuramoto efficacy
+and critical coupling. No choice in the sweep explains the forager threshold. Code or the missing details from the
+authors would settle this.
 
-\textbf{Limits.} One rebuild of each model, with our open choices, and no sweep over these choices. The controls test
+\textbf{Limits.} One rebuild of each model. The sweep gives two options to six of the open choices. The other
+choices of Table~\ref{tab:choices} stay fixed. The controls test
 the absence of information, not the mechanism by which information helps. Our related work on a measure of used
 information with a thermodynamic price is in Ref.~\cite{Beiro26c}, and an essay on information in living systems is in
 Ref.~\cite{Bartlett25}.
@@ -267,7 +325,10 @@ Synchronized range & $K\in[2.5,4]$ (fully connected) \\
 \section*{Pre-registration and deviations}
 The rules (D1--D3) are in \texttt{docs/D.md}, committed before the runs. One test before any run (40 runs per speed at
 $\eta=0$) showed that most fast foragers without a fuel cap reach the time limit. We added the cap and wrote the reason
-before the run. The rules of the four other models are in \texttt{docs/D8.md}, each committed before its run. Two
+before the run. The rules of the sweep over the open choices are in \texttt{docs/D2open.md}, committed before its run. A cost test
+before that run lowered the number of runs of the two forager variants with a periodic wall and no fuel cap (500 runs
+for each $\eta$, 2000 at $\eta=0$ and $\eta=1$), and the reason is written there before the run. The rules of the four other models are in
+\texttt{docs/D8.md}, each committed before its run. Two
 fixes after a run are written there: a division by zero in the analysis of the chemotaxis model (the data were the same
 in the second run), and the rule $0\ln0=0$ in one case of the replicator model.
 
@@ -275,8 +336,8 @@ in the second run), and the rule $0\ln0=0$ in one case of the replicator model.
 Repository: \url{https://github.com/PepeDest/Beiro-Feat-Flutter-Big-ass-project}. Files:
 \texttt{experiments/e27\_d\_rochester.py} (both models and the controls), \texttt{e66\_d8\_brand.py},
 \texttt{e67\_d8\_pinero.py}, \texttt{e68\_d8\_daisy.py} and \texttt{e76\_d8\_ruzzante.py} (the four other
-models), the rules in \texttt{docs/D.md}, and the
-result files \texttt{results/e27\_*}. The runs took 22 hours on each of two 8-core machines. A permanent archive with a
+models), \texttt{e81\_d2\_open\_choices.py} (the sweep over the open choices), the rules in \texttt{docs/D.md} and
+\texttt{docs/D2open.md}, and the result files \texttt{results/e27\_*} and \texttt{results/e81\_*}. The runs took 22 hours on each of two 8-core machines. A permanent archive with a
 DOI will follow before journal submission.
 
 \section*{Use of generative AI}

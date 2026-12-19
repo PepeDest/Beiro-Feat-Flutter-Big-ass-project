@@ -1,6 +1,6 @@
 # Paper D: arXiv source
 
-How much viability needs no information? Zero-information controls for two agent models of semantic information. Source of the results: `docs/D.md` and `results/e27_*`. This paper and paper F were one paper (`paper_df`) until a referee report on 2026-12-09 asked to split them.
+How much viability needs no information? Zero-information controls for two agent models of semantic information. Source of the results: `docs/D.md`, `docs/D2open.md` (the sweep over the open choices), `results/e27_*` and `results/e81_*`. This paper and paper F were one paper (`paper_df`) until a referee report on 2026-12-09 asked to split them.
 
 | File | What |
 |---|---|
