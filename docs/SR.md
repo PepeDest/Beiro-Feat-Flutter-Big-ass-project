@@ -100,3 +100,19 @@ new content is step 3: the step responses of many published systems, read a post
 - The viability "follow the signal" is the choice of paper KP. Another viability needs its own test.
 - A published step response has noise and a finite length. S_∞ is read at the end of the curve, so a slow drift after
   the end of the curve is not seen.
+
+## Results of SR-t (2026-12-19)
+
+Script `experiments/e83_sr_step.py --theorem`, output `results/e83_sr_theorem.json`. 2000 random kernels, 19 s.
+
+| Part | Result | Verdict |
+|---|---|---|
+| (a) Lemma SR | largest relative error 2.8 × 10⁻¹⁵ | pass |
+| (b) SR1 | 463 kernels with a one-signed step response. None has a sign change of K̃ | pass |
+| (c) SR2 | 990 kernels with S_d S_∞ < 0. All 990 have a sign change of K̃, and in all 990 the two-atom signal gives Φ_d of both signs | pass |
+| (d) SR3 | 1238 kernels with a sign change of K̃. 518 have one sign on B = [0.5, 0.99], and 200 random calm signals on B give Φ_d of one sign in all 518. The other 720 change sign on B, and the two-atom signal on B gives Φ_d of both signs in all 720 (a check we added in the code, in the spirit of the rule) | pass |
+| Count | 547 kernels change sign and come back to the first sign. 299 of them (55 %) keep K̃ of one sign, and 248 do not | descriptive |
+
+**SR-t: pass.** The count shows that a crossing alone does not decide: in this family of kernels, a step response
+that crosses zero and comes back keeps every bit of every calm signal in about half of the cases. The two ends of the
+curve (SR2) decide in all 990 cases with opposite ends.

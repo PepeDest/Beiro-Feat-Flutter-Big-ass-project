@@ -1,0 +1,22 @@
+{
+ "n_kernels": 2000,
+ "a_max_rel_error": 2.7868119266022673e-15,
+ "fails": {
+  "a": 0,
+  "b": 0,
+  "c_root": 0,
+  "c_phi": 0,
+  "d": 0,
+  "d_two_atom": 0
+ },
+ "counts": {
+  "one_signed": 463,
+  "opposite_ends": 990,
+  "cross_and_back": 547,
+  "cross_no_ktilde_change": 299,
+  "ktilde_change": 1238,
+  "d_one_sign_on_band": 518,
+  "d_change_on_band": 720
+ },
+ "verdict": "pass"
+}
