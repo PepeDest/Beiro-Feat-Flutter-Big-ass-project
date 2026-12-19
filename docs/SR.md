@@ -77,10 +77,18 @@ step response, and with the half-plane form of Theorem 4 in `docs/K.md`.
 ## What is new and what is not
 
 The Abel identity and the link between the Laplace transform and the step response are textbook facts. Corollary 4.1d
-is ours (`docs/S1R.md`, paper KP). The new part is the reading: "a step response that never crosses zero uses every
-bit of every calm environment", and the band form SR3, which turns one published curve into a yes-or-no answer for
-each window of time scales. We do not know of this statement in the literature on adaptation or on semantic
-information. A literature check is part of step 3.
+is ours (`docs/S1R.md`, paper KP), and `docs/K.md` already says that "calm B" is a real zero of the transfer function in
+the right half plane (a real non-minimum-phase zero).
+
+**Correction (2026-12-19, literature check before step 3).** The step-response part of SR1 and SR2 is classical control
+theory. A real zero z > 0 of the transfer function forces ∫ e^{−zt} S(t) dt = 0, so the step response must change
+sign (this is Lemma SR at the zero). And a stable system has initial undershoot (first response and final value of
+opposite sign) if and only if it has an odd number of real zeros in the right half plane: M. Vidyasagar, "On
+undershoot and nonminimum phase zeros", IEEE Trans. Automatic Control 31(5):440, 1986. A review is J. B. Hoagg and
+D. S. Bernstein, "Nonminimum-phase zeros", IEEE Control Systems Magazine 27(3):45, 2007. So SR1 and SR2 are these
+classical facts joined to Corollary 4.1d. The only new part is the reading for information: "a step response that never
+changes sign uses every bit of every calm environment", and the band form SR3 read as windowed means. The table of
+three cases is a summary of known control theory, not a new result.
 
 ## Rules for the checks
 
