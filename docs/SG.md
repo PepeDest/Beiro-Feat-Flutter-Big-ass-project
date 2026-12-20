@@ -180,9 +180,10 @@ Stage 1 ran from 13:56 to 14:26 (3 workers, `results/e84_sg_stage1.log`, interim
 | undecided: time, for stage 2 | 186 | 558 |
 | undecided: paths / rests | 0 / 0 | 1863 / 4 |
 
-Stage 2 can change only the 744 pathways with the mark "time". So the class "coherent" is final, and so are the
-**violations: 4 in family I (all in BIOMD0000000602) and 4 in family II (all in BIOMD0000000574)**. By the rule,
-SG-1 is "4 violations" and SG-3 is "4 violations". The full results come after stage 2.
+Stage 2 can change only the 744 pathways with the mark "time". After stage 1 there were 4 violations in family I (all
+in BIOMD0000000602) and 4 in family II (all in BIOMD0000000574). (Correction, 2026-12-20: this section first said that
+these counts were final. That was wrong, because stage 2 can move a pathway from "undecided" to "coherent". Stage 2
+added 1 violation in family II. The final counts are in the results below.)
 
 Bundle for the cluster: `python cluster/make_bundle.py --sg` gives `cluster_bundle_sg_20261220.zip` (90 tasks, 744
 pathways, 21 models, sha256 2e5d160ab88d852fe2702d807f0c8b2bc7b289f44c44de2092c8c610deee576e). Instructions in
@@ -192,3 +193,49 @@ pathways, 21 models, sha256 2e5d160ab88d852fe2702d807f0c8b2bc7b289f44c44de2092c8
 because then K ≡ 0. For three such pathways of BIOMD0000000070, K computed from the same J and b is not 0 (about 10⁻⁴).
 So the edge threshold (10⁻⁹ max|J|) drops edges that carry signal in stiff models. This was the risk named in the
 expectations. The same can explain the violations. A check with threshold 0 comes after stage 2, as a post hoc check.
+
+## Results of SG-1, SG-2 and SG-3 (2026-12-20)
+
+Stage 2 ran on the home PC (user decision), not on the cluster: 90 tasks, 744 pathways, limit 30 s, 3 workers, from
+15:16 to 16:25 (`results/e84_sg_stage2.log`). All 744 pathways got their stage-2 class. Output of both stages:
+`results/e84_sg_data.json`.
+
+| Class | Family I: n (calm B) | Family II: n (calm B) |
+|---|---|---|
+| coherent | 271 (4) | 197 (5) |
+| coherent, rest unstable | 2 (2) | 7 (1) |
+| incoherent | 4203 (1178) | 1132 (241) |
+| no path | 190 (89) | 1307 (996) |
+| undecided | 64 (9), all for time | 2357 (802): 2129 paths, 4 rests, 224 time |
+| total | 4730 pathways, 86 models | 5000 pathways, 153 models |
+
+| Rule | Result | Verdict |
+|---|---|---|
+| SG-1 | 4 "coherent" pathways have the label "calm B", all in BIOMD0000000602 (r = 3.2 × 10⁶) | **4 violations** |
+| SG-2 | certified ("coherent") 5.7 %. "calm B" among "incoherent" 28.0 %. "coherent, rest unstable" 0.04 % | descriptive |
+| SG-3 | 5 violations, all in BIOMD0000000574 (r = 8.6 × 10⁴). Certified 3.9 %. "calm B" among "incoherent" 21.3 % | **5 violations** |
+
+Against the expectations: SG-1 and SG-3 are not "agree". The certified fraction (5.7 % and 3.9 %) is far below the
+expected 20 % to 60 %. "calm B" among "incoherent" (28.0 % and 21.3 %) is a little below the expected 30 % to 60 %.
+"coherent, rest unstable" is rare, as expected.
+
+**Post hoc checks (not rules).** Script `experiments/e84_sg_posthoc.py`, output `results/e84_sg_posthoc.json`.
+
+1. *The violations.* With edge threshold 0 (an edge for each J_vw ≠ 0), all 9 violating pathways become "incoherent".
+   So each violation comes from an edge below 10⁻⁹ max|J| that carries a path of the other sign. Both models are very
+   stiff. This is the risk named in the expectations. The signals are also very small: max|K| on the grid is between
+   5 × 10⁻¹⁵ and 1.2 × 10⁻⁷. On the grid of SG-t, 7 of the 9 show no sign change of K at all. So the K1 label "calm B"
+   of these pathways can be a round-off effect. I did not check the K1 labels further.
+2. *Threshold 0 on all "coherent" and "no path" pathways* (limit 3 s). Family I: 223 pathways are "coherent" with
+   threshold 0, and none of them has the label "calm B". Family II: 55, and none has the label "calm B". So with the
+   complete diagram, SG1 agrees with K1 in all pathways it certifies. But the certified fraction drops to 4.7 % (family
+   I) and 1.1 % (family II). Most "no path" pathways (170 of 190 and 1122 of 1307) become "incoherent".
+3. *K1 labels where K ≡ 0.* 3 pathways have no path even with threshold 0 (so K ≡ 0 exactly), but K1 gives them the
+   label "calm B". These labels come from round-off in K1. They do not change the SG verdicts.
+
+**What this means.** The theorem holds in the data when the diagram is complete (post hoc check 2). But the wiring
+alone certifies few curated pathways: about 5 % of family I and 1 % to 4 % of family II. Most pathways have an
+incoherent pair, and only about one in four of those wastes bits of some calm signal. So the sign diagram is a correct
+but weak test: in these models, to decide most pathways it is necessary to know the rates, as the full test of
+`docs/K.md` does. A relative edge threshold is not safe in stiff models: a test from the diagram must use the exact
+zero pattern of J.

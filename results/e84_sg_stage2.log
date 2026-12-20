@@ -1,0 +1,72 @@
+{
+ "family_I": {
+  "models": 86,
+  "pathways": 4730,
+  "classes": {
+   "coherent": {
+    "n": 271,
+    "calm_B": 4
+   },
+   "coherent, rest unstable": {
+    "n": 2,
+    "calm_B": 2
+   },
+   "incoherent": {
+    "n": 4203,
+    "calm_B": 1178
+   },
+   "no path": {
+    "n": 190,
+    "calm_B": 89
+   },
+   "undecided": {
+    "n": 64,
+    "calm_B": 9
+   }
+  },
+  "undecided_reasons": {
+   "time": 64
+  },
+  "stage1_time_undecided": 186,
+  "replaced_by_stage2": 186,
+  "certified_fraction": 0.057293868921775896,
+  "calmB_among_incoherent": 0.28027599333809183,
+  "verdict": "4 violations"
+ },
+ "family_II": {
+  "models": 153,
+  "pathways": 5000,
+  "classes": {
+   "coherent": {
+    "n": 197,
+    "calm_B": 5
+   },
+   "coherent, rest unstable": {
+    "n": 7,
+    "calm_B": 1
+   },
+   "incoherent": {
+    "n": 1132,
+    "calm_B": 241
+   },
+   "no path": {
+    "n": 1307,
+    "calm_B": 996
+   },
+   "undecided": {
+    "n": 2357,
+    "calm_B": 802
+   }
+  },
+  "undecided_reasons": {
+   "paths": 2129,
+   "rests": 4,
+   "time": 224
+  },
+  "stage1_time_undecided": 558,
+  "replaced_by_stage2": 558,
+  "certified_fraction": 0.0394,
+  "calmB_among_incoherent": 0.21289752650176677,
+  "verdict": "5 violations"
+ }
+}

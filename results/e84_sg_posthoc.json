@@ -1,0 +1,153 @@
+{
+ "violations": [
+  {
+   "id": "BIOMD0000000574",
+   "fam": "II",
+   "out": 57,
+   "inp": 95,
+   "max_abs_K": 1.1670982143569643e-07,
+   "other_sign_max_rel": 5.353276441180059e-05,
+   "class_tol0": "incoherent"
+  },
+  {
+   "id": "BIOMD0000000574",
+   "fam": "II",
+   "out": 21,
+   "inp": 123,
+   "max_abs_K": 1.1162546141604865e-09,
+   "other_sign_max_rel": 0.002680051956549068,
+   "class_tol0": "incoherent"
+  },
+  {
+   "id": "BIOMD0000000574",
+   "fam": "II",
+   "out": 58,
+   "inp": 495,
+   "max_abs_K": 4.838086781535313e-11,
+   "other_sign_max_rel": 0.0,
+   "class_tol0": "incoherent"
+  },
+  {
+   "id": "BIOMD0000000574",
+   "fam": "II",
+   "out": 58,
+   "inp": 430,
+   "max_abs_K": 6.73655844876533e-11,
+   "other_sign_max_rel": 0.0,
+   "class_tol0": "incoherent"
+  },
+  {
+   "id": "BIOMD0000000574",
+   "fam": "II",
+   "out": 61,
+   "inp": 354,
+   "max_abs_K": 3.1017105675532655e-10,
+   "other_sign_max_rel": 0.0,
+   "class_tol0": "incoherent"
+  },
+  {
+   "id": "BIOMD0000000602",
+   "fam": "I",
+   "out": 1,
+   "inp": 12,
+   "max_abs_K": 7.60899090639026e-08,
+   "other_sign_max_rel": 0.0,
+   "class_tol0": "incoherent"
+  },
+  {
+   "id": "BIOMD0000000602",
+   "fam": "I",
+   "out": 1,
+   "inp": 15,
+   "max_abs_K": 7.678163677217278e-13,
+   "other_sign_max_rel": 0.0,
+   "class_tol0": "incoherent"
+  },
+  {
+   "id": "BIOMD0000000602",
+   "fam": "I",
+   "out": 1,
+   "inp": 18,
+   "max_abs_K": 5.224611760292114e-15,
+   "other_sign_max_rel": 0.0,
+   "class_tol0": "incoherent"
+  },
+  {
+   "id": "BIOMD0000000602",
+   "fam": "I",
+   "out": 1,
+   "inp": 41,
+   "max_abs_K": 8.060323047149981e-09,
+   "other_sign_max_rel": 0.0,
+   "class_tol0": "incoherent"
+  }
+ ],
+ "threshold0": {
+  "family_I": {
+   "transitions": {
+    "coherent -> coherent": {
+     "n": 217,
+     "calm_B": 0
+    },
+    "no path -> incoherent": {
+     "n": 170,
+     "calm_B": 75
+    },
+    "no path -> undecided": {
+     "n": 13,
+     "calm_B": 13
+    },
+    "coherent -> incoherent": {
+     "n": 53,
+     "calm_B": 4
+    },
+    "no path -> no path": {
+     "n": 1,
+     "calm_B": 1
+    },
+    "no path -> coherent": {
+     "n": 6,
+     "calm_B": 0
+    },
+    "coherent -> undecided": {
+     "n": 1,
+     "calm_B": 0
+    }
+   },
+   "sec": 51.48615527153015
+  },
+  "family_II": {
+   "transitions": {
+    "coherent -> coherent": {
+     "n": 53,
+     "calm_B": 0
+    },
+    "no path -> incoherent": {
+     "n": 1122,
+     "calm_B": 860
+    },
+    "coherent -> incoherent": {
+     "n": 125,
+     "calm_B": 5
+    },
+    "no path -> undecided": {
+     "n": 180,
+     "calm_B": 134
+    },
+    "no path -> no path": {
+     "n": 3,
+     "calm_B": 2
+    },
+    "no path -> coherent": {
+     "n": 2,
+     "calm_B": 0
+    },
+    "coherent -> undecided": {
+     "n": 19,
+     "calm_B": 0
+    }
+   },
+   "sec": 677.1556210517883
+  }
+ }
+}
