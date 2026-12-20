@@ -1,0 +1,124 @@
+{
+ "family_I": {
+  "models": 86,
+  "pathways": 4730,
+  "skipped": [
+   [
+    "BIOMD0000000513",
+    "c0",
+    "skipped: input not in the range"
+   ]
+  ],
+  "classes": {
+   "coherent": {
+    "n": 271,
+    "calm_B": 4
+   },
+   "coherent, rest unstable": {
+    "n": 2,
+    "calm_B": 2
+   },
+   "incoherent": {
+    "n": 4081,
+    "calm_B": 1150
+   },
+   "no path": {
+    "n": 190,
+    "calm_B": 89
+   },
+   "undecided": {
+    "n": 186,
+    "calm_B": 37
+   }
+  },
+  "undecided_reasons": {
+   "time, stage 2 not run": 186
+  },
+  "stage1_time_undecided": 186,
+  "replaced_by_stage2": 0,
+  "certified_fraction": 0.057293868921775896,
+  "calmB_among_incoherent": 0.28179367802009314,
+  "violations": [
+   {
+    "id": "BIOMD0000000602",
+    "out": 1,
+    "inp": 12
+   },
+   {
+    "id": "BIOMD0000000602",
+    "out": 1,
+    "inp": 15
+   },
+   {
+    "id": "BIOMD0000000602",
+    "out": 1,
+    "inp": 18
+   },
+   {
+    "id": "BIOMD0000000602",
+    "out": 1,
+    "inp": 41
+   }
+  ],
+  "verdict": "4 violations"
+ },
+ "family_II": {
+  "models": 153,
+  "pathways": 5000,
+  "skipped": [],
+  "classes": {
+   "coherent": {
+    "n": 178,
+    "calm_B": 4
+   },
+   "coherent, rest unstable": {
+    "n": 7,
+    "calm_B": 1
+   },
+   "incoherent": {
+    "n": 1083,
+    "calm_B": 235
+   },
+   "no path": {
+    "n": 1307,
+    "calm_B": 996
+   },
+   "undecided": {
+    "n": 2425,
+    "calm_B": 809
+   }
+  },
+  "undecided_reasons": {
+   "paths": 1863,
+   "rests": 4,
+   "time, stage 2 not run": 558
+  },
+  "stage1_time_undecided": 558,
+  "replaced_by_stage2": 0,
+  "certified_fraction": 0.0356,
+  "calmB_among_incoherent": 0.2169898430286242,
+  "violations": [
+   {
+    "id": "BIOMD0000000574",
+    "out": 57,
+    "inp": 95
+   },
+   {
+    "id": "BIOMD0000000574",
+    "out": 58,
+    "inp": 495
+   },
+   {
+    "id": "BIOMD0000000574",
+    "out": 58,
+    "inp": 430
+   },
+   {
+    "id": "BIOMD0000000574",
+    "out": 61,
+    "inp": 354
+   }
+  ],
+  "verdict": "4 violations"
+ }
+}

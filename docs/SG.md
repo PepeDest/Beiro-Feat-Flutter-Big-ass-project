@@ -164,3 +164,31 @@ rule, because some pathways got a class after more than 30 s. So none of them co
 pathways (4778 of family I and the 5000 sampled pathways of family II) with the fixed code and the limit of 3 s. Stage 2
 stays as written above. The old files are kept in `cluster_out_k/sg_run1/` (not in git). A comparison with the new
 classes can only be a post hoc check.
+
+## Stage 1 run log (2026-12-20)
+
+Stage 1 ran from 13:56 to 14:26 (3 workers, `results/e84_sg_stage1.log`, interim output `results/e84_sg_data.json`).
+182 models loaded (the slowest, BIOMD0000000595, in 191 s). One family I model is skipped (input not in the range).
+
+| | Family I | Family II |
+|---|---|---|
+| models, pathways | 86, 4730 | 153, 5000 |
+| coherent (of these calm B) | 271 (4) | 178 (4) |
+| coherent, rest unstable (calm B) | 2 (2) | 7 (1) |
+| incoherent (calm B) | 4081 (1150) | 1083 (235) |
+| no path (calm B) | 190 (89) | 1307 (996) |
+| undecided: time, for stage 2 | 186 | 558 |
+| undecided: paths / rests | 0 / 0 | 1863 / 4 |
+
+Stage 2 can change only the 744 pathways with the mark "time". So the class "coherent" is final, and so are the
+**violations: 4 in family I (all in BIOMD0000000602) and 4 in family II (all in BIOMD0000000574)**. By the rule,
+SG-1 is "4 violations" and SG-3 is "4 violations". The full results come after stage 2.
+
+Bundle for the cluster: `python cluster/make_bundle.py --sg` gives `cluster_bundle_sg_20261220.zip` (90 tasks, 744
+pathways, 21 models, sha256 2e5d160ab88d852fe2702d807f0c8b2bc7b289f44c44de2092c8c610deee576e). Instructions in
+`cluster/LEGGIMI_SG.md`. A test of one task from the extracted zip passed.
+
+**Post hoc (not a rule), first look.** "No path" with the label "calm B" must not happen if the diagram is complete,
+because then K ≡ 0. For three such pathways of BIOMD0000000070, K computed from the same J and b is not 0 (about 10⁻⁴).
+So the edge threshold (10⁻⁹ max|J|) drops edges that carry signal in stiff models. This was the risk named in the
+expectations. The same can explain the violations. A check with threshold 0 comes after stage 2, as a post hoc check.
