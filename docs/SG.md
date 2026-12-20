@@ -118,3 +118,32 @@ no meaning when both sides are 0. The verdict stays "fail".
 
 Part (c) shows that an incoherent pair is far from enough: in these random networks only about one in five incoherent
 networks wastes bits of some calm signal.
+
+## Change of the run plan for SG-1 and SG-3 (2026-12-20, before any result is read)
+
+**Why.** The first run (started 2026-12-19 at 22:48, 3 workers, time limit 30 s for each pathway) finished 66 of 240
+model jobs in 2 h 45 min. Then for 1 h 30 min no job finished. The large models have many pathways, and each pathway can
+use the full 30 s. One model (BIOMD0000000595, 212 species, 2977 sampled pathways of family II) needs about 25 h
+alone. I stopped the run on 2026-12-20 at 01:40. Up to that time I saw only the counts of the five classes in the log.
+I did not compare the classes with the K1 labels, and I did not look for violations.
+
+**The new plan, in two stages.**
+1. Stage 1, on the home PC. The 66 finished model jobs stay as they are (limit 30 s). The other 174 jobs run with a time
+   limit of 3 s for each pathway, in chunks of at most 100 pathways. All other limits stay the same (20 000 paths,
+   2000 rest matrices). Each pathway that is "undecided" only because of the time limit gets the mark "time". For each
+   model with such a pathway, stage 1 saves J, the input columns and r (the same numbers that the classes use).
+2. Stage 2, on the cluster. Each pathway with the mark "time" runs again from the saved matrices with the
+   pre-registered limit of 30 s. Its stage-2 class replaces the stage-1 class.
+
+**Why this does not change the result.** The class of a pathway does not depend on the time limit, except through the
+class "undecided". The program walks the paths in a fixed order (the same graph gives the same order in networkx), and
+it stops at the first incoherent pair, or at the limits of 20 000 paths or 2000 rest matrices, or at the time limit. A
+pathway that gets "coherent", "coherent, rest unstable", "incoherent" or "no path" within 3 s gets the same class with
+30 s. A pathway that hits the path or rest limit is "undecided" with any time limit. So after stage 2 each pathway has
+the class of the pre-registered rule. Two small differences remain, and the results will report them: (a) 30 s on the
+cluster is not the same amount of work as 30 s on the home PC, so a few pathways near the limit can change between
+"undecided" and a decided class. (b) Stage 2 uses the saved matrices, so the Jacobian is the same, but numpy on the
+cluster can give eigenvalues with different round-off. Only a real eigenvalue within round-off of 10⁻⁹ r can change.
+
+**If stage 2 does not run.** Then the pathways with the mark "time" stay "undecided", and the results say so. This can
+only lower the fraction "coherent". It cannot make a violation.
