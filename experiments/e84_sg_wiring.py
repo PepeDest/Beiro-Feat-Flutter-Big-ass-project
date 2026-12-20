@@ -2,7 +2,10 @@
 
 Usage:
   python experiments/e84_sg_wiring.py --theorem              # SG-t  -> results/e84_sg_theorem.json
-  python experiments/e84_sg_wiring.py --data [--workers 3]   # SG-1, SG-2, SG-3 -> results/e84_sg_data.json
+  python experiments/e84_sg_wiring.py --data [--workers 3]   # SG-1..3 stage 1 (3 s) -> results/e84_sg_data.json
+  python experiments/e84_sg_wiring.py --make-stage2          # task list for the cluster (time-undecided pathways)
+  python experiments/e84_sg_wiring.py --stage2 --part 1/1 --workers 4   # stage 2 (30 s), cluster
+  python experiments/e84_sg_wiring.py --analyze              # both stages together
 """
 import json
 import pathlib
@@ -39,7 +42,7 @@ def graph_of(J, tol):
     return G
 
 
-def classify(J, b, o, r, tol=EDGE_TOL, t0=None):
+def classify(J, b, o, r, tol=EDGE_TOL, t0=None, max_sec=MAX_SEC):
     """The class of one pathway (docs/SG.md). Returns (class, details)."""
     t0 = time.time() if t0 is None else t0
     n = J.shape[0]
@@ -70,8 +73,10 @@ def classify(J, b, o, r, tol=EDGE_TOL, t0=None):
                 return "incoherent", dict(n_paths_seen=npaths)
             if len(paths) <= MAX_RESTS:
                 paths.append(p)
-            if npaths > MAX_PATHS or time.time() - t0 > MAX_SEC:
-                return "undecided", dict(n_paths_seen=npaths, reason="paths or time")
+            if npaths > MAX_PATHS:
+                return "undecided", dict(n_paths_seen=npaths, reason="paths")
+            if time.time() - t0 > max_sec:
+                return "undecided", dict(n_paths_seen=npaths, reason="time")
     if npaths == 0:
         return "no path", {}
     if npaths > MAX_RESTS:
@@ -83,7 +88,7 @@ def classify(J, b, o, r, tol=EDGE_TOL, t0=None):
             ev = np.linalg.eigvals(J[np.ix_(rest, rest)])
             if np.any((np.abs(ev.imag) <= 1e-9 * r) & (ev.real > 1e-9 * r)):
                 return "coherent, rest unstable", dict(n_paths=npaths)
-        if time.time() - t0 > MAX_SEC:
+        if time.time() - t0 > max_sec:
             return "undecided", dict(n_paths_seen=npaths, reason="time")
     return "coherent", dict(n_paths=npaths, sign=float(next(iter(signs))))
 
@@ -228,40 +233,70 @@ def theorem_posthoc():
 
 
 # --------------------------------------------------------------------------------------------- SG-1..3
-def model_task(args):
-    mid, fam, pairs = args            # pairs: list of (out, inp, calm_B)
+# Two stages (docs/SG.md, "Change of the run plan"): stage 1 here with a 3 s limit, stage 2 on the cluster with the
+# pre-registered 30 s limit for the pathways that stage 1 leaves "undecided" because of time.
+MATS = OUTDIR / "mats"
+SG2DIR = ROOT / "cluster_out_k" / "sg2"
+STAGE1_SEC = 3.0
+CHUNK1 = 100
+CHUNK2 = 10
+TASKS2 = ROOT / "cluster" / "data" / "sg_stage2_tasks.json"
+
+
+def model_mats(mid):
+    """J, input columns, r of one model: from the cache if there, else from load_model of K1 (then cached)."""
+    f = MATS / f"{mid}.npz"
+    if f.exists():
+        z = np.load(f)
+        return dict(J=z["J"], BI=z["BI"], Nc=z["Nc"], r=float(z["r"]), resid=float(z["resid"])), "ok"
     from e42_k1_biomodels import DATA, load_model
+    res, status = load_model(DATA / f"{mid}.xml")
+    if status != "ok":
+        return None, status
+    n0 = np.asarray(res["J"]).shape[0]
+    m = dict(J=np.asarray(res["J"], float), BI=np.asarray(res.get("BI", np.zeros((n0, 0))), float),
+             Nc=np.asarray(res.get("Nc", np.zeros((n0, 0))), float),
+             r=float(res["r"]), resid=float(res["info"].get("fam1_proj_residual", 0.0)))
+    MATS.mkdir(parents=True, exist_ok=True)
+    tmp = MATS / f"{mid}.{time.time_ns()}.tmp.npz"
+    np.savez(tmp, **m)
+    try:
+        tmp.replace(f)
+    except OSError:
+        tmp.unlink(missing_ok=True)
+    return m, "ok"
+
+
+def model_task(args):
+    mid, fam, pairs, cap, tag = args            # pairs: list of (out, inp, calm_B)
     t0 = time.time()
     try:
-        res, status = load_model(DATA / f"{mid}.xml")
+        m, status = model_mats(mid)
     except Exception as e:
-        return dict(id=mid, fam=fam, status="load error " + str(e)[:80])
+        return dict(id=mid, fam=fam, tag=tag, status="load error " + str(e)[:80])
     if status != "ok":
-        return dict(id=mid, fam=fam, status=status)
-    J, r = res["J"], res["r"]
-    out = dict(id=mid, fam=fam, status="ok", n=int(J.shape[0]), r=r,
-               J_pos_real=bool(np.any((np.abs(np.linalg.eigvals(J).imag) <= 1e-9 * r)
-                                      & (np.linalg.eigvals(J).real > 1e-9 * r))), rows=[])
+        return dict(id=mid, fam=fam, tag=tag, status=status)
+    J, r = m["J"], m["r"]
+    ev = np.linalg.eigvals(J)
+    out = dict(id=mid, fam=fam, tag=tag, cap=cap, status="ok", n=int(J.shape[0]), r=r,
+               J_pos_real=bool(np.any((np.abs(ev.imag) <= 1e-9 * r) & (ev.real > 1e-9 * r))), rows=[])
     if fam == "I":
-        resid = res["info"].get("fam1_proj_residual", 0.0)
-        out["proj_residual"] = resid
-        if resid > 1e-6:
+        out["proj_residual"] = m["resid"]
+        if m["resid"] > 1e-6:
             out["status"] = "skipped: input not in the range"
             return out
-        B = res["BI"]
+        B = m["BI"]
     else:
-        B = res["Nc"]
+        B = m["Nc"]
     for (o, i, cb) in pairs:
-        c, det = classify(J, B[:, i], o, r)
+        c, det = classify(J, B[:, i], o, r, max_sec=cap)
         out["rows"].append(dict(out=o, inp=i, calm_B=cb, cls=c, **{k: v for k, v in det.items() if k != "sign"}))
     out["sec"] = time.time() - t0
     return out
 
 
-def data(workers=3):
-    OUTDIR.mkdir(exist_ok=True)
-    jobs = []
-    allII = []
+def all_jobs():
+    jobs, allII = [], []
     for f in sorted(K1OUT.glob("k1_BIOMD*.json")):
         d = json.loads(f.read_text())["result"]
         if d.get("status") != "ok":
@@ -280,39 +315,127 @@ def data(workers=3):
         mid, o, i, cb = allII[j]
         byid.setdefault(mid, []).append((o, i, cb))
     jobs += [(mid, "II", pr) for mid, pr in sorted(byid.items())]
-    print(f"{len(jobs)} model jobs ({sum(j[1] == 'I' for j in jobs)} family I), {len(allII)} family II pathways",
-          flush=True)
-    todo = [j for j in jobs if not (OUTDIR / f"{j[0]}_{j[1]}.json").exists()]
+    return jobs, len(allII)
+
+
+def data(workers=3):
+    """Stage 1. Model jobs finished in the first run (whole-model files, 30 s) stay. The rest: chunks, 3 s."""
+    OUTDIR.mkdir(exist_ok=True)
+    jobs, nII = all_jobs()
+    print(f"{len(jobs)} model jobs ({sum(j[1] == 'I' for j in jobs)} family I), {nII} family II pathways", flush=True)
+    todo = []
+    for mid, fam, pairs in jobs:
+        if (OUTDIR / f"{mid}_{fam}.json").exists():
+            continue
+        for k in range(0, len(pairs), CHUNK1):
+            tag = f"c{k // CHUNK1}"
+            if not (OUTDIR / f"{mid}_{fam}_{tag}.json").exists():
+                todo.append((mid, fam, pairs[k:k + CHUNK1], STAGE1_SEC, tag))
+    todo.sort(key=lambda j: -len(j[2]))
+    print(f"stage 1: {len(todo)} chunks, {sum(len(j[2]) for j in todo)} pathways, limit {STAGE1_SEC} s", flush=True)
     from multiprocessing import Pool
     with Pool(workers) as p:
         for res in p.imap_unordered(model_task, todo):
-            (OUTDIR / f"{res['id']}_{res['fam']}.json").write_text(json.dumps(res))
-            print(time.strftime("%H:%M:%S"), res["id"], res["fam"], res["status"], len(res.get("rows", [])),
-                  f"{res.get('sec', 0):.0f} s", flush=True)
+            (OUTDIR / f"{res['id']}_{res['fam']}_{res['tag']}.json").write_text(json.dumps(res))
+            print(time.strftime("%H:%M:%S"), res["id"], res["fam"], res["tag"], res["status"],
+                  len(res.get("rows", [])), f"{res.get('sec', 0):.0f} s", flush=True)
     analyze()
+
+
+def stage1_files():
+    return [f for f in sorted(OUTDIR.glob("BIOMD*.json"))]
+
+
+def make_stage2():
+    """The task list for the cluster: every stage-1 pathway (limit 3 s) that is "undecided" because of time."""
+    pending = {}
+    for f in stage1_files():
+        d = json.loads(f.read_text())
+        if d.get("status") != "ok" or d.get("cap", MAX_SEC) >= MAX_SEC:
+            continue
+        for r in d["rows"]:
+            if r["cls"] == "undecided" and r.get("reason") == "time":
+                pending.setdefault((d["id"], d["fam"]), []).append((r["out"], r["inp"], r["calm_B"]))
+    tasks = []
+    for (mid, fam), pairs in sorted(pending.items()):
+        for k in range(0, len(pairs), CHUNK2):
+            tasks.append(dict(id=mid, fam=fam, tag=f"t{k // CHUNK2}", pairs=pairs[k:k + CHUNK2]))
+    TASKS2.parent.mkdir(parents=True, exist_ok=True)
+    TASKS2.write_text(json.dumps(tasks))
+    mids = sorted({t["id"] for t in tasks})
+    print(f"stage 2: {len(tasks)} tasks, {sum(len(t['pairs']) for t in tasks)} pathways, {len(mids)} models")
+    return tasks, mids
+
+
+def stage2(part="1/1", workers=4):
+    """Stage 2 (cluster): the tasks of make_stage2 from the saved matrices, limit 30 s. Needs only numpy, networkx."""
+    tasks = json.loads(TASKS2.read_text())
+    k, n = (int(x) for x in part.split("/"))
+    mine = [t for j, t in enumerate(tasks) if j % n == k - 1]
+    SG2DIR.mkdir(parents=True, exist_ok=True)
+    todo = [(t["id"], t["fam"], [tuple(p) for p in t["pairs"]], MAX_SEC, t["tag"]) for t in mine
+            if not (SG2DIR / f"{t['id']}_{t['fam']}_{t['tag']}.json").exists()]
+    log = SG2DIR / "progress.log"
+    with open(log, "a") as fh:
+        fh.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} part {part}: {len(mine)} tasks, {len(todo)} to do, "
+                 f"{workers} workers\n")
+    from multiprocessing import Pool
+    done = 0
+    with Pool(workers) as p:
+        for res in p.imap_unordered(model_task, todo):
+            (SG2DIR / f"{res['id']}_{res['fam']}_{res['tag']}.json").write_text(json.dumps(res))
+            done += 1
+            with open(log, "a") as fh:
+                fh.write(f"{time.strftime('%H:%M:%S')} part {part} {done}/{len(todo)} {res['id']} {res['fam']} "
+                         f"{res['tag']} {res['status']} {res.get('sec', 0):.0f} s\n")
+    with open(log, "a") as fh:
+        fh.write(f"{time.strftime('%H:%M:%S')} part {part} finished\n")
 
 
 CLASSES = ("coherent", "coherent, rest unstable", "incoherent", "no path", "undecided")
 
 
 def analyze():
+    over = {}
+    for f in sorted(SG2DIR.glob("BIOMD*.json")) if SG2DIR.exists() else []:
+        d = json.loads(f.read_text())
+        if d.get("status") == "ok":
+            for r in d["rows"]:
+                over[(d["id"], d["fam"], r["out"], r["inp"])] = r
     out = {}
     for fam in ("I", "II"):
-        rows, skipped, models = [], [], 0
-        for f in sorted(OUTDIR.glob(f"*_{fam}.json")):
+        rows, skipped, ids = [], [], set()
+        n_time1 = n_repl = 0
+        for f in stage1_files():
             d = json.loads(f.read_text())
-            if d["status"] != "ok":
-                skipped.append((d["id"], d["status"]))
+            if d["fam"] != fam:
                 continue
-            models += 1
-            rows += [dict(r, id=d["id"]) for r in d["rows"]]
+            if d["status"] != "ok":
+                skipped.append((d["id"], d.get("tag"), d["status"]))
+                continue
+            ids.add(d["id"])
+            stage1 = d.get("cap", MAX_SEC) < MAX_SEC
+            for r in d["rows"]:
+                r = dict(r, id=d["id"], stage=1 if stage1 else 0)
+                if stage1 and r["cls"] == "undecided" and r.get("reason") == "time":
+                    n_time1 += 1
+                    key = (d["id"], fam, r["out"], r["inp"])
+                    if key in over:
+                        n_repl += 1
+                        r = dict(over[key], id=d["id"], stage=2)
+                    else:
+                        r["reason"] = "time, stage 2 not run"
+                rows.append(r)
         tab = {c: dict(n=sum(r["cls"] == c for r in rows),
                        calm_B=sum(r["cls"] == c and r["calm_B"] for r in rows)) for c in CLASSES}
+        und = [r for r in rows if r["cls"] == "undecided"]
         viol = [dict(id=r["id"], out=r["out"], inp=r["inp"]) for r in rows if r["cls"] == "coherent" and r["calm_B"]]
         n = len(rows)
         inc = tab["incoherent"]
         out[f"family_{fam}"] = dict(
-            models=models, pathways=n, skipped=skipped, classes=tab,
+            models=len(ids), pathways=n, skipped=skipped, classes=tab,
+            undecided_reasons={k: sum(r.get("reason") == k for r in und) for k in sorted({r.get("reason") for r in und}, key=str)},
+            stage1_time_undecided=n_time1, replaced_by_stage2=n_repl,
             certified_fraction=tab["coherent"]["n"] / n if n else None,
             calmB_among_incoherent=inc["calm_B"] / inc["n"] if inc["n"] else None,
             violations=viol, verdict="agree" if not viol else f"{len(viol)} violations")
@@ -324,11 +447,19 @@ def analyze():
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+
+    def opt(name, default):
+        return a[a.index(name) + 1] if name in a else default
+
     if "--theorem" in a:
         theorem()
     if "--theorem-posthoc" in a:
         theorem_posthoc()
     if "--data" in a:
-        data(int(a[a.index("--workers") + 1]) if "--workers" in a else 3)
+        data(int(opt("--workers", 3)))
+    if "--make-stage2" in a:
+        make_stage2()
+    if "--stage2" in a:
+        stage2(opt("--part", "1/1"), int(opt("--workers", 4)))
     if "--analyze" in a:
         analyze()
