@@ -1,0 +1,5 @@
+240 model jobs (87 family I), 459800 family II pathways
+stage 1: 223 chunks, 6682 pathways, limit 3.0 s
+07:58:44 BIOMD0000000510 I c0 ok 100 22472 s
+07:58:44 BIOMD0000000515 I c0 ok 100 1 s
+08:00:05 BIOMD0000000515 I c1 ok 100 81 s

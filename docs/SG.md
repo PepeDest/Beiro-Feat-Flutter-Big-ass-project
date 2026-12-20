@@ -147,3 +147,20 @@ cluster can give eigenvalues with different round-off. Only a real eigenvalue wi
 
 **If stage 2 does not run.** Then the pathways with the mark "time" stay "undecided", and the results say so. This can
 only lower the fraction "coherent". It cannot make a violation.
+
+## Error in the time limit, and a new run of all pathways (2026-12-20, before any result is read)
+
+**The error.** The code checked the time limit only between two paths. But `networkx.all_simple_paths` can search for
+hours before it finds the next path. So the limit did not work: in the first run some pathways used much more than 30 s,
+and in stage 1 one chunk of 100 pathways of BIOMD0000000510 used 6 h 15 min with a limit of 3 s. I stopped stage 1 on
+2026-12-20 at 13:55, after 3 chunks.
+
+**The fix.** The code now has its own search of the simple paths (`simple_paths`). It gives the paths in the same order as
+networkx (checked on 3000 random graphs: 0 differences in the list or the order), and it checks the time limit inside the
+search. With the fix, the 152 pathways of BIOMD0000000510 need 45 s with the limit of 3 s.
+
+**What changes in the plan.** The results of the first run (66 model jobs) and of the 3 stage-1 chunks do not follow the
+rule, because some pathways got a class after more than 30 s. So none of them count. Stage 1 runs again on all
+pathways (4778 of family I and the 5000 sampled pathways of family II) with the fixed code and the limit of 3 s. Stage 2
+stays as written above. The old files are kept in `cluster_out_k/sg_run1/` (not in git). A comparison with the new
+classes can only be a post hoc check.

@@ -42,7 +42,40 @@ def graph_of(J, tol):
     return G
 
 
+class _Timeout(Exception):
+    pass
+
+
+def simple_paths(H, s, t, deadline):
+    """All simple paths s -> t in the same order as networkx.all_simple_paths, but with the time limit checked
+    inside the search (networkx can search for hours between two paths, so a check between paths is not enough)."""
+    path, inpath, stack, k = [], set(), [iter([s])], 0
+    while stack:
+        k += 1
+        if not k & 255 and time.time() > deadline:
+            raise _Timeout
+        nxt = next((c for c in stack[-1] if c not in inpath), None)
+        if nxt is None:
+            stack.pop()
+            if path:
+                inpath.discard(path.pop())
+            continue
+        if nxt == t:
+            yield path + [t]
+            continue
+        path.append(nxt)
+        inpath.add(nxt)
+        stack.append(iter(H[nxt]))
+
+
 def classify(J, b, o, r, tol=EDGE_TOL, t0=None, max_sec=MAX_SEC):
+    try:
+        return _classify(J, b, o, r, tol, t0, max_sec)
+    except _Timeout:
+        return "undecided", dict(reason="time")
+
+
+def _classify(J, b, o, r, tol=EDGE_TOL, t0=None, max_sec=MAX_SEC):
     """The class of one pathway (docs/SG.md). Returns (class, details)."""
     t0 = time.time() if t0 is None else t0
     n = J.shape[0]
@@ -64,7 +97,7 @@ def classify(J, b, o, r, tol=EDGE_TOL, t0=None, max_sec=MAX_SEC):
         if e == o:
             it = iter([[o]])
         else:
-            it = nx.all_simple_paths(H, e, o)
+            it = simple_paths(H, e, o, t0 + max_sec)
         for p in it:
             npaths += 1
             s = np.sign(b[e]) * np.prod([np.sign(J[p[k + 1], p[k]]) for k in range(len(p) - 1)])
@@ -267,6 +300,15 @@ def model_mats(mid):
     return m, "ok"
 
 
+def preload(mid):
+    t0 = time.time()
+    try:
+        _, st = model_mats(mid)
+    except Exception as e:
+        st = "load error " + str(e)[:80]
+    return mid, st, time.time() - t0
+
+
 def model_task(args):
     mid, fam, pairs, cap, tag = args            # pairs: list of (out, inp, calm_B)
     t0 = time.time()
@@ -334,7 +376,11 @@ def data(workers=3):
     todo.sort(key=lambda j: -len(j[2]))
     print(f"stage 1: {len(todo)} chunks, {sum(len(j[2]) for j in todo)} pathways, limit {STAGE1_SEC} s", flush=True)
     from multiprocessing import Pool
+    need = sorted({j[0] for j in todo if not (MATS / f"{j[0]}.npz").exists()})
+    print(f"load {len(need)} models first (one load for each model)", flush=True)
     with Pool(workers) as p:
+        for mid, st, sec in p.imap_unordered(preload, need):
+            print(time.strftime("%H:%M:%S"), "loaded", mid, st, f"{sec:.0f} s", flush=True)
         for res in p.imap_unordered(model_task, todo):
             (OUTDIR / f"{res['id']}_{res['fam']}_{res['tag']}.json").write_text(json.dumps(res))
             print(time.strftime("%H:%M:%S"), res["id"], res["fam"], res["tag"], res["status"],

@@ -30,11 +30,25 @@ FILES_J = (["cluster/run_cluster.py", "cluster/requirements.txt", "cluster/run_l
                     if p.is_file() and p.suffix in (".py", ".json")))
 
 
+# SG stage 2 (docs/SG.md): python cluster/make_bundle.py --sg   (after: experiments/e84_sg_wiring.py --make-stage2)
+def files_sg():
+    import json
+    tasks = json.loads((ROOT / "cluster/data/sg_stage2_tasks.json").read_text())
+    mats = [f"cluster_out_k/sg/mats/{m}.npz" for m in sorted({t["id"] for t in tasks})]
+    data = ["cluster/data/sg_stage2_tasks.json"] + mats
+    sums = [f"{hashlib.sha256((ROOT / f).read_bytes()).hexdigest()}  {f}" for f in data]
+    (ROOT / "cluster/data/sg_stage2.sha256").write_text("\n".join(sums) + "\n", newline="\n")
+    return (["cluster/run_cluster.py", "cluster/requirements_sg.txt", "cluster/run_linux_sg.sh", "cluster/pbs_job_sg.sh",
+             "cluster/LEGGIMI_SG.md", "cluster/data/sg_stage2.sha256", "experiments/e84_sg_wiring.py", "docs/SG.md"]
+            + data)
+
+
 def main():
     import sys
     j = "--j" in sys.argv
-    files = FILES_J if j else FILES
-    name = f"cluster_bundle_{'j_' if j else ''}{time.strftime('%Y%m%d')}"
+    sg = "--sg" in sys.argv
+    files = files_sg() if sg else FILES_J if j else FILES
+    name = f"cluster_bundle_{'sg_' if sg else 'j_' if j else ''}{time.strftime('%Y%m%d')}"
     z = ROOT / f"{name}.zip"
     sums = []
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
