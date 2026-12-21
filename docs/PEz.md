@@ -93,3 +93,77 @@ the scale, where round-off sets the sign. None of them is one of the 2 "robust a
 q is 0.37). The version above uses the full system for the label, and then all 6 models agree with PE. This is a sign
 that some labels of PE with very small K or very small q are round-off. The PE-1 rule asks for q ≥ 10⁻³, which keeps
 these labels out of the verdict.
+
+## Results of the run (2026-12-21)
+
+Script `experiments/e86_pez.py --run` on the 9 models, 3 cores, from 15:44 to 18:17. Then `--analyze`. Outputs:
+`cluster_out_pez/` (json and npz for each model, plus the nominal A, B, C), `results/e86_pez_results.json`,
+`results/e86_pez_results.log`. The run log `results/e86_pez_run.log` holds only CVODE warnings.
+
+All 9 models pass the new rule at the nominal point (status "ok"). No model is "unstable" or "all centre".
+
+### PEz-3 (descriptive) and the samples
+
+| Model | PE-t(a) | n₀ | Integrator pathways | Pathways that count | B at θ̂ | Sampled parameters | Accepted | Valid |
+|---|---|---|---|---|---|---|---|---|
+| Alkan | pass | 1 | 8 | 598 | 67 | 44 | 0 | 0 |
+| Beer | pass | 2 | 1 | 3 | 0 | 70 | 53 | 53 |
+| Bruno | pass | 1 | 2 | 14 | 0 | 13 | 200 | 200 |
+| Isensee | pass | 3 | 42 | 240 | 26 | 46 | 0 | 0 |
+| Lucarelli | pass | 2 | 10 | 364 | 29 | 84 | 0 | 0 |
+| Raia | not checked | 3 | 36 | 38 | 5 | 23 | 185 | 185 |
+| Raimundez | pass | 1 | 6 | 417 | 6 | 136 | 0 | 0 |
+| Schwen | pass | 2 | 0 | 72 | 0 | 28 | 21 | 21 |
+| Smith | pass | 59 | 2 | 64 | 24 | 25 | 200 | 0 |
+
+At the nominal point the new rule keeps 1810 pathways in the 9 models. 157 of them are "calm B". Only a small part of
+the pathways are integrators (107 of 1917), apart from Raia (36 of 74).
+
+The samples remove most of the models:
+
+- Alkan, Isensee, Lucarelli and Raimundez: no accepted sample. Most draws fall outside the bounds, and no draw inside
+  passes the Δnllh filter. The Gaussian from the Fisher information does not match the likelihood of these models.
+  Isensee used all 2 hours (382 simulations).
+- Smith: 200 accepted samples, but none is valid. All 200 have "no steady state". The nominal point of Smith has a
+  negative log-likelihood of 888 198, and the best sample is 249 285 lower. So the nominal values of Smith are not near
+  the best fit for our simulator, and the filter accepts samples far from them.
+- Schwen: 21 accepted samples, fewer than 50.
+
+### PEz-1 (main)
+
+**PEz-1 verdict: no.** Only Beer and Bruno count (PE-t(a) "pass", at least 50 valid samples). They have 17 pathways,
+all "calm A" at the nominal point and all "robust A". No pathway is "robust and clear B".
+
+### PEz-2 (descriptive)
+
+| Model | Pathways | B at θ̂ | robust B | depends | A at θ̂ | robust A | depends | too few |
+|---|---|---|---|---|---|---|---|---|
+| Beer | 3 | 0 | 0 | 0 | 3 | 3 | 0 | 0 |
+| Bruno | 14 | 0 | 0 | 0 | 14 | 14 | 0 | 0 |
+| Raia (not checked) | 38 | 5 | 5 | 0 | 33 | 30 | 0 | 3 |
+| Schwen (fewer than 50) | 72 | 0 | 0 | 0 | 72 | 0 | 0 | 72 |
+| Smith (no valid sample) | 64 | 24 | 0 | 0 | 40 | 0 | 0 | 40 |
+
+`Raia_CancerResearch2011` has 5 pathways that would be "robust and clear B", but its PE-t(a) is "not checked", so the
+rule keeps it out of the verdict. The 5 pathways start at the reactions `v8_v_7` (4 pathways) and `v13_v_12` (1) and
+end at `CD274mRNA`, `SOCS3`, `SOCS3mRNA` and `pSTAT5`. f_B is 0.99 to 1.0, q0 is 0.58 to 0.79.
+
+### PEz-s (descriptive)
+
+The labels at the nominal point do not change with the tolerances in 6 of the 9 models (Alkan, Beer, Bruno,
+Lucarelli, Raimundez, Schwen). Changes:
+
+- Isensee: the centre tolerance changes n₀ (5 with 10⁻⁶, 2 with 10⁻¹⁰), and 51 or 19 pathways change. There is no
+  clear gap between the centre and the rest. With the integrator tolerance 10⁻¹⁰, 6 pathways change.
+- Smith: 4 pathways change with the centre tolerance 10⁻⁶, 14 with the integrator tolerance 10⁻¹⁰.
+- Raia: 3 pathways change with the integrator tolerance 10⁻¹⁰. None of them is one of the 5 "calm B" pathways (the
+  number of "calm B" stays 5).
+
+Isensee and Smith have no valid samples, so these changes do not touch the verdicts.
+
+### What the result says
+
+The new rule works at the nominal point: the 9 models get 1810 pathways, 157 of them "calm B". But the sampling of PE
+fails in most of these models, so only 2 models count, and they have no "calm B" pathway. PEz does not add a model to
+the 3 models of PE. The one model with "robust and clear B" pathways (Raia) has no usable reference simulation, so we
+cannot check our simulator for it. The main limit of this line is now the sampling, not the stability rule.

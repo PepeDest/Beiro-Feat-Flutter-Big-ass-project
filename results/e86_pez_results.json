@@ -1,0 +1,773 @@
+{
+ "models": [
+  {
+   "model": "Alkan_SciSignal2018",
+   "status": "ok",
+   "ref_status": "pass",
+   "ref_err": 5.116921263225359e-07,
+   "n_sampled": 44,
+   "n_acc": 0,
+   "n_sim": 2,
+   "sample_status": {},
+   "sec": 25.33634638786316,
+   "rank": 36,
+   "n_out": 30,
+   "n_in": 96,
+   "n_path": 598,
+   "n_B0": 67,
+   "n_valid": 0,
+   "n0": 1,
+   "n_integrator0": 8,
+   "n_coupled_full0": 606
+  },
+  {
+   "model": "Beer_MolBioSystems2014",
+   "status": "ok",
+   "ref_status": "pass",
+   "ref_err": 3.1268088224748775e-05,
+   "n_sampled": 70,
+   "n_acc": 53,
+   "n_sim": 1000,
+   "sample_status": {
+    "ok": 53
+   },
+   "sec": 2686.2272613048553,
+   "rank": 4,
+   "n_out": 2,
+   "n_in": 4,
+   "n_path": 3,
+   "n_B0": 0,
+   "n_valid": 53,
+   "classes": {
+    "B0": {
+     "robust_B": 0,
+     "robust_A": 0,
+     "depends": 0,
+     "too_few": 0
+    },
+    "A0": {
+     "robust_B": 0,
+     "robust_A": 3,
+     "depends": 0,
+     "too_few": 0
+    }
+   },
+   "robust_clear_B": [],
+   "n_robust_B": 0,
+   "n_robust_clear_B": 0,
+   "median_sd_scaled": 0.002161613676929541,
+   "median_dnllh": 22.88087921841361,
+   "n0": 2,
+   "n_integrator0": 1,
+   "n_coupled_full0": 4
+  },
+  {
+   "model": "Bruno_JExpBot2016",
+   "status": "ok",
+   "ref_status": "pass",
+   "ref_err": 2.5620486190565937e-06,
+   "n_sampled": 13,
+   "n_acc": 200,
+   "n_sim": 207,
+   "sample_status": {
+    "ok": 200
+   },
+   "sec": 20.62926745414734,
+   "rank": 5,
+   "n_out": 6,
+   "n_in": 6,
+   "n_path": 14,
+   "n_B0": 0,
+   "n_valid": 200,
+   "classes": {
+    "B0": {
+     "robust_B": 0,
+     "robust_A": 0,
+     "depends": 0,
+     "too_few": 0
+    },
+    "A0": {
+     "robust_B": 0,
+     "robust_A": 14,
+     "depends": 0,
+     "too_few": 0
+    }
+   },
+   "robust_clear_B": [],
+   "n_robust_B": 0,
+   "n_robust_clear_B": 0,
+   "median_sd_scaled": 0.02345555552968999,
+   "median_dnllh": 5.7784511706136,
+   "n0": 1,
+   "n_integrator0": 2,
+   "n_coupled_full0": 16
+  },
+  {
+   "model": "Isensee_JCB2018",
+   "status": "ok",
+   "ref_status": "pass",
+   "ref_err": 3.2531962220879284e-07,
+   "n_sampled": 46,
+   "n_acc": 0,
+   "n_sim": 382,
+   "sample_status": {},
+   "sec": 8804.601416110992,
+   "rank": 21,
+   "n_out": 11,
+   "n_in": 43,
+   "n_path": 240,
+   "n_B0": 26,
+   "n_valid": 0,
+   "n0": 3,
+   "n_integrator0": 42,
+   "n_coupled_full0": 282
+  },
+  {
+   "model": "Lucarelli_CellSystems2018",
+   "status": "ok",
+   "ref_status": "pass",
+   "ref_err": 2.0028435829428828e-07,
+   "n_sampled": 84,
+   "n_acc": 0,
+   "n_sim": 256,
+   "sample_status": {},
+   "sec": 80.39962816238403,
+   "rank": 29,
+   "n_out": 32,
+   "n_in": 57,
+   "n_path": 364,
+   "n_B0": 29,
+   "n_valid": 0,
+   "n0": 2,
+   "n_integrator0": 10,
+   "n_coupled_full0": 374
+  },
+  {
+   "model": "Raia_CancerResearch2011",
+   "status": "ok",
+   "ref_status": "not_checked",
+   "ref_err": null,
+   "n_sampled": 23,
+   "n_acc": 185,
+   "n_sim": 1000,
+   "sample_status": {
+    "ok": 185
+   },
+   "sec": 52.220579385757446,
+   "rank": 11,
+   "n_out": 10,
+   "n_in": 16,
+   "n_path": 38,
+   "n_B0": 5,
+   "n_valid": 185,
+   "classes": {
+    "B0": {
+     "robust_B": 5,
+     "robust_A": 0,
+     "depends": 0,
+     "too_few": 0
+    },
+    "A0": {
+     "robust_B": 0,
+     "robust_A": 30,
+     "depends": 0,
+     "too_few": 3
+    }
+   },
+   "robust_clear_B": [
+    {
+     "output": "CD274mRNA",
+     "input": "v8_v_7",
+     "fB": 0.9945652173913043,
+     "f_clear": 0.9510869565217391,
+     "q0": 0.6872862357396691,
+     "n_valid": 184
+    },
+    {
+     "output": "CD274mRNA",
+     "input": "v13_v_12",
+     "fB": 1.0,
+     "f_clear": 1.0,
+     "q0": 0.7202249180908528,
+     "n_valid": 87
+    },
+    {
+     "output": "SOCS3",
+     "input": "v8_v_7",
+     "fB": 1.0,
+     "f_clear": 0.9784172661870504,
+     "q0": 0.6715830554590962,
+     "n_valid": 139
+    },
+    {
+     "output": "SOCS3mRNA",
+     "input": "v8_v_7",
+     "fB": 0.9891891891891892,
+     "f_clear": 0.9621621621621622,
+     "q0": 0.5841427586825474,
+     "n_valid": 185
+    },
+    {
+     "output": "pSTAT5",
+     "input": "v8_v_7",
+     "fB": 1.0,
+     "f_clear": 0.9692307692307692,
+     "q0": 0.7917975349574103,
+     "n_valid": 130
+    }
+   ],
+   "n_robust_B": 5,
+   "n_robust_clear_B": 5,
+   "median_sd_scaled": 0.08352079435215644,
+   "median_dnllh": 11.42851411522912,
+   "n0": 3,
+   "n_integrator0": 36,
+   "n_coupled_full0": 74
+  },
+  {
+   "model": "Raimundez_PCB2020",
+   "status": "ok",
+   "ref_status": "pass",
+   "ref_err": 3.30051935238885e-05,
+   "n_sampled": 136,
+   "n_acc": 0,
+   "n_sim": 179,
+   "sample_status": {},
+   "sec": 302.25633430480957,
+   "rank": 22,
+   "n_out": 19,
+   "n_in": 67,
+   "n_path": 417,
+   "n_B0": 6,
+   "n_valid": 0,
+   "n0": 1,
+   "n_integrator0": 6,
+   "n_coupled_full0": 423
+  },
+  {
+   "model": "Schwen_PONE2014",
+   "status": "ok",
+   "ref_status": "pass",
+   "ref_err": 1.1279414638245411e-07,
+   "n_sampled": 28,
+   "n_acc": 21,
+   "n_sim": 52,
+   "sample_status": {
+    "ok": 21
+   },
+   "sec": 10.194424867630005,
+   "rank": 8,
+   "n_out": 6,
+   "n_in": 14,
+   "n_path": 72,
+   "n_B0": 0,
+   "n_valid": 21,
+   "classes": {
+    "B0": {
+     "robust_B": 0,
+     "robust_A": 0,
+     "depends": 0,
+     "too_few": 0
+    },
+    "A0": {
+     "robust_B": 0,
+     "robust_A": 0,
+     "depends": 0,
+     "too_few": 72
+    }
+   },
+   "robust_clear_B": [],
+   "n_robust_B": 0,
+   "n_robust_clear_B": 0,
+   "median_sd_scaled": 0.18670929163206607,
+   "median_dnllh": 16.843508290064847,
+   "n0": 2,
+   "n_integrator0": 0,
+   "n_coupled_full0": 72
+  },
+  {
+   "model": "Smith_BMCSystBiol2013",
+   "status": "ok",
+   "ref_status": "pass",
+   "ref_err": 1.140813933131932e-07,
+   "n_sampled": 25,
+   "n_acc": 200,
+   "n_sim": 334,
+   "sample_status": {
+    "no_steady_state": 200
+   },
+   "sec": 9170.806064605713,
+   "rank": 80,
+   "n_out": 3,
+   "n_in": 367,
+   "n_path": 64,
+   "n_B0": 24,
+   "n_valid": 0,
+   "classes": {
+    "B0": {
+     "robust_B": 0,
+     "robust_A": 0,
+     "depends": 0,
+     "too_few": 24
+    },
+    "A0": {
+     "robust_B": 0,
+     "robust_A": 0,
+     "depends": 0,
+     "too_few": 40
+    }
+   },
+   "robust_clear_B": [],
+   "n_robust_B": 0,
+   "n_robust_clear_B": 0,
+   "median_sd_scaled": 0.10957239392900894,
+   "median_dnllh": -11224.827760083776,
+   "n0": 59,
+   "n_integrator0": 2,
+   "n_coupled_full0": 66
+  }
+ ],
+ "totals": {
+  "checked": {
+   "models": 2,
+   "paths": 17,
+   "B0": 0,
+   "classes": {
+    "B0": {
+     "robust_B": 0,
+     "robust_A": 0,
+     "depends": 0,
+     "too_few": 0
+    },
+    "A0": {
+     "robust_B": 0,
+     "robust_A": 17,
+     "depends": 0,
+     "too_few": 0
+    }
+   },
+   "robust_clear_B": 0,
+   "models_with_rcB": 0
+  },
+  "not_checked": {
+   "models": 1,
+   "paths": 38,
+   "B0": 5,
+   "classes": {
+    "B0": {
+     "robust_B": 5,
+     "robust_A": 0,
+     "depends": 0,
+     "too_few": 0
+    },
+    "A0": {
+     "robust_B": 0,
+     "robust_A": 30,
+     "depends": 0,
+     "too_few": 3
+    }
+   },
+   "robust_clear_B": 5,
+   "models_with_rcB": 1
+  }
+ },
+ "verdict_PEz1": "no",
+ "sensitivity": [
+  {
+   "model": "Alkan_SciSignal2018",
+   "zero_tol": 1e-06,
+   "center_tol": 1e-08,
+   "n0": 1,
+   "paths": 598,
+   "B": 67,
+   "paths_base": 598,
+   "B_base": 67,
+   "changed": 0
+  },
+  {
+   "model": "Alkan_SciSignal2018",
+   "zero_tol": 1e-10,
+   "center_tol": 1e-08,
+   "n0": 1,
+   "paths": 598,
+   "B": 67,
+   "paths_base": 598,
+   "B_base": 67,
+   "changed": 0
+  },
+  {
+   "model": "Alkan_SciSignal2018",
+   "zero_tol": 1e-08,
+   "center_tol": 1e-06,
+   "n0": 1,
+   "paths": 598,
+   "B": 67,
+   "paths_base": 598,
+   "B_base": 67,
+   "changed": 0
+  },
+  {
+   "model": "Alkan_SciSignal2018",
+   "zero_tol": 1e-08,
+   "center_tol": 1e-10,
+   "n0": 1,
+   "paths": 598,
+   "B": 67,
+   "paths_base": 598,
+   "B_base": 67,
+   "changed": 0
+  },
+  {
+   "model": "Beer_MolBioSystems2014",
+   "zero_tol": 1e-06,
+   "center_tol": 1e-08,
+   "n0": 2,
+   "paths": 3,
+   "B": 0,
+   "paths_base": 3,
+   "B_base": 0,
+   "changed": 0
+  },
+  {
+   "model": "Beer_MolBioSystems2014",
+   "zero_tol": 1e-10,
+   "center_tol": 1e-08,
+   "n0": 2,
+   "paths": 3,
+   "B": 0,
+   "paths_base": 3,
+   "B_base": 0,
+   "changed": 0
+  },
+  {
+   "model": "Beer_MolBioSystems2014",
+   "zero_tol": 1e-08,
+   "center_tol": 1e-06,
+   "n0": 2,
+   "paths": 3,
+   "B": 0,
+   "paths_base": 3,
+   "B_base": 0,
+   "changed": 0
+  },
+  {
+   "model": "Beer_MolBioSystems2014",
+   "zero_tol": 1e-08,
+   "center_tol": 1e-10,
+   "n0": 2,
+   "paths": 3,
+   "B": 0,
+   "paths_base": 3,
+   "B_base": 0,
+   "changed": 0
+  },
+  {
+   "model": "Bruno_JExpBot2016",
+   "zero_tol": 1e-06,
+   "center_tol": 1e-08,
+   "n0": 1,
+   "paths": 14,
+   "B": 0,
+   "paths_base": 14,
+   "B_base": 0,
+   "changed": 0
+  },
+  {
+   "model": "Bruno_JExpBot2016",
+   "zero_tol": 1e-10,
+   "center_tol": 1e-08,
+   "n0": 1,
+   "paths": 14,
+   "B": 0,
+   "paths_base": 14,
+   "B_base": 0,
+   "changed": 0
+  },
+  {
+   "model": "Bruno_JExpBot2016",
+   "zero_tol": 1e-08,
+   "center_tol": 1e-06,
+   "n0": 1,
+   "paths": 14,
+   "B": 0,
+   "paths_base": 14,
+   "B_base": 0,
+   "changed": 0
+  },
+  {
+   "model": "Bruno_JExpBot2016",
+   "zero_tol": 1e-08,
+   "center_tol": 1e-10,
+   "n0": 1,
+   "paths": 14,
+   "B": 0,
+   "paths_base": 14,
+   "B_base": 0,
+   "changed": 0
+  },
+  {
+   "model": "Isensee_JCB2018",
+   "zero_tol": 1e-06,
+   "center_tol": 1e-08,
+   "n0": 5,
+   "paths": 214,
+   "B": 31,
+   "paths_base": 240,
+   "B_base": 26,
+   "changed": 51
+  },
+  {
+   "model": "Isensee_JCB2018",
+   "zero_tol": 1e-10,
+   "center_tol": 1e-08,
+   "n0": 2,
+   "paths": 248,
+   "B": 23,
+   "paths_base": 240,
+   "B_base": 26,
+   "changed": 19
+  },
+  {
+   "model": "Isensee_JCB2018",
+   "zero_tol": 1e-08,
+   "center_tol": 1e-06,
+   "n0": 3,
+   "paths": 240,
+   "B": 26,
+   "paths_base": 240,
+   "B_base": 26,
+   "changed": 0
+  },
+  {
+   "model": "Isensee_JCB2018",
+   "zero_tol": 1e-08,
+   "center_tol": 1e-10,
+   "n0": 3,
+   "paths": 234,
+   "B": 26,
+   "paths_base": 240,
+   "B_base": 26,
+   "changed": 6
+  },
+  {
+   "model": "Lucarelli_CellSystems2018",
+   "zero_tol": 1e-06,
+   "center_tol": 1e-08,
+   "n0": 2,
+   "paths": 364,
+   "B": 29,
+   "paths_base": 364,
+   "B_base": 29,
+   "changed": 0
+  },
+  {
+   "model": "Lucarelli_CellSystems2018",
+   "zero_tol": 1e-10,
+   "center_tol": 1e-08,
+   "n0": 2,
+   "paths": 364,
+   "B": 29,
+   "paths_base": 364,
+   "B_base": 29,
+   "changed": 0
+  },
+  {
+   "model": "Lucarelli_CellSystems2018",
+   "zero_tol": 1e-08,
+   "center_tol": 1e-06,
+   "n0": 2,
+   "paths": 364,
+   "B": 29,
+   "paths_base": 364,
+   "B_base": 29,
+   "changed": 0
+  },
+  {
+   "model": "Lucarelli_CellSystems2018",
+   "zero_tol": 1e-08,
+   "center_tol": 1e-10,
+   "n0": 2,
+   "paths": 364,
+   "B": 29,
+   "paths_base": 364,
+   "B_base": 29,
+   "changed": 0
+  },
+  {
+   "model": "Raia_CancerResearch2011",
+   "zero_tol": 1e-06,
+   "center_tol": 1e-08,
+   "n0": 3,
+   "paths": 38,
+   "B": 5,
+   "paths_base": 38,
+   "B_base": 5,
+   "changed": 0
+  },
+  {
+   "model": "Raia_CancerResearch2011",
+   "zero_tol": 1e-10,
+   "center_tol": 1e-08,
+   "n0": 3,
+   "paths": 38,
+   "B": 5,
+   "paths_base": 38,
+   "B_base": 5,
+   "changed": 0
+  },
+  {
+   "model": "Raia_CancerResearch2011",
+   "zero_tol": 1e-08,
+   "center_tol": 1e-06,
+   "n0": 3,
+   "paths": 38,
+   "B": 5,
+   "paths_base": 38,
+   "B_base": 5,
+   "changed": 0
+  },
+  {
+   "model": "Raia_CancerResearch2011",
+   "zero_tol": 1e-08,
+   "center_tol": 1e-10,
+   "n0": 3,
+   "paths": 35,
+   "B": 5,
+   "paths_base": 38,
+   "B_base": 5,
+   "changed": 3
+  },
+  {
+   "model": "Raimundez_PCB2020",
+   "zero_tol": 1e-06,
+   "center_tol": 1e-08,
+   "n0": 1,
+   "paths": 417,
+   "B": 6,
+   "paths_base": 417,
+   "B_base": 6,
+   "changed": 0
+  },
+  {
+   "model": "Raimundez_PCB2020",
+   "zero_tol": 1e-10,
+   "center_tol": 1e-08,
+   "n0": 1,
+   "paths": 417,
+   "B": 6,
+   "paths_base": 417,
+   "B_base": 6,
+   "changed": 0
+  },
+  {
+   "model": "Raimundez_PCB2020",
+   "zero_tol": 1e-08,
+   "center_tol": 1e-06,
+   "n0": 1,
+   "paths": 417,
+   "B": 6,
+   "paths_base": 417,
+   "B_base": 6,
+   "changed": 0
+  },
+  {
+   "model": "Raimundez_PCB2020",
+   "zero_tol": 1e-08,
+   "center_tol": 1e-10,
+   "n0": 1,
+   "paths": 417,
+   "B": 6,
+   "paths_base": 417,
+   "B_base": 6,
+   "changed": 0
+  },
+  {
+   "model": "Schwen_PONE2014",
+   "zero_tol": 1e-06,
+   "center_tol": 1e-08,
+   "n0": 2,
+   "paths": 72,
+   "B": 0,
+   "paths_base": 72,
+   "B_base": 0,
+   "changed": 0
+  },
+  {
+   "model": "Schwen_PONE2014",
+   "zero_tol": 1e-10,
+   "center_tol": 1e-08,
+   "n0": 2,
+   "paths": 72,
+   "B": 0,
+   "paths_base": 72,
+   "B_base": 0,
+   "changed": 0
+  },
+  {
+   "model": "Schwen_PONE2014",
+   "zero_tol": 1e-08,
+   "center_tol": 1e-06,
+   "n0": 2,
+   "paths": 72,
+   "B": 0,
+   "paths_base": 72,
+   "B_base": 0,
+   "changed": 0
+  },
+  {
+   "model": "Schwen_PONE2014",
+   "zero_tol": 1e-08,
+   "center_tol": 1e-10,
+   "n0": 2,
+   "paths": 72,
+   "B": 0,
+   "paths_base": 72,
+   "B_base": 0,
+   "changed": 0
+  },
+  {
+   "model": "Smith_BMCSystBiol2013",
+   "zero_tol": 1e-06,
+   "center_tol": 1e-08,
+   "n0": 61,
+   "paths": 66,
+   "B": 26,
+   "paths_base": 64,
+   "B_base": 24,
+   "changed": 4
+  },
+  {
+   "model": "Smith_BMCSystBiol2013",
+   "zero_tol": 1e-10,
+   "center_tol": 1e-08,
+   "n0": 59,
+   "paths": 64,
+   "B": 24,
+   "paths_base": 64,
+   "B_base": 24,
+   "changed": 0
+  },
+  {
+   "model": "Smith_BMCSystBiol2013",
+   "zero_tol": 1e-08,
+   "center_tol": 1e-06,
+   "n0": 59,
+   "paths": 64,
+   "B": 24,
+   "paths_base": 64,
+   "B_base": 24,
+   "changed": 0
+  },
+  {
+   "model": "Smith_BMCSystBiol2013",
+   "zero_tol": 1e-08,
+   "center_tol": 1e-10,
+   "n0": 59,
+   "paths": 57,
+   "B": 17,
+   "paths_base": 64,
+   "B_base": 24,
+   "changed": 14
+  }
+ ]
+}

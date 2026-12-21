@@ -65,6 +65,7 @@ l'incertezza), SABIO-RK e BRENDA (costanti vere per le reti del paper J), e il c
 | SR | `docs/SR.md` | La regola dalla risposta a un gradino. Va d'accordo con i dati in ogni caso che copre, ma è teoria del controllo classica |
 | SG | `docs/SG.md` | La regola dallo schema dei collegamenti. 4 violazioni (SG-1) e 5 (SG-3), tutte da errori di arrotondamento di K1. Lo schema decide solo l'1-6 % dei percorsi |
 | PE | `docs/PE.md` | PEtab, 25 modelli con dati misurati. PE-1: **sì**. 2816 percorsi restano "calm B" in almeno il 95 % dei parametri permessi dai dati, in 3 modelli (quasi tutti in SalazarCavazos). Solo 6 modelli su 25 contano: 9 non passano la regola di stabilità di K1 |
+| PEz | `docs/PEz.md` | I 9 modelli esclusi da PE, con una regola che toglie prima le direzioni ferme (autovalori a 0). La regola tiene 1810 percorsi, ma il campionamento fallisce in 7 modelli su 9. PEz-1: **no** (2 modelli contano, nessun "calm B"). Raia ha 5 percorsi "calm B" stabili, ma il suo simulatore non è controllabile |
 
 ## Fase 7. Cercare una scoperta nei dati (nuova, 2026-12-17)
 

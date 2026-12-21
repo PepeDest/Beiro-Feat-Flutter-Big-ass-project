@@ -1,0 +1,90 @@
+Alkan_SciSignal2018          ok               ref=pass        n0=1 integ0=8 acc=0 valid=0 paths=598 B0=67 classes=None rcB=None
+Beer_MolBioSystems2014       ok               ref=pass        n0=2 integ0=1 acc=53 valid=53 paths=3 B0=0 classes={'B0': {'robust_B': 0, 'robust_A': 0, 'depends': 0, 'too_few': 0}, 'A0': {'robust_B': 0, 'robust_A': 3, 'depends': 0, 'too_few': 0}} rcB=0
+Bruno_JExpBot2016            ok               ref=pass        n0=1 integ0=2 acc=200 valid=200 paths=14 B0=0 classes={'B0': {'robust_B': 0, 'robust_A': 0, 'depends': 0, 'too_few': 0}, 'A0': {'robust_B': 0, 'robust_A': 14, 'depends': 0, 'too_few': 0}} rcB=0
+Isensee_JCB2018              ok               ref=pass        n0=3 integ0=42 acc=0 valid=0 paths=240 B0=26 classes=None rcB=None
+Lucarelli_CellSystems2018    ok               ref=pass        n0=2 integ0=10 acc=0 valid=0 paths=364 B0=29 classes=None rcB=None
+Raia_CancerResearch2011      ok               ref=not_checked n0=3 integ0=36 acc=185 valid=185 paths=38 B0=5 classes={'B0': {'robust_B': 5, 'robust_A': 0, 'depends': 0, 'too_few': 0}, 'A0': {'robust_B': 0, 'robust_A': 30, 'depends': 0, 'too_few': 3}} rcB=5
+Raimundez_PCB2020            ok               ref=pass        n0=1 integ0=6 acc=0 valid=0 paths=417 B0=6 classes=None rcB=None
+Schwen_PONE2014              ok               ref=pass        n0=2 integ0=0 acc=21 valid=21 paths=72 B0=0 classes={'B0': {'robust_B': 0, 'robust_A': 0, 'depends': 0, 'too_few': 0}, 'A0': {'robust_B': 0, 'robust_A': 0, 'depends': 0, 'too_few': 72}} rcB=0
+Smith_BMCSystBiol2013        ok               ref=pass        n0=59 integ0=2 acc=200 valid=0 paths=64 B0=24 classes={'B0': {'robust_B': 0, 'robust_A': 0, 'depends': 0, 'too_few': 24}, 'A0': {'robust_B': 0, 'robust_A': 0, 'depends': 0, 'too_few': 40}} rcB=0
+{
+ "checked": {
+  "models": 2,
+  "paths": 17,
+  "B0": 0,
+  "classes": {
+   "B0": {
+    "robust_B": 0,
+    "robust_A": 0,
+    "depends": 0,
+    "too_few": 0
+   },
+   "A0": {
+    "robust_B": 0,
+    "robust_A": 17,
+    "depends": 0,
+    "too_few": 0
+   }
+  },
+  "robust_clear_B": 0,
+  "models_with_rcB": 0
+ },
+ "not_checked": {
+  "models": 1,
+  "paths": 38,
+  "B0": 5,
+  "classes": {
+   "B0": {
+    "robust_B": 5,
+    "robust_A": 0,
+    "depends": 0,
+    "too_few": 0
+   },
+   "A0": {
+    "robust_B": 0,
+    "robust_A": 30,
+    "depends": 0,
+    "too_few": 3
+   }
+  },
+  "robust_clear_B": 5,
+  "models_with_rcB": 1
+ }
+}
+{"model": "Alkan_SciSignal2018", "zero_tol": 1e-06, "center_tol": 1e-08, "n0": 1, "paths": 598, "B": 67, "paths_base": 598, "B_base": 67, "changed": 0}
+{"model": "Alkan_SciSignal2018", "zero_tol": 1e-10, "center_tol": 1e-08, "n0": 1, "paths": 598, "B": 67, "paths_base": 598, "B_base": 67, "changed": 0}
+{"model": "Alkan_SciSignal2018", "zero_tol": 1e-08, "center_tol": 1e-06, "n0": 1, "paths": 598, "B": 67, "paths_base": 598, "B_base": 67, "changed": 0}
+{"model": "Alkan_SciSignal2018", "zero_tol": 1e-08, "center_tol": 1e-10, "n0": 1, "paths": 598, "B": 67, "paths_base": 598, "B_base": 67, "changed": 0}
+{"model": "Beer_MolBioSystems2014", "zero_tol": 1e-06, "center_tol": 1e-08, "n0": 2, "paths": 3, "B": 0, "paths_base": 3, "B_base": 0, "changed": 0}
+{"model": "Beer_MolBioSystems2014", "zero_tol": 1e-10, "center_tol": 1e-08, "n0": 2, "paths": 3, "B": 0, "paths_base": 3, "B_base": 0, "changed": 0}
+{"model": "Beer_MolBioSystems2014", "zero_tol": 1e-08, "center_tol": 1e-06, "n0": 2, "paths": 3, "B": 0, "paths_base": 3, "B_base": 0, "changed": 0}
+{"model": "Beer_MolBioSystems2014", "zero_tol": 1e-08, "center_tol": 1e-10, "n0": 2, "paths": 3, "B": 0, "paths_base": 3, "B_base": 0, "changed": 0}
+{"model": "Bruno_JExpBot2016", "zero_tol": 1e-06, "center_tol": 1e-08, "n0": 1, "paths": 14, "B": 0, "paths_base": 14, "B_base": 0, "changed": 0}
+{"model": "Bruno_JExpBot2016", "zero_tol": 1e-10, "center_tol": 1e-08, "n0": 1, "paths": 14, "B": 0, "paths_base": 14, "B_base": 0, "changed": 0}
+{"model": "Bruno_JExpBot2016", "zero_tol": 1e-08, "center_tol": 1e-06, "n0": 1, "paths": 14, "B": 0, "paths_base": 14, "B_base": 0, "changed": 0}
+{"model": "Bruno_JExpBot2016", "zero_tol": 1e-08, "center_tol": 1e-10, "n0": 1, "paths": 14, "B": 0, "paths_base": 14, "B_base": 0, "changed": 0}
+{"model": "Isensee_JCB2018", "zero_tol": 1e-06, "center_tol": 1e-08, "n0": 5, "paths": 214, "B": 31, "paths_base": 240, "B_base": 26, "changed": 51}
+{"model": "Isensee_JCB2018", "zero_tol": 1e-10, "center_tol": 1e-08, "n0": 2, "paths": 248, "B": 23, "paths_base": 240, "B_base": 26, "changed": 19}
+{"model": "Isensee_JCB2018", "zero_tol": 1e-08, "center_tol": 1e-06, "n0": 3, "paths": 240, "B": 26, "paths_base": 240, "B_base": 26, "changed": 0}
+{"model": "Isensee_JCB2018", "zero_tol": 1e-08, "center_tol": 1e-10, "n0": 3, "paths": 234, "B": 26, "paths_base": 240, "B_base": 26, "changed": 6}
+{"model": "Lucarelli_CellSystems2018", "zero_tol": 1e-06, "center_tol": 1e-08, "n0": 2, "paths": 364, "B": 29, "paths_base": 364, "B_base": 29, "changed": 0}
+{"model": "Lucarelli_CellSystems2018", "zero_tol": 1e-10, "center_tol": 1e-08, "n0": 2, "paths": 364, "B": 29, "paths_base": 364, "B_base": 29, "changed": 0}
+{"model": "Lucarelli_CellSystems2018", "zero_tol": 1e-08, "center_tol": 1e-06, "n0": 2, "paths": 364, "B": 29, "paths_base": 364, "B_base": 29, "changed": 0}
+{"model": "Lucarelli_CellSystems2018", "zero_tol": 1e-08, "center_tol": 1e-10, "n0": 2, "paths": 364, "B": 29, "paths_base": 364, "B_base": 29, "changed": 0}
+{"model": "Raia_CancerResearch2011", "zero_tol": 1e-06, "center_tol": 1e-08, "n0": 3, "paths": 38, "B": 5, "paths_base": 38, "B_base": 5, "changed": 0}
+{"model": "Raia_CancerResearch2011", "zero_tol": 1e-10, "center_tol": 1e-08, "n0": 3, "paths": 38, "B": 5, "paths_base": 38, "B_base": 5, "changed": 0}
+{"model": "Raia_CancerResearch2011", "zero_tol": 1e-08, "center_tol": 1e-06, "n0": 3, "paths": 38, "B": 5, "paths_base": 38, "B_base": 5, "changed": 0}
+{"model": "Raia_CancerResearch2011", "zero_tol": 1e-08, "center_tol": 1e-10, "n0": 3, "paths": 35, "B": 5, "paths_base": 38, "B_base": 5, "changed": 3}
+{"model": "Raimundez_PCB2020", "zero_tol": 1e-06, "center_tol": 1e-08, "n0": 1, "paths": 417, "B": 6, "paths_base": 417, "B_base": 6, "changed": 0}
+{"model": "Raimundez_PCB2020", "zero_tol": 1e-10, "center_tol": 1e-08, "n0": 1, "paths": 417, "B": 6, "paths_base": 417, "B_base": 6, "changed": 0}
+{"model": "Raimundez_PCB2020", "zero_tol": 1e-08, "center_tol": 1e-06, "n0": 1, "paths": 417, "B": 6, "paths_base": 417, "B_base": 6, "changed": 0}
+{"model": "Raimundez_PCB2020", "zero_tol": 1e-08, "center_tol": 1e-10, "n0": 1, "paths": 417, "B": 6, "paths_base": 417, "B_base": 6, "changed": 0}
+{"model": "Schwen_PONE2014", "zero_tol": 1e-06, "center_tol": 1e-08, "n0": 2, "paths": 72, "B": 0, "paths_base": 72, "B_base": 0, "changed": 0}
+{"model": "Schwen_PONE2014", "zero_tol": 1e-10, "center_tol": 1e-08, "n0": 2, "paths": 72, "B": 0, "paths_base": 72, "B_base": 0, "changed": 0}
+{"model": "Schwen_PONE2014", "zero_tol": 1e-08, "center_tol": 1e-06, "n0": 2, "paths": 72, "B": 0, "paths_base": 72, "B_base": 0, "changed": 0}
+{"model": "Schwen_PONE2014", "zero_tol": 1e-08, "center_tol": 1e-10, "n0": 2, "paths": 72, "B": 0, "paths_base": 72, "B_base": 0, "changed": 0}
+{"model": "Smith_BMCSystBiol2013", "zero_tol": 1e-06, "center_tol": 1e-08, "n0": 61, "paths": 66, "B": 26, "paths_base": 64, "B_base": 24, "changed": 4}
+{"model": "Smith_BMCSystBiol2013", "zero_tol": 1e-10, "center_tol": 1e-08, "n0": 59, "paths": 64, "B": 24, "paths_base": 64, "B_base": 24, "changed": 0}
+{"model": "Smith_BMCSystBiol2013", "zero_tol": 1e-08, "center_tol": 1e-06, "n0": 59, "paths": 64, "B": 24, "paths_base": 64, "B_base": 24, "changed": 0}
+{"model": "Smith_BMCSystBiol2013", "zero_tol": 1e-08, "center_tol": 1e-10, "n0": 59, "paths": 57, "B": 17, "paths_base": 64, "B_base": 24, "changed": 14}
+PEz-1 verdict: no
