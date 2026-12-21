@@ -12,3 +12,7 @@ pyopencl
 mpmath
 # for experiments/e47_t3_sdp.py (step T3)
 cvxpy
+# for experiments/e85_pe_*.py (step PE): petab 0.6.0 needs pandas below 3; libroadrunner as in niche K
+petab==0.6.0
+pandas<3
+libroadrunner

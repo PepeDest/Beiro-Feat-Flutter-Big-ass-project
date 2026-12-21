@@ -1,0 +1,227 @@
+[
+ {
+  "model": "Alkan_SciSignal2018",
+  "sim_ok": true,
+  "ref_err": 5.116921263225359e-07,
+  "ref_rows": 1733,
+  "rows": 1733,
+  "status": "pass",
+  "sec": 6.8311309814453125
+ },
+ {
+  "model": "Armistead_CellDeathDis2024",
+  "sim_ok": true,
+  "ref_err": 5.881749985536802e-09,
+  "ref_rows": 58,
+  "rows": 58,
+  "status": "pass",
+  "sec": 0.09980273246765137
+ },
+ {
+  "model": "Bachmann_MSB2011",
+  "sim_ok": true,
+  "ref_err": 2.3630634845529132e-05,
+  "ref_rows": 541,
+  "rows": 541,
+  "status": "pass",
+  "sec": 0.5668802261352539
+ },
+ {
+  "model": "Beer_MolBioSystems2014",
+  "sim_ok": true,
+  "ref_err": 3.1268088224748775e-05,
+  "ref_rows": 27132,
+  "rows": 27132,
+  "status": "pass",
+  "sec": 6.388668537139893
+ },
+ {
+  "model": "Blasi_CellSystems2016",
+  "sim_ok": true,
+  "ref_err": 1.9080001603082287e-08,
+  "ref_rows": 252,
+  "rows": 252,
+  "status": "pass",
+  "sec": 0.27817296981811523
+ },
+ {
+  "model": "Boehm_JProteomeRes2014",
+  "sim_ok": true,
+  "ref_err": 7.445115193806931e-08,
+  "ref_rows": 48,
+  "rows": 48,
+  "status": "pass",
+  "sec": 0.11517882347106934
+ },
+ {
+  "model": "Borghans_BiophysChem1997",
+  "sim_ok": true,
+  "ref_err": 2.6293046410047647e-05,
+  "ref_rows": 111,
+  "rows": 111,
+  "status": "pass",
+  "sec": 0.10004305839538574
+ },
+ {
+  "model": "Brannmark_JBC2010",
+  "sim_ok": true,
+  "ref_err": 1.3624374302555034e-05,
+  "ref_rows": 43,
+  "rows": 43,
+  "status": "pass",
+  "sec": 0.527656078338623
+ },
+ {
+  "model": "Bruno_JExpBot2016",
+  "sim_ok": true,
+  "ref_err": 2.5620486190565937e-06,
+  "ref_rows": 77,
+  "rows": 77,
+  "status": "pass",
+  "sec": 0.08660435676574707
+ },
+ {
+  "model": "Chen_MSB2009",
+  "sim_ok": true,
+  "ref_err": 0.002756861179643656,
+  "ref_rows": 120,
+  "rows": 120,
+  "status": "pass",
+  "sec": 8.44687294960022
+ },
+ {
+  "model": "Elowitz_Nature2000",
+  "sim_ok": true,
+  "ref_err": 4.502024984479319e-06,
+  "ref_rows": 58,
+  "rows": 58,
+  "status": "pass",
+  "sec": 0.10550165176391602
+ },
+ {
+  "model": "Fiedler_BMCSystBiol2016",
+  "sim_ok": true,
+  "ref_err": 4.337261421195767e-08,
+  "ref_rows": 72,
+  "rows": 72,
+  "status": "pass",
+  "sec": 0.30303359031677246
+ },
+ {
+  "model": "Fujita_SciSignal2010",
+  "sim_ok": true,
+  "ref_err": null,
+  "ref_rows": 0,
+  "rows": 144,
+  "status": "not_checked",
+  "sec": 0.17437362670898438
+ },
+ {
+  "model": "Isensee_JCB2018",
+  "sim_ok": true,
+  "ref_err": 3.2531962220879284e-07,
+  "ref_rows": 687,
+  "rows": 687,
+  "status": "pass",
+  "sec": 44.0003879070282
+ },
+ {
+  "model": "Lang_PLOSComputBiol2024",
+  "sim_ok": true,
+  "ref_err": 3.444958865479793e-06,
+  "ref_rows": 9600,
+  "rows": 9600,
+  "status": "pass",
+  "sec": 4.338636875152588
+ },
+ {
+  "model": "Laske_PLOSComputBiol2019",
+  "sim_ok": true,
+  "ref_err": 1.0062822968932281e-07,
+  "ref_rows": 42,
+  "rows": 42,
+  "status": "pass",
+  "sec": 0.2845447063446045
+ },
+ {
+  "model": "Lucarelli_CellSystems2018",
+  "sim_ok": true,
+  "ref_err": 2.0028435829428828e-07,
+  "ref_rows": 1755,
+  "rows": 1755,
+  "status": "pass",
+  "sec": 1.116755723953247
+ },
+ {
+  "model": "Raia_CancerResearch2011",
+  "sim_ok": true,
+  "ref_err": null,
+  "ref_rows": 0,
+  "rows": 205,
+  "status": "not_checked",
+  "sec": 0.16378021240234375
+ },
+ {
+  "model": "Raimundez_PCB2020",
+  "sim_ok": true,
+  "ref_err": 3.30051935238885e-05,
+  "ref_rows": 627,
+  "rows": 627,
+  "status": "pass",
+  "sec": 2.257854700088501
+ },
+ {
+  "model": "SalazarCavazos_MBoC2020",
+  "sim_ok": true,
+  "ref_err": 6.758128991469401e-09,
+  "ref_rows": 18,
+  "rows": 18,
+  "status": "pass",
+  "sec": 1.7715415954589844
+ },
+ {
+  "model": "Schwen_PONE2014",
+  "sim_ok": true,
+  "ref_err": 1.1279414638245411e-07,
+  "ref_rows": 286,
+  "rows": 286,
+  "status": "pass",
+  "sec": 0.22217488288879395
+ },
+ {
+  "model": "Smith_BMCSystBiol2013",
+  "sim_ok": true,
+  "ref_err": 1.140813933131932e-07,
+  "ref_rows": 62,
+  "rows": 62,
+  "status": "pass",
+  "sec": 1.3592078685760498
+ },
+ {
+  "model": "Sneyd_PNAS2002",
+  "sim_ok": true,
+  "ref_err": 0.5299449990959361,
+  "ref_rows": 135,
+  "rows": 135,
+  "status": "fail",
+  "sec": 0.14241838455200195
+ },
+ {
+  "model": "Weber_BMC2015",
+  "sim_ok": true,
+  "ref_err": 1.3400932768812524e-09,
+  "ref_rows": 135,
+  "rows": 135,
+  "status": "pass",
+  "sec": 0.16397690773010254
+ },
+ {
+  "model": "Zheng_PNAS2012",
+  "sim_ok": true,
+  "ref_err": null,
+  "ref_rows": 0,
+  "rows": 60,
+  "status": "not_checked",
+  "sec": 0.2677288055419922
+ }
+]
