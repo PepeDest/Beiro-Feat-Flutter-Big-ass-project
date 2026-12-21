@@ -1,0 +1,76 @@
+{
+ "a_err_input0": 1.155461733429244e-14,
+ "a_integ": [
+  [
+   false,
+   true,
+   true,
+   true
+  ],
+  [
+   false,
+   true,
+   true,
+   true
+  ],
+  [
+   false,
+   true,
+   true,
+   true
+  ]
+ ],
+ "a_n0": 3,
+ "a_pass": true,
+ "b": [
+  {
+   "model": "Armistead_CellDeathDis2024",
+   "n0": 0,
+   "same": true,
+   "n_diff_coupled": 0,
+   "n_diff_B": 0,
+   "max_dq": 5.086618622892494e-16
+  },
+  {
+   "model": "Bachmann_MSB2011",
+   "n0": 0,
+   "same": true,
+   "n_diff_coupled": 0,
+   "n_diff_B": 0,
+   "max_dq": 1.6698187162416528e-09
+  },
+  {
+   "model": "Blasi_CellSystems2016",
+   "n0": 0,
+   "same": true,
+   "n_diff_coupled": 0,
+   "n_diff_B": 0,
+   "max_dq": 4.3520742565306136e-14
+  },
+  {
+   "model": "Boehm_JProteomeRes2014",
+   "n0": 0,
+   "same": true,
+   "n_diff_coupled": 0,
+   "n_diff_B": 0,
+   "max_dq": 9.440164795018752e-13
+  },
+  {
+   "model": "Brannmark_JBC2010",
+   "n0": 0,
+   "same": true,
+   "n_diff_coupled": 0,
+   "n_diff_B": 0,
+   "max_dq": 0.0
+  },
+  {
+   "model": "SalazarCavazos_MBoC2020",
+   "n0": 0,
+   "same": true,
+   "n_diff_coupled": 0,
+   "n_diff_B": 0,
+   "max_dq": 1.776091496097365e-10
+  }
+ ],
+ "b_pass": true
+}
