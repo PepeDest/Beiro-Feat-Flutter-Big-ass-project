@@ -58,6 +58,14 @@ Per esempio PEtab (35 modelli con parametri stimati e la loro incertezza: quanto
 l'incertezza), SABIO-RK e BRENDA (costanti vere per le reti del paper J), e il calore misurato di cellule intere
 (un tetto ai bit che una cellula può pagare). I dati dei vermi di K7 non hanno licenza.
 
+**Passi fatti fuori dalla roadmap (2026-12-19 / 2026-12-21):**
+
+| Passo | Documento | Risultato |
+|---|---|---|
+| SR | `docs/SR.md` | La regola dalla risposta a un gradino. Va d'accordo con i dati in ogni caso che copre, ma è teoria del controllo classica |
+| SG | `docs/SG.md` | La regola dallo schema dei collegamenti. 4 violazioni (SG-1) e 5 (SG-3), tutte da errori di arrotondamento di K1. Lo schema decide solo l'1-6 % dei percorsi |
+| PE | `docs/PE.md` | PEtab, 25 modelli con dati misurati. PE-1: **sì**. 2816 percorsi restano "calm B" in almeno il 95 % dei parametri permessi dai dati, in 3 modelli (quasi tutti in SalazarCavazos). Solo 6 modelli su 25 contano: 9 non passano la regola di stabilità di K1 |
+
 ## Fase 7. Cercare una scoperta nei dati (nuova, 2026-12-17)
 
 **Perché.** Fino a oggi abbiamo soprattutto controllato teorie e modelli. I test su dati veri (K2, K4, K7, K8) erano

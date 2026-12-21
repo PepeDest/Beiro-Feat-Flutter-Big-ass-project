@@ -199,6 +199,7 @@ def run_model(name, seed):
     if isinstance(L0, str):
         out["status"] = L0
         out["sec"] = time.time() - t0
+        _save(name, out, {})
         return out
     c0, b0, q0 = labels(L0)
     out.update(status="ok", rank=L0["rank"], r=L0["r"], outputs=L0["out"], inputs=L0["inp"])
@@ -280,6 +281,7 @@ def _save(name, out, arrays):
 
 def _task(args):
     name, seed = args
+    OUT.mkdir(exist_ok=True)
     try:
         o = run_model(name, seed)
     except Exception as e:

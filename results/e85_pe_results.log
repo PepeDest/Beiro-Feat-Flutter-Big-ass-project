@@ -1,0 +1,60 @@
+Alkan_SciSignal2018            unstable           ref=pass        acc=None valid=None paths=None B0=None classes=None rcB=None
+Armistead_CellDeathDis2024     ok                 ref=pass        acc=52 valid=52 paths=26 B0=0 classes={'B0': {'robust_B': 0, 'robust_A': 0, 'depends': 0, 'too_few': 0}, 'A0': {'robust_B': 0, 'robust_A': 25, 'depends': 0, 'too_few': 1}} rcB=0
+Bachmann_MSB2011               ok                 ref=pass        acc=177 valid=177 paths=344 B0=5 classes={'B0': {'robust_B': 2, 'robust_A': 0, 'depends': 3, 'too_few': 0}, 'A0': {'robust_B': 0, 'robust_A': 321, 'depends': 18, 'too_few': 0}} rcB=2
+Beer_MolBioSystems2014         unstable           ref=pass        acc=None valid=None paths=None B0=None classes=None rcB=None
+Blasi_CellSystems2016          ok                 ref=pass        acc=200 valid=200 paths=512 B0=83 classes={'B0': {'robust_B': 82, 'robust_A': 0, 'depends': 1, 'too_few': 0}, 'A0': {'robust_B': 0, 'robust_A': 425, 'depends': 4, 'too_few': 0}} rcB=46
+Boehm_JProteomeRes2014         ok                 ref=pass        acc=131 valid=131 paths=40 B0=0 classes={'B0': {'robust_B': 0, 'robust_A': 0, 'depends': 0, 'too_few': 0}, 'A0': {'robust_B': 0, 'robust_A': 40, 'depends': 0, 'too_few': 0}} rcB=0
+Borghans_BiophysChem1997       negative           ref=pass        acc=None valid=None paths=None B0=None classes=None rcB=None
+Brannmark_JBC2010              ok                 ref=pass        acc=109 valid=109 paths=28 B0=0 classes={'B0': {'robust_B': 0, 'robust_A': 0, 'depends': 0, 'too_few': 0}, 'A0': {'robust_B': 0, 'robust_A': 27, 'depends': 1, 'too_few': 0}} rcB=0
+Bruno_JExpBot2016              unstable           ref=pass        acc=None valid=None paths=None B0=None classes=None rcB=None
+Chen_MSB2009                   no_steady_state    ref=pass        acc=None valid=None paths=None B0=None classes=None rcB=None
+Elowitz_Nature2000             no_steady_state    ref=pass        acc=None valid=None paths=None B0=None classes=None rcB=None
+Fiedler_BMCSystBiol2016        ok                 ref=pass        acc=0 valid=0 paths=12 B0=0 classes=None rcB=None
+Fujita_SciSignal2010           ok                 ref=not_checked acc=3 valid=3 paths=48 B0=11 classes={'B0': {'robust_B': 0, 'robust_A': 0, 'depends': 0, 'too_few': 11}, 'A0': {'robust_B': 0, 'robust_A': 0, 'depends': 0, 'too_few': 37}} rcB=0
+Isensee_JCB2018                unstable           ref=pass        acc=None valid=None paths=None B0=None classes=None rcB=None
+Lang_PLOSComputBiol2024        no_steady_state    ref=pass        acc=None valid=None paths=None B0=None classes=None rcB=None
+Laske_PLOSComputBiol2019       negative           ref=pass        acc=None valid=None paths=None B0=None classes=None rcB=None
+Lucarelli_CellSystems2018      unstable           ref=pass        acc=None valid=None paths=None B0=None classes=None rcB=None
+Raia_CancerResearch2011        unstable           ref=not_checked acc=None valid=None paths=None B0=None classes=None rcB=None
+Raimundez_PCB2020              unstable           ref=pass        acc=None valid=None paths=None B0=None classes=None rcB=None
+SalazarCavazos_MBoC2020        ok                 ref=pass        acc=200 valid=200 paths=44496 B0=10120 classes={'B0': {'robust_B': 5024, 'robust_A': 0, 'depends': 5096, 'too_few': 0}, 'A0': {'robust_B': 0, 'robust_A': 27380, 'depends': 6996, 'too_few': 0}} rcB=2768
+Schwen_PONE2014                unstable           ref=pass        acc=None valid=None paths=None B0=None classes=None rcB=None
+Smith_BMCSystBiol2013          unstable           ref=pass        acc=None valid=None paths=None B0=None classes=None rcB=None
+Sneyd_PNAS2002                 simulator          ref=fail        acc=None valid=None paths=None B0=None classes=None rcB=None
+Weber_BMC2015                  ok                 ref=pass        acc=0 valid=0 paths=147 B0=0 classes=None rcB=None
+Zheng_PNAS2012                 ok                 ref=not_checked acc=0 valid=0 paths=894 B0=60 classes=None rcB=None
+{
+ "checked": {
+  "models": 6,
+  "paths": 45446,
+  "B0": 10208,
+  "classes": {
+   "B0": {
+    "robust_B": 5108,
+    "robust_A": 0,
+    "depends": 5100,
+    "too_few": 0
+   },
+   "A0": {
+    "robust_B": 0,
+    "robust_A": 28218,
+    "depends": 7019,
+    "too_few": 1
+   }
+  },
+  "robust_clear_B": 2816,
+  "models_with_rcB": 3
+ },
+ "not_checked": {
+  "models": 0,
+  "paths": 0,
+  "B0": 0,
+  "classes": {
+   "B0": {},
+   "A0": {}
+  },
+  "robust_clear_B": 0,
+  "models_with_rcB": 0
+ }
+}
+PE-1 verdict: yes
