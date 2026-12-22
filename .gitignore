@@ -38,4 +38,4 @@ data_s3/
 data_s4/
 
 # The package for the external reviewers (python experiments/make_review_pack.py)
-review_pack/
+/review_pack/

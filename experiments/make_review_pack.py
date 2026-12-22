@@ -2,6 +2,7 @@
 
     python experiments/make_review_pack.py d e f j k      -> review_pack/ (not in git). --text-only keeps the data files
     python experiments/make_review_pack.py zip            -> one zip for each paper
+    python experiments/make_review_pack.py all            -> one zip with the five papers and a general README
 
 The CSV files come from the stored outputs. The script computes nothing new, except sums and means over runs. Each
 folder also gets check_numbers.py, which computes the main numbers of the paper from the CSV files only.
@@ -11,6 +12,7 @@ import gzip
 import json
 import pathlib
 import shutil
+import subprocess
 import sys
 import zipfile
 from collections import defaultdict
@@ -261,8 +263,60 @@ def zips():
         print(z.name, round(z.stat().st_size / 1e6, 2), "MB")
 
 
+def rule_dates():
+    rows = []
+    for p, names in DOCS.items():
+        for n in names:
+            log = subprocess.run(["git", "log", "--reverse", "--format=%h\t%ad\t%s", "--date=iso", "--", f"docs/{n}.md"],
+                                 cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True).stdout
+            rows += [(p.upper(), f"{n}.md", *x.split("\t", 2)) for x in log.splitlines()]
+    return rows
+
+
+def pack_all():
+    """One zip. For paper J the full table of the networks replaces the sample."""
+    top, z = "beiro_review_pack", OUT / "beiro_review_pack.zip"
+    dates = OUT / "extra" / "RULE_DATES.csv"
+    write(dates, ["paper", "rule_file", "commit", "date", "subject"], rule_dates())
+    full = OUT / "extra" / "networks_all_500000.csv"
+    if not full.exists():
+        with gzip.open(OUT / "extra" / "paper_J_networks_all_500000.csv.gz", "rt", newline="") as a, \
+                open(full, "w", newline="") as b:
+            r, w = csv.reader(a), csv.writer(b)
+            w.writerow(next(r))
+            for x in r:
+                w.writerow([*x[:4], *(f"{float(c):.5g}" if c else "" for c in x[4:])])
+    j = (TEXT / "README_J.md").read_text(encoding="utf-8")
+    for a, b in ((J_ROW, J_ROW_ALL), (J_END, J_END_ALL)):
+        assert j.count(a) == 1, a
+        j = j.replace(a, b)
+    with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as f:
+        f.write(TEXT / "README_ALL.md", f"{top}/README.md")
+        f.write(TEXT / "PROMPT_ALL.md", f"{top}/PROMPT.md")
+        f.write(dates, f"{top}/RULE_DATES.csv")
+        for base in sorted(OUT.glob("paper_?")):
+            for x in sorted(base.rglob("*")):
+                name = f"{top}/{x.relative_to(OUT).as_posix()}"
+                if x.name == "networks_sample_100000.csv":
+                    f.write(full, name.replace(x.name, full.name))
+                elif x == OUT / "paper_J" / "README.md":
+                    f.writestr(name, j)
+                elif x.is_file():
+                    f.write(x, name)
+    print(z.name, round(z.stat().st_size / 1e6, 2), "MB")
+
+
+J_ROW = "| `data/networks_sample_100000.csv` | one chemical network, a random sample of the 500 000 networks of the simulation job |"
+J_ROW_ALL = "| `data/networks_all_500000.csv` | one chemical network of the simulation job (499 999 with a steady state) |"
+J_END = """The sample gives values close to those of the
+paper, not the same values. The full table of 500 000 networks is a separate file (`paper_J_networks_all_500000.csv.gz`)."""
+J_END_ALL = "The numbers in the table have five significant\ndigits."
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["zip"]:
         zips()
+    elif sys.argv[1:] == ["all"]:
+        pack_all()
     else:
         main()
