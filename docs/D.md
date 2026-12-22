@@ -168,6 +168,11 @@ are rules for the fully connected graph only, so the code does not compute K_c o
    15 % (graphs). So our runs do not support the reading that most of the effect at η = 1 is a heat bath.
 4. **The control check passes.** The still agent gives E = 0, as it must.
 
+**Post hoc (2026-12-23, not a rule): where V of the Kuramoto agent comes from.**
+`experiments/e27b_d_ffree_range_posthoc.py`, `results/e27b_d_ffree_range_posthoc.json`. In the fully connected graph,
+60 % of V(η = 0) comes from K below K_c, where r is mostly finite-size noise. F_free is 0.03 there and 0.07 for K ≥ 2.5.
+In the two sparse graphs F_free is 0.13 to 0.17 on both sides of σ = 0.5. So the result of D3b does not depend on this.
+
 **Possible causes of the differences (not tested).** Our open choices in D0: the walls reflect, the fuel has a cap
 S = 1, the Kuramoto model uses RK4 and our jump rule, and the scale-free graph uses our degree law. The paper does not
 give these choices, so we cannot separate their effects without the code of the authors.

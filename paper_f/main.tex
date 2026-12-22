@@ -12,7 +12,7 @@
 \usepackage[hidelinks]{hyperref}
 \emergencystretch=2em
 
-% DRAFT 2, 2026-12-09. Split from paper_df after a referee report. Every number comes from docs/C.md, docs/F.md and
+% DRAFT 3, 2026-12-23 (corrections after a check of each sentence against the docs). Draft 2, 2026-12-09. Split from paper_df after a referee report. Every number comes from docs/C.md, docs/F.md and
 % the files results/e26_* and results/e28_*. Compiles with pdfLaTeX or Tectonic (main.pdf).
 
 \title{The free choices of Causal Leverage Density:\\ 240 estimators on a negative control}
@@ -117,14 +117,16 @@ the functional, 0.019 for the histogram, 0.011 for the walkers and 0.007 for the
 choices show no difference.
 \item \textbf{The 4 passes come from the bias of the estimator} (a check after the data). All four use $\chi_1$ at
 $\tau^*$, $80^2$ cells, 20\,000 walkers and no bias correction (AUC 0.403 to 0.427). With the correction, the same four
-give 0.64 to 0.66 and rate the rocks higher.
+give 0.64 to 0.66 and rate the rocks higher. We did not correct the intervals for the number of choices. With 240
+intervals at 95\,\%, about 6 would lie below 0.5 by chance if the classes did not differ, so 4 passes are also no
+evidence by their count alone.
 \end{itemize}
 
 \textbf{Why the bias helps the oscillators.} With 20\,000 walkers in 6400 cells, there are
 about 3 walkers per cell. The plug-in divergence between two finite samples is then positive even when the two laws
 are equal, and the bias grows with the number of cells that the law fills. At $\tau^*$ an oscillator has lost much of
-its phase, so its law fills a ring of cells around the cycle. A rock fills two small regions near the bottoms of its
-wells. So the bias adds more to the oscillators, and at $\tau^*$ the true CLD is small (median $\chi_1(\tau^*)$: 0.0019
+its phase, so its law fills a ring of cells around the cycle. A rock stays near the bottoms of its wells and fills
+fewer cells. So the bias adds more to the oscillators, and at $\tau^*$ the true CLD is small (median $\chi_1(\tau^*)$: 0.0019
 to 0.0028 bits for rocks, 0.0003 to 0.0014 bits for oscillators), so the bias can change the order.
 
 \textbf{A test of this reading.} After the main run we fixed a test (rules in \texttt{docs/F1bias.md}): count the
@@ -166,7 +168,8 @@ zero to both. CLD is positive for both: the median $\chi_3$ on $[0,\tau^*]$ is 0
 such as the units here. Our tests of other semantic measures on controls of this kind are in
 Refs.~\cite{Beiro26b,Beiro26c}, and controls for agent models are in Ref.~\cite{Beiro26d}.
 
-\textbf{Limits.} One family of units and one scrambled bit. The control is in two dimensions, where a histogram is
+\textbf{Limits.} One family of units and one scrambled bit. The intervals come from a bootstrap over only 7 draws, so
+they can be too narrow. The control is in two dimensions, where a histogram is
 still possible. The bias mechanism above passed one test with fixed rules, on this family of units only.
 
 \section*{Pre-registration and deviations}

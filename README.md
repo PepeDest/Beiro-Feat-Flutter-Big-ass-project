@@ -54,9 +54,9 @@ Five papers are compiled drafts. None is on arXiv.
 
 | Paper | Source | State |
 |---|---|---|
-| D | `paper_d/` | Draft 3, with the sweep over the open choices (D2) |
-| E | `paper_e/` | Ready, with section 5 (E6, E6b, E7, E8) |
-| F | `paper_f/` | Ready, with the test F1bias-g |
+| D | `paper_d/` | Draft 4, with the sweep over the open choices (D2) and the check of 2026-12-23 |
+| E | `paper_e/` | Draft 3, with section 5 (E6, E6b, E7, E8) and the check of 2026-12-23 |
+| F | `paper_f/` | Draft 3, with the test F1bias-g and the check of 2026-12-23 |
 | J | `paper_j/` | Ready, with T4, the price in ATP, J8 and J13 |
 | K | `paper_k/` | Draft 5, with all the K results, SR, SG and the parameter checks (PE, PEz, PEm) |
 

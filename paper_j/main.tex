@@ -128,7 +128,8 @@ rules were fixed before the runs.
 \begin{itemize}
 \item $\SZ\le l_X$ fails: in 3 of 400 systems of H and 155 of 2000 of R. In R, $\SZ$ reaches 7 times $l_X$.
 \item $\SZ\le q_s$, the heat rate of the sensor alone, fails in 117 and 241 systems.
-\item $\SZ\le q_X$ holds in all 2400 systems. The median of $\SZ/q_X$ is 0.002 in H and 0.008 in R.
+\item $\SZ\le q_X$ holds in all 2400 systems. The median of $\SZ/q_X$ is 0.002 in H and 0.008 in R, over
+the systems where the sensor helps.
 \end{itemize}
 The last bound is numerical. A search (Nelder--Mead on the entries of $B$ and $D$, 48 starts, log-parameters in
 $[10^{-3},10^{3}]$) broke it from every start. The best system has a slow environment ($T_h=1000$) and a precise,
@@ -136,7 +137,7 @@ fast sensor. There, $\SZ$ equals the full transfer entropy rate, 0.4995 nats per
 $q_X=l_X=0.001$. So $\SZ/q_X = 500$, at the edge of the search box. The gain in viability at this point is only
 $2\times10^{-9}$ of the variance, but the definition asks for $V(H)\ge V(1)$ exactly, so even this small gain needs the
 whole channel. We tested a tolerance: $\SZ^{\alpha}$ is the smallest channel that keeps a part $\alpha$ of the gain,
-$V(H)-V(0)\ge\alpha\,(V(1)-V(0))$. At this point, $\SZ^{0.99}/q_X=28$ and $\SZ^{0.9}/q_X=2.4$. But the same
+$V(H)-V(0)\ge\alpha\,(V(1)-V(0))$. At this point, $\SZ^{0.99}/q_X=28.5$ and $\SZ^{0.9}/q_X=2.4$. But the same
 search with the objective $\SZ^{0.99}/q_X$ again breaks the bound from every start, with a best ratio of 406 (the
 same system with a slower sensor, $q_X=10^{-5}$). Its gain is again $2\times10^{-9}$ of the variance. So a relative
 tolerance does not give a bound by the heat. Such a bound would need a lower limit on the absolute gain, which we did
@@ -290,7 +291,7 @@ an independent copy $E'$, and the push still sees $E$. The survival is the mean 
 LNA standard deviations, capped at the end of the run. $\VoI=\ln(\text{survival intact}/\text{survival scrambled})$.
 Networks that need more than $10^5$ steps are skipped and counted.
 
-The run used 31\,000 tasks on 576 cores (8 nodes of 72 cores, about 4 hours). The analysis uses bootstrap confidence
+The run used 31\,000 tasks in 8 cluster jobs, each on one node of 72 cores for about 4 hours. The analysis uses bootstrap confidence
 intervals with 2000 resamples \cite{Efron79}.
 
 \subsection{Checks of the code}
@@ -317,7 +318,7 @@ Two checks failed as written (Table~\ref{tab:checks}). The rules said: stop and 
 the data are not pre-registered.
 \begin{itemize}
 \item \textbf{J3a.} We computed $\tr M_{XX}$ again in exact rational arithmetic for the 8 worst networks. In all 8, the
-value of $l(1)$ from the code equals the exact value to $3\times10^{-7}$ or better. The reference value, $\tr(B-DS^{-1})$ in
+value of $l(1)$ from the code equals the exact value to $3.2\times10^{-7}$ or better. The reference value, $\tr(B-DS^{-1})$ in
 floating point, is the wrong one: $S$ is badly conditioned in these networks (condition number $1.6\times10^{6}$ to
 $8\times10^{13}$), and the trace is a small difference of large numbers. In one network the floating-point value was 976
 on the cluster and 1287 on our PC, against the exact 12.2. The heat rate $q_X$ agrees with the exact value to
@@ -441,7 +442,7 @@ of information appears with the first internal reaction and costs very little: a
 of whether the sensor helps. In almost all helpful systems the only feasible causal filter is $H=1$, so $U_C$ is the
 plain learning-rate difference gated by the viability. In a scalar Markov environment, it is also a function of static
 mutual informations (Proposition~\ref{prop:static}). A later check after the data (\texttt{docs/K.md}, step K5,
-with a criterion that is not yet checked by an expert) shows why: in 1367 of the 1388 helpful linear systems, and in
+with the criterion of Ref.~\cite{Beiro26k}, not yet checked by an expert) shows why: in 1367 of the 1388 helpful linear systems, and in
 397\,607 of the 428\,574 chemical networks that enter that check, no causal filter of any class keeps the viability
 except $H=1$. So a richer causal class gives $U_C$ no more room there. In the other 21 linear systems, a filter outside
 our class keeps the viability with a smaller learning rate in 10, so there $U_C$ is an upper bound. A tolerance on the

@@ -14,7 +14,7 @@
 
 \newcommand{\Ffree}{F_{\mathrm{free}}}
 
-% DRAFT 3, 2026-12-19 (adds the sweep over the open choices, docs/D2open.md). Split from paper_df after a referee
+% DRAFT 4, 2026-12-23 (draft 3 of 2026-12-19 plus corrections after a check of each sentence against the docs). Split from paper_df after a referee
 % report. Every number comes from docs/D.md, docs/D2open.md and the files results/e27_* and results/e81_*. Compiles with pdfLaTeX or Tectonic (main.pdf).
 
 \title{How much viability needs no information?\\
@@ -32,15 +32,17 @@ and an agent that lowers the synchronization of a Kuramoto network. A viability 
 that needs no information, and a semantic analysis must subtract it. We rebuild both models from the papers, which give
 no code, and add controls with zero information: an agent that turns or kicks at random, and an agent that reads but
 does not act. We define $\Ffree$, the fraction of the viability gain that a blind agent keeps. With $10^4$ to $10^5$
-runs for each noise level and rules fixed before the runs: (i) when the forager is fast, almost all of its viability
+runs of the forager for each noise level, 64 to 128 runs of the Kuramoto agent for each coupling and noise level, and
+rules fixed before the runs: (i) when the forager is fast, almost all of its viability
 needs information ($\Ffree$ = 0.014 to 0.030 at speeds 20 to 30), but a slow forager keeps 30\,\% of its gain without
 information; (ii) the blind Kuramoto agent keeps 4\,\% of the effect in the fully connected graph and 15\,\% in sparse
 graphs, so the effect at full noise is small; (iii) the still agent gives zero, as it must. Our rebuild does not match
 several published numbers to the precision of our rules: the forager threshold is 11\,\% below the geometric
 prediction, and the shift of the critical coupling is twice the published value. We list every detail that the papers
 do not state, and we sweep 14 variants of six of these choices. The controls stay small in all variants ($\Ffree\le0.03$
-for the fast forager, $\le0.17$ for the Kuramoto agent). An Euler integrator in place of Runge--Kutta gives the
-published Kuramoto efficacy and critical coupling. No choice in the sweep explains the forager threshold.
+for the fast forager, $\le0.18$ for the Kuramoto agent). An Euler integrator in place of Runge--Kutta gives the
+published Kuramoto efficacy and critical coupling. The rule of the sweep calls the forager threshold
+``explained'', but only through two very wide confidence intervals, so we count it as open.
 \end{abstract}
 
 \section{Introduction}
@@ -111,14 +113,17 @@ confidence intervals \cite{Efron79} use 1000 resamples of runs (forager) or grap
 \begin{itemize}
 \item \textbf{The fast forager needs information for almost all of its viability.} $\Ffree$ of the blind forager falls
 from 0.30 at $v=5$ to 0.030 at $v=20$ and 0.014 at $v=30$ ($R=4$). At $v=20$ it is 0.15 for $R=2$ and 0.016 for $R=8$.
-The deaf forager gives values 0.003 to 0.014 higher than the blind one. Before the run we expected $\Ffree<0.1$. This
+The deaf forager gives values 0.004 to 0.014 higher than the blind one. Before the run we expected $\Ffree<0.1$. This
 holds for $v\ge15$, not for $v=5$ and 10. A slow forager in this model gets a large part of its life from the food it
 meets by chance.
 \item \textbf{The blind Kuramoto agent keeps a small part of the effect.} $\Ffree=0.040$ [0.035, 0.046] in the fully
 connected graph, 0.148 [0.115, 0.180] in Poisson graphs and 0.148 [0.124, 0.171] in scale-free graphs, with a uniform
 weight over the coupling. Three exponential weights give 0.025 to 0.147. We expected $\Ffree>0.3$, because the paper
 describes the effect at $\eta=1$ as a heat bath. Our runs do not support a large effect of that kind. The efficacy at
-$\eta=1$ is positive but small: 0.0062 [0.0060, 0.0064] in the synchronized range ($K\in[2.5,4]$).
+$\eta=1$ is positive but small: 0.0062 [0.0060, 0.0064] in the synchronized range ($K\in[2.5,4]$). A check after the
+data shows where $V$ comes from. In the fully connected graph, 60\,\% of $V(\eta=0)$ comes from couplings below $K_c$,
+where the network does not synchronize and $r$ is mostly finite-size noise that the kicks lower. $\Ffree$ is 0.03 below
+$K_c$ and 0.07 in the synchronized range, so it is small in both parts.
 \item \textbf{The still agent gives zero.} $|E|<3$ standard errors at all couplings in all three graphs (\textbf{pass}).
 \end{itemize}
 
@@ -162,7 +167,7 @@ the main set). Narrow intervals make a small difference fail a rule. Table~\ref{
 Rule & Question & Our value & Verdict \\
 \midrule
 D1a & Threshold at $R=4$, $v=20$ equals Eq.~(4), 0.0804 & 0.0713 [0.0712, 0.0716] & disagrees \\
-D1b & Threshold follows $\arcsin(r/R)/\pi$ & $R=8$: 0.0399 (pred.\ 0.0399). $R=2$: 0.062 [0.035, 0.146] (pred.\ 0.167) & disagrees \\
+D1b & Threshold follows $\arcsin(r/R)/\pi$ & $R=8$: 0.0399 (pred.\ 0.0399). $R=2$: 0.062 [0.034, 0.146] (pred.\ 0.167) & disagrees \\
 D1c & Threshold does not depend on $v$ & 0.090 to 0.066 for $v=5$ to 30 & disagrees \\
 D1d & $V(\eta=1)$ within 5\,\% of Eq.~(11) & ratio 1.09 to 0.95 & disagrees \\
 D1e & The bound of Eq.~(9) holds below $\eta_c$ & fails from $\eta\approx0.028$; smallest margin $-0.018$ & fails \\
@@ -177,7 +182,7 @@ D2d & A threshold only in the fully connected graph & a two-segment fit wins in 
 \end{table}
 
 \textbf{Size of the differences.} The forager threshold is 11\,\% below Eq.~(4) at $R=4$, and it falls with the speed
-(0.090 at $v=5$, 0.066 at $v=30$). At $R=8$ it agrees. $V(\eta=1)$ is within 10\,\% of Eq.~(11) at all speeds. In the
+(0.090 and 0.092 at $v=5$ and 10, 0.066 at $v=30$). At $R=8$ it agrees. $V(\eta=1)$ is within 10\,\% of Eq.~(11) at all speeds. In the
 Kuramoto model, the shift of the critical coupling is about twice the published value and the efficacy about half.
 
 \textbf{The transition is not sharp.} The life of the forager falls slowly from $\eta=0$ (Fig.~\ref{fig:d}a), and near
@@ -190,7 +195,8 @@ the integration scheme, the jump rule and the degree law of the scale-free graph
 at $v=30$ one step moves $v\Delta t=0.6$, which is 60\,\% of the harvest radius $r$. We tested this cause after the
 run: at $v=30$ with $\Delta t=0.005$ (2000 runs for each $\eta$ in $[0,0.15)$), $\hat\eta_c=0.0637$ $[0.0621,0.0654]$,
 against 0.0663 $[0.0654,0.0669]$ at $\Delta t=0.02$. So the step does not explain the fall of $\hat\eta_c$ with the
-speed. The smaller step lowers the viability at $\eta=0$ from 49.0 to 38.2. Our rebuild has the
+speed. But the smaller step lowers the viability at $\eta=0$ from 49.0 to 38.2, so the lives in this model depend
+on the step, and we did not measure $\Ffree$ at the smaller step. Our rebuild has the
 target lock of Ref.~\cite{Sowinski23} (Sec.~\ref{sec:models}), so the noise is not drawn again at each step. The sweep
 below tests cause (1). We do not claim that the published numbers are wrong.
 
@@ -199,17 +205,22 @@ each of six choices. Forager: the wall (reflection or periodic), the fuel cap ($
 lock, or a new noise draw at each step), $R=4$, all 8 combinations. Kuramoto agent: the integrator (Runge--Kutta or
 Euler) and the jumps (Poisson or an even counter), all 4 combinations. Scale-free graph: a configuration model with
 $P(k)\propto k^{-2.5}$ or a Barab\'asi--Albert graph with $m=2$. Table~\ref{tab:sweep} gives the results.
+The verdicts of the rules are ``robust'' for both controls, and ``explained'' for both the forager threshold and the Kuramoto
+numbers. Checks after the data (bootstrap intervals of the efficacy and of the shift, and the comparison with Eq.~(11))
+made us trust only a part of the two ``explained'' verdicts, as we say below.
 \begin{itemize}
-\item \textbf{The controls do not depend on the choices.} $\Ffree$ of the blind forager at $v=20$ is 0.000 to 0.030
+\item \textbf{The controls stay small in all variants.} $\Ffree$ of the blind forager at $v=20$ is 0.000 to 0.030
 in the 8 variants (rule: below 0.1), and 0.17 to 0.30 at $v=5$. $\Ffree$ of the blind Kuramoto agent is 0.032 to
 0.172 in the 6 variants (rule: below 0.3).
 \item \textbf{The integrator explains the Kuramoto efficacy.} With the Euler scheme, the efficacy in the synchronized
 range is 0.194 [0.174, 0.212] (Poisson jumps) and 0.204 [0.184, 0.225] (even jumps), inside the published 15--25\,\%.
 With Runge--Kutta it is 0.091 and 0.094. The Euler scheme also gives $K_c=1.591$ without the agent (published 1.595,
-Runge--Kutta 1.564). The shift of $K_c$ by the agent is too noisy in this run to judge: only 2 to 4 couplings fall in
-the fit window, and the 95\,\% CI of the shift is $[-2.43, 1.06]$ for the Euler scheme with Poisson jumps.
-\item \textbf{No choice explains the forager threshold.} With the target lock, $\hat\eta_c$ is 0.067 to 0.110 and no
-CI contains 0.0804. The two variants with a new draw at each step and a fuel cap have CIs that contain 0.0804, but the
+Runge--Kutta 1.564). The shift of $K_c$ by the agent is 0.464 for the Euler scheme with Poisson jumps, inside the rule
+($0.393\pm0.1$), but it is too noisy in this run to judge: only 2 to 4 couplings fall in
+the fit window, and the 95\,\% CI of the shift is $[-2.43, 1.06]$.
+\item \textbf{The forager threshold stays open.} The rule asked for one variant with a CI that contains 0.0804, and two
+variants meet it, so its verdict is ``explained''. We do not follow it, for this reason. With the target lock, $\hat\eta_c$ is 0.067 to 0.110 and no
+CI contains 0.0804. The two variants that meet the rule have a new draw at each step and a fuel cap, and their
 CIs are wide (0.017 to 0.128 and 0.050 to 0.108), and the new draw gives $V(\eta=1)$ at 0.78 of Eq.~(11), where the
 lock gives 1.04 to 1.06. Eq.~(11) is a result of the paper, so the lock is the better reading.
 \end{itemize}
@@ -261,27 +272,28 @@ model, so an open choice that moves both agents moves $\Ffree$ less than it move
 \textbf{The same control in four other models} (rules in \texttt{docs/D8.md}, each fixed before its run). (i) We
 rebuilt the lattice chemotaxis agent of Ref.~\cite{Brand24} (no code or viability values are published, so many
 details are our choices). Our rebuild does not give the receptor counts of the paper (4, 4, 5 against 3, 4, 4). In our
-rebuild, a random walker keeps 23 to 44\,\% of the gain of the full agent over the fixed agent at step 100, and 1 to
+rebuild (the regime where the source moves gradually), a random walker keeps 23 to 44\,\% of the gain of the full agent over the fixed agent at step 100, and 1 to
 12\,\% at step 200. So the share of the viability that needs no information depends strongly on the time at which it
 is read. (ii) In the replicator model of Ref.~\cite{Pinero26}, the best strategy that ignores the side information
 reaches the bound $\mathcal P_0$ of the paper. It gets 66\,\% of the gain over a uniform strategy when the
 environments are correlated, and 79\,\% when they are anticorrelated. Our numbers reproduce the optima of the paper
 (0.878 and 0.917 against 0.88 and 0.92). That paper already contains the right control. (iii) In our rebuild of
 Exo-Daisy World \cite{SowinskiExoDaisy25}, a planet with its albedo frozen at the mean of the full model keeps all the
-viability, and a planet where the daisies do not change the climate keeps 94\,\% (median over the grid). There, almost
-none of the viability needs the response of the daisies. (iv) In our rebuild of the synthetic cell of
+viability (median over the grid), so the response to the fluctuations adds nothing. A planet where the daisies do not
+change the climate at all keeps 94\,\% in the median, but only 34\,\% at the 10\,\% quantile, so in a
+part of the grid the mean effect of the daisies matters. (iv) In our rebuild of the synthetic cell of
 Ref.~\cite{Ruzzante23}, the dynamics are given in words, and a follow-up reports that they are not fully defined
 \cite{DelMoro23}. We computed all 8 variants of three open choices. None gives the stored semantic information of the
 paper (1.52 against 1.92 bits). In the variant closest to the figure of the paper, the information changes the
-viability at the time of interest by only 1 bit. In the 4 variants where it changes the viability by 41 to 66 bits, a
-cell with a constant perception, and so no information at $t=0$, keeps all of the gain ($\Ffree=1.00$). The reason:
+viability at the time of interest by only 1 bit. In the 4 variants where it changes the viability by 41 to 66 bits (a check
+after the data), a cell with a constant perception, and so no information at $t=0$, keeps all of the gain ($\Ffree=1.00$). The reason:
 the cell reads the signal again when it makes the toxin, so the information at $t=0$ is not needed. Whether a good regulator needs a model of its environment is an old
 question with a recent formal answer \cite{Virgo25}. Our controls ask a narrower one: how much of the viability needs
 no information at all.
 
-\textbf{For the published numbers.} Our rebuild differs from several published values, by 10\,\% (forager threshold)
+\textbf{For the published numbers.} Our rebuild differs from several published values, by 11\,\% (forager threshold)
 to a factor 2 (Kuramoto shift). The sweep finds one likely cause: an Euler integrator gives the published Kuramoto efficacy
-and critical coupling. No choice in the sweep explains the forager threshold. Code or the missing details from the
+and critical coupling without the agent. The forager threshold stays open. Code or the missing details from the
 authors would settle this.
 
 \textbf{Limits.} One rebuild of each model. The sweep gives two options to six of the open choices. The other
@@ -328,7 +340,9 @@ $\eta=0$) showed that most fast foragers without a fuel cap reach the time limit
 before the run. The rules of the sweep over the open choices are in \texttt{docs/D2open.md}, committed before its run. A cost test
 before that run lowered the number of runs of the two forager variants with a periodic wall and no fuel cap (500 runs
 for each $\eta$, 2000 at $\eta=0$ and $\eta=1$), and the reason is written there before the run. The rules of the four other models are in
-\texttt{docs/D8.md}, each committed before its run. Two
+\texttt{docs/D8.md}, each committed before its run. Checks after the data: the split of the Kuramoto viability at $K_c$
+(\texttt{experiments/e27b\_d\_ffree\_range\_posthoc.py}), the bootstrap intervals of the sweep
+(\texttt{e81\_d2\_posthoc.py}), and the 4 variants of the synthetic cell with a large gain. Two
 fixes after a run are written there: a division by zero in the analysis of the chemotaxis model (the data were the same
 in the second run), and the rule $0\ln0=0$ in one case of the replicator model.
 

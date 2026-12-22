@@ -16,7 +16,7 @@
 \newtheorem{proposition}{Proposition}
 \newcommand{\Idot}{\dot I}
 
-% DRAFT 2, 2026-12-09. Rewritten after a referee report. Every number comes from docs/E.md, docs/E2.md and
+% DRAFT 3, 2026-12-23 (corrections after a check of each sentence against the docs). Draft 2, 2026-12-09. Rewritten after a referee report. Every number comes from docs/E.md, docs/E2.md and
 % results/e30_*, e39_*, e40_*, and docs/T3.md, results/e47_* for the SDP (added 2026-12-12). Section 5 (added
 % 2026-12-14) comes from docs/E6.md, E7.md, E8.md and results/e69_*, e69b_*, e70_*, e71_*. Compiles with pdfLaTeX or Tectonic (main.pdf).
 
@@ -40,15 +40,15 @@ transform, the viability under a causal garbling depends only on the value of th
 maximum modulus principle, no causal garbling can remove any information without a loss of drift. So under causal
 interventions the semantic information of the pathway equals all of its information, for every parameter value and
 with any downstream stage that has a positive response. We also give the exact causal optimum when a loss $\delta$ of
-the drift is allowed. For \emph{E.~coli} it is within 2.5\,\% of $(1-\delta)^2$: turning down the gain of the input
+the drift is allowed. For \emph{E.~coli} it is within 2.5\,\% of $(1-\delta)^2$ for $\delta\le0.5$: turning down the gain of the input
 is almost the best way to save information, so all bits are worth about the same. A control signal with an
 oscillating autocovariance breaks the condition, and there a causal garbling can remove information. A semidefinite
-program over causal delay lines finds the exact optimum within 1.7\,\%. It shows that no information can be removed
-below a timing margin. Beyond the linear model, we prove that for a Gaussian signal a nonlinear pathway enters the
+program over causal delay lines finds the exact optimum within 1.7\,\%. It agrees with a timing margin that we derive
+elsewhere, below which no information can be removed. Beyond the linear model, we prove that for a Gaussian signal a nonlinear pathway enters the
 drift only through its Wiener kernel, so every bit also counts for a saturating receptor and at each later stage
 (CheY-P, motor). Bits are lost to noise between the stages, not left unused, and each stage reaches about half of
 the drift that its bits allow. If bits have different chemical prices,
-the cheapest causal garbling can save up to 56\,\% more cost than a plain gain. The rules of each
+the cheapest causal garbling can cost up to 56\,\% less than a plain gain (for a price ratio of 100). The rules of each
 numerical test were fixed before its run.
 \end{abstract}
 
@@ -197,7 +197,9 @@ form and from the integral, and $\beta=0.217$ [0.195, 0.241] with $10^4$ draws o
 $0.22\pm0.03$ in Ref.~\cite{MattinglyKaminoMachtaEmonet21}.
 
 \textbf{The non-causal classes.} $e_Z(0)=0.439$ [0.431, 0.447] and $e_A(0)=0.086$ [0.085, 0.087], with $10^4$ draws of
-Table~S1. Class Z keeps the slow frequencies and removes those above 1.43\,rad/s, where the lag of the kinase makes
+Table~S1. The check of the optimum with random garblings, fixed before the run, passed for class A but was empty for
+class Z, because no random draw was feasible. A check after the data (961 feasible perturbations of the optimum) found none
+below it. Class Z keeps the slow frequencies and removes those above 1.43\,rad/s, where the lag of the kinase makes
 $\mathrm{Re}\,K<0$, so that this part of the response lowers the drift. Class A also undoes the lag. A first version of
 this work stated that the causal value lies between $e_A$ and $e_Z$. This was wrong: class Z does not contain the
 causal class.
@@ -263,7 +265,7 @@ is within 1.7\,\% of $e_C$ for $\delta\le0.5$, and always above it. At $\delta=0
 0.22\,\% for $(N,\Delta)=(60,1/3\,\mathrm{s})$, $(120,1/6\,\mathrm{s})$ and $(200,0.1\,\mathrm{s})$. At $\delta=0$ it
 gives $e_N(0)=1.0000$ for one decay rate and for two decay rates ($\lambda$ and $10\lambda$), as
 Theorem~\ref{thm:causal} says. For the oscillating signal, the generalisation of Theorem~\ref{thm:causal} in
-\texttt{docs/K.md} gives a timing margin: no causal garbling removes information if $\Omega/\lambda<1.01$ for this cell.
+Ref.~\cite{Beiro26k} gives a timing margin: no causal garbling removes information if $\Omega/\lambda<1.01$ for this cell.
 The program agrees: $e_N(0)=1.0000$ at six values $\Omega/\lambda\le0.81$, and $e_N(0)=0.78$, 0.39, 0.12 and 0.009 at
 $\Omega/\lambda=1.23$, 1.87, 2.85 and 4.33. So just above the margin a causal garbling can already remove a fifth of the
 information, and at twice the margin more than half. The two larger values of the grid ($\Omega/\lambda=6.6$ and 10)
@@ -292,17 +294,19 @@ gives the linear viability of $k_{\rm eff}$.
 \begin{corollary}\label{cor:nonlinear}
 If the velocity has one decay rate, $\mathcal V(H)=\mathcal V(1)\hat H(\lambda)$ for every pathway, linear or not. So if
 $\mathcal V(1)>0$, no causal garbling removes information without a loss of drift, at any gradient and at every stage
-whose output depends only on the past signal and on independent noise (receptor, kinase, CheY-P, motor).
+whose output depends only on the past signal and on independent noise (receptor, kinase, CheY-P, motor), as long as the
+signal is Gaussian.
 \end{corollary}
+In a steep gradient the motion of the cell feeds back on the signal, and the Gaussian assumption can fail.
 
 \textbf{A saturating receptor.} We checked Proposition~\ref{prop:wiener} by simulation (rules in \texttt{docs/E6.md}).
 A receptor cluster of the Monod--Wyman--Changeux form with log sensing, $a(u)=1/(1+\frac{1-a_0}{a_0}e^{Nu})$, $a_0=1/3$,
 $N=G/(a_0(1-a_0))$, and the adaptation $\dot u=s-(a_0-a(u))/(G\tau_2)$, has the linear limit of Section~2 (without
-$\tau_1$). The saturation lowers $\mathcal V(1)$ to 0.92, 0.74, 0.42 and 0.15 of the linear value at $g=2$, 4, 8 and
-16\,mm$^{-1}$. For six garblings (a mixing, two first-order and two second-order all-pass filters) and two signals (one
-decay rate, and two rates with a slow part at 0.05\,s$^{-1}$), the check that we fixed before the run failed in 26 of
-60 cases. The cause is the estimator: it subtracted the mean of $Y$ and $v$ in each run, which has a bias of order
-$1/T$. With the unbiased estimator $\overline{Yv}$ (the mean of $v$ is zero), a check after the data passes in all 60
+$\tau_1$). The output is $Y=a_0-a(u)$. The saturation lowers $\mathcal V(1)$ to 0.92, 0.74, 0.42 and 0.15 of the linear value at $g=2$, 4, 8 and
+16\,mm$^{-1}$. For five garblings (a mixing, two first-order and two second-order all-pass filters), two signals (one
+decay rate, and two rates with a slow part at 0.05\,s$^{-1}$) and seven gradients, the check that we fixed before the run
+failed in 26 of 70 cases. The cause is the estimator: it subtracted the mean of $Y$ and $v$ in each run, which has a bias of order
+$1/T$. With the unbiased estimator $\overline{Yv}$ (the mean of $v$ is zero), a check after the data passes in all 70
 cases, at most 0.70 of the tolerance. With two decay rates the weights $\mathrm{Cov}(Y,s_j)$ stayed positive at all
 gradients, so every bit counts there too. The exact information rate of this receptor, from path weight sampling \cite{Reinhardt23}
 with $2000$ particles (rules in \texttt{docs/E6.md}, E6b), is 0.91, 0.73 and 0.42 of the linear Gaussian rate at
@@ -329,16 +333,16 @@ compare it with 0.56.)
 \textbf{Bits with different prices.} Theorem~\ref{thm:exact} holds with a price $p(\omega)>0$ per bit: replace $w$ by
 $wp$, so the cheapest garbling has $u=\min(1,\sqrt{\nu P/(2wp)})$. A plain gain costs $(1-\delta)^2$ for every price
 (rules in \texttt{docs/E8.md}). With a price that changes by a factor $R$ between slow and fast bits, the cost ratio
-$c_{\rm opt}/(1-\delta)^2$ at $\delta=0.2$ is 0.96 to 0.99 for $R=2$, down to 0.83 for $R=10$, and down to 0.44 for
-$R=100$. The saving is large only if the price changes inside the band that carries the information (80\,\% of it
-between 0.16 and 4.2\,rad/s).
+$c_{\rm opt}/(1-\delta)^2$ at $\delta=0.2$ is 0.96 to 0.99 for $R=2$, down to 0.81 for $R=10$, and down to 0.44 for
+$R=100$. The price families are our choice. The saving is large only if the price itself varies strongly across the band that
+carries the information (80\,\% of it between 0.16 and 4.2\,rad/s).
 
 \section{Discussion}
 
 \textbf{The unused information was an artifact.} With interventions that see the future of the signal, about half of
 the kinase information looks unused. With causal interventions, none of it is: for a signal with one decay rate, the
-drift depends on the filter only through $\hat H(\lambda)$, a weighted average of $\ln|H|$ over all frequencies with the
-Poisson weight $P$. Removing information at any frequency lowers this average. The non-causal classes escape this
+drift depends on the filter only through $\hat H(\lambda)$, and $\ln\hat H(\lambda)$ is at most the average of $\ln|H|$
+over all frequencies with the Poisson weight $P$. Removing information at any frequency lowers this average. The non-causal classes escape this
 because they can drop the out-of-phase part of the response at no cost to the in-phase part, which a causal filter
 cannot do (a causal filter that removes high frequencies must also delay the low ones).
 
@@ -347,7 +351,7 @@ $e_C(\delta)$ is at most 2.5\,\% below $(1-\delta)^2$ for $\delta\le0.5$. So in 
 or fast, can be dropped more cheaply than the rest. This is a statement about the drift per bit. The chemical cost per
 bit can differ between bits: in prediction, the most informative bits of the past signal are also the most costly
 \cite{Tjalma23}. Section~\ref{sec:beyond} shows that such prices matter: with a large price ratio inside the band of the
-signal, the cheapest garbling saves much more than a plain gain. So ``all bits are worth the same'' holds for bits
+signal, the cheapest garbling costs much less than a plain gain. So ``all bits are worth the same'' holds for bits
 counted in bits, not for bits counted in chemical power.
 
 \textbf{The behavioural estimate.} Mattingly et al.\ find that cells climb at $0.66\pm0.05$ of the speed that the
@@ -364,12 +368,12 @@ a companion study: in random linear systems with an Ornstein--Uhlenbeck environm
 two-parameter class that kept the viability was $H=1$ in 99\,\% of the systems \cite{Beiro26c}. There the viability is
 a variance, not a covariance, so Theorem~\ref{thm:causal} does not apply as it stands. A later check after the data,
 with a generalisation of the same argument to a viability that reads $\hat H$ at several points of the right half plane
-(\texttt{docs/K.md}, step K5, not yet checked by an expert), puts 1367 of the 1388 systems where the sensor helps in
+(Ref.~\cite{Beiro26k}, and \texttt{docs/K.md}, step K5; not yet checked by an expert), puts 1367 of the 1388 systems where the sensor helps in
 the case where no causal garbling of any class keeps the viability except $H=1$.
 
 \textbf{The condition is not generic.} By the same generalisation, a completely monotone signal can carry bits that the
 response does not need if and only if $\hat K$ changes sign on $(0,\infty)$. In a sieve of the curated models of
-BioModels (\texttt{docs/K.md}, step K1), about one signal pathway in four (26\,\%, in 53 of 87 models) has such a sign
+BioModels \cite{Beiro26k}, about one signal pathway in four (26\,\%, in 53 of 87 models) has such a sign
 change. Three numerical checks of that sieve failed as written, and the 26\,\% rests on checks after the data. So
 ``every bit counts'' is a property of this pathway, not a law of cell signalling.
 
