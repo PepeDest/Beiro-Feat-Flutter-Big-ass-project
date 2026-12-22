@@ -109,3 +109,7 @@ same rules. Three changes in the code, none in the method:
 - the 3 hours of a chain are processor time, not clock time. A sleep of the PC and the load from other programs do not
   shorten a chain. This change came 5 minutes after the restart, before any model was finished. The run then started
   again from zero.
+
+On 2026-12-22 at 12:20 the user asked for 4 cores. Five models were finished then (Fiedler, Fujita, Zheng, Weber,
+Schwen). The chains of Smith and Isensee continue from their last checkpoints. The rules stay the same, and nobody looked
+at a label.
