@@ -113,3 +113,87 @@ same rules. Three changes in the code, none in the method:
 On 2026-12-22 at 12:20 the user asked for 4 cores. Five models were finished then (Fiedler, Fujita, Zheng, Weber,
 Schwen). The chains of Smith and Isensee continue from their last checkpoints. The rules stay the same, and nobody looked
 at a label.
+
+## Results (2026-12-22)
+
+The run ended on 2026-12-22 at 15:31. Output: `results/e87_pem_results.json`, `results/e87_pem_results.log`. Run log:
+`results/e87_pem_run.log`.
+
+### PEm-3: does the chain work? (descriptive)
+
+| Model | Parameters | Simulations | ESS (likelihood) | ESS (median) | R-hat (likelihood) | Parameters with a good R-hat | Converged | Counts |
+|---|---|---|---|---|---|---|---|---|
+| Fiedler | 20 | 20 000 | 54 | 28 | 1.01 | 85 % | no | no |
+| Fujita (not checked) | 19 | 20 000 | 176 | 78 | 1.00 | 100 % | yes | no |
+| Zheng (not checked) | 45 | 20 000 | 66 | 22 | 1.05 | 87 % | no | no |
+| Weber | 31 | 20 000 | 40 | 9 | 1.00 | 58 % | no | no |
+| Schwen | 28 | 20 000 | 72 | 70 | 1.00 | 96 % | yes | yes |
+| Smith | 25 | 320 | 3 | 4 | 2.60 | 12 % | no | no |
+| Isensee | 46 | 562 | 7 | 4 | 1.09 | 24 % | no | no |
+| Raimundez | 136 | 12 520 | 10 | 7 | 1.02 | 53 % | no | no |
+| Alkan | 44 | 20 000 | 15 | 28 | 1.30 | 84 % | no | no |
+| Lucarelli | 84 | 20 000 | 20 | 14 | 1.11 | 81 % | no | no |
+
+- Smith, Isensee and Raimundez stopped at the 3 hours of processor time. The other 7 stopped at 20 000 simulations.
+- The number of failed simulations is 0 in each model. The run log has solver errors, because the simulator of PE
+  starts a failed simulation again with looser tolerances. The acceptance rates are 0.09 to 0.45.
+- In 8 models no state of the chain has a better likelihood than the nominal point. Isensee finds one that is 0.6 lower.
+- In Smith the negative log-likelihood falls by 606 664, so the chain leaves the nominal point and does not settle. The
+  first 50 states have no steady state, so the labels stop.
+- The other 9 models have 200 valid samples each.
+
+### PEm-1 (main)
+
+**PEm-1 verdict: no.** Only Schwen counts. It has 72 pathways, all "calm A" at the nominal point and all "robust A".
+The "no" is weak: one model gives it, and that model has no "calm B" pathway at the nominal point.
+
+### PEm-2: the cross table (descriptive)
+
+| Model | Pathways | B at θ̂ | robust B | robust A | depends | too few | A at θ̂ | robust B | robust A | depends | too few | Robust and clear B |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Schwen (counts)** | 72 | 0 | 0 | 0 | 0 | 0 | 72 | 0 | 72 | 0 | 0 | 0 |
+| Fiedler | 12 | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 | 0 |
+| Fujita | 27 | 7 | 0 | 0 | 7 | 0 | 20 | 0 | 9 | 11 | 0 | 0 |
+| Zheng | 894 | 60 | 18 | 0 | 42 | 0 | 834 | 2 | 668 | 164 | 0 | 4 |
+| Weber | 147 | 0 | 0 | 0 | 0 | 0 | 147 | 0 | 131 | 16 | 0 | 0 |
+| Smith | 64 | 24 | 0 | 0 | 0 | 24 | 40 | 0 | 0 | 0 | 40 | 0 |
+| Isensee | 240 | 26 | 17 | 0 | 9 | 0 | 214 | 0 | 178 | 34 | 2 | 0 |
+| Raimundez | 417 | 6 | 3 | 0 | 3 | 0 | 411 | 0 | 392 | 19 | 0 | 0 |
+| Alkan | 598 | 67 | 59 | 0 | 0 | 8 | 531 | 0 | 529 | 2 | 0 | 52 |
+| Lucarelli | 364 | 29 | 22 | 0 | 3 | 4 | 335 | 0 | 329 | 6 | 0 | 21 |
+
+Only the row of Schwen comes from a chain that counts. The other rows are not evidence: a chain that does not converge
+can miss a part of the permitted parameters, and then a label looks more stable than it is.
+
+Alkan (52) and Lucarelli (21) have "robust and clear B" pathways in the part that their chains visit. Alkan has them at 8
+outputs (the numbers of cells in different states). Lucarelli has them at 15 outputs (SMAD complexes and genes).
+
+### PEm-s (descriptive)
+
+No pathway changes class in any model when only the samples in the 95 % region count.
+
+### Post hoc check (not in the rules)
+
+For the 52 pathways of Alkan and the 21 of Lucarelli, f_B in each half of the samples is at least 0.97 and 1.0. In
+Lucarelli one half has as few as 8 samples for some pathways. The two halves come from the same chain, so this does not
+replace the convergence rule. The verdict stays the same.
+
+### Comparison with the expectations
+
+| Expectation | Result |
+|---|---|
+| Most of Fiedler, Fujita, Weber, Zheng and Schwen converge | Wrong. 2 of 5 converge (Fujita, Schwen) |
+| Lucarelli and Raimundez probably fail the ESS rule | Right (median ESS 14 and 7, expected about 40 and 25) |
+| Isensee does not converge | Right (562 simulations) |
+| Smith does not converge or has no steady state | Right, both |
+| PEm-1 "yes" is a little more probable than "no" | Wrong. The verdict is "no" |
+
+### What the result says
+
+PEm adds one model that counts, and it has no "calm B" pathway. So the 3 models of PE stay the only ones where the
+measured data force wasted bits. The main limit is still the sampling: 20 000 simulations of one chain are too few for
+most of these models.
+
+Alkan and Lucarelli are the two models where a longer run can change the answer. Their PE-t(a) is "pass", they are fast
+(0.41 and 0.24 seconds for each simulation), and their chains are a factor of about 3 to 4 below the ESS rule. We chose
+these two after we saw their labels, so a new run needs its own rules before it starts, and it must say so.
