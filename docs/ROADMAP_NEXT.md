@@ -53,6 +53,9 @@ licenze, passo 0.3). F vale caso per caso.
 | E | Pronto, con la sezione 5 (E6, E6b, E7, E8) | Il controllo dei due teoremi (email 1 o 2) |
 | KP | Bozza 3, con tutti i risultati di K | Una lettura di un'altra persona, poi le decisioni A e D |
 
+**Fase 8 (nuova, 2026-12-22):** le idee delle due ricerche con agenti, tutte in `docs/IDEE_2026-12-22.md`. 7 idee
+hanno il controllo di un critico (I1-I7), le altre no. Nessun passo è partito. Vedi la sezione "Fase 8".
+
 **Idee fuori dalla roadmap (nessun passo, solo se vuoi):** la sezione "Archivi" cita dati che nessun passo usa.
 Per esempio PEtab (35 modelli con parametri stimati e la loro incertezza: quanto cambia "calm B" dentro
 l'incertezza), SABIO-RK e BRENDA (costanti vere per le reti del paper J), e il calore misurato di cellule intere
@@ -100,6 +103,59 @@ anche quale risultato sarebbe una scoperta e quale no. Un risultato nullo, con u
 
 **Un limite onesto.** Il teorema è lineare. Un neurone ha una parte non lineare (la soglia degli spike). S1 e S4
 testano la parte lineare (il nucleo del modello lineare-non lineare), e lo devono dire.
+
+## Fase 8. Idee da fuori del progetto (nuova, 2026-12-22)
+
+**Perché.** Le fasi 2-7 chiudono i conti con il nostro lavoro. La fase 8 apre un elenco di domande nuove, su dati
+aperti, trovate con due ricerche a molti agenti. Il documento con tutte le proposte, i punteggi e i primi passi è
+`docs/IDEE_2026-12-22.md`. Nessun passo è partito. Nessun agente ha potuto provare che un'idea è nuova: ogni primo
+passo comincia con una ricerca completa in letteratura.
+
+**Come sono state scelte.** Ogni agente ha letto un campo, ha cercato in rete e ha dato una probabilità onesta di
+arrivare a un risultato pubblicabile. Poi altri agenti ("critici") hanno attaccato le idee migliori. Round 1: 62
+agenti, 19 tenute, 8 critici, 4 superstiti. Round 2: 60 agenti, 43 tenute, 10 critici, 3 superstiti.
+
+### I sette passi con un controllo del critico
+
+| # | Passo | Dati aperti | Probabilità | Primo passo (1 giorno) |
+|---|---|---|---|---|
+| I1 | **Gli stock ittici "sovrasfruttati" sono scelti male** (R2-157). Un articolo su Science 2024 sceglie gli stock con l'ultima valutazione, poi confronta le valutazioni vecchie contro quella. La selezione da sola può dare il risultato | doi:10.5281/zenodo.12043237, CC BY 4.0 | **60 %** | Dividere le 756 coppie per stato vecchio e rifare il conto. Fermarsi se il divario è almeno +0,10, o il conto è almeno 19 |
+| I2 | **I record dei test clinici cambiano dopo i risultati** (R2-132). Una parte dei test di ClinicalTrials.gov cambia esito primario, N, p o morti dopo la pubblicazione, a volte attraverso p = 0,05 | aact.ctti-clinicaltrials.org | **40 %** | Confrontare una vecchia istantanea AACT con l'ultima. Contare i numeri cambiati, controllarne 30 a mano. Fermarsi sotto il 2 % |
+| I3 | **I confini di Markov non diventano quasi certi** (R1-037). La dimostrazione pubblicata divide per il caso peggiore | nessuno | 40 % | Scrivere l'insieme casuale esatto del Teorema 3 e ricavare il rapporto a legame debole |
+| I4 | **I pannelli delle figure cambiano in silenzio** (R2-110) tra preprint e rivista | pmc.ncbi.nlm.nih.gov/tools/pmcaws/ | 35 % | Confrontare a occhio 30 coppie a caso, versione 1 contro rivista |
+| I5 | **I numeri impossibili di PubMed non si correggono** (R1-027) | github.com/agbarnett/intervals | 35 % | Controllare a mano 50 PMID con E-utilities. Fermarsi sotto l'80 % di precisione |
+| I6 | **L'entropia dei globuli rossi** (R1-008, R2-108). Il fit di Science 2024 può avere un gemello passivo a entropia zero | doi:10.5061/dryad.h44j0zpsw, CC0, 985 MB | 25-30 % | Calcolare i tre pesi passivi dalle tabelle pubblicate |
+| I7 | **BatteryLife misura le condizioni di ciclo** (R1-039), non la vita della batteria | zenodo.org/records/19688272, CC BY 4.0, 30,9 GB | 25 % | Una soglia fissa, poi la mediana per dataset e un kNN sulle condizioni |
+
+### Le idee tenute senza un controllo del critico
+
+Nessun critico le ha attaccate. La probabilità è quella dell'agente che le ha trovate, quindi è alta per difetto. Il
+documento `docs/IDEE_2026-12-22.md` dà per ognuna il dato, il lavoro più vicino e i punteggi.
+
+| Probabilità | Idee |
+|---|---|
+| 45 % | bird decline senza controllo sull'osservatore (R2-149), orologi dell'invecchiamento senza controllo (R2-134), il "68 % di acqua persa è falda" è contabilità di modello (R2-126), matrici di covarianza non valide in HEPData (R2-117), GH Archive perde eventi da maggio 2025 (R2-158), la perdita di carbonio del suolo può essere deriva di modello (R2-154) |
+| 40 % | le celle perovskite "campione" stanno più in alto sopra la loro media (R2-103), i brillamenti solari (quale regione, non quando) (R2-111), le reti PM2.5 perdono più ore quando i vicini leggono alto (R2-148), il beacon NIST rompe le sue promesse di formato (R2-159) |
+| 35 % | "AI batte DFT" senza un controllo giusto (R2-101), le sorgenti di neutrini si spostano con la rielaborazione (R2-118), i punteggi PGS riusano la loro coorte (R2-133), la previsione cervello-cognizione perde pendenza tra fratelli (R2-141), internet in ritardo sul ripristino della corrente (R2-145), lo strato "acqua liquida" su Marte non è richiesto dai dati (R2-152) |
+| 30 % | le energie di adsorbimento spostano i vincitori del vulcano (R2-102), dopo una ritrattazione calano più le citazioni dirette (R2-119), i livelli di rischio dei coralli NOAA senza validazione (R2-123), un limite di Fisher sulle firme mutazionali separabili (R2-135), GIFT-Eval ha i valori nella sua stessa storia (R2-144), la legge d'impatto a radice quadrata (R1-031), il nucleo del recupero del sonno nella mosca (R1-038) |
+| 25 % | la classifica del trasporto termico non separa i suoi modelli (R2-105), gli standard TAI non concordano (R2-120), la deformazione dei vulcani non aggiunge tempistica (R2-130), gli allarmi sepsi MIMIC usano esami futuri (R2-138), parte del punteggio ISIC viene dall'ospedale (R2-139), la biomassa forestale cambia segno tra versioni (R2-155), più 6 idee del round 1 (R1-010, R1-014, R1-015, R1-026, R1-060) |
+| 15-20 % | prezzi negativi sotto la soglia del sussidio (R2-147), gli andamenti OMS senza controllo sul volume dei test (R2-131), la data dell'mpox (R2-137), più 4 idee del round 1 (R1-007, R1-034, R1-062, R1-041 al 10 %) |
+
+### Le idee uccise
+
+Round 1: TESS (R1-001), transizione di fase LLM (R1-021), acque reflue (R1-033), domanda di rete (R1-050). Round 2:
+ritardi Gaia DR4 (R2-116), tabella dei transiti (R2-113), geni di resistenza nei MAG (R2-136), indice acustico
+(R2-150), piene fluviali (R2-125), entropia dei globuli rossi come progetto (R2-108), la percentuale degli incendi
+(R2-127). Il motivo di ogni uccisione è in `docs/IDEE_2026-12-22.md`.
+
+### Che rapporto hanno con il nostro lavoro
+
+Nessuna di queste idee usa il Teorema 4. Sono controlli su lavori altrui, su dati aperti, e usano le stesse forze del
+progetto: risposta lineare e nuclei, metodi in frequenza, programmi semidefiniti, controlli a informazione zero,
+regole scritte prima. I1, I2, I4 e I5 non richiedono nessun download grande. I3 non richiede dati.
+
+**Regole, le stesse di sempre.** Ogni passo scrive le sue regole in un file `docs/*.md`, con un commit, prima dei
+calcoli. Prima di guardare i dati scriviamo quale risultato è una scoperta e quale no.
 
 ## Le decisioni che servono da te
 
