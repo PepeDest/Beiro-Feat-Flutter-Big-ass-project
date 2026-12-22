@@ -80,10 +80,10 @@ def run_chain(nlp, x0, f0, lb, ub, cov0, rng, n_sim_max=N_SIM, n_iter_max=N_ITER
         n_prop, n_acc, n_sim, n_fail, n_out = (c[k] for k in ("n_prop", "n_acc", "n_sim", "n_fail", "n_out"))
         burn_iter, el = c["burn_iter"], c["el"]
         rng.bit_generator.state = c["rng"]
-    t_last = t_save = time.time()
+    t_last, t_save = time.process_time(), time.time()
     while n_sim < n_sim_max and len(idx) < n_iter_max:
-        now = time.time()
-        el += min(now - t_last, 120.0)                        # a sleep of the PC does not count as chain time
+        now = time.process_time()                             # processor time: a sleep of the PC and the load from
+        el += now - t_last                                    # other programs do not shorten the chain
         t_last = now
         if el >= sec:
             break

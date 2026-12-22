@@ -106,4 +106,6 @@ same rules. Three changes in the code, none in the method:
 - a checkpoint every 5 minutes. A chain that stops continues with the same random numbers. A test with two stops gives
   the same chain as a run without a stop, and test (a) gives the same numbers as before;
 - the fast models run first;
-- a sleep of the PC does not count in the 3 hours of a chain.
+- the 3 hours of a chain are processor time, not clock time. A sleep of the PC and the load from other programs do not
+  shorten a chain. This change came 5 minutes after the restart, before any model was finished. The run then started
+  again from zero.
