@@ -3,17 +3,18 @@
 This pack holds five draft papers by Alexander Beiro (independent researcher), with the data, the rules and a check
 script for each one. The papers are not published. The pack is complete: a reader needs no other file for a review.
 
-**Start here:** copy the text of `PROMPT.md` into a new chat and attach this pack. Review one paper at a time.
+**Start here:** open a new chat for each paper. Attach the two files of the paper from `chat/`, and paste prompt A from
+`PROMPT.md`. A review needs no code editor, no repository and no terminal.
 
 ## 1. The papers
 
-| Folder | Title | Question | Main claim of the paper |
+| Paper | Title | Question | Main claim of the paper |
 |---|---|---|---|
-| `paper_D` | How much viability needs no information? | Which part of the survival gain of two published agent models remains when the agent is blind? | A slow forager keeps 30 % of its gain, a fast one 1 to 3 %. A blind Kuramoto agent keeps 4 to 15 %. |
-| `paper_E` | Under causal interventions, every bit counts | Does the chemotaxis pathway of *E. coli* carry information that it does not need? | No, if the interventions are causal. This is a theorem for the linear model with a response of positive Laplace transform. |
-| `paper_F` | The free choices of Causal Leverage Density | Does a proposed score of used information rate driven oscillators above passive rocks? | No choice with a bias correction does, out of 240 choices in total. |
-| `paper_J` | Used information with a thermodynamic price | Is there a measure of used information that the heat bounds? | Yes, the used flow U_C. It does not predict the fitness in new environments. |
-| `paper_K` | Every bit counts, or not | When can a pathway carry wasted bits, and how often does this occur? | A necessary and sufficient condition. About one signal pathway in four in the curated BioModels meets it. |
+| D | How much viability needs no information? | Which part of the survival gain of two published agent models remains when the agent is blind? | A slow forager keeps 30 % of its gain, a fast one 1 to 3 %. A blind Kuramoto agent keeps 4 to 15 %. |
+| E | Under causal interventions, every bit counts | Does the chemotaxis pathway of *E. coli* carry information that it does not need? | No, if the interventions are causal. This is a theorem for the linear model with a response of positive Laplace transform. |
+| F | The free choices of Causal Leverage Density | Does a proposed score of used information rate driven oscillators above passive rocks? | No choice with a bias correction does, out of 240 choices in total. |
+| J | Used information with a thermodynamic price | Is there a measure of used information that the heat bounds? | Yes, the used flow U_C. It does not predict the fitness in new environments. |
+| K | Every bit counts, or not | When can a pathway carry wasted bits, and how often does this occur? | A necessary and sufficient condition. About one signal pathway in four in the curated BioModels meets it. |
 
 ## 2. How the papers depend on each other
 
@@ -27,7 +28,17 @@ The papers cite each other as "companion paper". Two older companion papers are 
 score of organisation predict persistence?" and "Semantic information in linear Gaussian systems". Their source is in
 the public repository.
 
-## 3. What each folder contains
+## 3. What the pack contains
+
+| Folder | Content | For whom |
+|---|---|---|
+| `chat/` | two files for each paper: `paper_X.pdf` and `paper_X_context.md` | every reviewer |
+| `full_data/` | the complete tables and results, one folder for each paper | a reviewer who can run Python |
+
+The text file of a paper holds small data tables, the main numbers, the stored verdicts, the dates of the rules, the rule
+files and the long proofs. So the reader can check a paper without code.
+
+Each folder in `full_data/` contains:
 
 | Item | Content |
 |---|---|
@@ -39,18 +50,18 @@ the public repository.
 | `rules/*.md` | the rules, with the results added below them |
 | `check_numbers.py` | a script that computes the main numbers again from the CSV files |
 
-At the top level, `RULE_DATES.csv` lists each commit that changed a file in `rules/`.
+`full_data/RULE_DATES.csv` lists each commit that changed a file in `rules/`.
 
-## 4. How to compute the numbers again
+## 4. How to compute the numbers again (optional)
 
 The scripts need Python 3 and numpy 2.0 or later (K needs no numpy). Run each script in the folder of its paper:
 
 ```
-cd paper_D
+cd full_data/paper_D
 python check_numbers.py
 ```
 
-The scripts read only the CSV files. They do not run the simulations again. They cover the main numbers, not all numbers.
+The output of each script is also in part 2 of the text file of the paper. The scripts read only the CSV files. They do not run the simulations again. They cover the main numbers, not all numbers.
 
 ## 5. Common words
 
@@ -71,8 +82,8 @@ Short codes such as "D2" or "K1n" are names of steps in the rule files.
 
 ## 6. The dates of the rules
 
-The author wrote the rules before the runs, in a git repository. For each rule file, the first row in `RULE_DATES.csv`
-is the first version. The later rows add results, corrections or new steps.
+The author wrote the rules before the runs, in a git repository. For each rule file, the first row in
+`RULE_DATES.csv` (part 4 of the text file) is the first version. The later rows add results, corrections or new steps.
 
 - A reader can compare these dates with the public repository:
   `https://github.com/PepeDest/Beiro-Feat-Flutter-Big-ass-project`, branch `niche-k`. The branch `main` is older, and
@@ -88,4 +99,5 @@ is the first version. The later rows add results, corrections or new steps.
 - D has no single lives of the forager, and E has no simulated trajectories. The runs did not store them, or they are
   not in the pack. The README of each paper gives the details.
 - In paper F, one choice has an interval limit at 0.500. The script gives 168 and 68, and the paper gives 169 and 67.
-- The table of 500 000 networks in paper J has five significant digits.
+- The table of 500 000 networks in paper J has five significant digits. The text file of J uses a random sample of
+  100 000 of these networks, so its rank correlations differ from the paper in the third digit.

@@ -2,6 +2,7 @@
 
     python experiments/make_review_pack.py d e f j k      -> review_pack/ (not in git). --text-only keeps the data files
     python experiments/make_review_pack.py zip            -> one zip for each paper
+    python experiments/make_review_pack.py chat           -> two files for each paper, for a chat with no code
     python experiments/make_review_pack.py all            -> one zip with the five papers and a general README
 
 The CSV files come from the stored outputs. The script computes nothing new, except sums and means over runs. Each
@@ -273,6 +274,113 @@ def rule_dates():
     return rows
 
 
+def md_table(head, rows):
+    r4 = lambda x: f"{x:.4g}" if isinstance(x, float) else str(x)
+    return "\n".join(["| " + " | ".join(map(str, head)) + " |", "|" + "---|" * len(head),
+                      *("| " + " | ".join(r4(x) for x in r) + " |" for r in rows)])
+
+
+def csv_rows(path):
+    num = lambda x: float(x) if "." in x or "e-" in x else x
+    with open(path, encoding="utf-8") as f:
+        r = list(csv.reader(f))
+    return r[0], [[num(x) if x.replace(".", "").replace("e-", "").replace("-", "").isdigit() else x for x in y] for y in r[1:]]
+
+
+def small_tables(p, d):
+    """The small tables that a reader can check by hand: (title, head, rows)."""
+    if p == "d":
+        yield ("Forager: one row for each set (`forager_sets.csv`)", *csv_rows(d / "forager_sets.csv"))
+        h, r = csv_rows(d / "forager_curves.csv")
+        yield ("Forager: every fifth noise level at v = 20, R = 4, up to eta = 0.2", h[2:],
+               [x[2:] for x in r if float(x[0]) == 20 and float(x[1]) == 4 and float(x[2]) < 0.2][::5])
+        h, r = csv_rows(d / "kuramoto_means.csv")
+        m = {(x[0], x[1], float(x[2]), float(x[3])): float(x[4]) for x in r}
+        rows = []
+        for gr in ("fc", "poisson", "sf"):
+            none = {k[2]: v for k, v in m.items() if k[0] == gr and k[1] == "no_agent"}
+            rows += [(gr, k, none[k], m[gr, "agent", k, 0.0], m[gr, "agent", k, 1.0]) for k in sorted(none)]
+        yield ("Kuramoto: mean r for each coupling", ["graph", "coupling", "no agent", "agent, eta = 0", "agent, eta = 1"], rows)
+    if p == "e":
+        yield ("Parameters (`table_s1.csv`)", *csv_rows(d / "table_s1.csv"))
+        yield ("Prices (`price_ratios.csv`)", *csv_rows(d / "price_ratios.csv"))
+        yield ("Receptor check (`receptor_check.csv`)", *csv_rows(d / "receptor_check.csv"))
+    if p == "f":
+        c = load(RES / "e28_f_cld_map.json")["choices"]
+        yield ("The 240 choices: stratified AUC with its 95 % interval, and the verdict", ["choice", "AUC", "low", "high", "verdict"],
+               [(k.replace("|", "_"), v["auc"], v["lo"], v["hi"], v["verdict"]) for k, v in choice_items(c)])
+        h, r = csv_rows(d / "filled_cells_840.csv")
+        rows = []
+        for s in sorted({x[0] for x in r}):
+            for kind in ("rock", "oscillator"):
+                q = [x for x in r if x[0] == s and x[2] == kind]
+                med = lambda i: float(sorted(float(x[i]) for x in q)[len(q) // 2])
+                rows.append((s, kind, len(q), med(4), med(5)))
+        yield ("Filled cells and bias by draw (upper median)", ["draw", "kind", "units", "filled cells", "bias (bits)"], rows)
+    if p == "j":
+        yield ("Networks by size (`networks_counts_by_n_m.csv`)", *csv_rows(d / "networks_counts_by_n_m.csv"))
+    if p == "k":
+        h, r = csv_rows(d / "family_I_pathways.csv")
+        a = defaultdict(lambda: [0, 0, 0])
+        for x in r:
+            res = x[5] == "0"
+            a[x[0]][0] += 1
+            a[x[0]][1] += res
+            a[x[0]][2] += res and x[4] == "1"
+        yield ("Family I by model: the sums of the columns give the headline", ["model", "pathways", "resolved", "calm B"],
+               [(k, *v) for k, v in sorted(a.items())])
+        yield ("PEtab problems (`petab_models.csv`)", *csv_rows(d / "petab_models.csv"))
+
+
+def choice_items(c):
+    return sorted(c.items()) if isinstance(c, dict) else [(x["choice"], x) for x in c]
+
+
+def verdicts(o, path=""):
+    """All entries named verdict or verdicts, with their place in the file."""
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k.startswith("verdict") and not (isinstance(v, dict) and len(v) > 40):
+                yield path + k, v
+            else:
+                yield from verdicts(v, f"{path}{k}.")
+
+
+def build_chat():
+    """Two files for each paper: the PDF and one text file. For a reviewer in a chat with no code and no repository."""
+    dst = OUT / "chat"
+    dst.mkdir(exist_ok=True)
+    dates = rule_dates()
+    for p in "defjk":
+        P, base = p.upper(), OUT / f"paper_{p.upper()}"
+        run = subprocess.run([sys.executable, "-I", "check_numbers.py"], cwd=base, capture_output=True, text=True, check=True)
+        t = [(TEXT / "CONTEXT_HEAD.md").read_text(encoding="utf-8").replace("PAPER_X", f"Paper {P}").replace("paper_X", f"paper_{P}")]
+        t.append("# Part 1. Small data tables\n")
+        for title, head, rows in small_tables(p, base / "data"):
+            t.append(f"**{title}**\n\n{md_table(head, rows)}\n")
+        t.append("# Part 2. Main numbers from the full data\n\nThe author ran this script on the full tables"
+                 + (" (for the networks: a random sample of 100 000)" if p == "j" else "")
+                 + f". The output comes first, then the code.\n\n```\n{run.stdout.strip()}\n```\n")
+        t.append("```python\n" + (base / "check_numbers.py").read_text(encoding="utf-8").strip() + "\n```\n")
+        t.append("# Part 3. Stored verdicts of the rules\n")
+        for f in sorted((base / "data" / "json").glob("*.json")):
+            v = list(verdicts(load(f)))
+            if v:
+                t.append(f"- `{f.name}`: " + "; ".join(f"{a} = `{json.dumps(b, ensure_ascii=False)}`" for a, b in v))
+        t.append("\n# Part 4. Dates of the rule files\n")
+        t.append(md_table(["file", "commit", "date", "subject"], [x[1:] for x in dates if x[0] == P]) + "\n")
+        t.append("# Part 5. The rule files\n")
+        for n in DOCS[p]:
+            t.append(f"---\n\n**Start of the file `{n}.md`**\n\n" + (base / "rules" / f"{n}.md").read_text(encoding="utf-8")
+                     + f"\n\n**End of the file `{n}.md`**\n")
+        if (base / "data" / "PROOFS.md").exists():
+            t.append("# Part 6. The proofs, long form\n\n" + (base / "data" / "PROOFS.md").read_text(encoding="utf-8"))
+        (dst / f"paper_{P}_context.md").write_text("\n".join(t), encoding="utf-8", newline="\n")
+        shutil.copy(base / f"paper_{P}.pdf", dst / f"paper_{P}.pdf")
+        print(f"  chat/paper_{P}_context.md {(dst / f'paper_{P}_context.md').stat().st_size / 1000:.0f} kB", flush=True)
+    shutil.copy(TEXT / "PROMPT_ALL.md", dst / "PROMPT.md")
+
+
 def pack_all():
     """One zip. For paper J the full table of the networks replaces the sample."""
     top, z = "beiro_review_pack", OUT / "beiro_review_pack.zip"
@@ -293,10 +401,12 @@ def pack_all():
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as f:
         f.write(TEXT / "README_ALL.md", f"{top}/README.md")
         f.write(TEXT / "PROMPT_ALL.md", f"{top}/PROMPT.md")
-        f.write(dates, f"{top}/RULE_DATES.csv")
+        f.write(dates, f"{top}/full_data/RULE_DATES.csv")
+        for x in sorted((OUT / "chat").glob("paper_*")):
+            f.write(x, f"{top}/chat/{x.name}")
         for base in sorted(OUT.glob("paper_?")):
             for x in sorted(base.rglob("*")):
-                name = f"{top}/{x.relative_to(OUT).as_posix()}"
+                name = f"{top}/full_data/{x.relative_to(OUT).as_posix()}"
                 if x.name == "networks_sample_100000.csv":
                     f.write(full, name.replace(x.name, full.name))
                 elif x == OUT / "paper_J" / "README.md":
@@ -316,6 +426,8 @@ J_END_ALL = "The numbers in the table have five significant\ndigits."
 if __name__ == "__main__":
     if sys.argv[1:] == ["zip"]:
         zips()
+    elif sys.argv[1:] == ["chat"]:
+        build_chat()
     elif sys.argv[1:] == ["all"]:
         pack_all()
     else:
