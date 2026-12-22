@@ -4,8 +4,10 @@ A small, tested research code base. It asks one question:
 
 > Does an information-theoretic score of organisation (Φ) predict whether a structure survives, in simple stochastic worlds?
 
-The work follows a roadmap of seven steps (S0–S6). Each step has rules that were written **before** its data existed,
-then a run, then results. Post-hoc checks are labelled as such. The full history is in `docs/`.
+The work started with a roadmap of seven steps (S0–S6). It then went on to a sharper question, with proofs: when can
+a cell throw away part of a signal and lose nothing? See "After S0 to S6" below. Each step has rules that were written
+**before** its data existed, then a run, then results. Post-hoc checks are labelled as such. The full history is in
+`docs/`.
 
 ## Results in short
 
@@ -23,7 +25,47 @@ All results below use the corrected code (see "Code review" below).
 | S5 | Boundaries by conditional independence | Planted blankets are found. The static blanket breaks down as the drive grows. The dynamic one stays exact. | `docs/S5.md` |
 | S6 | Replication, heredity, selection, mutation (Gray–Scott spots) | Selection and transmission terms are measured per generation, with a neutral control. No sharp error threshold, also with twice the generations (S6d). The faster type survives better than a mean-field model predicts. The reason is not known: the type does not stay at the colony edge (S6e). | `docs/S6.md` |
 
-Overall status, and what would count as support for the theory: end of `docs/ROADMAP.md`.
+Overall status of S0 to S6, and what would count as support for the theory: end of `docs/ROADMAP.md`.
+
+## After S0 to S6: the niches and the papers (state of 2026-12-22)
+
+S0 to S6 asked whether a score predicts survival. The work after them asks a sharper question, with proofs: **when can
+a cell throw away part of a signal and lose nothing?** Theorem 4 gives a yes-or-no test for a linear pathway. Each
+letter below is a "niche", a self-contained piece of work with its own rules file in `docs/`.
+
+| Niche | Question | Main result | Docs |
+|---|---|---|---|
+| A, B, C | Dissipation parts and life. Exact semantic information in linear systems | Only the oscillation across a boundary costs life (A5). Exact information terms (B, C) | `docs/A.md`, `B.md`, `C.md` |
+| D | Negative controls for semantic information | Zero-information controls stay the same in 14 variants. The threshold of the forager stays unexplained | `docs/D.md`, `D2open.md`, `D8.md` |
+| E | Every bit counts, past the linear case | With a Gaussian signal every bit counts, also for a non-linear receptor. CheY-P passes 95 % of the bits of the kinase, a motor 42 % | `docs/E.md`, `E6.md`, `E7.md`, `E8.md` |
+| F | The map of coarse-grained life (CLD) | With the same grid the copy is exact, and the explanation of paper F passes all three tests | `docs/F.md`, `F1bias.md` |
+| G, H, I | Transfer entropy and the step, energy, semantic controls | See the docs | `docs/G.md`, `H.md`, `I.md` |
+| J | The price of a bit in chemical networks | In 99 % of the systems no causal filter removes bits without damage. The price of a bit in ATP | `docs/J.md`, `J7.md`, `J8.md`, `J13.md` |
+| K | The sieve of BioModels | **About one signal pathway in four (25.9 %, in 53 of 87 models) can carry useless bits.** The cause is almost always two paths of opposite sign | `docs/K.md`, `K1*.md`, `K2.md` to `K8.md` |
+| PE, PEz, PEm | Does the label of K survive the parameter uncertainty of measured data? | **Yes, in part.** 2816 pathways stay "calm B" in at least 95 % of the parameters that the data permit, in 3 PEtab models (PE). PEz and PEm give "no", and most of their chains do not converge | `docs/PE.md`, `PEz.md`, `PEm.md` |
+| SR, SG | Simpler rules: the step response, and the wiring diagram | The step rule is classical control theory. The wiring diagram alone decides only 1 to 6 % of the pathways | `docs/SR.md`, `SG.md` |
+| S1 to S4 (phase 7) | Does a measured cell waste bits? Retina, yeast, *E. coli*, brain | **No discovery.** Each step gives a null with a strong test. One candidate stays: Sfp1 with H₂O₂ | `docs/S1R.md`, `S1N.md`, `S2Y.md`, `S3E.md`, `S4C.md` |
+
+### The papers
+
+Five papers are compiled drafts. None is on arXiv.
+
+| Paper | Source | State |
+|---|---|---|
+| D | `paper_d/` | Draft 3, with the sweep over the open choices (D2) |
+| E | `paper_e/` | Ready, with section 5 (E6, E6b, E7, E8) |
+| F | `paper_f/` | Ready, with the test F1bias-g |
+| J | `paper_j/` | Ready, with T4, the price in ATP, J8 and J13 |
+| K | `paper_k/` | Draft 3, with all the K results. PE, PEz, PEm, SR and SG are **not** in it yet |
+
+`paper/` and `paper_bc/` are the two older papers of niches A, B and C.
+
+### What comes next
+
+- `docs/ROADMAP_NEXT.md` is the live roadmap (phases 0 to 8). Phases 2, 3, 4, 6 and 7 are finished.
+- `docs/IDEE_2026-12-22.md` holds the ideas of two searches with agents, with their probability and first step.
+- `docs/ROADMAP.md`, `ROADMAP_ABC.md`, `ROADMAP_DI.md`, `ROADMAP_J.md` and `ROADMAP_K.md` are the earlier roadmaps,
+  kept as history.
 
 ### Code review
 

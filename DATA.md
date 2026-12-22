@@ -36,6 +36,14 @@ Each line must end with `OK`.
 | `cluster/data/biomodels_curated/` | 187 MB | The 1075 BioModels files of niche K (`python cluster/fetch_biomodels.py` downloads them and checks each SHA-256 against the manifest) | `experiments/e42_k1_biomodels.py`, `e43_k1_noise_floor.py` |
 | `cluster_out_k/` | about 1 GB | The run of niche K on this PC (2026-12-10): `k1/`, `k1n/`, `k5j1/`, `k5j3/`, `posthoc_k1/`, the outputs before the fix of rule 2 in `before_rule2_fix/`, and the logs in `logs/` | `experiments/e41_*`, `e42_*`, `e43_*`, `posthoc_*` |
 | `archive/zips/cluster_bundle_20261210.zip` | 0.3 MB | The first bundle of niche K. Out of date (old data list, no K1n) | — |
+| `data_open/equilibrator/` | 1.3 GB | The local cache of eQuilibrator, for the price of a bit in ATP (K1-p) | `docs/K1p.md` |
+| `data_open/petab/` | 82 MB | The PEtab benchmark collection, 35 problems, BSD-3-Clause. The checksum of the zip is in `docs/PE.md` | `experiments/e85_pe_*.py` |
+| `cluster_out_pe/`, `cluster_out_pez/`, `cluster_out_pem/` | 13 MB, 0.5 MB, 48 MB | The runs of PE, PEz and PEm on this PC (2026-12-21, 2026-12-22) | `docs/PE.md`, `PEz.md`, `PEm.md` |
+| `data_s1/` | 15 GB | Karamanlis and Gollisch 2023, retina, G-Node DOI 10.12751/g-node.ejk8kx, CC BY-SA 4.0. The authors ask for a note if we use it in a paper | `docs/S1R.md`, `S1N.md` |
+| `data_s2/` | 112 MB | Granados et al. 2018, yeast, Edinburgh DataShare DOI 10.7488/ds/2214, CC BY 4.0 | `docs/S2Y.md` |
+| `data_s3/` | 43 MB | Keegstra et al. 2017, *E. coli*, the source data of eLife 6:e27455 | `docs/S3E.md` |
+| `data_s4/` | 40 GB | Allen OpenScope "Barcoding", DANDI 000563, CC BY 4.0, the 14 session files | `docs/S4C.md` |
+| `cluster_out_s1/`, `cluster_out_s1n/`, `cluster_out_s4/` | 14 MB, 2.3 MB, 4.0 MB | The runs of phase 7 on this PC | `docs/S1R.md`, `S1N.md`, `S4C.md` |
 | `archive/zips/paper_overleaf.zip` | — | An old Overleaf zip of `paper/` | — |
 | `archive/k1_install/` | 300 MB | The files that installed libroadrunner on this PC (`k1_data/`, `k1_wheel/`) | — |
 
@@ -54,8 +62,13 @@ in the two zips. Only the 4 files of the machines have new names (`_part1`, `_pa
 | H | `docs/H.md` | `results/e31_*` |
 | I | `docs/I.md` | `results/e32_*` |
 | J | `docs/J.md`, `docs/ROADMAP_J.md` | `results/e33_*`, `e33b_*`, `e33c_*`, `e34_*`, and `e35_*` to `e38_*` (from `cluster_out_j/`) |
-| K | `docs/K.md`, `docs/ROADMAP_K.md` | `results/e41_*`, `e42_*`, `e43_*` (from `cluster_out_k/`) |
-| Papers | `paper/`, `paper_bc/`, `paper_d/`, `paper_e/`, `paper_f/`, `paper_j/` | `paper_*/figures/`, `paper_*/main.pdf` |
+| K | `docs/K.md`, `docs/ROADMAP_K.md`, `docs/K1*.md`, `K2.md` to `K8.md` | `results/e41_*`, `e42_*`, `e43_*` (from `cluster_out_k/`) |
+| E (past the linear case) | `docs/E6.md`, `E7.md`, `E8.md` | `results/e6*`, `e39_*`, `e40_*` |
+| SR, SG | `docs/SR.md`, `docs/SG.md` | `results/e8*` (from `cluster_out/`) |
+| PE, PEz, PEm | `docs/PE.md`, `PEz.md`, `PEm.md` | `cluster_out_pe/`, `cluster_out_pez/`, `cluster_out_pem/` (not in git) |
+| S1 to S4 (phase 7) | `docs/S1R.md`, `S1N.md`, `S2Y.md`, `S3E.md`, `S4C.md` | `cluster_out_s1/`, `cluster_out_s1n/`, `cluster_out_s4/` (not in git) |
+| Ideas of the agent search | `docs/IDEE_2026-12-22.md` | no calculation, no data |
+| Papers | `paper/`, `paper_bc/`, `paper_d/`, `paper_e/`, `paper_f/`, `paper_j/`, `paper_k/` | `paper_*/figures/`, `paper_*/main.pdf` |
 
 ## The cluster run of niche J (2026-12-09)
 

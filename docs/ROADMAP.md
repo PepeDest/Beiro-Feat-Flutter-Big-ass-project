@@ -163,3 +163,9 @@ Open questions:
 ## Next programme (2026-11-20)
 The next goals are in `ROADMAP_ABC.md`: three small results for three research groups (dissipation parts and life,
 exact semantic information in linear systems, negative controls).
+
+## This file is history (note of 2026-12-22)
+This roadmap covers S0 to S6 only. The work after it is in four more roadmaps, in order:
+`ROADMAP_ABC.md` (niches A, B, C), `ROADMAP_DI.md` (D to I), `ROADMAP_J.md`, `ROADMAP_K.md`, and then
+**`ROADMAP_NEXT.md`, which is the live one** (phases 0 to 8, written 2026-12-10, phase 8 added 2026-12-22).
+The state of every niche and of the five papers is in the README, section "After S0 to S6".
