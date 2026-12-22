@@ -31,7 +31,7 @@ fasi 0 e 1 restano solo i passi che aspettano te o altre persone.
 | Passo | Fase | Stato | Da cosa dipende |
 |---|---|---|---|
 | D2 | 5 | **Fatto 2026-12-19** (`docs/D2open.md`): i controlli a informazione zero restano uguali in 14 varianti. L'integratore di Euler spiega l'efficacia del modello di Kuramoto. La soglia del forager resta non spiegata | — |
-| KP | 4 | Bozza 3 (`paper_k/`, 2026-12-16): ha tutti i risultati di K | Una lettura di un'altra persona, poi le decisioni A e D |
+| KP | 4 | **Bozza 4** (`paper_k/`, 2026-12-22): ha tutti i risultati di K, il controllo dello schema (SG) e i controlli sull'incertezza dei parametri (PE, PEz, PEm) | Una lettura di un'altra persona, poi le decisioni A e D |
 | 0.1 | 0 | La PR di `niche-k` verso `main` | Decisione A |
 | 0.7 | 0 | L'archivio Zenodo | Decisione E |
 | Email 1 e 3 | 1 | Bozze in `docs/EMAIL_BOZZE.md` | Decisione C |
@@ -51,7 +51,7 @@ licenze, passo 0.3). F vale caso per caso.
 | D | Pronto, con D8 in quattro modelli | La risposta di Rochester (email 3), oppure 3 settimane di attesa |
 | J | Pronto, con T4, il prezzo in ATP, J8 e J13 | Il controllo delle dimostrazioni (email 1) |
 | E | Pronto, con la sezione 5 (E6, E6b, E7, E8) | Il controllo dei due teoremi (email 1 o 2) |
-| KP | Bozza 3, con tutti i risultati di K | Una lettura di un'altra persona, poi le decisioni A e D |
+| KP | Bozza 4, con tutti i risultati di K, SG e PE/PEz/PEm | Una lettura di un'altra persona, poi le decisioni A e D |
 
 **Fase 8 (nuova, 2026-12-22):** le idee delle due ricerche con agenti, tutte in `docs/IDEE_2026-12-22.md`. 7 idee
 hanno il controllo di un critico (I1-I7), le altre no. Nessun passo è partito. Vedi la sezione "Fase 8".

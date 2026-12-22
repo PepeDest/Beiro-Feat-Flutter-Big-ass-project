@@ -56,7 +56,7 @@ Five papers are compiled drafts. None is on arXiv.
 | E | `paper_e/` | Ready, with section 5 (E6, E6b, E7, E8) |
 | F | `paper_f/` | Ready, with the test F1bias-g |
 | J | `paper_j/` | Ready, with T4, the price in ATP, J8 and J13 |
-| K | `paper_k/` | Draft 3, with all the K results. PE, PEz, PEm, SR and SG are **not** in it yet |
+| K | `paper_k/` | Draft 4, with all the K results, the diagram-alone check (SG) and the parameter-uncertainty checks (PE, PEz, PEm). SR is not in it |
 
 `paper/` and `paper_bc/` are the two older papers of niches A, B and C.
 
