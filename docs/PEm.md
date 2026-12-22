@@ -96,3 +96,14 @@ Two versions failed before this one:
   ESS 10). Now the adapted covariance comes from the chain alone, and the first covariance has its own kind of proposal.
 - The first Blasi chain had 3000 simulations. All classes were the same as in PE (46 of 46 "robust and clear B"
   pathways), but the ESS was 42 and 44, below 50. The rule stayed the same and the chain got 7000 simulations.
+
+## Stop and restart (2026-12-22)
+
+The run started on 2026-12-21 at 22:43 on 3 cores. The PC stopped at about 23:36. No model was finished, and nobody
+looked at a label. The run starts again from zero on 2 cores (the user asked for 2 cores), with the same seeds and the
+same rules. Three changes in the code, none in the method:
+
+- a checkpoint every 5 minutes. A chain that stops continues with the same random numbers. A test with two stops gives
+  the same chain as a run without a stop, and test (a) gives the same numbers as before;
+- the fast models run first;
+- a sleep of the PC does not count in the 3 hours of a chain.

@@ -14,7 +14,7 @@ The simulator, the nominal point, the reference condition, the prior and the lab
     python experiments/e87_pem.py --run [--workers 3]     # the 10 models
     python experiments/e87_pem.py --analyze               # PEm-1, PEm-2, PEm-3, PEm-s
 """
-import argparse, json, pathlib, sys, time, traceback
+import argparse, json, os, pathlib, pickle, sys, time, traceback
 import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -24,10 +24,11 @@ import e86_pez as Z                           # noqa: E402
 OUT = P.ROOT / "cluster_out_pem"
 RES = P.RES
 N_SIM_TEST = 20000
-# the slow models first, so that the 3 processes end at about the same time
-MODELS = ["Smith_BMCSystBiol2013", "Isensee_JCB2018", "Raimundez_PCB2020", "Alkan_SciSignal2018",
-          "Lucarelli_CellSystems2018", "Zheng_PNAS2012", "Weber_BMC2015", "Schwen_PONE2014",
-          "Fujita_SciSignal2010", "Fiedler_BMCSystBiol2016"]
+# the fast models first, so that a stop of the PC loses little work
+MODELS = ["Fiedler_BMCSystBiol2016", "Fujita_SciSignal2010", "Zheng_PNAS2012", "Weber_BMC2015", "Schwen_PONE2014",
+          "Smith_BMCSystBiol2013", "Isensee_JCB2018", "Raimundez_PCB2020", "Alkan_SciSignal2018",
+          "Lucarelli_CellSystems2018"]
+SAVE_SEC = 300                                 # a checkpoint every 5 minutes. A restart continues the same chain
 # PEm-t(b): (model, simulations). Blasi has "calm B" pathways and 8 sampled parameters, so a short chain is enough
 TEST_MODELS = [("Boehm_JProteomeRes2014", N_SIM_TEST), ("Armistead_CellDeathDis2024", N_SIM_TEST),
                ("Blasi_CellSystems2016", 7000)]
@@ -42,9 +43,10 @@ ESS_MIN, RHAT_MAX, RHAT_FRAC = 50.0, 1.2, 0.9  # the convergence rule
 
 
 # ---------------------------------------------------------------- the sampler
-def run_chain(nlp, x0, f0, lb, ub, cov0, rng, n_sim_max=N_SIM, n_iter_max=N_ITER, sec=SEC, save=None):
+def run_chain(nlp, x0, f0, lb, ub, cov0, rng, n_sim_max=N_SIM, n_iter_max=N_ITER, sec=SEC, ckpt=None):
     """nlp(x) -> (minus log posterior, extra), inf for a failed simulation. Returns a dict: the visited states, the
-    state index of each iteration, the end of the burn-in."""
+    state index of each iteration, the end of the burn-in. ckpt: a file with the full state of the chain. If it exists,
+    the chain continues from it (the same random numbers follow, so a stop does not change the result)."""
     d = len(x0)
     x, f = x0.copy(), f0[0]
     states, vals, extra = [x.copy()], [f], [f0[1]]
@@ -61,9 +63,28 @@ def run_chain(nlp, x0, f0, lb, ub, cov0, rng, n_sim_max=N_SIM, n_iter_max=N_ITER
     n_prop, n_acc = np.zeros(3, int), np.zeros(3, int)        # after the burn-in
     n_sim = n_fail = n_out = 0
     burn_iter = None
-    t0 = t_save = time.time()
+    el = 0.0
+
+    def dump():
+        tmp = ckpt.with_suffix(".tmp")
+        with open(tmp, "wb") as fh:
+            pickle.dump(dict(x=x, f=f, states=np.array(states), vals=vals, extra=extra, idx=np.array(idx, np.int32),
+                             H=H, ls=ls, n_prop=n_prop, n_acc=n_acc, n_sim=n_sim, n_fail=n_fail, n_out=n_out,
+                             burn_iter=burn_iter, el=el, rng=rng.bit_generator.state), fh)
+        os.replace(tmp, ckpt)
+
+    if ckpt is not None and ckpt.exists():
+        c = pickle.loads(ckpt.read_bytes())
+        x, f, vals, extra, H, ls = c["x"], c["f"], c["vals"], c["extra"], c["H"], c["ls"]
+        states, idx = list(c["states"]), c["idx"].tolist()
+        n_prop, n_acc, n_sim, n_fail, n_out = (c[k] for k in ("n_prop", "n_acc", "n_sim", "n_fail", "n_out"))
+        burn_iter, el = c["burn_iter"], c["el"]
+        rng.bit_generator.state = c["rng"]
+    t_last = t_save = time.time()
     while n_sim < n_sim_max and len(idx) < n_iter_max:
-        el = time.time() - t0
+        now = time.time()
+        el += min(now - t_last, 120.0)                        # a sleep of the PC does not count as chain time
+        t_last = now
         if el >= sec:
             break
         if burn_iter is None and (n_sim >= BURN * n_sim_max or len(idx) >= BURN * n_iter_max or el >= BURN * sec):
@@ -100,12 +121,14 @@ def run_chain(nlp, x0, f0, lb, ub, cov0, rng, n_sim_max=N_SIM, n_iter_max=N_ITER
                     H = basis(np.cov(W.T).reshape(d, d) + 1e-8 * np.diag(np.diag(cov0)))
         else:
             n_prop[kind] += 1; n_acc[kind] += int(moved)
-        if save is not None and time.time() - t_save > 600:
-            save(states, vals, extra, idx, burn_iter, n_sim); t_save = time.time()
+        if ckpt is not None and time.time() - t_save > SAVE_SEC:
+            dump(); t_save = time.time()
     if burn_iter is None:
         burn_iter = int(BURN * len(idx))
+    if ckpt is not None:
+        dump()
     return dict(states=np.array(states), vals=np.array(vals), extra=np.array(extra), idx=np.array(idx),
-                burn=burn_iter, n_sim=n_sim, n_fail=n_fail, n_out=n_out, sec=time.time() - t0,
+                burn=burn_iter, n_sim=n_sim, n_fail=n_fail, n_out=n_out, sec=el,
                 acc_rate=(n_acc / np.maximum(n_prop, 1)).tolist(), log_step=ls.tolist())
 
 
@@ -161,6 +184,7 @@ def run_model(name, seed, n_sim=N_SIM, sec=SEC):
     from scipy.stats import chi2
     t0 = time.time()
     out = dict(model=name, seed=seed)
+    OUT.mkdir(exist_ok=True)
     S = P.PetabSim(P.problem_yaml(name))
     x0 = S.scaled_nominal()
     th0 = S.theta_from_scaled(x0)
@@ -210,13 +234,9 @@ def run_model(name, seed, n_sim=N_SIM, sec=SEC):
             return np.inf, np.nan
         return v + 0.5 * float(np.sum(((y - x0[pos]) / sd) ** 2)), v
 
-    def partial(states, vals, extra, idx, burn, ns):
-        OUT.mkdir(exist_ok=True)
-        np.savez_compressed(OUT / f"{name}_partial.npz", states=np.array(states), vals=np.array(vals),
-                            extra=np.array(extra), idx=np.array(idx), burn=-1 if burn is None else burn, n_sim=ns)
-
     rng = np.random.default_rng([8701, seed])
-    ch = run_chain(nlp, x0[pos].copy(), (f0, f0), lb[pos], ub[pos], cov0, rng, n_sim_max=n_sim, sec=sec, save=partial)
+    ch = run_chain(nlp, x0[pos].copy(), (f0, f0), lb[pos], ub[pos], cov0, rng, n_sim_max=n_sim, sec=sec,
+                   ckpt=OUT / f"{name}_chain.pkl")
     dg = diagnostics(ch)
     out.update(dg)
     out.update(n_sim=ch["n_sim"], n_fail=ch["n_fail"], n_out=ch["n_out"], n_iter=len(ch["idx"]), burn=ch["burn"],
@@ -261,6 +281,9 @@ def run_model(name, seed, n_sim=N_SIM, sec=SEC):
 def _task(args):
     name, seed = args
     OUT.mkdir(exist_ok=True)
+    jf = OUT / f"{name}.json"
+    if jf.exists() and "sample_status" in json.loads(jf.read_text()):
+        return None                                           # finished before a restart
     try:
         o = run_model(name, seed)
     except Exception as e:
