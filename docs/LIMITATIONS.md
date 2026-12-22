@@ -1,7 +1,7 @@
 # Limitations and known weak points (read before trusting any number)
 
 **Scope (note of 2026-12-22).** This list covers S0 to S6 only. The niches after them (A to K, PE, SR, SG and phase 7)
-each carry their own limits in their own file in `docs/`, and each paper has a "Limits" paragraph. The main limit of
+have their limits in their own files in `docs/`. The papers D, E, F, J and K each have a "Limits" paragraph. The main limit of
 the later work: Theorem 4 is linear, so it tests a linear viability and a linear response around a steady state.
 
 1. **Linear-Gaussian only.** All information terms are exact, but linear OU worlds cannot hold bistable memory, limit

@@ -27,7 +27,7 @@ All results below use the corrected code (see "Code review" below).
 
 Overall status of S0 to S6, and what would count as support for the theory: end of `docs/ROADMAP.md`.
 
-## After S0 to S6: the niches and the papers (state of 2026-12-22)
+## After S0 to S6: the niches and the papers (state of 2026-12-23)
 
 S0 to S6 asked whether a score predicts survival. The work after them asks a sharper question, with proofs: **when can
 a cell throw away part of a signal and lose nothing?** Theorem 4 gives a yes-or-no test for a linear pathway. Each
@@ -38,13 +38,15 @@ letter below is a "niche", a self-contained piece of work with its own rules fil
 | A, B, C | Dissipation parts and life. Exact semantic information in linear systems | Only the oscillation across a boundary costs life (A5). Exact information terms (B, C) | `docs/A.md`, `B.md`, `C.md` |
 | D | Negative controls for semantic information | Zero-information controls stay the same in 14 variants. The threshold of the forager stays unexplained | `docs/D.md`, `D2open.md`, `D8.md` |
 | E | Every bit counts, past the linear case | With a Gaussian signal every bit counts, also for a non-linear receptor. CheY-P passes 95 % of the bits of the kinase, a motor 42 % | `docs/E.md`, `E6.md`, `E7.md`, `E8.md` |
-| F | The map of coarse-grained life (CLD) | With the same grid the copy is exact, and the explanation of paper F passes all three tests | `docs/F.md`, `F1bias.md` |
-| G, H, I | Transfer entropy and the step, energy, semantic controls | See the docs | `docs/G.md`, `H.md`, `I.md` |
-| J | The price of a bit in chemical networks | In 99 % of the systems no causal filter removes bits without damage. The price of a bit in ATP | `docs/J.md`, `J7.md`, `J8.md`, `J13.md` |
-| K | The sieve of BioModels | **About one signal pathway in four (25.9 %, in 53 of 87 models) can carry useless bits.** The cause is almost always two paths of opposite sign | `docs/K.md`, `K1*.md`, `K2.md` to `K8.md` |
-| PE, PEz, PEm | Does the label of K survive the parameter uncertainty of measured data? | **Yes, in part.** 2816 pathways stay "calm B" in at least 95 % of the parameters that the data permit, in 3 PEtab models (PE). PEz and PEm give "no", and most of their chains do not converge | `docs/PE.md`, `PEz.md`, `PEm.md` |
+| F | A map of the free choices of Causal Leverage Density (CLD) | The verdict of CLD on passive units depends on the time of the measure. With the same grid the copy is exact, and the explanation of paper F passes all three tests (F1bias) | `docs/F.md`, `F1bias.md` |
+| G | Does the transfer entropy bound of papers B and C hold after the first step? | No. It fails in 16 % of the systems of one family at τ = 64. `paper_bc/` has the correction | `docs/G.md` |
+| H | Does the heat of the agent bound its semantic information? | It holds in 2400 random systems, but a search finds a counterexample, where the gain in viability is almost zero | `docs/H.md` |
+| I | One package with the negative controls | `semcontrols/`. No reference score passes all four tests | `docs/I.md` |
+| J | How much information does a system use, and what does it pay? | The used flow U, a measure of used information with a heat price, tested in a million chemical networks | `docs/J.md`, `J7.md`, `J8.md`, `J13.md` |
+| K | The sieve of BioModels | **About one signal pathway in four (25.9 %, in 53 of 87 models) can carry useless bits.** The cause is almost always two paths of opposite sign. In 99 % of the helpful linear systems of J no causal filter removes bits without a loss (K5) | `docs/K.md`, `K1*.md`, `K2.md` to `K8.md` |
+| PE, PEz, PEm | Does the label of K survive the parameter uncertainty of measured data? | **Yes, in part.** 2816 pathways stay "calm B" in at least 95 % of the parameters that the data permit, in 3 PEtab models (PE). Half of the "calm B" labels depend on the parameters. PEz and PEm give "no": too few models have enough samples | `docs/PE.md`, `PEz.md`, `PEm.md` |
 | SR, SG | Simpler rules: the step response, and the wiring diagram | The step rule is classical control theory. The wiring diagram alone decides only 1 to 6 % of the pathways | `docs/SR.md`, `SG.md` |
-| S1 to S4 (phase 7) | Does a measured cell waste bits? Retina, yeast, *E. coli*, brain | **No discovery.** Each step gives a null with a strong test. One candidate stays: Sfp1 with H₂O₂ | `docs/S1R.md`, `S1N.md`, `S2Y.md`, `S3E.md`, `S4C.md` |
+| S1 to S4 (phase 7) | Does a measured cell waste bits? Retina, yeast, *E. coli*, brain | **No discovery.** S3 confirms paper E. S1, S1N and S4 give no new fact. S2 has one candidate (Sfp1 with H₂O₂), but its control fails | `docs/S1R.md`, `S1N.md`, `S2Y.md`, `S3E.md`, `S4C.md` |
 
 ### The papers
 
@@ -56,13 +58,13 @@ Five papers are compiled drafts. None is on arXiv.
 | E | `paper_e/` | Ready, with section 5 (E6, E6b, E7, E8) |
 | F | `paper_f/` | Ready, with the test F1bias-g |
 | J | `paper_j/` | Ready, with T4, the price in ATP, J8 and J13 |
-| K | `paper_k/` | Draft 4, with all the K results, the diagram-alone check (SG) and the parameter-uncertainty checks (PE, PEz, PEm). SR is not in it |
+| K | `paper_k/` | Draft 5, with all the K results, SR, SG and the parameter checks (PE, PEz, PEm) |
 
 `paper/` and `paper_bc/` are the two older papers of niches A, B and C.
 
 ### What comes next
 
-- `docs/ROADMAP_NEXT.md` is the live roadmap (phases 0 to 8). Phases 2, 3, 4, 6 and 7 are finished.
+- `docs/ROADMAP_NEXT.md` is the live roadmap (phases 0 to 8). Phases 2 to 7 are finished.
 - `docs/IDEE_2026-12-22.md` holds the ideas of two searches with agents, with their probability and first step.
 - `docs/ROADMAP.md`, `ROADMAP_ABC.md`, `ROADMAP_DI.md`, `ROADMAP_J.md` and `ROADMAP_K.md` are the earlier roadmaps,
   kept as history.

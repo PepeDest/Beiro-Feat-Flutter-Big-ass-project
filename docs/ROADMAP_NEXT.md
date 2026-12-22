@@ -23,7 +23,7 @@ sempre.
 
 ## Cosa manca (controllo del 2026-12-16, dopo J13)
 
-Ho controllato di nuovo ogni passo delle fasi 0-6. Le fasi 2, 3, 4 e 6 sono finite (KP è alla bozza 3). Della fase 5 resta D2. Delle
+Ho controllato di nuovo ogni passo delle fasi 0-6. Le fasi 2-7 sono finite (KP è alla bozza 5, D2 è fatto dal 2026-12-19). Delle
 fasi 0 e 1 restano solo i passi che aspettano te o altre persone.
 
 **Passi aperti:**
@@ -31,7 +31,7 @@ fasi 0 e 1 restano solo i passi che aspettano te o altre persone.
 | Passo | Fase | Stato | Da cosa dipende |
 |---|---|---|---|
 | D2 | 5 | **Fatto 2026-12-19** (`docs/D2open.md`): i controlli a informazione zero restano uguali in 14 varianti. L'integratore di Euler spiega l'efficacia del modello di Kuramoto. La soglia del forager resta non spiegata | — |
-| KP | 4 | **Bozza 4** (`paper_k/`, 2026-12-22): ha tutti i risultati di K, il controllo dello schema (SG) e i controlli sull'incertezza dei parametri (PE, PEz, PEm) | Una lettura di un'altra persona, poi le decisioni A e D |
+| KP | 4 | **Bozza 5** (`paper_k/`, 2026-12-23): ha tutti i risultati di K, la risposta a un gradino (SR), il controllo dello schema (SG) e i controlli sull'incertezza dei parametri (PE, PEz, PEm) | Una lettura di un'altra persona, poi le decisioni A e D |
 | 0.1 | 0 | La PR di `niche-k` verso `main` | Decisione A |
 | 0.7 | 0 | L'archivio Zenodo | Decisione E |
 | Email 1 e 3 | 1 | Bozze in `docs/EMAIL_BOZZE.md` | Decisione C |
@@ -51,7 +51,7 @@ licenze, passo 0.3). F vale caso per caso.
 | D | Pronto, con D8 in quattro modelli | La risposta di Rochester (email 3), oppure 3 settimane di attesa |
 | J | Pronto, con T4, il prezzo in ATP, J8 e J13 | Il controllo delle dimostrazioni (email 1) |
 | E | Pronto, con la sezione 5 (E6, E6b, E7, E8) | Il controllo dei due teoremi (email 1 o 2) |
-| KP | Bozza 4, con tutti i risultati di K, SG e PE/PEz/PEm | Una lettura di un'altra persona, poi le decisioni A e D |
+| KP | Bozza 5, con tutti i risultati di K, SR, SG e PE/PEz/PEm | Una lettura di un'altra persona, poi le decisioni A e D |
 
 **Fase 8 (nuova, 2026-12-22):** le idee delle due ricerche con agenti, tutte in `docs/IDEE_2026-12-22.md`. 7 idee
 hanno il controllo di un critico (I1-I7), le altre no. Nessun passo è partito. Vedi la sezione "Fase 8".
@@ -124,17 +124,19 @@ agenti, 19 tenute, 8 critici, 4 superstiti. Round 2: 60 agenti, 43 tenute, 10 cr
 | I3 | **I confini di Markov non diventano quasi certi** (R1-037). La dimostrazione pubblicata divide per il caso peggiore | nessuno | 40 % | Scrivere l'insieme casuale esatto del Teorema 3 e ricavare il rapporto a legame debole |
 | I4 | **I pannelli delle figure cambiano in silenzio** (R2-110) tra preprint e rivista | pmc.ncbi.nlm.nih.gov/tools/pmcaws/ | 35 % | Confrontare a occhio 30 coppie a caso, versione 1 contro rivista |
 | I5 | **I numeri impossibili di PubMed non si correggono** (R1-027) | github.com/agbarnett/intervals | 35 % | Controllare a mano 50 PMID con E-utilities. Fermarsi sotto l'80 % di precisione |
-| I6 | **L'entropia dei globuli rossi** (R1-008, R2-108). Il fit di Science 2024 può avere un gemello passivo a entropia zero | doi:10.5061/dryad.h44j0zpsw, CC0, 985 MB | 25-30 % | Calcolare i tre pesi passivi dalle tabelle pubblicate |
+| I6 | **L'entropia dei globuli rossi** (R1-008). Il fit di Science 2024 può avere un gemello passivo a entropia zero. La forma più forte della stessa idea (R2-108) è stata uccisa dal suo critico, e lo stesso attacco può valere qui | doi:10.5061/dryad.h44j0zpsw, CC0, 985 MB | 30 % | Calcolare i tre pesi passivi dalle tabelle pubblicate |
 | I7 | **BatteryLife misura le condizioni di ciclo** (R1-039), non la vita della batteria | zenodo.org/records/19688272, CC BY 4.0, 30,9 GB | 25 % | Una soglia fissa, poi la mediana per dataset e un kNN sulle condizioni |
 
 ### Le idee tenute senza un controllo del critico
 
-Nessun critico le ha attaccate. La probabilità è quella dell'agente che le ha trovate, quindi è alta per difetto. Il
+Nessun critico le ha attaccate. La probabilità è quella dell'agente che le ha trovate, quindi è
+probabilmente troppo alta: nel round 2 i critici hanno abbassato 9 stime su 10. Il
 documento `docs/IDEE_2026-12-22.md` dà per ognuna il dato, il lavoro più vicino e i punteggi.
 
 | Probabilità | Idee |
 |---|---|
-| 45 % | bird decline senza controllo sull'osservatore (R2-149), orologi dell'invecchiamento senza controllo (R2-134), il "68 % di acqua persa è falda" è contabilità di modello (R2-126), matrici di covarianza non valide in HEPData (R2-117), GH Archive perde eventi da maggio 2025 (R2-158), la perdita di carbonio del suolo può essere deriva di modello (R2-154) |
+| 50-55 % | il lento scivolamento di Cascadia: impulsi casuali imitano il "caos prevedibile" (R2-153, 55 %), l'intensificazione rapida degli uragani con dati in tempo reale (R2-128, 55 % per una rivista di settore, 15 % per un pubblico largo), la compressione dei punteggi FIDE del 2024 (R2-160, 50 %) |
+| 45 % | il declino degli uccelli senza controllo sull'osservatore (R2-149), orologi dell'invecchiamento senza controllo (R2-134), il "68 % di acqua persa è falda" è contabilità di modello (R2-126), matrici di covarianza non valide in HEPData (R2-117), GH Archive perde eventi da maggio 2025 (R2-158), la perdita di carbonio del suolo può essere deriva di modello (R2-154) |
 | 40 % | le celle perovskite "campione" stanno più in alto sopra la loro media (R2-103), i brillamenti solari (quale regione, non quando) (R2-111), le reti PM2.5 perdono più ore quando i vicini leggono alto (R2-148), il beacon NIST rompe le sue promesse di formato (R2-159) |
 | 35 % | "AI batte DFT" senza un controllo giusto (R2-101), le sorgenti di neutrini si spostano con la rielaborazione (R2-118), i punteggi PGS riusano la loro coorte (R2-133), la previsione cervello-cognizione perde pendenza tra fratelli (R2-141), internet in ritardo sul ripristino della corrente (R2-145), lo strato "acqua liquida" su Marte non è richiesto dai dati (R2-152) |
 | 30 % | le energie di adsorbimento spostano i vincitori del vulcano (R2-102), dopo una ritrattazione calano più le citazioni dirette (R2-119), i livelli di rischio dei coralli NOAA senza validazione (R2-123), un limite di Fisher sulle firme mutazionali separabili (R2-135), GIFT-Eval ha i valori nella sua stessa storia (R2-144), la legge d'impatto a radice quadrata (R1-031), il nucleo del recupero del sonno nella mosca (R1-038) |
@@ -152,7 +154,8 @@ ritardi Gaia DR4 (R2-116), tabella dei transiti (R2-113), geni di resistenza nei
 
 Nessuna di queste idee usa il Teorema 4. Sono controlli su lavori altrui, su dati aperti, e usano le stesse forze del
 progetto: risposta lineare e nuclei, metodi in frequenza, programmi semidefiniti, controlli a informazione zero,
-regole scritte prima. I1, I2, I4 e I5 non richiedono nessun download grande. I3 non richiede dati.
+regole scritte prima. I3 non richiede dati. I dati di I1 sono piccoli (419 KB). Per I2, I4 e I5 la dimensione dei download non è
+controllata, e I2 richiede un account gratuito che apri tu.
 
 **Regole, le stesse di sempre.** Ogni passo scrive le sue regole in un file `docs/*.md`, con un commit, prima dei
 calcoli. Prima di guardare i dati scriviamo quale risultato è una scoperta e quale no.

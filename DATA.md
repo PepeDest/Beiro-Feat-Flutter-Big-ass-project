@@ -37,6 +37,7 @@ Each line must end with `OK`.
 | `cluster_out_k/` | about 1 GB | The run of niche K on this PC (2026-12-10): `k1/`, `k1n/`, `k5j1/`, `k5j3/`, `posthoc_k1/`, the outputs before the fix of rule 2 in `before_rule2_fix/`, and the logs in `logs/` | `experiments/e41_*`, `e42_*`, `e43_*`, `posthoc_*` |
 | `archive/zips/cluster_bundle_20261210.zip` | 0.3 MB | The first bundle of niche K. Out of date (old data list, no K1n) | — |
 | `data_open/equilibrator/` | 1.3 GB | The local cache of eQuilibrator, for the price of a bit in ATP (K1-p) | `docs/K1p.md` |
+| `data_open/k2/`, `k4a/`, `k4b/`, `k4c/`, `k4d/`, `k7/`, `k8/` | 276 MB, 1.1 GB, 597 MB, 36 MB, 43 MB, 1.7 GB, 63 MB | The open data sets of K2, K4, K7 and K8. The source, the licence and the checksums are in the docs | `docs/K2.md`, `K4.md`, `K4c.md`, `K4d.md`, `K7.md`, `K8.md` |
 | `data_open/petab/` | 82 MB | The PEtab benchmark collection, 35 problems, BSD-3-Clause. The checksum of the zip is in `docs/PE.md` | `experiments/e85_pe_*.py` |
 | `cluster_out_pe/`, `cluster_out_pez/`, `cluster_out_pem/` | 13 MB, 0.5 MB, 48 MB | The runs of PE, PEz and PEm on this PC (2026-12-21, 2026-12-22) | `docs/PE.md`, `PEz.md`, `PEm.md` |
 | `data_s1/` | 15 GB | Karamanlis and Gollisch 2023, retina, G-Node DOI 10.12751/g-node.ejk8kx, CC BY-SA 4.0. The authors ask for a note if we use it in a paper | `docs/S1R.md`, `S1N.md` |
@@ -63,10 +64,10 @@ in the two zips. Only the 4 files of the machines have new names (`_part1`, `_pa
 | I | `docs/I.md` | `results/e32_*` |
 | J | `docs/J.md`, `docs/ROADMAP_J.md` | `results/e33_*`, `e33b_*`, `e33c_*`, `e34_*`, and `e35_*` to `e38_*` (from `cluster_out_j/`) |
 | K | `docs/K.md`, `docs/ROADMAP_K.md`, `docs/K1*.md`, `K2.md` to `K8.md` | `results/e41_*`, `e42_*`, `e43_*` (from `cluster_out_k/`) |
-| E (past the linear case) | `docs/E6.md`, `E7.md`, `E8.md` | `results/e6*`, `e39_*`, `e40_*` |
-| SR, SG | `docs/SR.md`, `docs/SG.md` | `results/e8*` (from `cluster_out/`) |
-| PE, PEz, PEm | `docs/PE.md`, `PEz.md`, `PEm.md` | `cluster_out_pe/`, `cluster_out_pez/`, `cluster_out_pem/` (not in git) |
-| S1 to S4 (phase 7) | `docs/S1R.md`, `S1N.md`, `S2Y.md`, `S3E.md`, `S4C.md` | `cluster_out_s1/`, `cluster_out_s1n/`, `cluster_out_s4/` (not in git) |
+| E (past the linear case) | `docs/E6.md`, `E7.md`, `E8.md` | `results/e39_*`, `e40*`, `e69*`, `e70*`, `e71_*`, `e72_*` |
+| SR, SG | `docs/SR.md`, `docs/SG.md` | `results/e83_*`, `e84_*` |
+| PE, PEz, PEm | `docs/PE.md`, `PEz.md`, `PEm.md` | `results/e85_*`, `e86_*`, `e87_*` (from `cluster_out_pe/`, `cluster_out_pez/`, `cluster_out_pem/`, not in git) |
+| S1 to S4 (phase 7) | `docs/S1R.md`, `S1N.md`, `S2Y.md`, `S3E.md`, `S4C.md` | `results/e77_*` to `e80_*`, `e82_*` (from `cluster_out_s1/`, `cluster_out_s1n/`, `cluster_out_s4/`, not in git) |
 | Ideas of the agent search | `docs/IDEE_2026-12-22.md` | no calculation, no data |
 | Papers | `paper/`, `paper_bc/`, `paper_d/`, `paper_e/`, `paper_f/`, `paper_j/`, `paper_k/` | `paper_*/figures/`, `paper_*/main.pdf` |
 

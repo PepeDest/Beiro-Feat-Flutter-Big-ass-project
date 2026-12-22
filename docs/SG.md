@@ -233,6 +233,12 @@ expected 20 % to 60 %. "calm B" among "incoherent" (28.0 % and 21.3 %) is a litt
 3. *K1 labels where K ≡ 0.* 3 pathways have no path even with threshold 0 (so K ≡ 0 exactly), but K1 gives them the
    label "calm B". These labels come from round-off in K1. They do not change the SG verdicts.
 
+4. *The labels with the noise floor of K1n (2026-12-23).* SG uses the first labels of K1. Script
+   `experiments/e84_sg_labels_posthoc.py`, output `results/e84_sg_labels_posthoc.json`: the same classes with the labels
+   of K1n (F = 10). The three pathways of check 3 (one in family I, two in family II) are then not "calm B". The 9
+   violations stay "calm B", which fits check 1 (with threshold 0 they are "incoherent"). "calm B" among the resolved
+   "incoherent" pathways: 28.0 % (1172 of 4185) in family I and 19.4 % (215 of 1109) in family II.
+
 **What this means.** The theorem holds in the data when the diagram is complete (post hoc check 2). But the wiring
 alone certifies few curated pathways: about 5 % of family I and 1 % to 4 % of family II. Most pathways have an
 incoherent pair, and only about one in four of those wastes bits of some calm signal. So the sign diagram is a correct

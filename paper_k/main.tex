@@ -17,10 +17,9 @@
 \newtheorem{corollary}{Corollary}
 \newtheorem{lemma}{Lemma}
 
-% DRAFT 4, 2026-12-22 (draft 3 plus the diagram-alone check of docs/SG.md and the parameter-uncertainty checks of
-% docs/PE.md, docs/PEz.md and docs/PEm.md). Every number comes
+% DRAFT 5, 2026-12-23 (draft 4 plus the step response of docs/SR.md, and corrections of the text on SG and PE). Every number comes
 % from docs/K.md, docs/K1m.md, docs/K1r.md, docs/K1x.md, docs/K1e.md, docs/K1o.md, docs/K1v.md, docs/K1p.md, docs/K2.md,
-% docs/K3.md, docs/K4.md, docs/K4c.md, docs/K4d.md, docs/K7.md, docs/K8.md, docs/SG.md, docs/PE.md, docs/PEz.md,
+% docs/K3.md, docs/K4.md, docs/K4c.md, docs/K4d.md, docs/K7.md, docs/K8.md, docs/SR.md, docs/SG.md, docs/PE.md, docs/PEz.md,
 % docs/PEm.md and their results files. Plan: docs/KP_OUTLINE.md.
 % Compiles with Tectonic (tectonic main.tex) or pdfLaTeX + BibTeX.
 
@@ -42,9 +41,9 @@ models of BioModels, about one signal pathway in four (25.9\,\%, in 53 of 87 mod
 wasted bits, and in the non-curated models the fraction is higher (37\,\%). Almost all of these pathways (99.8\,\%)
 have two paths of opposite sign, and negative feedback alone never gives a real zero. The answer depends on the
 viability: when the pathway must cancel a push of the same signal, 91\,\% of the helpful cases can carry wasted
-bits. In models that come with their own measured data, the label also survives the parameter uncertainty: in 3 of the
-6 problems of the PEtab collection that give enough samples, 2816 pathways keep the real zero in at least 95\,\% of
-the parameter sets inside the 95\,\% likelihood region. In seven open data sets of single cells and walking flies, the tests find almost no wasted bits:
+bits. The label can also depend on the parameters: in six models with measured data and enough samples, half of
+the pathways with a real zero at the best fit keep it in at least 95\,\% of the sampled parameter sets that the data permit (one
+model gives 99\,\% of these pathways). In seven open data sets of single cells and walking flies, the tests find almost no wasted bits:
 the step responses of the \emph{E.~coli} kinase, of NF-$\kappa$B and of bacterial growth keep one sign (one group of
 19 in macrophages is the exception, with a weak, slow response), and the self-generated signals of flies in a smoke
 plume have a positive, decreasing autocovariance. Most of these data tests are weak, and
@@ -178,15 +177,16 @@ pathways are calm~B. And 82\,\% of the calm~B pathways are in 14 models of metab
 substrates. So the ``exception'' is common in models, but it sits mostly in metabolic networks, not in signalling
 cascades.
 
-\textbf{The diagram alone (a check after K1, with its own rules).} Lemma~\ref{lem:motif} needs only the sign pattern of
-the Jacobian, so we asked how far the diagram alone decides the data. A path search certifies as coherent only
-5.7\,\% of the 4730 resolved pathways of family~I, and 3.9\,\% of a random sample of 5000 pathways of family~II. Among
-the incoherent pathways, 28.0\,\% and 21.3\,\% are calm~B. Nine pathways (4 in family~I, 5 in family~II) came out
-coherent and still carried the label calm~B. All nine sit in two very stiff models, and all nine become incoherent as
-soon as an edge counts for every nonzero entry of the Jacobian: the relative threshold $10^{-9}\max|J|$ had dropped an
-edge that carries a path of the other sign. With the exact zero pattern every certified pathway agrees with the grid,
-in both families. So the lemma holds in the data, but the diagram alone decides few pathways: for most of them one
-must know the rates.
+\textbf{The diagram alone (a check after K1, with its own rules).} Lemma~\ref{lem:motif} needs only the signs in the
+Jacobian, so we asked how often the diagram alone decides. This check uses the first labels of K1, with no noise
+floor, and an edge counts if it is above $10^{-9}\max|J|$. The diagram certifies only 5.7\,\% of 4730 pathways of family~I
+(86 models, one model was left out) and 3.9\,\% of a random sample of 5000 pathways of family~II. Among the pathways with
+two paths of opposite sign, 28.0\,\% and 21.3\,\% are calm~B (28.0\,\% and 19.4\,\% with the noise floor). The rule asked for no
+calm~B pathway among the certified ones, and it failed: there are 9 (4 in family~I, 5 in family~II), in two very stiff
+models. A check after the run found the reason. The threshold drops a small edge that carries a path of the other
+sign. If each nonzero entry counts as an edge, all 9 have paths of opposite sign, and no certified pathway is calm~B. But
+then the diagram certifies only 4.7\,\% and 1.1\,\%. So the lemma holds in these models, but for most pathways one must know
+the rates.
 
 \textbf{More models (checks after K1, each with its own rules).} The 974 non-curated models of BioModels that are in
 SBML give 166 models that enter. In family~I, 37.0\,\% of 8297 resolved pathways are calm~B, more than the 25.9\,\%
@@ -197,21 +197,25 @@ are calm~B (in 9 models only) and 26\,\% of family~II, as in the stable models. 
 models with events or rate rules: 75 enter, but a check of the loader failed (30 of 32 models, the limit was 95\,\%),
 so we give no verdict for them.
 
-\textbf{Does the label survive the parameter uncertainty of the data? (checks after K1, each with its own rules.)} The
-sieve uses one parameter set, the values in the BioModels file. A fit to data gives a range instead. We therefore
-repeated the test on the PEtab benchmark collection \cite{Hass19,Schmiester21}, where each problem carries its measured
-data, a best fit and a noise model. For each problem we built the linear system at the reference condition, drew the
-parameters that the data permit (a Gaussian from the Fisher information and a prior from the bounds, kept inside the
-95\,\% likelihood region), and labelled again every pathway of family~II whose output is a measured species. A pathway
-is ``robust~B'' if at least 95\,\% of the valid samples give calm~B. Of the 35 problems, 25 enter and 6 give enough
-samples. In 3 of those 6, 2816 pathways are robust~B with a clear sign change: 2 in Bachmann \emph{et al.}, 46 in Blasi
-\emph{et al.} and 2768 in Salazar-Cavazos \emph{et al.} No pathway labelled~B at the best fit is robust~A, and none
-labelled~A is robust~B; of the pathways labelled~B at the best fit, 50\,\% are robust~B. In these three models the
-wasted bits are therefore a property that the measured data support, and not only a property of one parameter file. Two
-further steps added no model. A rule that first removes the directions with an eigenvalue at zero recovers 1810
-pathways in the 9 models that the stability rule had dropped, but only 2 of them get enough samples, and neither has a
-calm~B pathway. A Markov chain for the 10 models with too few samples converges in 2 only, and the one model that
-counts has no calm~B pathway. The limit of this line is now the sampling, not the stability rule.
+\textbf{The uncertainty of the parameters (checks after K1, each with its own rules).} The sieve uses one parameter set for
+each model. A fit to data gives a range. So we repeated the test on the PEtab benchmark collection
+\cite{Hass19,Schmiester21}, where each problem has its measured data, a best fit and a noise model. We left out 10 of the
+35 problems (one is too large, nine describe epidemics or cell populations). For each other problem we linearized the
+model at one reference condition. We drew parameter sets from a Gaussian (the Fisher information and a prior from the
+bounds) and kept the sets inside the 95\,\% likelihood region. The pathways are those of family~II with a measured species as the
+output, and the labels have no noise floor. A pathway is ``robust~B'' if it is calm~B in at least 95\,\% of the valid samples. Only 6 of the
+25 problems count: the others have no stable steady state in the sense of the sieve, too few samples, or a failed check of the
+simulator. In 3 of the 6, 2816 pathways are robust~B with a clear sign change: 2 in \texttt{Bachmann\_MSB2011}, 46 in
+\texttt{Blasi\_CellSystems2016} and 2768 in \texttt{SalazarCavazos\_MBoC2020}. So for these pathways the data support the
+real zero, not only one parameter file. But the label often depends on the parameters: of the 10\,208 pathways that are
+calm~B at the best fit, 50\,\% are robust~B and the rest change label inside the range. One model gives 99\,\% of
+these pathways. In the other models, 84 of 88 are robust~B. No pathway goes from calm~B at the best fit to robust~A, or
+the reverse.
+
+Two more steps tried to add models, and both gave the verdict ``no''. The first removes the directions with an
+eigenvalue at zero, in the 9 problems that fail the stability rule. Only 2 of them then pass the
+simulator check with enough samples, and they have no calm~B pathway. The second uses a Markov chain in the 10 problems with too few samples. Two chains converge, and
+one of the two counts (the other has no usable reference simulation). It has no calm~B pathway.
 
 \textbf{A second viability.} The covariance asks the output to follow the signal. A second viability asks it to cancel
 a push of the same signal, $V = -\mathrm{Var}(y)$, with the signal entering at two boundary species (57 models,
@@ -311,6 +315,9 @@ SDP agreement (swimmers, \emph{P.~putida}) & Did not agree & A memory window of 
 Loader check (models with rate rules) & 30 of 32 models, limit 95\,\% & The check itself: a long step, and rates at rounding level \\
 Linear fits (ERK, Msn2) & Held-out $R^2$ & The data are not linear enough \\
 Smoke tests (NF-$\kappa$B, growth) & By one cell, and by 0.07 points & Noise of single cells \\
+Path expansion (diagram check) & Relative error 1, limit $10^{-9}$ & 150 of 1000 random networks have no path, so both sides are zero up to rounding \\
+No calm~B among certified pathways (diagram check) & 4 violations in family~I, 5 in family~II & The edge threshold drops small edges in two stiff models \\
+Simulator check (PEtab) & 1 of 25 problems & One condition differs from the reference file. The reason is not known. The problem was left out \\
 Kinase control (K2) & Not a control & A wrong stimulus value in two files \\
 \bottomrule
 \end{tabularx}
@@ -327,11 +334,10 @@ models of metabolism. In data, we found almost no exception. Of the group means 
 19 in macrophages, at the lowest dose of one ligand) changes sign, and a few single cells do. The self-generated
 signals of walking flies are calm.
 
-The label is not an artefact of one parameter file. Where a model comes with its own measured data, we drew the
-parameter sets that the data permit and labelled the pathways again. In 3 of the 6 PEtab problems that give enough
-samples, 2816 pathways keep the real zero in at least 95\,\% of those parameter sets, and no label flips from B to a
-robust A or back. The weak point of that test is the sampling, not the stability rule: most problems of the collection
-give too few samples, and one model gives almost all of the robust pathways.
+The label is not always a property of one parameter file. In three PEtab models, 2816 pathways keep the real zero in at
+least 95\,\% of the sampled parameter sets that the data permit. But about half of the calm~B labels in that test change inside
+the permitted range, one model gives almost all of the pathways, and only 6 of 25 problems count. So a single
+label of the sieve, at one parameter set, needs a check of this kind.
 
 The answer also depends on the viability. With the covariance, three pathways in four use every bit of every calm
 signal. With a viability that asks the output to cancel a push, nine in ten can carry wasted bits. So ``every bit
@@ -348,11 +354,17 @@ the kernel at all rates. Then Corollary~\ref{cor:calm} gives a yes-or-no answer 
 \textbf{Limits.} Theorem~\ref{thm:4} is linear: a linear viability and a linear response around a steady state. The
 viability of the sieve is the covariance of the output with the signal, as in the companion paper. The second
 viability shows that another choice can give another answer. A model is a model, not a cell, and the non-curated
-models are not independent systems (four of them are versions of one model). In very stiff models a few labels come
-from round-off: three pathways of family~I have $\hat K \equiv 0$ under the exact zero pattern of the Jacobian and
-still carry the label calm~B. The test on the measured data covers 6 of the 25 PEtab problems that enter, its samples
-come from a Gaussian with a filter rather than from the whole likelihood region, and it reads one experimental
-condition.
+models are not independent systems (four of them are versions of one model). The test of the
+parameters uses one condition for each model, and its samples come from a Gaussian with a filter, so they do not cover the
+whole likelihood region.
+
+\textbf{Reading a published step response.} Many papers show the step response $S(t)$ of a pathway, and
+$\hat K(\lambda) = \lambda\int_0^\infty e^{-\lambda t} S(t)\,dt$. So if $S$ never changes sign, $\hat K$ has no real zero, and
+the pathway uses every bit of every calm signal. If the first response and the final value have opposite signs,
+$\hat K$ has a real zero. This link between undershoot and real zeros is classical control theory
+\cite{Vidyasagar86,HoaggBernstein07}. Only its reading as information is ours. Two cases need more care. A curve that crosses
+zero and comes back does not decide: of 547 random kernels of this kind, 299 (55\,\%) have no real zero. And a measured
+curve has noise at its two ends, and a finite length, so an apparent change of sign can be false.
 
 \section*{Data and code}
 
