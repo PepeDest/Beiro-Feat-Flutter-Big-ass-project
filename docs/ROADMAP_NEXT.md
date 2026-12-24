@@ -56,6 +56,10 @@ licenze, passo 0.3). F vale caso per caso.
 **Fase 8 (nuova, 2026-12-22):** le idee delle due ricerche con agenti, tutte in `docs/IDEE_2026-12-22.md`. 7 idee
 hanno il controllo di un critico (I1-I7), le altre no. Nessun passo è partito. Vedi la sezione "Fase 8".
 
+**Fase 9 (nuova, 2026-12-24):** il terzo giro di agenti, con un brief che chiede un fatto nuovo misurato, non un
+errore altrui. 59 proposte in `docs/IDEE_2026-12-24.md`, i rapporti in `docs/idee3/`. 15 critici: 10 idee morte, 5
+vive in forma più stretta. Nessun passo è partito. Vedi la sezione "Fase 9".
+
 **Idee fuori dalla roadmap (nessun passo, solo se vuoi):** la sezione "Archivi" cita dati che nessun passo usa.
 Per esempio PEtab (35 modelli con parametri stimati e la loro incertezza: quanto cambia "calm B" dentro
 l'incertezza), SABIO-RK e BRENDA (costanti vere per le reti del paper J), e il calore misurato di cellule intere
@@ -159,6 +163,44 @@ controllata, e I2 richiede un account gratuito che apri tu.
 
 **Regole, le stesse di sempre.** Ogni passo scrive le sue regole in un file `docs/*.md`, con un commit, prima dei
 calcoli. Prima di guardare i dati scriviamo quale risultato è una scoperta e quale no.
+
+## Fase 9. Idee da fuori del progetto, terzo giro (nuova, 2026-12-24)
+
+**Perché.** Le fasi 8 e 9 vengono dalle ricerche con molti agenti. Il terzo giro ha chiesto una cosa diversa: non
+un errore altrui da correggere, ma un fatto nuovo che i dati aperti possono misurare per la prima volta. Il documento
+con tutte le 59 proposte, i punteggi e i primi passi è `docs/IDEE_2026-12-24.md`. I rapporti degli agenti sono in
+`docs/idee3/`. Nessun passo è partito.
+
+**Come è andata.** 60 agenti, 59 rapporti, 1 solo FIRE. Poi 15 critici hanno attaccato le idee migliori: 10 sono
+morte, 5 restano in forma più stretta. Il giro 1 aveva 41 FIRE su 60, quindi con questo brief gli agenti si
+uccidono molto meno da soli. Il lavoro dei critici conta di più.
+
+### Le cinque idee che hanno superato un critico
+
+| # | Passo | Dati aperti | Probabilità (critico) | Primo passo (2 giorni) |
+|---|---|---|---|---|
+| N1 | **Quali prove di Lean si rompono a un aggiornamento** (259). Lo stile della prova cambia la probabilità di doverla riparare | github.com/leanprover-community/mathlib4 | **35 %** | Leggere 8 commit di aggiornamento e 60 eventi a mano. Fermarsi sotto 500 eventi o sotto il 70 % di vere riparazioni |
+| N2 | **Chi legge una pagina di Wikipedia la ripara** (242). Il rischio di annullamento cresce con le visite umane, non con i bot | dumps.wikimedia.org | **30 %** | 5000 modifiche annullate del 2019, viste giornaliere, modello dentro la stessa pagina. Fermarsi se l'intervallo contiene 0 |
+| N3 | **La pausa del cuore dopo una fibrillazione** (227) cresce con la durata della fibrillazione | physionet.org/content/icentia11k-continuous-ecg | **25 %** | Cercare le terminazioni spontanee in 50 pazienti. L'effetto noto è di circa 16 ms, quindi serve un margine più stretto |
+| N4 | **Quanto il caldo accelera il canto** (234) di grilli e rane, dalle registrazioni dei cittadini | github.com/visipedia/inat_sounds | **25 %** | Solo la forma stretta: ritrovare le pendenze note da laboratorio per 3 specie notturne |
+| N5 | **Un fulmine ne provoca un altro a distanza?** (211) Oppure dare il limite superiore | registry.opendata.aws/noaa-goes | **12 %** | Contare le coppie a 100-500 km contro un conteggio casuale che conserva il tasso |
+
+### Le dieci idee uccise dai critici
+
+Satelliti GNSS (212), scosse di laboratorio sul campo magnetico (218), impulsi dei fiumi (220), stati delle proteine
+(221), mappe cryo-EM (222), etichette dei farmaci (237), pacchetti Rust (241), scacchi online (244), orario di arXiv
+(249), vento solare (204). Il motivo di ognuna è in `docs/IDEE_2026-12-24.md`.
+
+### Le altre 44 idee
+
+Nessun critico le ha guardate, quindi la loro probabilità è quella dell'agente che le ha proposte. I critici hanno
+abbassato tutte e 15 le stime che hanno controllato, quindi quei numeri sono troppo alti. La tabella completa, con
+il dato aperto di ognuna, è nel documento.
+
+### Un limite che vale per tutte
+
+Nessun agente può dimostrare che un'idea è nuova. Ognuno ha fatto al massimo 3 ricerche in rete. Il primo passo
+vero di ogni idea è una ricerca completa in letteratura. Nessun agente ha controllato le licenze.
 
 ## Le decisioni che servono da te
 
