@@ -57,7 +57,7 @@ licenze, passo 0.3). F vale caso per caso.
 hanno il controllo di un critico (I1-I7), le altre no. Nessun passo è partito. Vedi la sezione "Fase 8".
 
 **Fase 9 (nuova, 2026-12-24):** il terzo giro di agenti, con un brief che chiede un fatto nuovo misurato, non un
-errore altrui. 59 proposte in `docs/IDEE_2026-12-24.md`, i rapporti in `docs/idee3/`. 15 critici: 10 idee morte, 5
+errore altrui. 60 proposte in `docs/IDEE_2026-12-24.md`, i rapporti in `docs/idee3/`. 15 critici: 10 idee morte, 5
 vive in forma più stretta. Nessun passo è partito. Vedi la sezione "Fase 9".
 
 **Idee fuori dalla roadmap (nessun passo, solo se vuoi):** la sezione "Archivi" cita dati che nessun passo usa.
@@ -168,10 +168,10 @@ calcoli. Prima di guardare i dati scriviamo quale risultato è una scoperta e qu
 
 **Perché.** Le fasi 8 e 9 vengono dalle ricerche con molti agenti. Il terzo giro ha chiesto una cosa diversa: non
 un errore altrui da correggere, ma un fatto nuovo che i dati aperti possono misurare per la prima volta. Il documento
-con tutte le 59 proposte, i punteggi e i primi passi è `docs/IDEE_2026-12-24.md`. I rapporti degli agenti sono in
+con tutte le 60 proposte, i punteggi e i primi passi è `docs/IDEE_2026-12-24.md`. I rapporti degli agenti sono in
 `docs/idee3/`. Nessun passo è partito.
 
-**Come è andata.** 60 agenti, 59 rapporti, 1 solo FIRE. Poi 15 critici hanno attaccato le idee migliori: 10 sono
+**Come è andata.** 60 agenti, 60 rapporti, 1 solo FIRE. Poi 15 critici hanno attaccato le idee migliori: 10 sono
 morte, 5 restano in forma più stretta. Il giro 1 aveva 41 FIRE su 60, quindi con questo brief gli agenti si
 uccidono molto meno da soli. Il lavoro dei critici conta di più.
 
