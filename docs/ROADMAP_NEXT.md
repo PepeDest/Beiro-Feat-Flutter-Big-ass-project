@@ -60,6 +60,10 @@ hanno il controllo di un critico (I1-I7), le altre no. Nessun passo è partito. 
 errore altrui. 60 proposte in `docs/IDEE_2026-12-24.md`, i rapporti in `docs/idee3/`. 15 critici: 10 idee morte, 5
 vive in forma più stretta. Nessun passo è partito. Vedi la sezione "Fase 9".
 
+**Fase 10 (nuova, 2026-12-26):** il quarto giro, 200 agenti che partono dalla NOSTRA base (Teorema 4, paper, dati,
+codice). 21 idee tenute, 179 licenziate, 9 critici, 4 idee vive. Prende il posto della fase 9, che l'utente ha
+scartato perché non c'entra con il progetto. Nessun passo è partito. Vedi la sezione "Fase 10".
+
 **Idee fuori dalla roadmap (nessun passo, solo se vuoi):** la sezione "Archivi" cita dati che nessun passo usa.
 Per esempio PEtab (35 modelli con parametri stimati e la loro incertezza: quanto cambia "calm B" dentro
 l'incertezza), SABIO-RK e BRENDA (costanti vere per le reti del paper J), e il calore misurato di cellule intere
@@ -164,7 +168,9 @@ controllata, e I2 richiede un account gratuito che apri tu.
 **Regole, le stesse di sempre.** Ogni passo scrive le sue regole in un file `docs/*.md`, con un commit, prima dei
 calcoli. Prima di guardare i dati scriviamo quale risultato è una scoperta e quale no.
 
-## Fase 9. Idee da fuori del progetto, terzo giro (nuova, 2026-12-24)
+## Fase 9. Idee da fuori del progetto, terzo giro (2026-12-24, scartata)
+
+**Scartata dall'utente il 2026-12-26:** queste idee non c'entrano con il progetto. Il testo resta solo come archivio.
 
 **Perché.** Le fasi 8 e 9 vengono dalle ricerche con molti agenti. Il terzo giro ha chiesto una cosa diversa: non
 un errore altrui da correggere, ma un fatto nuovo che i dati aperti possono misurare per la prima volta. Il documento
@@ -201,6 +207,36 @@ il dato aperto di ognuna, è nel documento.
 
 Nessun agente può dimostrare che un'idea è nuova. Ognuno ha fatto al massimo 3 ricerche in rete. Il primo passo
 vero di ogni idea è una ricerca completa in letteratura. Nessun agente ha controllato le licenze.
+
+## Fase 10. Idee che nascono dalla nostra base (nuova, 2026-12-26)
+
+**Perché.** La fase 9 cercava fuori dal progetto. L'utente l'ha scartata: vuole passi coerenti con il lavoro già
+fatto. Nel quarto giro ogni agente è partito dalla nostra base. Se l'idea stava in piedi anche senza il nostro
+teorema, i nostri dati o il nostro codice, l'agente la licenziava. Tutte le 200 proposte sono in
+`docs/IDEE_2026-12-26.md`. I rapporti sono in `docs/idee4/`.
+
+| # | Passo | Cosa possiamo scoprire | Probabilità | Primo passo e regola di stop |
+|---|---|---|---|---|
+| B1 | **Correggere i nostri paper** (vedi sotto) | Niente di nuovo, ma un revisore può trovare questi errori prima di noi | non serve | Un problema alla volta, con una nota datata. I verdetti scritti prima non cambiano |
+| B2 | **Il Teorema 4 per ogni canale** (313 e 309) | Con un segnale gaussiano, nessun canale causale fa meglio di un filtro lineare, nemmeno uno non lineare. Una regola simile vale per una via che cambia nel tempo. Toglie un limite che il paper E dichiara | **35 %** (critico) | Scrivere le due dimostrazioni con tutte le ipotesi e cercare il risultato nei testi classici. Stop se esiste già: allora basta una citazione |
+| B3 | **I segnali lisci** (361) | Un segnale liscio non è mai "calmo". Quante delle 4778 vie di K1 cambiano etichetta? | **35 %** (critico) | Dimostrare la regola con due condizioni, scrivere le regole, poi contare. Stop sotto il 5 % di vie cambiate o con un guadagno mediano sotto l'1 % |
+| B4 | **Una cellula vera vicino alla linea** (396) | *V. alginolyticus* spreca bit? La sua risposta misurata esiste (Xie et al. 2015) | **15 %** (agente, nessun critico) | Leggere la curva nell'articolo. Stop se ha meno di un punto ogni 0,05 s, o se l'intervallo della differenza contiene 0 |
+| B5 | **Perché il metabolismo è "calm B"** (323 e 336) | Quanto contano i cofattori (ATP, NAD) e quanto la saturazione degli enzimi, in 13-14 modelli | **15 %** (critico) | Tenere fermo un metabolita alla volta. Stop se i cofattori tolgono meno del 30 % dei "calm B" |
+| B6 | **Quattro note brevi** | Due note per K (un limite ai bit utili, il test del ritardo), una per E (lo scarto del 2,5 %), una per J (cosa misura il learning rate) | troppo semplici da sole | Mezza pagina per nota |
+
+**Ordine proposto:** B1, B2, B3, B6, B4, B5.
+
+### B1. I problemi trovati nei nostri paper
+
+| Paper | Problema | Stato del controllo |
+|---|---|---|
+| K e `docs/K3.md` | L'etichetta di *V. alginolyticus* dipende da τ₁. Con 0,05 s "usa ogni bit", con 0,22 s "spreca" | confermato |
+| `docs/K3.md` | "Nessun nucleo è pubblicato" è falso: Xie, Lu e Wu, Biophys. J. 2015 | confermato dall'abstract |
+| J (J4) | I 20 000 agenti finali hanno tutti k_T al limite numerico del codice, e il paper non lo dice | confermato |
+| J (J4) | La relazione negativa tra U_C e la fitness in ambienti nuovi viene dal calore. Senza il calore il segno si inverte | solo il critico, su 5000 linee. Da rifare su tutte, con le regole prima |
+| K (PE) | 2768 vie "robuste" vengono da un modello con solo 6 parametri stimati | confermati i 6 parametri |
+| D | Lo scarto dell'11 % nella soglia è forse un effetto del fit | da controllare |
+| D | I bit misurati con il rumore uniforme sono solo un limite superiore ai bit necessari | da controllare |
 
 ## Le decisioni che servono da te
 
