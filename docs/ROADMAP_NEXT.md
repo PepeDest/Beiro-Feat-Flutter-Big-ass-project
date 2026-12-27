@@ -64,6 +64,10 @@ vive in forma più stretta. Nessun passo è partito. Vedi la sezione "Fase 9".
 codice). 21 idee tenute, 179 licenziate, 9 critici, 4 idee vive. Prende il posto della fase 9, che l'utente ha
 scartato perché non c'entra con il progetto. Nessun passo è partito. Vedi la sezione "Fase 10".
 
+**Fase 11 (nuova, 2026-12-27):** il quinto giro, altri 200 agenti dalla nostra base. 8 idee tenute, 192 licenziate, 5
+critici, 3 passi nuovi. Cambia anche i passi B1, B2 e B3. L'ordine di lavoro da seguire è quello della fase 11.
+Nessun passo è partito. Vedi la sezione "Fase 11".
+
 **Idee fuori dalla roadmap (nessun passo, solo se vuoi):** la sezione "Archivi" cita dati che nessun passo usa.
 Per esempio PEtab (35 modelli con parametri stimati e la loro incertezza: quanto cambia "calm B" dentro
 l'incertezza), SABIO-RK e BRENDA (costanti vere per le reti del paper J), e il calore misurato di cellule intere
@@ -224,7 +228,7 @@ teorema, i nostri dati o il nostro codice, l'agente la licenziava. Tutte le 200 
 | B5 | **Perché il metabolismo è "calm B"** (323 e 336) | Quanto contano i cofattori (ATP, NAD) e quanto la saturazione degli enzimi, in 13-14 modelli | **15 %** (critico) | Tenere fermo un metabolita alla volta. Stop se i cofattori tolgono meno del 30 % dei "calm B" |
 | B6 | **Quattro note brevi** | Due note per K (un limite ai bit utili, il test del ritardo), una per E (lo scarto del 2,5 %), una per J (cosa misura il learning rate) | troppo semplici da sole | Mezza pagina per nota |
 
-**Ordine proposto:** B1, B2, B3, B6, B4, B5.
+**Ordine proposto:** B1, B2, B3, B6, B4, B5. (Dal 2026-12-27 vale l'ordine della fase 11.)
 
 ### I dettagli dei passi B2-B6 (aggiunti il 2026-12-27)
 
@@ -271,6 +275,41 @@ modelli un metabolita normale toglie più "calm B" del miglior cofattore. Poi la
 | K (PE) | 2768 vie "robuste" vengono da un modello con solo 6 parametri stimati | confermati i 6 parametri |
 | D | Lo scarto dell'11 % nella soglia è forse un effetto del fit | da controllare |
 | D | I bit misurati con il rumore uniforme sono solo un limite superiore ai bit necessari | da controllare |
+
+## Fase 11. Oltre la teoria lineare (nuova, 2026-12-27)
+
+**Perché.** L'utente ha chiesto un altro giro uguale al quarto. Questa volta ogni agente ha ricevuto anche i motivi per cui le
+vecchie idee sono morte. Tutte le 200 proposte sono in `docs/IDEE_2026-12-27.md`, i rapporti in `docs/idee5/`.
+
+| # | Passo | Cosa possiamo dire di nuovo | Probabilità | Primo passo e regola di stop |
+|---|---|---|---|---|
+| C1 | **Le vie che mantengono l'ordine** (531 e 533) | Se il segnale e la via cambiano sempre nello stesso verso, nessuna ricodifica causale del segnale fa meglio della copia. Vale per vie non lineari e per segnali di ogni ampiezza. Per un segnale acceso/spento basta una regola: "tenuto acceso" non dà mai meno risposta di "tenuto spento" | **40 %** (critico) | Scrivere il teorema per il paper K, con il limite al tempo continuo. Stop se esiste già per canali causali: allora basta una citazione |
+| C2 | **La scala dei segnali** (571 e 572, contiene B3) | Una sola funzione, K(√x), dice quali segnali una via usa del tutto. Una via con risposta sempre positiva non spreca bit di nessun segnale liscio comune, anche se è lunga | **30 %** (critico) | Scrivere le tre regole con le dimostrazioni. Poi il conteggio di B3, con le regole scritte prima |
+| C3 | **Il filtro causale migliore con legge fissa** (514) | Il nostro teorema dice quando il filtro di un articolo del 2023 è ottimo, e quando un passa-tutto lo batte. Riguarda i segnali, non gli esseri viventi | **25 %** (critico) | Controllo con il SDP di `experiments/e47` in 3 casi. Stop se la differenza supera l'1 % |
+| C4 | **Rifare J4 con agenti che usano davvero il sensore** | Oggi gli agenti evoluti sono quasi ciechi. Con un limite vero alla rigidità, l'informazione aiuta o no in ambienti nuovi? | non stimata: ripara il paper J | Scrivere le regole. Poi una prova con 100 linee. Stop se l'informazione dà ancora meno del 10 % del guadagno |
+| C5 | **Tre note brevi** | 655 per J (un esempio molto migliore), 546 e 550 per K | 8-10 % | Mezza pagina per nota |
+
+**Ordine proposto per le fasi 10 e 11 insieme:** B1, C1, C2 con B3, C4, B2, C3, B6 con C5, B4, B5.
+
+C1 e C2 insieme danno al paper K una sezione nuova: "quando ogni bit conta, oltre il caso lineare e calmo".
+
+### Cosa cambia nella fase 10
+
+- **B2 vale meno.** Freirich, Michaeli e Meir (arXiv 2306.02400) dimostrano già l'enunciato A per i segnali gaussiani con un
+  numero finito di stati, in tempo discreto. Va citato. Restano nostri il tempo continuo, i segnali non gaussiani con
+  predizione lineare e il controesempio. La stima per A scende dal 35 % al 15 %. L'enunciato B non cambia.
+- **B3 entra in C2.** La regola a due stadi è un caso particolare.
+- **B1 si allunga** con i problemi qui sotto.
+
+### I nuovi problemi trovati (si aggiungono a B1)
+
+| Dove | Problema | Stato del controllo |
+|---|---|---|
+| Paper J (J4) | **Gli agenti evoluti sono quasi ciechi.** L'informazione dà lo 0,007 % (mediana) del calo di ln Var(T), e mai più dello 0,53 %. Il resto è rigidità, che non costa quasi niente. Quindi J4 non dice come si comporta un agente informato | confermato su 1000 linee, e da due critici |
+| `semcontrols` | Un punteggio sempre uguale supera il controllo `rocks_order` | confermato nel codice |
+| `docs/A.md` (A5) | La frase "costa vita solo l'oscillazione tagliata dal bordo" vale solo se il rumore dentro la struttura è uguale in ogni direzione | solo il critico, con un controesempio |
+| `docs/S3.md`, `README.md` | "3,5 volte" è il confronto con un sensore mescolato. Senza sensore il fattore è 2,1 | confermato nel testo |
+| `docs/S6.md` | "Lo spazio protegge il tipo veloce" è troppo forte: il modello di confronto non è equo | solo il critico |
 
 ## Le decisioni che servono da te
 
