@@ -226,6 +226,40 @@ teorema, i nostri dati o il nostro codice, l'agente la licenziava. Tutte le 200 
 
 **Ordine proposto:** B1, B2, B3, B6, B4, B5.
 
+### I dettagli dei passi B2-B6 (aggiunti il 2026-12-27)
+
+**B2. Il Teorema 4 per ogni canale.** Due enunciati, con le dimostrazioni rifatte a mano:
+- *A.* Se il miglior predittore del segnale è lineare (vale per ogni segnale gaussiano), nessun canale causale supera un
+  filtro lineare con |H| <= 1. Serve un segnale senza parte deterministica. Il canale deve dare in uscita la stessa legge
+  del segnale. Prova numerica: 8 canali non lineari, nessuna violazione.
+- *B.* In tempo discreto, con un orizzonte finito e una via che cambia nel tempo: ogni bit conta se e solo se la matrice
+  simmetrica M è semidefinita positiva e la sua diagonale è positiva. Prova numerica: 124 matrici, nessuna violazione.
+- Senza la predizione lineare, l'enunciato A è falso: due segnali acceso/spento danno un guadagno del 42 %.
+- Rapporti: `docs/idee4/critics/C2.md` e `C6.md`. Posto: una sezione breve in E o K.
+
+**B3. I segnali lisci.** Il segnale passa due stadi con velocità a < g. Ogni bit conta se e solo se valgono due condizioni:
+K(g) <= K(a), e K(g)/g² <= K(a)/a². K non è zero in entrambi i punti. L'agente aveva scritto solo la prima. Prima
+di contare, fissare a e g dai tempi di ogni modello e controllare la regola con il SDP di `experiments/e47` in 4 casi.
+Il caso con più di due stadi non ha una dimostrazione. Rapporto: `docs/idee4/critics/C4.md`.
+
+**B4. *V. alginolyticus*.** I bit sono sprecati se e solo se il ritardo medio della risposta supera il limite
+t(1+4D_r t)/(1+2D_r t), con t = durata media di una corsa e D_r = diffusione rotazionale. Con τ₁ = 0,05 s il ritardo è
+0,303 s, con 0,22 s è 0,380 s. Il limite è 0,332 s. Serve la curva misurata di Xie et al. (doi
+10.1016/j.bpj.2014.11.3479). Finora ho letto solo l'abstract.
+
+**B5. Il metabolismo.** Prima la forma più semplice (323): tenere fermo un metabolita alla volta, poi i cofattori
+insieme, in 13 modelli. Aggiungere il fosfato alla lista di Teusink prima del calcolo. Stop anche se in più di 3
+modelli un metabolita normale toglie più "calm B" del miglior cofattore. Poi la saturazione (336). Rapporto: `docs/idee4/critics/C7.md`.
+
+**B6. Le quattro note.**
+
+| Paper | Nota | Idee |
+|---|---|---|
+| K | La parte utile dei bit è al massimo (V1/M)², per ogni rumore del sensore | 304, 307, 308, 378 |
+| K | Con un solo cambio di segno, positivo sul lato lento: i bit sono sprecati se e solo se un piccolo ritardo alza V | 316 |
+| E | exp(-D)(1-δ)² <= e_C(δ) <= (1-δ)², con D = 0,043 per *E. coli*. Spiega lo scarto del 2,5 % | 380, 381 |
+| J | Un filtro passa-tutto può portare a zero il learning rate senza perdere bit | 387 |
+
 ### B1. I problemi trovati nei nostri paper
 
 | Paper | Problema | Stato del controllo |
