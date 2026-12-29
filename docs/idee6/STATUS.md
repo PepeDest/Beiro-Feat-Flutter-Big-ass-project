@@ -12,3 +12,4 @@
   715: is the exclusion of chemotaxis in `docs/idee5/critics/D2.md` wrong?
 - 2026-12-29, 23:00 UTC: the user said to go on although the plan limit can end. Started now: scouts 741-780 and critics E1 to
   E4. Scouts 781-800 start when places are free. If the limit stops agents, start only the numbers with no report file.
+- 2026-12-29: scouts 761-780 done, 0 KEEP. Scouts 781-800 started.
