@@ -10,3 +10,5 @@
 - **Critics to start after the reset:** E1 = 722, 701, 710 (one theorem, and the overlap). E2 = 706, 707, 704, 720 (memory and noise).
   E3 = 717, 718, 711, 703. E4 = 719: does Pavan, Segal and Toikka 2014, or Renault, Solan and Vieille, already hold C1? Also
   715: is the exclusion of chemotaxis in `docs/idee5/critics/D2.md` wrong?
+- 2026-12-29, 23:00 UTC: the user said to go on although the plan limit can end. Started now: scouts 741-780 and critics E1 to
+  E4. Scouts 781-800 start when places are free. If the limit stops agents, start only the numbers with no report file.
