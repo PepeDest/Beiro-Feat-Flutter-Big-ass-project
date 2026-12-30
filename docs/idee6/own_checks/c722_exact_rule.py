@@ -1,4 +1,5 @@
 # Check of scout 722: copy optimal for sum_t Cov(s_t,F_t(y_1..t)) iff D(h)=sum_{t>=k} rho^(t-k)[F_t(h,1..1)-F_t(h,0..0)]>=0 for every past h.
+# Use: python c722_exact_rule.py docs/idee5/own_checks/c531_linear_program.py SEED   (the first file holds build(P,T))
 import sys,time,itertools,numpy as np
 from scipy.optimize import linprog
 src=open(sys.argv[1]).read().split("rng=np.random")[0]; exec(src)      # build(P,T): exact causal law-keeping couplings

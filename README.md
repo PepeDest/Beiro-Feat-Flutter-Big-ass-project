@@ -64,9 +64,10 @@ Five papers are compiled drafts. None is on arXiv.
 
 ### What comes next
 
-- `docs/ROADMAP_NEXT.md` is the live roadmap (phases 0 to 11). Phases 2 to 7 are finished. Phase 9 is dropped.
-- `docs/IDEE_2026-12-22.md`, `docs/IDEE_2026-12-24.md`, `docs/IDEE_2026-12-26.md` and `docs/IDEE_2026-12-27.md` hold the
-  ideas of five searches with agents. The last two start from our own base, and phases 10 and 11 use them.
+- `docs/ROADMAP_NEXT.md` is the live roadmap (phases 0 to 12). Phases 2 to 7 are finished. Phase 9 is dropped.
+- `docs/IDEE_2026-12-22.md`, `docs/IDEE_2026-12-24.md`, `docs/IDEE_2026-12-26.md`, `docs/IDEE_2026-12-27.md` and
+  `docs/IDEE_2026-12-30.md` hold the ideas of six searches with agents. The last three start from our own base, and phases
+  10 to 12 use them.
 - `docs/ROADMAP.md`, `ROADMAP_ABC.md`, `ROADMAP_DI.md`, `ROADMAP_J.md` and `ROADMAP_K.md` are the earlier roadmaps,
   kept as history.
 

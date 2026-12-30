@@ -30,3 +30,4 @@
   in 720 cases of the class. The other half ("deletion helps a saturating pathway") lives mostly at one fixed read time. Critic E5
   examines it.
 - Waiting: critics E3 and E5, scouts 791 and 792, `index_4.md`.
+- 2026-12-30: round closed. E3 and E5: 703, 711, 717, 718 and 800 DEAD as steps, kept as remarks (step C7). A third seed of the 722 check: 1188 of 1188 agree (8610 in total). Result: `docs/IDEE_2026-12-30.md` and phase 12 of the roadmap.

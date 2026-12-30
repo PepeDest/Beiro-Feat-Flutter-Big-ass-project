@@ -68,6 +68,10 @@ scartato perché non c'entra con il progetto. Nessun passo è partito. Vedi la s
 critici, 3 passi nuovi. Cambia anche i passi B1, B2 e B3. L'ordine di lavoro da seguire è quello della fase 11.
 Nessun passo è partito. Vedi la sezione "Fase 11".
 
+**Fase 12 (nuova, 2026-12-30):** il sesto giro, 100 agenti. 12 idee tenute, 87 licenziate, 1 senza rapporto, 5 critici. Un passo
+nuovo (C6), e il passo C1 cambia: la forma generale era già nota. L'ordine di lavoro da seguire è quello della fase 12.
+Vedi la sezione "Fase 12".
+
 **Idee fuori dalla roadmap (nessun passo, solo se vuoi):** la sezione "Archivi" cita dati che nessun passo usa.
 Per esempio PEtab (35 modelli con parametri stimati e la loro incertezza: quanto cambia "calm B" dentro
 l'incertezza), SABIO-RK e BRENDA (costanti vere per le reti del paper J), e il calore misurato di cellule intere
@@ -283,13 +287,14 @@ vecchie idee sono morte. Tutte le 200 proposte sono in `docs/IDEE_2026-12-27.md`
 
 | # | Passo | Cosa possiamo dire di nuovo | Probabilità | Primo passo e regola di stop |
 |---|---|---|---|---|
-| C1 | **Le vie che mantengono l'ordine** (531 e 533) | Se il segnale e la via cambiano sempre nello stesso verso, nessuna ricodifica causale del segnale fa meglio della copia. Vale per vie non lineari e per segnali di ogni ampiezza. Per un segnale acceso/spento basta una regola: "tenuto acceso" non dà mai meno risposta di "tenuto spento" | **40 %** (critico) | Scrivere il teorema per il paper K, con il limite al tempo continuo. Stop se esiste già per canali causali: allora basta una citazione |
+| C1 | **La regola esatta per i segnali accesi/spenti** (722, 701, 710; cambiato il 2026-12-30, prima era 531 e 533) | Nessuna ricodifica causale fa meglio della copia, se e solo se, dopo ogni passato, la media pesata di "tenuto acceso" meno "tenuto spento" non è negativa. Vale anche per vie non lineari. I dettagli sono nella fase 12 | **30-35 %** (due critici). La forma generale era già nota: 10 % | Vedi la fase 12 |
 | C2 | **La scala dei segnali** (571 e 572, contiene B3) | Una sola funzione, K(√x), dice quali segnali una via usa del tutto. Una via con risposta sempre positiva non spreca bit di nessun segnale liscio comune, anche se è lunga | **30 %** (critico) | Scrivere le tre regole con le dimostrazioni. Poi il conteggio di B3, con le regole scritte prima |
 | C3 | **Il filtro causale migliore con legge fissa** (514) | Il nostro teorema dice quando il filtro di un articolo del 2023 è ottimo, e quando un passa-tutto lo batte. Riguarda i segnali, non gli esseri viventi | **25 %** (critico) | Controllo con il SDP di `experiments/e47` in 3 casi. Stop se la differenza supera l'1 % |
 | C4 | **Rifare J4 con agenti che usano davvero il sensore** | Oggi gli agenti evoluti sono quasi ciechi. Con un limite vero alla rigidità, l'informazione aiuta o no in ambienti nuovi? | non stimata: ripara il paper J | Scrivere le regole. Poi una prova con 100 linee. Stop se l'informazione dà ancora meno del 10 % del guadagno |
 | C5 | **Tre note brevi** | 655 per J (un esempio molto migliore), 546 e 550 per K | 8-10 % | Mezza pagina per nota |
 
 **Ordine proposto per le fasi 10 e 11 insieme:** B1, C1, C2 con B3, C4, B2, C3, B6 con C5, B4, B5.
+(Dal 2026-12-30 vale l'ordine della fase 12.)
 
 C1 e C2 insieme danno al paper K una sezione nuova: "quando ogni bit conta, oltre il caso lineare e calmo".
 
@@ -310,6 +315,44 @@ C1 e C2 insieme danno al paper K una sezione nuova: "quando ogni bit conta, oltr
 | `docs/A.md` (A5) | La frase "costa vita solo l'oscillazione tagliata dal bordo" vale solo se il rumore dentro la struttura è uguale in ogni direzione | solo il critico, con un controesempio |
 | `docs/S3.md`, `README.md` | "3,5 volte" è il confronto con un sensore mescolato. Senza sensore il fattore è 2,1 | confermato nel testo |
 | `docs/S6.md` | "Lo spazio protegge il tipo veloce" è troppo forte: il modello di confronto non è equo | solo il critico |
+
+## Fase 12. La regola esatta per i segnali accesi/spenti (nuova, 2026-12-30)
+
+**Perché.** L'utente ha chiesto un altro giro, con 100 agenti, e di aggiungere qui solo le idee che vincono. Tutte le proposte sono in
+`docs/IDEE_2026-12-30.md`, i rapporti in `docs/idee6/`.
+
+| # | Passo | Cosa possiamo dire di nuovo | Probabilità | Primo passo e regola di stop |
+|---|---|---|---|---|
+| C1 | **La regola esatta per i segnali accesi/spenti** (prende il posto del vecchio C1) | Per un segnale acceso/spento e una via qualsiasi, anche non lineare, una sola media decide se una ricodifica può aiutare. In più, la perdita di ogni ricodifica è la somma di questa media sui suoi scambi sbagliati | **30-35 %** (due critici) | Leggere Battaglini (2005) e Battaglini e Coate (2008), che trattano due tipi. Stop se la regola è già lì: allora basta una citazione e un paragrafo |
+| C6 | **Il sensore acceso/spento con rumore** (704) | Se il segnale cambia con probabilità f e il sensore sbaglia con probabilità q, sopra la linea f = q(1 - q) nessuna ricodifica aiuta. Sotto la linea può aiutare | **30 %** (critico) | Un giorno per scrivere un esempio esplicito sotto la linea. Stop se non si trova: resta solo la prima metà |
+| C7 | **Le note per il paper K** | Vedi l'elenco qui sotto | meno del 10 % ognuna | Una o tre righe per nota |
+
+**Ordine proposto per le fasi 10, 11 e 12 insieme:** B1, C1, C2 con B3, C4, C6, B2, C3, B6 con C5 e C7, B4, B5.
+
+### I dettagli di C1
+
+- **La formula.** D(h) = integrale di exp(-(a+b)τ) per [risposta con segnale tenuto acceso - risposta con segnale tenuto spento],
+  dopo il passato h. I tassi del segnale sono a e b. La copia è la migliore se e solo se D(h) ≥ 0 per quasi ogni passato.
+- **Controlli già fatti (prima del passo, quindi di prova).** La dimostrazione rifatta a mano. 8610 casi esatti su 8610 in tempo discreto. 4 casi su 4 in
+  tempo continuo con una via non lineare che si adatta. Gli script sono in `docs/idee6/own_checks/`.
+- **Limiti.** Solo due livelli. In tempo discreto con a + b > 1 la regola è diversa. "Ogni passato" deve diventare "quasi ogni passato".
+- **Cosa citare.** Pavan, Segal e Toikka (*Econometrica* 2014) e Battaglini e Lamba (*Theoretical Economics* 2019, Proposizione 2):
+  contengono già il caso generale, in economia.
+
+### Le note di C7
+
+- **La sopravvivenza resta fuori** (703). La regola vale per la covarianza. In un esempio con due bit la copia dà il 25 % di
+  sopravvivenza, una ricodifica il 50 %. Il paper K lo deve dire.
+- **Una sola via** (717). Un gruppo di cellule con un'uscita comune può guadagnare da ricodifiche diverse.
+- **Non serve un segnale di Markov** (706), se un "acceso" più recente conta sempre più di tutti quelli vecchi.
+- **Anello chiuso** (718). La regola vale per la ricompensa, non per la covarianza.
+- **Cancellare parte del segnale** (800). Un sensore vero perde segnale, non lo riscrive. Se la via non satura, nessuna cancellazione
+  aumenta la covarianza. Se satura, può aiutare.
+
+### Un problema nuovo (si aggiunge a B1)
+
+- `docs/idee5/critics/D2.md` esclude l'adattamento nella chemiotassi. È giusto per una concentrazione con tre o più livelli, è
+  sbagliato se l'ingresso è la velocità (rapporto 715, confermato dal critico E4).
 
 ## Le decisioni che servono da te
 
