@@ -13,3 +13,10 @@
 - 2026-12-29, 23:00 UTC: the user said to go on although the plan limit can end. Started now: scouts 741-780 and critics E1 to
   E4. Scouts 781-800 start when places are free. If the limit stops agents, start only the numbers with no report file.
 - 2026-12-29: scouts 761-780 done, 0 KEEP. Scouts 781-800 started.
+- 2026-12-30, 11:15 UTC: the weekly limit stopped the run on 2026-12-29. Resumed after the reset. Scouts 741-760 done: 0 KEEP.
+  Scouts 781-800: 5 reports exist (0 KEEP), 15 run now. Critics E2, E3 and E4 run now.
+- **Critic E1: ALIVE, 35 % inside paper K.** 722, 701 and 710 are ONE theorem with an exact identity: the loss of any causal
+  law-keeping recoding is the sum of D(past) over its switches into disagreement. The words "every past" must be "almost every
+  past". In discrete time with a + b > 1 the rule is different. The certificate of 722 is only a remark.
+- **My check of the identity:** proof done again by hand (it holds). Simulation in continuous time with a nonlinear adapting
+  pathway (`own_checks/c722_identity_continuous.py`): 4 of 4 cases agree within the noise, with D of one sign and of two signs.
