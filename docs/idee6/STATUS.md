@@ -20,3 +20,13 @@
   past". In discrete time with a + b > 1 the rule is different. The certificate of 722 is only a remark.
 - **My check of the identity:** proof done again by hand (it holds). Simulation in continuous time with a nonlinear adapting
   pathway (`own_checks/c722_identity_continuous.py`): 4 of 4 cases agree within the noise, with D of one sign and of two signs.
+- 2026-12-30, 11:40 UTC. **Critic E4: C1 for general monotone signals is DEAD as new (10 %).** Battaglini and Lamba 2019,
+  Proposition 2, gives the transfers. I read the page: finite Markov types, dominance, allocation monotone along all histories,
+  "only sufficient". The exact on/off rule (722 with the identity of E1) is not there: 30 to 35 %. Not opened: Battaglini 2005,
+  Battaglini and Coate 2008 (two types). Open them before the theorem goes into paper K.
+- **Critic E2:** 706, 707 and 720 DEAD. 704 ALIVE 30 % (noisy on/off sensor, line f >= q(1-q), "only if" not proved). C1 needs no
+  Markov property (corollary with the chain of pasts).
+- **800 (deletion, y <= x):** proof done again by hand, it holds. My exact dynamic program agrees (`own_checks/c800_deletion.py`): 0 gains
+  in 720 cases of the class. The other half ("deletion helps a saturating pathway") lives mostly at one fixed read time. Critic E5
+  examines it.
+- Waiting: critics E3 and E5, scouts 791 and 792, `index_4.md`.
